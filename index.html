@@ -21,6 +21,35 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 .hidden{display:none!important}
 @media(max-width:850px){.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.head{gap:10px}.head-actions .softbtn span{display:none}.hero-box{grid-template-columns:1fr .5fr;padding:26px}.hero-art{font-size:78px}}
 @media(max-width:600px){.topline .wrap span:last-child{display:none}.head{height:auto;min-height:68px;flex-wrap:wrap;padding:10px 0}.brand{font-size:18px}.logo{width:36px;height:36px}.search{order:3;flex-basis:100%;height:42px}.head-actions{margin-left:auto}.head-actions .softbtn{padding:8px}.hero{padding-top:18px}.hero-box{grid-template-columns:1fr;padding:24px;min-height:0}.hero-art{display:none}.hero h1{font-size:32px}.categories{grid-template-columns:repeat(3,1fr);gap:8px}.cat{padding:12px 5px}.products{gap:10px}.product-img{height:125px;font-size:52px}.product-body{padding:10px}.product-actions{flex-direction:column}.benefits{grid-template-columns:1fr}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}}
+
+/* Cinematic login scene — responsive recreation of the Android app's 2.5D scene */
+.cinema{height:250px;margin:-24px -24px 20px;position:relative;overflow:hidden;border-radius:20px 20px 14px 14px;background:linear-gradient(180deg,#132c37 0%,#244e56 58%,#e9b77c 100%);isolation:isolate}
+.cinema svg{width:100%;height:100%;display:block}
+.cinema .window-glow{animation:windowPulse 4s ease-in-out infinite;transform-origin:center}
+.cinema .room-light{animation:lampGlow 3s ease-in-out infinite alternate}
+.cinema .traveler{transform:translateX(-125px);animation:travelerEnter 1.5s cubic-bezier(.2,.8,.2,1) .2s forwards}
+.cinema .bag{transform-origin:110px 168px;animation:bagSwing 1.3s ease-in-out .5s both}
+.cinema .eyes{transition:transform .25s ease,opacity .25s ease}
+.cinema.is-typing .eyes{transform:translateY(-3px) scaleY(.35)}
+.cinema.is-success .traveler{animation:travelerCelebrate .7s ease-in-out forwards}
+.cinema .sparkle{opacity:0;transform-origin:center}
+.cinema.is-success .sparkle{animation:sparklePop .9s ease-out forwards}
+.cinema .sparkle.s2{animation-delay:.12s}.cinema .sparkle.s3{animation-delay:.24s}
+.cinema-caption{position:absolute;left:16px;bottom:12px;color:#fff;font-size:11px;letter-spacing:.12em;font-weight:800;text-shadow:0 2px 8px #10242b;opacity:.9}
+.password-wrap{position:relative}.password-wrap input{padding-right:76px!important}
+.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#edf5ef;color:#23583d;border-radius:8px;padding:6px 9px;font-size:12px;font-weight:750}
+.panel{animation:panelRise .42s cubic-bezier(.2,.8,.2,1) both}
+.modal.show .panel{animation:panelRise .42s cubic-bezier(.2,.8,.2,1) both}
+#otpInline{animation:panelRise .3s ease both}
+@keyframes windowPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes lampGlow{from{opacity:.55}to{opacity:1}}
+@keyframes travelerEnter{0%{transform:translateX(-125px)}70%{transform:translateX(7px)}100%{transform:translateX(0)}}
+@keyframes bagSwing{0%{transform:rotate(-12deg)}55%{transform:rotate(8deg)}100%{transform:rotate(0)}}
+@keyframes travelerCelebrate{0%{transform:translateY(0)}45%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+@keyframes sparklePop{0%{opacity:0;transform:scale(.2) rotate(-30deg)}45%{opacity:1;transform:scale(1.2) rotate(12deg)}100%{opacity:.85;transform:scale(1) rotate(0)}}
+@keyframes panelRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.cinema{height:190px;margin:-24px -24px 18px}.cinema-caption{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.cinema *, .panel, #otpInline{animation:none!important;transition:none!important}.cinema .traveler{transform:none}}
 </style>
 </head>
 <body>
@@ -42,12 +71,50 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 </main>
 <footer><div class="wrap"><div class="footgrid"><div><strong style="font-size:20px">🛍️ Sanchore Bazaar</strong><p>Your local online shopping destination in Sanchore, Rajasthan, India.</p><p>Customer support: <a href="tel:+919828834349">+91 98288 34349</a></p></div><div><strong>Customer Help</strong><a href="#products">Shop Products</a><a href="#" id="footerAccount">My Account</a><a href="#" id="footerOrders">My Orders</a><a href="mailto:support@sanchorebazaar.bg5.net">Contact Us</a></div><div><strong>Information</strong><a href="/privacy">Privacy Policy</a><a href="/terms">Terms & Conditions</a><a href="/refund">Refund & Cancellation</a><a href="/shipping">Shipping & Delivery</a></div></div><div class="copyright">© 2026 Sanchore Bazaar. All rights reserved.</div></div></footer>
 
-<div class="modal" id="authModal"><div class="panel"><button class="close" id="closeAuth">×</button><h2 id="authTitle">Customer Login</h2><p id="authSub">Login to continue shopping.</p><div class="notice" id="authNotice"></div>
+<div class="modal" id="authModal"><div class="panel"><button class="close" id="closeAuth">×</button>
+<div class="cinema" id="cinemaScene" aria-label="Animated welcome scene">
+<svg viewBox="0 0 480 250" role="img" aria-hidden="true">
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#193a48"/><stop offset="1" stop-color="#38646a"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#d69a68"/><stop offset="1" stop-color="#85583f"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#f8dca1"/><stop offset="1" stop-color="#e78c5b"/></linearGradient>
+ <linearGradient id="shirt" x2="1" y2="1"><stop stop-color="#f3b34c"/><stop offset="1" stop-color="#d77936"/></linearGradient>
+</defs>
+<rect width="480" height="250" fill="url(#wall)"/>
+<circle class="window-glow" cx="365" cy="65" r="95" fill="#f8c77d" opacity=".4"/>
+<rect x="292" y="24" width="128" height="115" rx="8" fill="#102d39" stroke="#d7b27b" stroke-width="7"/>
+<rect x="300" y="32" width="112" height="99" rx="3" fill="url(#glass)"/>
+<path d="M356 32v99M300 81h112" stroke="#d5b07b" stroke-width="5"/>
+<path d="M305 113q23-32 48-8t55-10v36H305z" fill="#537c69" opacity=".65"/>
+<path d="M0 180h480v70H0z" fill="url(#floor)"/>
+<path d="M0 183h480" stroke="#f5c58a" stroke-width="3" opacity=".55"/>
+<rect x="38" y="78" width="10" height="105" rx="5" fill="#3d4b43"/><path d="M43 82q-40-30-27-59 33 4 27 59M43 99q36-42 59-26-6 34-59 26" fill="#6b9870"/>
+<circle class="room-light" cx="105" cy="25" r="15" fill="#ffe3a4"/><path d="M105 40v15" stroke="#d7b27b" stroke-width="3"/>
+<g class="traveler">
+ <ellipse cx="116" cy="218" rx="47" ry="8" fill="#3c342f" opacity=".3"/>
+ <path d="M83 193l-4 26h18l8-25M121 194l5 25h18l-3-28" fill="#263b48"/>
+ <path d="M78 216h22q6 9-2 10H75zM124 216h22q8 9-1 10h-20z" fill="#202e38"/>
+ <path d="M82 112q8-13 26-13t27 14l9 71q-27 20-66 0z" fill="url(#shirt)"/>
+ <path d="M82 125l-20 38 12 7 24-32M132 124l16 37-11 7-20-31" fill="#d99548"/>
+ <circle cx="108" cy="75" r="29" fill="#bd815d"/>
+ <path d="M80 73q-2-36 30-36 28 2 28 34-10-13-25-15-16 11-33 17" fill="#26323a"/>
+ <path d="M91 79q6-5 12 0M112 79q6-5 12 0" stroke="#49362e" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <g class="eyes"><circle cx="99" cy="83" r="2.5" fill="#25323a"/><circle cx="119" cy="83" r="2.5" fill="#25323a"/></g>
+ <path d="M101 96q8 6 16 0" stroke="#714332" stroke-width="2" fill="none" stroke-linecap="round"/>
+ <g class="bag"><path d="M139 145q0-12 12-12h23q12 0 12 12v37h-47z" fill="#234f55" stroke="#e7bb75" stroke-width="3"/><path d="M150 134q0-14 13-14t13 14" fill="none" stroke="#e7bb75" stroke-width="4"/><path d="M145 157h35" stroke="#75a4a0" stroke-width="3"/></g>
+</g>
+<path class="sparkle s1" d="M225 54l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#fff1b7"/>
+<path class="sparkle s2" d="M260 105l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff"/>
+<path class="sparkle s3" d="M207 135l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#f7cb78"/>
+</svg>
+<div class="cinema-caption">WELCOME HOME · SANCHORE BAZAAR</div>
+</div>
+<h2 id="authTitle">Customer Login</h2><p id="authSub">Login to continue shopping.</p><div class="notice" id="authNotice"></div>
 <form id="authForm">
 <div class="field hidden" id="nameField"><label for="fullName">Full name</label><input id="fullName" autocomplete="name" placeholder="Enter your name"></div>
 <div class="field hidden" id="phoneField"><label for="mobile">Mobile number (email OTP verification)</label><input id="mobile" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number"></div>
 <div class="field"><label for="email">Email address</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
-<div class="field"><label for="password">Password</label><input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></div>
+<div class="field"><label for="password">Password</label><div class="password-wrap"><input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"><button class="password-toggle" id="togglePassword" type="button" aria-label="Show password">Show</button></div></div>
 <div class="field hidden" id="confirmField"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" minlength="6" placeholder="Re-enter password"></div>
 <div id="otpInline" class="hidden" style="border:1px solid #cbded0;background:#f5faf6;border-radius:12px;padding:14px;margin:14px 0">
  <strong>ईमेल OTP सत्यापन</strong><p id="otpHelp" style="margin:5px 0 10px">आपके ईमेल पर 6 अंकों का OTP भेजा गया है।</p>
@@ -121,7 +188,15 @@ async function loadProducts(){
  catch(e){$("resultCount").textContent="Products load नहीं हुए";$("productGrid").innerHTML='<p class="muted">Firebase से प्रोडक्ट नहीं मिल पाए। Firestore Rules और इंटरनेट कनेक्शन जाँचें।</p>';console.error(e)}
 }
 function authNotice(t){$("authNotice").textContent=t;$("authNotice").classList.add("show")}
-function showAuth(m="login"){$("authModal").classList.add("show");mode=m;$("authNotice").classList.remove("show");$("authTitle").textContent=m==="signup"?"Create Customer Account":m==="reset"?"Reset Password":"Customer Login";$("authSub").textContent=m==="signup"?"नाम, मोबाइल और पासवर्ड से ग्राहक खाता बनाएँ। ईमेल OTP सत्यापन जरूरी है।":m==="reset"?"ईमेल पर पासवर्ड रीसेट लिंक भेजा जाएगा।":"अपने Firebase खाते से लॉगिन करें।";["nameField","phoneField","confirmField"].forEach(x=>$(x).classList.toggle("hidden",m!=="signup"));$("authSubmit").textContent=m==="signup"?"Create Account":m==="reset"?"Send Reset Link":"Login";if(m!=="signup"){$("otpInline").classList.add("hidden");$("authSubmit").classList.remove("hidden");}else restorePendingOtp();$("authSwitch").classList.toggle("hidden",m==="reset");$("forgotLine").classList.toggle("hidden",m!=="login")}
+
+function setCinemaState(state){const scene=$("cinemaScene");if(!scene)return;scene.classList.toggle("is-typing",state==="typing");scene.classList.toggle("is-success",state==="success");}
+$("password").addEventListener("focus",()=>setCinemaState("typing"));
+$("password").addEventListener("input",()=>setCinemaState($("password").value?"typing":"idle"));
+$("email").addEventListener("focus",()=>setCinemaState("idle"));
+$("togglePassword").onclick=()=>{const field=$("password"),visible=field.type==="password";field.type=visible?"text":"password";$("togglePassword").textContent=visible?"Hide":"Show";$("togglePassword").setAttribute("aria-label",visible?"Hide password":"Show password");setCinemaState(visible?"typing":"idle")};
+function authSuccess(message){authNotice(message);setCinemaState("success");setTimeout(closeAuth,1450);}
+
+function showAuth(m="login"){$("authModal").classList.add("show");setCinemaState("idle");mode=m;$("authNotice").classList.remove("show");$("authTitle").textContent=m==="signup"?"Create Customer Account":m==="reset"?"Reset Password":"Customer Login";$("authSub").textContent=m==="signup"?"नाम, मोबाइल और पासवर्ड से ग्राहक खाता बनाएँ। ईमेल OTP सत्यापन जरूरी है।":m==="reset"?"ईमेल पर पासवर्ड रीसेट लिंक भेजा जाएगा।":"अपने Firebase खाते से लॉगिन करें।";["nameField","phoneField","confirmField"].forEach(x=>$(x).classList.toggle("hidden",m!=="signup"));$("authSubmit").textContent=m==="signup"?"Create Account":m==="reset"?"Send Reset Link":"Login";if(m!=="signup"){$("otpInline").classList.add("hidden");$("authSubmit").classList.remove("hidden");}else restorePendingOtp();$("authSwitch").classList.toggle("hidden",m==="reset");$("forgotLine").classList.toggle("hidden",m!=="login")}
 function closeAuth(){$("authModal").classList.remove("show")}
 async function workerPost(path,body,token){
  const protectedPath=["/api/registerCustomerProfile","/api/applyStaffRegistration","/api/createOrder","/api/updateCustomerProfile"].includes(path)||!path.startsWith("/api/")?true:!["/api/checkRegistrationPhone","/api/sendRegistrationOtp","/api/verifyRegistrationOtp","/api/registrationOtpStatus"].includes(path);
@@ -174,9 +249,9 @@ $("authForm").onsubmit=async e=>{e.preventDefault();const email=$("email").value
     await auth.signOut();
     throw new Error("प्रोफाइल सेव नहीं हुई: "+profileError.message+cleanupMessage);
    }
-   clearPendingOtp();authNotice("आपका ग्राहक खाता बन गया है।");setTimeout(closeAuth,1200);
+   clearPendingOtp();authSuccess("आपका ग्राहक खाता बन गया है।");
   } else if(mode==="reset") {await auth.sendPasswordResetEmail(email);authNotice("पासवर्ड रीसेट लिंक ईमेल पर भेज दिया गया है।")}
-  else {await auth.signInWithEmailAndPassword(email,password);authNotice("Login सफल रहा।");setTimeout(closeAuth,700)}
+  else {await auth.signInWithEmailAndPassword(email,password);authSuccess("Login सफल रहा।")}
  }catch(err){authNotice(err.message||"कुछ गलत हुआ। फिर प्रयास करें।")}finally{btn.disabled=false}
 };
 function collectGoogleProfile(defaultName){
