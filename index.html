@@ -263,26 +263,56 @@ function collectGoogleProfile(defaultName){
   $("googleProfileForm").onsubmit=async e=>{e.preventDefault();const name=$("googleProfileName").value.trim(),phone=$("googleProfilePhone").value.trim(),button=$("saveGoogleProfile");if(name.length<2||!/^\d{10}$/.test(phone)){return}button.disabled=true;try{await workerPost("/api/checkRegistrationPhone",{phone,email:auth.currentUser?.email||""});finish({name,phone})}catch(err){$("googleProfileNotice").textContent=err.message||"मोबाइल नंबर जाँच नहीं हो सकी।";$("googleProfileNotice").classList.add("show")}finally{button.disabled=false}};
  });
 }
+async function completeGoogleLogin(user){
+ const ref=db.collection("users").doc(user.uid);let snap=await ref.get();
+ if(!snap.exists){
+  const details=await collectGoogleProfile(user.displayName||"");
+  if(!details){await auth.signOut();throw new Error("प्रोफाइल पूरी किए बिना लॉगिन पूरा नहीं होगा।");}
+  const token=await user.getIdToken(true);
+  if(!token)throw new Error("Firebase ID token नहीं मिला। दोबारा लॉगिन करें।");
+  await workerPost("/api/registerCustomerProfile",{name:details.name,phone:details.phone,email:user.email},token);
+  snap=await ref.get();
+ }
+ if(!snap.exists)throw new Error("ग्राहक प्रोफाइल नहीं मिली।");
+ authSuccess("Google Login सफल रहा।");
+}
 async function socialLogin(providerName){
  const btn=providerName==="google"?$("googleLogin"):$("appleLogin");btn.disabled=true;
  try{
   if(providerName!=="google")throw new Error("Apple Login अभी बंद है।");
   const provider=new firebase.auth.GoogleAuthProvider();
-  const result=await auth.signInWithPopup(provider);const user=result.user;
-  const ref=db.collection("users").doc(user.uid);let snap=await ref.get();
-  if(!snap.exists){
-   const details=await collectGoogleProfile(user.displayName||"");
-   if(!details){await auth.signOut();throw new Error("प्रोफाइल पूरी किए बिना लॉगिन पूरा नहीं होगा।");}
-   const token=await user.getIdToken(true);
-   if(!token)throw new Error("Firebase ID token नहीं मिला। दोबारा लॉगिन करें।");
-   await workerPost("/api/registerCustomerProfile",{name:details.name,phone:details.phone,email:user.email},token);
-   snap=await ref.get();
+  provider.setCustomParameters({prompt:"select_account"});
+  const isMobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  if(isMobile){
+   sessionStorage.setItem("sb_google_redirect_pending","1");
+   await auth.signInWithRedirect(provider);
+   return;
   }
-  if(!snap.exists)throw new Error("ग्राहक प्रोफाइल नहीं मिली।");
-  authNotice("Login सफल रहा।");setTimeout(closeAuth,700);
- }catch(e){authNotice(e.message||"Social login पूरा नहीं हुआ।");}
- finally{btn.disabled=false;}
+  const result=await auth.signInWithPopup(provider);
+  if(result.user)await completeGoogleLogin(result.user);
+ }catch(e){
+  const code=e.code||"";
+  let message=e.message||"Google Login पूरा नहीं हुआ।";
+  if(code==="auth/unauthorized-domain")message="यह वेबसाइट Firebase में Authorized domains में जोड़ी नहीं गई है। Firebase Console → Authentication → Settings → Authorized domains में sanchorebazaar.bg5.net जोड़ें।";
+  else if(code==="auth/operation-not-allowed")message="Firebase Console → Authentication → Sign-in method में Google Provider Enable करें।";
+  else if(code==="auth/popup-blocked"||code==="auth/popup-closed-by-user")message="Google popup ब्लॉक हुआ। पेज Safari/Chrome में खोलकर दोबारा कोशिश करें।";
+  authNotice(message);
+ }finally{btn.disabled=false;}
 }
+auth.getRedirectResult().then(async result=>{
+ if(result&&result.user){
+  sessionStorage.removeItem("sb_google_redirect_pending");
+  showAuth("login");
+  await completeGoogleLogin(result.user);
+ }
+}).catch(e=>{
+ sessionStorage.removeItem("sb_google_redirect_pending");
+ const code=e.code||"";
+ let message=e.message||"Google Login पूरा नहीं हुआ।";
+ if(code==="auth/unauthorized-domain")message="यह वेबसाइट Firebase में Authorized domains में जोड़ें: sanchorebazaar.bg5.net";
+ else if(code==="auth/operation-not-allowed")message="Firebase Console में Google Sign-in Provider Enable करें।";
+ showAuth("login");authNotice(message);
+});
 $("googleLogin").onclick=()=>socialLogin("google");$("appleLogin").onclick=()=>socialLogin("apple");
 auth.onAuthStateChanged(user=>{const b=$("accountBtn");if(b)b.innerHTML=user?"👤 <span>My Account</span>":"👤 <span>Account</span>"});
 let activePaytmOrderId="", activePaytmWindow=null;
