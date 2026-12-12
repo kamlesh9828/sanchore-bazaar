@@ -299,7 +299,7 @@ async function workerPost(path,body,token){
  if(!r.ok||data.success===false){const message=data.error||data.message||`Server error ${r.status}`;if(r.status===401&&/login required/i.test(message))throw new Error("Cloudflare Worker को Firebase Authorization token नहीं मिला। वेबसाइट और Worker का नया संस्करण deploy करें; फिर से लॉगिन करके प्रयास करें।");throw new Error(message)}
  return data;
 }
-let otpTimer=null, pendingSignup=null;
+let otpTimer=null, pendingSignup=null, authSubmitting=false, otpSending=false, otpVerifying=false;
 document.querySelectorAll("[data-toggle-password]").forEach(button=>{button.addEventListener("click",()=>{const input=$(button.dataset.togglePassword);if(!input)return;const visible=input.type==="password";input.type=visible?"text":"password";button.textContent=visible?"🙈":"👁️";button.setAttribute("aria-label",visible?"पासवर्ड छिपाएँ":"पासवर्ड दिखाएँ");});});
 const OTP_STORAGE_KEY="sb_pending_registration_otp_v1";
 function readPendingOtp(){try{return JSON.parse(localStorage.getItem(OTP_STORAGE_KEY)||"null")}catch(_){return null}}
@@ -307,11 +307,11 @@ function setOtpCountdown(){if(otpTimer)clearInterval(otpTimer);const tick=()=>{c
 function showInlineOtp(p){pendingSignup=p;$("otpInline").classList.remove("hidden");$("authSubmit").classList.add("hidden");$("otpHelp").textContent=`${p.email} पर 6 अंकों का OTP भेजा गया है। इस पेज से बाहर जाने पर भी यह चरण सुरक्षित रहेगा।`;setOtpCountdown()}
 function clearPendingOtp(){localStorage.removeItem(OTP_STORAGE_KEY);pendingSignup=null;if(otpTimer)clearInterval(otpTimer);$("otpInline").classList.add("hidden");$("authSubmit").classList.remove("hidden")}
 function restorePendingOtp(){const p=readPendingOtp();if(p&&p.email){$("email").value=p.email;$("fullName").value=p.name||"";$("mobile").value=p.mobile||"";showInlineOtp(p)}}
-$("resendOtp").onclick=async()=>{const p=readPendingOtp();if(!p||Date.now()<p.resendAt)return;const b=$("resendOtp");b.disabled=true;try{await workerPost("/api/sendRegistrationOtp",{email:p.email});p.resendAt=Date.now()+60000;localStorage.setItem(OTP_STORAGE_KEY,JSON.stringify(p));authNotice("नया OTP भेजने का अनुरोध हो गया है।");setOtpCountdown()}catch(e){authNotice("OTP दोबारा नहीं भेजा जा सका: "+e.message);b.disabled=false}};
-$("verifyOtpBtn").onclick=async()=>{const p=readPendingOtp(),code=$("registrationOtp").value.trim(),b=$("verifyOtpBtn");if(!p)return;if(!/^\d{6}$/.test(code)){authNotice("सही 6 अंकों का OTP डालें।");return}b.disabled=true;try{await workerPost("/api/verifyRegistrationOtp",{email:p.email,otp:code});p.verified=true;localStorage.setItem(OTP_STORAGE_KEY,JSON.stringify(p));$("authForm").requestSubmit()}catch(e){authNotice("OTP सत्यापन नहीं हुआ: "+e.message)}finally{b.disabled=false}};
+$("resendOtp").onclick=async()=>{const p=readPendingOtp();if(!p||Date.now()<p.resendAt||otpSending)return;const b=$("resendOtp");otpSending=true;b.disabled=true;try{await workerPost("/api/sendRegistrationOtp",{email:p.email});p.resendAt=Date.now()+60000;p.verified=false;localStorage.setItem(OTP_STORAGE_KEY,JSON.stringify(p));$("registrationOtp").value="";authNotice("नया OTP भेज दिया गया है।");setOtpCountdown()}catch(e){authNotice("OTP दोबारा नहीं भेजा जा सका: "+e.message)}finally{otpSending=false;b.disabled=false;setOtpCountdown()}};
+$("verifyOtpBtn").onclick=async()=>{const p=readPendingOtp(),code=$("registrationOtp").value.trim(),b=$("verifyOtpBtn");if(!p||otpVerifying)return;if(!/^\d{6}$/.test(code)){authNotice("सही 6 अंकों का OTP डालें।");return}otpVerifying=true;b.disabled=true;b.textContent="OTP जाँचा जा रहा है…";try{const result=await workerPost("/api/verifyRegistrationOtp",{email:p.email,otp:code});if(result.verified!==true)throw new Error("सर्वर ने OTP सत्यापन की पुष्टि नहीं की।");p.verified=true;localStorage.setItem(OTP_STORAGE_KEY,JSON.stringify(p));authNotice("ईमेल OTP सत्यापित। खाता बनाया जा रहा है…");$("authForm").requestSubmit()}catch(e){authNotice("OTP सत्यापन नहीं हुआ: "+e.message)}finally{otpVerifying=false;b.disabled=false;b.textContent="OTP Verify करें"}};
 $("accountBtn").onclick=$("heroAccount").onclick=$("footerAccount").onclick=()=>showAuth("login");$("closeAuth").onclick=closeAuth;
 $("showSignup").onclick=e=>{e.preventDefault();showAuth("signup");restorePendingOtp()};$("forgotBtn").onclick=e=>{e.preventDefault();showAuth("reset")};
-$("authForm").onsubmit=async e=>{e.preventDefault();const email=$("email").value.trim().toLowerCase(),password=$("password").value,fullName=$("fullName").value.trim(),mobile=$("mobile").value.trim();const btn=$("authSubmit");btn.disabled=true;
+$("authForm").onsubmit=async e=>{e.preventDefault();if(authSubmitting)return;authSubmitting=true;const email=$("email").value.trim().toLowerCase(),password=$("password").value,fullName=$("fullName").value.trim(),mobile=$("mobile").value.trim();const btn=$("authSubmit");btn.disabled=true;
  try{
   if(mode==="signup"){
    if(fullName.length<2||!/^\d{10}$/.test(mobile))throw new Error("पूरा नाम और 10 अंकों का मोबाइल नंबर डालें।");
@@ -353,7 +353,7 @@ $("authForm").onsubmit=async e=>{e.preventDefault();const email=$("email").value
    if(data.role!=="customer"&&data.approved!==true){await auth.signOut();throw new Error("आपके खाते को अभी Admin मंजूरी नहीं मिली है।")}
    authNotice("Login सफल रहा।");setTimeout(closeAuth,700)
   }
- }catch(err){authNotice(err.message||"कुछ गलत हुआ। फिर प्रयास करें।")}finally{btn.disabled=false}
+ }catch(err){authNotice(err.message||"कुछ गलत हुआ। फिर प्रयास करें।");const pending=readPendingOtp();if(mode==="signup"&&pending?.verified){$("authSubmit").classList.remove("hidden");$("authSubmit").textContent="खाता बनाएँ"}}finally{authSubmitting=false;btn.disabled=false}
 };
 function collectGoogleProfile(defaultName){
  return new Promise(resolve=>{
