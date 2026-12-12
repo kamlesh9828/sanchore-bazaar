@@ -1,16 +1,18 @@
-SANCHORE BAZAAR — GOOGLE INDEXING / REDIRECT FIX
+SANCHORE BAZAAR — PRODUCTION WEBSITE / CLEAN URL NOTES
 
-Upload/commit these files to the ROOT of the existing GitHub repository kamlesh9828/sanchore-bazaar (production branch: main). Keep the five HTML files at the repository root.
+The existing production website is served from the ROOT of this repository:
+https://sanchorebazaar.bg5.net/
 
-Files included: index.html, privacy.html, terms.html, refund.html, shipping.html, robots.txt, sitemap.xml.
+Cloudflare Pages deploys the main branch. Keep the static website files at the repository root; no Flutter Web build or separate website repository is required.
 
-Changes:
-- Policy pages now declare extensionless canonical URLs: /privacy, /terms, /refund, /shipping.
-- Homepage policy links point directly to those extensionless URLs.
-- Sitemap lists only canonical extensionless policy URLs.
-- robots.txt allows crawling and points to the sitemap.
-- The original .html files remain in place because Cloudflare Pages Clean URLs uses them to serve the extensionless paths. Do not delete or rename them.
+Clean policy/help URLs are mapped by the root _redirects file:
+- /privacy -> /privacy.html
+- /terms -> /terms.html
+- /refund -> /refund.html
+- /shipping -> /shipping.html
+- /faq -> /faq.html
+- /contact -> /contact.html
 
-Cloudflare Pages is already configured for automatic deployment from main, so a GitHub commit should trigger deployment. Do not create a second Pages project or add a redirect rule for these same paths.
+Keep the .html source files and _redirects together. Do not add duplicate Cloudflare redirect rules or delete these files.
 
-After deployment, test /privacy, /terms, /refund, /shipping and /sitemap.xml. Then use Google Search Console URL Inspection on each extensionless URL and request indexing. The old .html URLs may continue to appear as redirects while Google refreshes its index.
+After a deployment, test the home page, all clean URLs, /sitemap.xml, /manifest.webmanifest and /sw.js. The root _headers file contains the site's security and cache headers.

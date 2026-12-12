@@ -1,17 +1,16 @@
-SANCHORE BAZAAR WEBSITE - POLICY UPDATE
+SANCHORE BAZAAR WEBSITE
 
-Included: index.html, privacy.html, terms.html, refund.html, shipping.html, robots.txt, sitemap.xml.
+This repository contains the existing production static website for:
+https://sanchorebazaar.bg5.net/
 
 DEPLOYMENT
-1. Upload the CONTENTS of this folder to the ROOT of the existing Cloudflare Pages project.
-2. Keep the files at the root so these URLs work:
-   https://sanchorebazaar.bg5.net/
-   https://sanchorebazaar.bg5.net/privacy.html
-   https://sanchorebazaar.bg5.net/terms.html
-   https://sanchorebazaar.bg5.net/refund.html
-   https://sanchorebazaar.bg5.net/shipping.html
-3. After deployment, open every URL on a phone and confirm it loads without login.
-4. Resubmit https://sanchorebazaar.bg5.net/sitemap.xml in Google Search Console if desired.
+- Cloudflare Pages deploys the main branch from the repository root.
+- Keep index.html, firebase-config.js, policy/help pages, _headers, _redirects and PWA files at the root.
+- Do not replace this website with a Flutter Web build.
+- The website uses Firebase project sanchore-bazaar and the existing Cloudflare Worker API.
 
-IMPORTANT
-These policy drafts are based on the marketplace information supplied so far. Review them against actual app behaviour, seller arrangements, payment setup and operating practices before submitting to Paytm. The ZIP does not deploy itself or activate Paytm. No support email has been invented.
+PAGES
+/, /privacy, /terms, /refund, /shipping, /faq, /contact
+
+SECURITY
+firebase-config.js contains public browser configuration only. Never put service-account JSON, Paytm merchant keys, ByteLabs keys or Worker secrets in website files.

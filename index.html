@@ -1,137 +1,98 @@
 <!doctype html>
-<html lang="en">
+<html lang="hi-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#124b35">
-<meta name="description" content="Shop live local products from Sanchore Bazaar, powered by Firebase.">
+<meta name="color-scheme" content="light">
+<meta name="application-name" content="Sanchore Bazaar">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Sanchore Bazaar">
+<meta property="og:site_name" content="Sanchore Bazaar">
+<meta property="og:locale" content="en_IN">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sanchore Bazaar | स्थानीय ऑनलाइन बाज़ार">
+<meta property="og:description" content="Sanchore में फल, सब्ज़ियाँ, किराना, डेयरी और रोज़मर्रा का सामान ऑनलाइन ऑर्डर करें।">
+<meta property="og:url" content="https://sanchorebazaar.bg5.net/">
+<meta property="og:image" content="https://sanchorebazaar.bg5.net/icons/Icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/Icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<meta name="description" content="Sanchore Bazaar से Sanchore में फल, सब्ज़ियाँ, किराना, डेयरी और रोज़मर्रा का सामान ऑनलाइन देखें और ऑर्डर करें।">
 <link rel="canonical" href="https://sanchorebazaar.bg5.net/">
 <title>Sanchore Bazaar | Shop Local in Sanchore</title>
 <style>
 :root{--green:#124b35;--green2:#1b704c;--mint:#e9f5ed;--orange:#f4a928;--ink:#17251d;--muted:#68776e;--line:#e4ebe6;--bg:#f7f9f7;--white:#fff;--shadow:0 12px 34px rgba(20,55,35,.09)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,select{font:inherit}button,a{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,select{font:inherit}button,a{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f4a928;outline-offset:2px}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}
 .topline{background:#0d3928;color:#e9f5ed;font-size:12px;padding:7px 0}.topline .wrap{display:flex;justify-content:space-between;gap:12px}
 header{background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}.head{height:76px;display:flex;align-items:center;gap:22px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--green);font-size:21px;white-space:nowrap}.logo{width:42px;height:42px;border-radius:13px;background:var(--green);color:white;display:grid;place-items:center;font-size:23px}.search{flex:1;display:flex;background:#f4f7f4;border:1px solid var(--line);border-radius:12px;padding:4px 7px 4px 14px;gap:8px}.search input{border:0;outline:0;background:transparent;width:100%;min-width:0}.search button,.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--green);color:#fff;font-weight:750}.head-actions{display:flex;align-items:center;gap:9px}.softbtn{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:10px;padding:9px 12px;font-weight:700}.mobile-menu{display:none}
 .hero{padding:34px 0 20px}.hero-box{background:linear-gradient(115deg,#e5f3e9 0%,#fff3d9 100%);border-radius:24px;min-height:275px;padding:36px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;overflow:hidden}.eyebrow{display:inline-block;border:1px solid #c9dfce;color:var(--green);background:#fff9;padding:6px 11px;border-radius:30px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(30px,4.2vw,48px);line-height:1.08;max-width:620px;margin:15px 0 12px;color:#123d2d}.hero p{color:#596b60;max-width:560px;margin:0}.hero-art{font-size:112px;text-align:center;filter:drop-shadow(0 14px 12px #567a4a22)}.hero-cta{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.outline{background:#fff;color:var(--green);border:1px solid #cbded0}
 .ad-slot{margin:18px auto;background:#fff;border:1px dashed #c6d3c9;border-radius:14px;min-height:76px;display:flex;align-items:center;justify-content:center;text-align:center;color:#819087;font-size:12px;padding:12px}.ad-slot strong{display:block;color:#63766a;font-size:13px}
-section{padding:22px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:15px}.section-head h2{font-size:23px;margin:0;color:#183b2b}.muted{color:var(--muted)}.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.cat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px 10px;text-align:center;transition:.2s}.cat:hover,.product:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.cat .emoji{font-size:30px;display:block;margin-bottom:6px}.cat b{font-size:13px}
+section{padding:22px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:15px}.section-head h2{font-size:23px;margin:0;color:#183b2b}.muted{color:var(--muted)}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px 10px;text-align:center;transition:.2s}.cat:hover,.product:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.cat.is-active{border-color:var(--green2);background:var(--mint);box-shadow:inset 0 0 0 1px var(--green2)}.cat .emoji{font-size:30px;display:block;margin-bottom:6px}.cat b{font-size:13px}
 .products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.product{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s;position:relative}.product-img{height:155px;display:grid;place-items:center;background:linear-gradient(140deg,#f0f6f1,#fff7e8);font-size:64px}.product-body{padding:13px}.product h3{font-size:15px;margin:0 0 4px}.price{font-weight:850;color:var(--green);font-size:17px}.old{font-size:12px;color:#9aa59e;text-decoration:line-through;margin-left:5px}.product-actions{display:flex;gap:7px;margin-top:10px}.product-actions button{flex:1}.wish{position:absolute;right:10px;top:10px;border:0;background:#fff;border-radius:50%;width:34px;height:34px;font-size:18px;box-shadow:0 3px 12px #0001}.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.benefit{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}.benefit strong{display:block;color:var(--green);margin:6px 0}
 footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}.footgrid a{display:block;color:#d4e3d8;margin:7px 0;font-size:13px}.footgrid p{color:#c2d4c8;font-size:13px}.copyright{border-top:1px solid #ffffff20;margin-top:22px;padding-top:15px;color:#b8cbbd;font-size:12px}
 .modal{position:fixed;inset:0;background:#0c2018a8;display:none;align-items:center;justify-content:center;padding:18px;z-index:50}.modal.show{display:flex}.panel{background:#fff;border-radius:20px;width:min(440px,100%);padding:24px;box-shadow:0 24px 70px #0003;position:relative;max-height:92vh;overflow:auto}.close{position:absolute;right:15px;top:12px;border:0;background:#f0f4f0;border-radius:50%;width:34px;height:34px;font-size:19px}.panel h2{margin:0 36px 6px 0;color:var(--green)}.panel p{color:var(--muted);font-size:13px}.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:5px}.field input{width:100%;border:1px solid #d9e3dc;border-radius:10px;padding:12px;outline-color:var(--green)}.full{width:100%;margin-top:8px}.switch{font-size:13px;text-align:center;margin-top:14px}.switch a{color:var(--green);font-weight:800}.notice{background:#edf7ef;color:#235d3c;border-radius:10px;padding:11px;font-size:13px;margin:12px 0;display:none}.notice.show{display:block}.drawer{position:fixed;right:0;top:0;height:100%;width:min(420px,100%);background:#fff;z-index:60;box-shadow:-15px 0 40px #0002;padding:22px;transform:translateX(105%);transition:.25s;overflow:auto}.drawer.show{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center}.cart-row{display:flex;gap:12px;border-bottom:1px solid var(--line);padding:13px 0}.cart-row .pic{font-size:32px}.cart-row .grow{flex:1}.qty{display:flex;align-items:center;gap:9px;margin-top:5px}.qty button{border:1px solid var(--line);background:#f7faf7;border-radius:7px;padding:2px 9px}.empty{text-align:center;padding:35px 10px;color:var(--muted)}
 .hidden{display:none!important}
 @media(max-width:850px){.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.head{gap:10px}.head-actions .softbtn span{display:none}.hero-box{grid-template-columns:1fr .5fr;padding:26px}.hero-art{font-size:78px}}
-@media(max-width:600px){.topline .wrap span:last-child{display:none}.head{height:auto;min-height:68px;flex-wrap:wrap;padding:10px 0}.brand{font-size:18px}.logo{width:36px;height:36px}.search{order:3;flex-basis:100%;height:42px}.head-actions{margin-left:auto}.head-actions .softbtn{padding:8px}.hero{padding-top:18px}.hero-box{grid-template-columns:1fr;padding:24px;min-height:0}.hero-art{display:none}.hero h1{font-size:32px}.categories{grid-template-columns:repeat(3,1fr);gap:8px}.cat{padding:12px 5px}.products{gap:10px}.product-img{height:125px;font-size:52px}.product-body{padding:10px}.product-actions{flex-direction:column}.benefits{grid-template-columns:1fr}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}}
-
-/* Cinematic login scene — responsive recreation of the Android app's 2.5D scene */
-.cinema{height:250px;margin:-24px -24px 20px;position:relative;overflow:hidden;border-radius:20px 20px 14px 14px;background:linear-gradient(180deg,#132c37 0%,#244e56 58%,#e9b77c 100%);isolation:isolate}
-.cinema svg{width:100%;height:100%;display:block}
-.cinema .window-glow{animation:windowPulse 4s ease-in-out infinite;transform-origin:center}
-.cinema .room-light{animation:lampGlow 3s ease-in-out infinite alternate}
-.cinema .traveler{transform:translateX(-125px)}.cinema.animate-in .traveler{animation:travelerEnter 1.5s cubic-bezier(.2,.8,.2,1) .2s forwards}
-.cinema .bag{transform-origin:110px 168px}.cinema.animate-in .bag{animation:bagSwing 1.3s ease-in-out .5s both}.cinema.is-signup.animate-in .bag{animation-duration:.95s}
-.cinema .eyes{transition:transform .25s ease,opacity .25s ease}
-.cinema.is-typing .eyes{transform:translateY(-3px) scaleY(.35)}
-.cinema.is-success .traveler{animation:travelerCelebrate .7s ease-in-out forwards}
-.cinema .sparkle{opacity:0;transform-origin:center}
-.cinema.is-success .sparkle{animation:sparklePop .9s ease-out forwards}
-.cinema .sparkle.s2{animation-delay:.12s}.cinema .sparkle.s3{animation-delay:.24s}
-.cinema-caption{position:absolute;left:16px;bottom:12px;color:#fff;font-size:11px;letter-spacing:.12em;font-weight:800;text-shadow:0 2px 8px #10242b;opacity:.9}
-.password-wrap{position:relative}.password-wrap input{padding-right:76px!important}
-.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#edf5ef;color:#23583d;border-radius:8px;padding:6px 9px;font-size:12px;font-weight:750}
-.panel{animation:panelRise .42s cubic-bezier(.2,.8,.2,1) both}
-.modal.show .panel{animation:panelRise .42s cubic-bezier(.2,.8,.2,1) both}
-#otpInline{animation:panelRise .3s ease both}
-@keyframes windowPulse{0%,100%{opacity:.55}50%{opacity:1}}
-@keyframes lampGlow{from{opacity:.55}to{opacity:1}}
-@keyframes travelerEnter{0%{transform:translateX(-125px)}70%{transform:translateX(7px)}100%{transform:translateX(0)}}
-@keyframes bagSwing{0%{transform:rotate(-12deg)}55%{transform:rotate(8deg)}100%{transform:rotate(0)}}
-@keyframes travelerCelebrate{0%{transform:translateY(0)}45%{transform:translateY(-12px)}100%{transform:translateY(0)}}
-@keyframes sparklePop{0%{opacity:0;transform:scale(.2) rotate(-30deg)}45%{opacity:1;transform:scale(1.2) rotate(12deg)}100%{opacity:.85;transform:scale(1) rotate(0)}}
-@keyframes panelRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:600px){.cinema{height:190px;margin:-24px -24px 18px}.cinema-caption{font-size:10px}}
-@media(prefers-reduced-motion:reduce){.cinema *, .panel, #otpInline{animation:none!important;transition:none!important}.cinema .traveler{transform:none}}
+@media(max-width:600px){.categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cat{padding:12px 7px}.topline .wrap span:last-child{display:none}.head{height:auto;min-height:68px;flex-wrap:wrap;padding:10px 0}.brand{font-size:18px}.logo{width:36px;height:36px}.search{order:3;flex-basis:100%;height:42px}.head-actions{margin-left:auto}.head-actions .softbtn{padding:8px}.hero{padding-top:18px}.hero-box{grid-template-columns:1fr;padding:24px;min-height:0}.hero-art{display:none}.hero h1{font-size:32px}.categories{grid-template-columns:repeat(3,1fr);gap:8px}.cat{padding:12px 5px}.products{gap:10px}.product-img{height:125px;font-size:52px}.product-body{padding:10px}.product-actions{flex-direction:column}.benefits{grid-template-columns:1fr}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
-<div class="topline"><div class="wrap"><span>Welcome to Sanchore Bazaar — your local online shopping destination</span><span>Customer support: +91 98288 34349</span></div></div>
+<div class="topline"><div class="wrap"><span>Sanchore Bazaar में आपका स्वागत है — आपका स्थानीय ऑनलाइन बाज़ार</span><span>ग्राहक सहायता: +91 98288 34349</span></div></div>
 <header><div class="wrap head">
 <a class="brand" href="#"><span class="logo">🛍️</span><span>SANCHORE BAZAAR</span></a>
-<form class="search" id="searchForm"><input id="searchInput" placeholder="Search products, categories..." aria-label="Search products"><button type="submit">Search</button></form>
-<div class="head-actions"><button class="softbtn" id="accountBtn">👤 <span>Account</span></button><button class="softbtn" id="wishlistBtn">♡ <span>Wishlist</span></button><button class="softbtn" id="cartBtn">🛒 <span>Cart</span> (<b id="cartCount">0</b>)</button></div>
+<form class="search" id="searchForm"><input id="searchInput" placeholder="सामान या श्रेणी खोजें…" aria-label="सामान खोजें"><button type="submit">खोजें</button></form>
+<div class="head-actions"><button class="softbtn" id="accountBtn">👤 <span>खाता</span></button><button class="softbtn" id="wishlistBtn">♡ <span>पसंद</span></button><button class="softbtn" id="cartBtn">🛒 <span>कार्ट</span> (<b id="cartCount">0</b>)</button></div>
 </div></header>
 <main class="wrap">
-<div class="hero"><div class="hero-box"><div><span class="eyebrow">YOUR LOCAL MARKETPLACE</span><h1>Shop local. Find what you need.</h1><p>Discover everyday essentials, groceries, fashion, electronics and more — all in one convenient place in Sanchore.</p><div class="hero-cta"><a class="btn" href="#products">Explore Products</a><button class="btn outline" id="heroAccount">Create Customer Account</button></div></div><div class="hero-art" aria-hidden="true">🛍️🥬📦</div></div></div>
-<div class="ad-slot" id="topAd"><div><strong>Advertisement</strong>Ad space — connect your approved ad network here</div></div>
-<section><div class="section-head"><h2>Shop by Category</h2><span class="muted">Explore popular categories</span></div><div class="categories" id="categories">
-<button class="cat" data-cat="Grocery"><span class="emoji">🥦</span><b>Grocery</b></button><button class="cat" data-cat="Fashion"><span class="emoji">👕</span><b>Fashion</b></button><button class="cat" data-cat="Electronics"><span class="emoji">📱</span><b>Electronics</b></button><button class="cat" data-cat="Home"><span class="emoji">🏠</span><b>Home & Kitchen</b></button><button class="cat" data-cat="Beauty"><span class="emoji">🧴</span><b>Beauty</b></button><button class="cat" data-cat="Other"><span class="emoji">🎁</span><b>More</b></button>
+<div class="hero"><div class="hero-box"><div><span class="eyebrow">सांचोर का स्थानीय बाज़ार</span><h1>अपने शहर में खरीदारी, घर बैठे।</h1><p>फल, सब्ज़ियाँ, किराना, दूध-डेयरी, बेकरी और रोज़मर्रा का सामान — सब एक ही जगह देखें और ऑर्डर करें।</p><div class="hero-cta"><a class="btn" href="#products">सामान देखें</a><button class="btn outline" id="heroAccount">ग्राहक खाता बनाएँ</button><button class="softbtn" id="installSiteBtn" type="button" hidden>फोन में इंस्टॉल करें</button></div></div><div class="hero-art" aria-hidden="true">🛍️🥬📦</div></div></div>
+<div id="networkNotice" class="notice" role="status" aria-live="polite"></div>
+<div class="ad-slot" id="topAd"><div><strong>विज्ञापन</strong>स्वीकृत विज्ञापन यहाँ दिखेंगे</div></div>
+<section><div class="section-head"><h2>श्रेणी के अनुसार सामान</h2><span class="muted">दुकानदार ऐप में चुनी गई श्रेणियाँ</span></div><div class="categories" id="categories">
+<button class="cat" data-cat="All" aria-pressed="true"><span class="emoji">🛍️</span><b>सभी</b></button>
+<button class="cat" data-cat="फल" aria-pressed="false"><span class="emoji">🍎</span><b>फल</b></button>
+<button class="cat" data-cat="सब्ज़ियाँ" aria-pressed="false"><span class="emoji">🥬</span><b>सब्ज़ियाँ</b></button>
+<button class="cat" data-cat="किराना" aria-pressed="false"><span class="emoji">🌾</span><b>किराना</b></button>
+<button class="cat" data-cat="दूध एवं डेयरी" aria-pressed="false"><span class="emoji">🥛</span><b>दूध एवं डेयरी</b></button>
+<button class="cat" data-cat="बेकरी" aria-pressed="false"><span class="emoji">🥐</span><b>बेकरी</b></button>
+<button class="cat" data-cat="घरेलू सामान" aria-pressed="false"><span class="emoji">🏠</span><b>घरेलू सामान</b></button>
+<button class="cat" data-cat="पेय पदार्थ" aria-pressed="false"><span class="emoji">🧃</span><b>पेय पदार्थ</b></button>
+<button class="cat" data-cat="अन्य" aria-pressed="false"><span class="emoji">🎁</span><b>अन्य</b></button>
 </div></section>
-<section id="products"><div class="section-head"><h2>Popular Products</h2><span class="muted" id="resultCount">Sample products</span></div><div class="products" id="productGrid"></div></section>
-<div class="ad-slot"><div><strong>Advertisement</strong>Ad space — ads should be clearly labelled and must not block shopping</div></div>
-<section><div class="section-head"><h2>Shopping made simple</h2></div><div class="benefits"><div class="benefit">🚚<strong>Convenient local shopping</strong><span class="muted">Explore products available for customers in and around Sanchore.</span></div><div class="benefit">🔒<strong>Customer account</strong><span class="muted">Register with email verification and manage your orders securely.</span></div><div class="benefit">🎁<strong>Rewards</strong><span class="muted">Eligible rewards can be added after the rewarded advertisement is completed and verified.</span></div></div></section>
+<section id="products"><div class="section-head"><h2>उपलब्ध सामान</h2><span class="muted" id="resultCount">सामान लोड हो रहा है…</span></div><div class="products" id="productGrid"></div></section>
+<div class="ad-slot"><div><strong>विज्ञापन</strong>विज्ञापन स्पष्ट रूप से दिखेंगे और खरीदारी में बाधा नहीं डालेंगे</div></div>
+<section><div class="section-head"><h2>खरीदारी आसान और सुरक्षित</h2></div><div class="benefits"><div class="benefit">🚚<strong>स्थानीय डिलीवरी</strong><span class="muted">ऑर्डर केवल सक्रिय सेवा क्षेत्र और उपलब्ध दुकानों के लिए स्वीकार होंगे।</span></div><div class="benefit">🔒<strong>सुरक्षित ग्राहक खाता</strong><span class="muted">ईमेल सत्यापन के बाद अपने ऑर्डर और सहायता अनुरोध देखें।</span></div><div class="benefit">🎁<strong>रिवॉर्ड पॉइंट</strong><span class="muted">योग्य विज्ञापन पूरा होने और सर्वर सत्यापन के बाद ही रिवॉर्ड जोड़े जाते हैं।</span></div></div></section>
 </main>
-<footer><div class="wrap"><div class="footgrid"><div><strong style="font-size:20px">🛍️ Sanchore Bazaar</strong><p>Your local online shopping destination in Sanchore, Rajasthan, India.</p><p>Customer support: <a href="tel:+919828834349">+91 98288 34349</a></p></div><div><strong>Customer Help</strong><a href="#products">Shop Products</a><a href="#" id="footerAccount">My Account</a><a href="#" id="footerOrders">My Orders</a><a href="mailto:support@sanchorebazaar.bg5.net">Contact Us</a></div><div><strong>Information</strong><a href="/privacy">Privacy Policy</a><a href="/terms">Terms & Conditions</a><a href="/refund">Refund & Cancellation</a><a href="/shipping">Shipping & Delivery</a></div></div><div class="copyright">© 2026 Sanchore Bazaar. All rights reserved.</div></div></footer>
+<footer><div class="wrap"><div class="footgrid"><div><strong style="font-size:20px">🛍️ Sanchore Bazaar</strong><p>सांचोर, राजस्थान का स्थानीय ऑनलाइन बाज़ार।</p><p>Customer support: <a href="tel:+919828834349">+91 98288 34349</a></p></div><div><strong>ग्राहक सहायता</strong><a href="#products">सामान देखें</a><a href="#" id="footerAccount">मेरा खाता</a><a href="#" id="footerOrders">मेरे ऑर्डर</a><a href="mailto:support@sanchorebazaar.bg5.net">संपर्क करें</a></div><div><strong>महत्वपूर्ण जानकारी</strong><a href="/privacy">Privacy Policy</a><a href="/terms">Terms & Conditions</a><a href="/refund">Refund & Cancellation</a><a href="/shipping">Shipping & Delivery</a><a href="/faq">सामान्य सवाल (FAQ)</a><a href="/contact">संपर्क करें</a></div></div><div class="copyright">© 2026 Sanchore Bazaar. सभी अधिकार सुरक्षित।</div></div></footer>
 
-<div class="modal" id="authModal"><div class="panel"><button class="close" id="closeAuth">×</button>
-<div class="cinema" id="cinemaScene" aria-label="Animated welcome scene">
-<svg viewBox="0 0 480 250" role="img" aria-hidden="true">
-<defs>
- <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#193a48"/><stop offset="1" stop-color="#38646a"/></linearGradient>
- <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#d69a68"/><stop offset="1" stop-color="#85583f"/></linearGradient>
- <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#f8dca1"/><stop offset="1" stop-color="#e78c5b"/></linearGradient>
- <linearGradient id="shirt" x2="1" y2="1"><stop stop-color="#f3b34c"/><stop offset="1" stop-color="#d77936"/></linearGradient>
-</defs>
-<rect width="480" height="250" fill="url(#wall)"/>
-<circle class="window-glow" cx="365" cy="65" r="95" fill="#f8c77d" opacity=".4"/>
-<rect x="292" y="24" width="128" height="115" rx="8" fill="#102d39" stroke="#d7b27b" stroke-width="7"/>
-<rect x="300" y="32" width="112" height="99" rx="3" fill="url(#glass)"/>
-<path d="M356 32v99M300 81h112" stroke="#d5b07b" stroke-width="5"/>
-<path d="M305 113q23-32 48-8t55-10v36H305z" fill="#537c69" opacity=".65"/>
-<path d="M0 180h480v70H0z" fill="url(#floor)"/>
-<path d="M0 183h480" stroke="#f5c58a" stroke-width="3" opacity=".55"/>
-<rect x="38" y="78" width="10" height="105" rx="5" fill="#3d4b43"/><path d="M43 82q-40-30-27-59 33 4 27 59M43 99q36-42 59-26-6 34-59 26" fill="#6b9870"/>
-<circle class="room-light" cx="105" cy="25" r="15" fill="#ffe3a4"/><path d="M105 40v15" stroke="#d7b27b" stroke-width="3"/>
-<g class="traveler">
- <ellipse cx="116" cy="218" rx="47" ry="8" fill="#3c342f" opacity=".3"/>
- <path d="M83 193l-4 26h18l8-25M121 194l5 25h18l-3-28" fill="#263b48"/>
- <path d="M78 216h22q6 9-2 10H75zM124 216h22q8 9-1 10h-20z" fill="#202e38"/>
- <path d="M82 112q8-13 26-13t27 14l9 71q-27 20-66 0z" fill="url(#shirt)"/>
- <path d="M82 125l-20 38 12 7 24-32M132 124l16 37-11 7-20-31" fill="#d99548"/>
- <circle cx="108" cy="75" r="29" fill="#bd815d"/>
- <path d="M80 73q-2-36 30-36 28 2 28 34-10-13-25-15-16 11-33 17" fill="#26323a"/>
- <path d="M91 79q6-5 12 0M112 79q6-5 12 0" stroke="#49362e" stroke-width="3" fill="none" stroke-linecap="round"/>
- <g class="eyes"><circle cx="99" cy="83" r="2.5" fill="#25323a"/><circle cx="119" cy="83" r="2.5" fill="#25323a"/></g>
- <path d="M101 96q8 6 16 0" stroke="#714332" stroke-width="2" fill="none" stroke-linecap="round"/>
- <g class="bag"><path d="M139 145q0-12 12-12h23q12 0 12 12v37h-47z" fill="#234f55" stroke="#e7bb75" stroke-width="3"/><path d="M150 134q0-14 13-14t13 14" fill="none" stroke="#e7bb75" stroke-width="4"/><path d="M145 157h35" stroke="#75a4a0" stroke-width="3"/></g>
-</g>
-<path class="sparkle s1" d="M225 54l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#fff1b7"/>
-<path class="sparkle s2" d="M260 105l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff"/>
-<path class="sparkle s3" d="M207 135l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#f7cb78"/>
-</svg>
-<div class="cinema-caption">WELCOME HOME · SANCHORE BAZAAR</div>
-</div>
-<h2 id="authTitle">Customer Login</h2><p id="authSub">Login to continue shopping.</p><div class="notice" id="authNotice"></div>
+<div class="modal" id="authModal"><div class="panel"><button class="close" id="closeAuth">×</button><h2 id="authTitle">ग्राहक लॉगिन</h2><p id="authSub">खरीदारी जारी रखने के लिए लॉगिन करें।</p><div class="notice" id="authNotice"></div>
 <form id="authForm">
-<div class="field hidden" id="nameField"><label for="fullName">Full name</label><input id="fullName" autocomplete="name" placeholder="Enter your name"></div>
-<div class="field hidden" id="phoneField"><label for="mobile">Mobile number (email OTP verification)</label><input id="mobile" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number"></div>
-<div class="field"><label for="email">Email address</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
-<div class="field"><label for="password">Password</label><div class="password-wrap"><input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"><button class="password-toggle" id="togglePassword" type="button" aria-label="Show password">Show</button></div></div>
-<div class="field hidden" id="confirmField"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" minlength="6" placeholder="Re-enter password"></div>
+<div class="field hidden" id="nameField"><label for="fullName">पूरा नाम</label><input id="fullName" autocomplete="name" placeholder="अपना नाम लिखें"></div>
+<div class="field hidden" id="phoneField"><label for="mobile">मोबाइल नंबर (ईमेल OTP सत्यापन)</label><input id="mobile" inputmode="tel" autocomplete="tel" placeholder="10 अंकों का मोबाइल नंबर"></div>
+<div class="field"><label for="email">ईमेल पता</label><input id="email" type="email" required autocomplete="email" placeholder="आपका ईमेल पता"></div>
+<div class="field"><label for="password">पासवर्ड</label><input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="कम से कम 6 अक्षर"></div>
+<div class="field hidden" id="confirmField"><label for="confirmPassword">पासवर्ड दोबारा लिखें</label><input id="confirmPassword" type="password" minlength="6" placeholder="पासवर्ड फिर से लिखें"></div>
 <div id="otpInline" class="hidden" style="border:1px solid #cbded0;background:#f5faf6;border-radius:12px;padding:14px;margin:14px 0">
  <strong>ईमेल OTP सत्यापन</strong><p id="otpHelp" style="margin:5px 0 10px">आपके ईमेल पर 6 अंकों का OTP भेजा गया है।</p>
- <div class="field" style="margin:8px 0"><label for="registrationOtp">6 अंकों का OTP</label><input id="registrationOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="OTP डालें"></div>
+ <div class="field" style="margin:8px 0"><label for="registrationOtp">6 अंकों का OTP</label><input id="registrationOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="यहाँ 6 अंकों का कोड डालें"></div>
  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span id="otpCountdown" class="muted">Resend OTP 60s</span><button class="softbtn" id="resendOtp" type="button" disabled>Resend OTP</button></div>
  <button class="btn full" id="verifyOtpBtn" type="button">OTP Verify करें</button>
 </div>
 <button class="btn full" id="authSubmit" type="submit">Login</button></form>
 <div class="switch" style="display:grid;gap:8px;margin-top:12px"><button class="softbtn" id="googleLogin" type="button">Google से जारी रखें</button><button class="softbtn" id="appleLogin" style="display:none" type="button">Apple से जारी रखें</button></div>
-<div class="switch" id="authSwitch">New customer? <a href="#" id="showSignup">Create account</a></div><div class="switch" id="forgotLine"><a href="#" id="forgotBtn">Forgot password?</a></div>
+<div class="switch" id="authSwitch">नए ग्राहक हैं? <a href="#" id="showSignup">खाता बनाएँ</a></div><div class="switch" id="forgotLine"><a href="#" id="forgotBtn">पासवर्ड भूल गए?</a></div>
 </div></div>
 <div class="modal" id="googleProfileModal"><div class="panel"><h2>ग्राहक प्रोफाइल पूरी करें</h2><p>Google खाते से लॉगिन के बाद अपना मोबाइल नंबर जोड़ें। अलग OTP की जरूरत नहीं है।</p><div class="notice" id="googleProfileNotice"></div><form id="googleProfileForm"><div class="field"><label for="googleProfileName">पूरा नाम</label><input id="googleProfileName" required minlength="2" autocomplete="name"></div><div class="field"><label for="googleProfilePhone">मोबाइल नंबर</label><input id="googleProfilePhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel"></div><button class="btn full" id="saveGoogleProfile" type="submit">प्रोफाइल सेव करें</button><button class="softbtn full" id="cancelGoogleProfile" type="button">बाद में</button></form></div></div>
-<div class="modal" id="checkoutModal"><div class="panel"><button class="close" id="closeCheckout" type="button">×</button><h2>Secure Checkout</h2><p>अपना सही डिलीवरी पता भरें। सर्वर ऑर्डर और उपलब्धता की जाँच करेगा।</p><div class="notice" id="checkoutNotice"></div><form id="checkoutForm"><div class="field"><label for="checkoutName">पूरा नाम</label><input id="checkoutName" required minlength="2" autocomplete="name"></div><div class="field"><label for="checkoutPhone">मोबाइल नंबर</label><input id="checkoutPhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel"></div><div class="field"><label for="checkoutAddress">पूरा डिलीवरी पता</label><input id="checkoutAddress" required minlength="8" autocomplete="street-address" placeholder="मकान नंबर, गली, मोहल्ला"></div><div class="field"><label for="checkoutPin">PIN Code</label><input id="checkoutPin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code" placeholder="6 अंकों का PIN code"></div><div class="field"><label for="checkoutPayment">भुगतान का तरीका</label><select id="checkoutPayment" required style="width:100%;border:1px solid #d9e3dc;border-radius:10px;padding:12px"><option value="cod">Cash on Delivery</option><option value="paytm">Paytm Online</option></select></div><button class="btn full" id="placeOrderBtn" type="submit">Place Order Securely</button></form></div></div>
-<aside class="drawer" id="cartDrawer"><div class="drawer-head"><h2>Your Cart</h2><button class="softbtn" id="closeCart">Close</button></div><div id="cartItems"></div><div id="cartFooter"></div></aside>
-<aside class="drawer" id="wishlistDrawer"><div class="drawer-head"><h2>Your Wishlist</h2><button class="softbtn" id="closeWishlist">Close</button></div><div id="wishlistItems"></div></aside>
-<aside class="drawer" id="ordersDrawer"><div class="drawer-head"><h2>My Orders</h2><button class="softbtn" id="closeOrders">Close</button></div><div id="orderItems"><p class="muted">Your orders will appear here.</p></div></aside>
+<div class="modal" id="checkoutModal"><div class="panel"><button class="close" id="closeCheckout" type="button">×</button><h2>सुरक्षित चेकआउट</h2><p>अपना सही डिलीवरी पता भरें। सर्वर ऑर्डर और उपलब्धता की जाँच करेगा।</p><div class="notice" id="checkoutNotice"></div><form id="checkoutForm"><div class="field"><label for="checkoutName">पूरा नाम</label><input id="checkoutName" required minlength="2" autocomplete="name"></div><div class="field"><label for="checkoutPhone">मोबाइल नंबर</label><input id="checkoutPhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel"></div><div class="field"><label for="checkoutAddress">पूरा डिलीवरी पता</label><input id="checkoutAddress" required minlength="8" autocomplete="street-address" placeholder="मकान नंबर, गली, मोहल्ला"></div><div class="field"><label for="checkoutPin">पिन कोड</label><input id="checkoutPin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code" placeholder="6 अंकों का PIN code"></div><div class="field"><label for="checkoutPayment">भुगतान का तरीका</label><select id="checkoutPayment" required style="width:100%;border:1px solid #d9e3dc;border-radius:10px;padding:12px"><option value="cod">सामान मिलने पर नकद (COD)</option><option value="paytm">Paytm ऑनलाइन भुगतान</option></select></div><button class="btn full" id="placeOrderBtn" type="submit">सुरक्षित तरीके से ऑर्डर करें</button></form></div></div>
+<aside class="drawer" id="cartDrawer"><div class="drawer-head"><h2>आपका कार्ट</h2><button class="softbtn" id="closeCart">बंद करें</button></div><div id="cartItems"></div><div id="cartFooter"></div></aside>
+<aside class="drawer" id="wishlistDrawer"><div class="drawer-head"><h2>आपकी पसंद</h2><button class="softbtn" id="closeWishlist">बंद करें</button></div><div id="wishlistItems"></div></aside>
+<aside class="drawer" id="ordersDrawer"><div class="drawer-head"><h2>मेरे ऑर्डर</h2><button class="softbtn" id="closeOrders">बंद करें</button></div><div id="orderItems"><p class="muted">आपके ऑर्डर यहाँ दिखाई देंगे।</p></div></aside>
 
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Sanchore Bazaar","url":"https://sanchorebazaar.bg5.net/","telephone":"+91-98288-34349","description":"Sanchore, Rajasthan का स्थानीय ऑनलाइन बाज़ार।","address":{"@type":"PostalAddress","addressLocality":"Sanchore","addressRegion":"Rajasthan","addressCountry":"IN"},"areaServed":{"@type":"City","name":"Sanchore"}}</script>
 <script src="./firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -151,6 +112,7 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 const products = [];
+let productsLoaded=false;
 function readStoredArray(key, normalize){
  try {const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value.map(normalize).filter(Boolean):[];}
  catch(_){try{localStorage.removeItem(key)}catch(__){}return [];}
@@ -166,37 +128,89 @@ const $=id=>document.getElementById(id), money=n=>"₹"+Number(n||0).toLocaleStr
 function save(){
  cart=cart.map(x=>({id:String(x.id),qty:Math.min(99,Math.max(1,Math.floor(Number(x.qty)||1)))})).filter(x=>x.id&&x.id.length<=150);
  wishlist=[...new Set(wishlist.filter(id=>typeof id==="string"&&id.trim()&&id.length<=150))];
- try{localStorage.setItem("sb_cart",JSON.stringify(cart));localStorage.setItem("sb_wishlist",JSON.stringify(wishlist));}catch(e){console.warn("Cart/wishlist could not be saved on this device.",e)}
+ try{const cartKey=auth.currentUser?`sb_cart_user_${auth.currentUser.uid}`:"sb_cart";const wishlistKey=auth.currentUser?`sb_wishlist_user_${auth.currentUser.uid}`:"sb_wishlist";localStorage.setItem(cartKey,JSON.stringify(cart));localStorage.setItem(wishlistKey,JSON.stringify(wishlist));}catch(e){console.warn("Cart/wishlist could not be saved on this device.",e)}
  $("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0)
+}
+async function syncFavoritesForUser(user){
+ if(!user)return;
+ const normalize=id=>typeof id==="string"&&id.trim()&&id.length<=150?id:null;
+ const local=readStoredArray(`sb_wishlist_user_${user.uid}`,normalize);
+ const merged=new Set([...local,...wishlist]);
+ try{
+  const ref=db.collection("users").doc(user.uid).collection("favorites");
+  const snap=await ref.get();
+  const cloudIds=[];
+  snap.docs.forEach(doc=>{const data=doc.data()||{};const id=normalize(data.itemId||doc.id.replace(/^product_/,""));if(data.type==="product"&&id){merged.add(id);cloudIds.push(id)}});
+  wishlist=[...merged];save();renderProducts($("searchInput").value);
+  await Promise.all(wishlist.filter(id=>!cloudIds.includes(id)).map(id=>ref.doc(`product_${id}`).set({type:"product",itemId:id,createdAt:firebase.firestore.FieldValue.serverTimestamp()})));
+ }catch(error){console.warn("Favorites sync failed; local favorites remain available.",error)}
+}
+async function persistFavoriteForUser(productId,shouldAdd){
+ const user=auth.currentUser;if(!user)return;
+ const ref=db.collection("users").doc(user.uid).collection("favorites").doc(`product_${productId}`);
+ try{if(shouldAdd)await ref.set({type:"product",itemId:productId,createdAt:firebase.firestore.FieldValue.serverTimestamp()});else await ref.delete()}
+ catch(error){console.warn("Favorite could not sync to account.",error)}
+}
+async function persistCartItemForUser(productId,quantity){
+ const user=auth.currentUser;if(!user)return;
+ const ref=db.collection("carts").doc(user.uid).collection("items").doc(productId);
+ try{
+  if(quantity<=0){await ref.delete();return}
+  const product=products.find(item=>item.id===productId);
+  if(!product||!product.shopId||Number(product.stock||0)<1)return;
+  const safeQuantity=Math.min(99,Math.max(1,Math.floor(Number(quantity)||1)),Math.max(1,Math.floor(Number(product.stock)||1)));
+  await ref.set({productId,shopId:product.shopId,name:product.name||"सामान",price:Number(product.price)||0,unit:product.unit||"piece",productEmoji:product.productEmoji||productEmoji(product),quantity:safeQuantity,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+ }catch(error){console.warn("Cart could not sync to account.",error)}
+}
+async function syncCartForUser(user){
+ if(!user)return;
+ const normalize=item=>{if(!item||typeof item!=="object"||typeof item.id!=="string"||!item.id.trim()||item.id.length>150)return null;return{id:item.id,qty:Math.min(99,Math.max(1,Math.floor(Number(item.qty)||1)))}};
+ const userLocal=readStoredArray(`sb_cart_user_${user.uid}`,normalize);
+ const guestLocal=readStoredArray("sb_cart",normalize);
+ const ref=db.collection("carts").doc(user.uid).collection("items");
+ try{
+  const snap=await ref.get();
+  const merged=new Map();
+  snap.docs.forEach(doc=>{const data=doc.data()||{};const id=String(data.productId||doc.id);const qty=Math.floor(Number(data.quantity)||0);if(id&&qty>0)merged.set(id,{id,qty:Math.min(99,qty),cloud:true})});
+  for(const item of [...userLocal,...guestLocal,...cart])if(!merged.has(item.id))merged.set(item.id,{...item,cloud:false});
+  const invalid=[];
+  const normalized=[];
+  for(const item of merged.values()){
+   const product=products.find(p=>p.id===item.id);
+   if(!product||!product.shopId||Number(product.stock||0)<1){if(item.cloud)invalid.push(item.id);continue}
+   normalized.push({id:item.id,qty:Math.min(99,item.qty,Math.floor(Number(product.stock)||1))});
+  }
+  cart=normalized;save();renderCart();
+  await Promise.all(invalid.map(id=>ref.doc(id).delete().catch(()=>{})));
+  const cloudIds=new Set(snap.docs.map(doc=>doc.id));
+  await Promise.all(cart.filter(item=>!cloudIds.has(item.id)).map(item=>persistCartItemForUser(item.id,item.qty)));
+ }catch(error){console.warn("Shared cart sync failed; local cart remains available.",error)}
+}
+async function clearCloudCartForUser(user){
+ if(!user)return;
+ try{const ref=db.collection("carts").doc(user.uid).collection("items");const snap=await ref.get();await Promise.all(snap.docs.map(doc=>doc.ref.delete()))}
+ catch(error){console.warn("Cloud cart cleanup failed after order creation.",error)}
 }
 function addCartItem(id){
  const product=products.find(p=>p.id===id);if(!product||Number(product.stock||0)<1)return false;
- const item=cart.find(x=>x.id===id);
- if(item){if(item.qty>=99)return false;item.qty=Math.min(99,item.qty+1)}
+ const item=cart.find(x=>x.id===id),maxQty=Math.min(99,Math.max(1,Math.floor(Number(product.stock)||1)));
+ if(item){if(item.qty>=maxQty)return false;item.qty=Math.min(maxQty,item.qty+1)}
  else cart.push({id,qty:1});
- save();return true;
+ save();persistCartItemForUser(id,item?item.qty:1);return true;
 }
-function productEmoji(p){return safeText(p.productEmoji || ({Grocery:"🥬",Fashion:"👕",Electronics:"📱",Home:"🏠",Beauty:"🧴"}[p.category] || "🛍️"))}
+function productEmoji(p){const categoryEmoji={"फल":"🍎","सब्ज़ियाँ":"🥬","किराना":"🌾","दूध एवं डेयरी":"🥛","बेकरी":"🥐","घरेलू सामान":"🏠","पेय पदार्थ":"🧃","अन्य":"🛍️"};const icon=p.productEmoji||categoryEmoji[p.category]||"🛍️";return safeText(icon==="cashew"?"काजू":icon)}
 function renderProducts(query=""){
  let list=products.filter(p=>(activeCategory==="All"||String(p.category||"").toLowerCase()===activeCategory.toLowerCase())&&(`${p.name||""} ${p.category||""}`.toLowerCase().includes(query.toLowerCase())));
- $("resultCount").textContent=list.length+" products from Sanchore Bazaar shops";
- $("productGrid").innerHTML=list.map(p=>{const id=safeText(p.id),stock=Math.max(0,Number(p.stock||0)),imageUrl=(()=>{try{const u=new URL(String(p.imageUrl||""));return p.imageVerified===true&&u.protocol==="https:"?u.href:""}catch(_){return ""}})(),image=imageUrl?`<img src="${safeText(imageUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover">`:productEmoji(p);return `<article class="product"><button class="wish" data-wish="${id}" aria-label="Add to wishlist">${wishlist.includes(p.id)?"♥":"♡"}</button><div class="product-img">${image}</div><div class="product-body"><div class="muted" style="font-size:11px">${safeText(p.category||"Local product")}</div><h3>${safeText(p.name||"Product")}</h3><div class="price">${money(p.price)} <small style="font-size:11px;color:#68776e">/ ${safeText(p.unit||"नग")}</small></div><div class="muted" style="font-size:11px">${stock>0?`Available: ${stock}`:"Out of stock"}</div><div class="product-actions"><button class="btn" data-add="${id}" ${stock<1?"disabled":""}>Add to Cart</button><button class="softbtn" data-buy="${id}" ${stock<1?"disabled":""}>Buy</button></div></div></article>`}).join("")||'<p class="muted">अभी इस श्रेणी में कोई उपलब्ध प्रोडक्ट नहीं है।</p>';
+ $("resultCount").textContent=list.length+" सामान उपलब्ध";
+ $("productGrid").innerHTML=list.map(p=>{const id=safeText(p.id),stock=Math.max(0,Number(p.stock||0)),image=productEmoji(p);return `<article class="product"><button class="wish" data-wish="${id}" aria-label="Add to wishlist">${wishlist.includes(p.id)?"♥":"♡"}</button><div class="product-img">${image}</div><div class="product-body"><div class="muted" style="font-size:11px">${safeText(p.category||"Local product")}</div><h3>${safeText(p.name||"Product")}</h3><div class="price">${money(p.price)} <small style="font-size:11px;color:#68776e">/ ${unitLabel(p.unit)}</small></div><div class="muted" style="font-size:11px">${stock>0?`उपलब्ध स्टॉक: ${stock}`:"स्टॉक उपलब्ध नहीं"}</div><div class="product-actions"><button class="btn" data-add="${id}" ${stock<1?"disabled":""}>कार्ट में डालें</button><button class="softbtn" data-buy="${id}" ${stock<1?"disabled":""}>जोड़ें और कार्ट देखें</button></div></div></article>`}).join("")||'<p class="muted">अभी इस श्रेणी में कोई उपलब्ध प्रोडक्ट नहीं है।</p>';
 }
 async function loadProducts(){
- $("resultCount").textContent="Loading live products…";
- try {const snap=await db.collection("products").where("active","==",true).get();products.splice(0,products.length,...snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>Number(p.stock||0)>0));renderProducts($("searchInput").value);}
- catch(e){$("resultCount").textContent="Products load नहीं हुए";$("productGrid").innerHTML='<p class="muted">Firebase से प्रोडक्ट नहीं मिल पाए। Firestore Rules और इंटरनेट कनेक्शन जाँचें।</p>';console.error(e)}
+ $("resultCount").textContent="लाइव सामान लोड हो रहा है…";
+ try {const snap=await db.collection("products").where("active","==",true).get();products.splice(0,products.length,...snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>Number(p.stock||0)>0 && (!p.expiryDate || String(p.expiryDate) >= new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()))));renderProducts($("searchInput").value);productsLoaded=true;if(auth.currentUser)syncCartForUser(auth.currentUser);}
+ catch(e){$("resultCount").textContent="सामान लोड नहीं हो सका";$("productGrid").innerHTML='<p class="muted">Firebase से प्रोडक्ट नहीं मिल पाए। Firestore Rules और इंटरनेट कनेक्शन जाँचें।</p>';console.error(e)}
 }
 function authNotice(t){$("authNotice").textContent=t;$("authNotice").classList.add("show")}
-
-function setCinemaState(state){const scene=$("cinemaScene");if(!scene)return;scene.classList.toggle("is-typing",state==="typing");scene.classList.toggle("is-success",state==="success");}
-$("password").addEventListener("focus",()=>setCinemaState("typing"));
-$("password").addEventListener("input",()=>setCinemaState($("password").value?"typing":"idle"));
-$("email").addEventListener("focus",()=>setCinemaState("idle"));
-$("togglePassword").onclick=()=>{const field=$("password"),visible=field.type==="password";field.type=visible?"text":"password";$("togglePassword").textContent=visible?"Hide":"Show";$("togglePassword").setAttribute("aria-label",visible?"Hide password":"Show password");setCinemaState(visible?"typing":"idle")};
-function authSuccess(message){authNotice(message);setCinemaState("success");setTimeout(closeAuth,1450);}
-
-function showAuth(m="login"){$("authModal").classList.add("show");const scene=$("cinemaScene");scene.classList.remove("animate-in");scene.classList.toggle("is-signup",m==="signup");scene.querySelector(".cinema-caption").textContent=m==="signup"?"YOUR LOCAL MARKET · CREATE ACCOUNT":"WELCOME HOME · SANCHORE BAZAAR";void scene.offsetWidth;scene.classList.add("animate-in");setCinemaState("idle");mode=m;$("authNotice").classList.remove("show");$("authTitle").textContent=m==="signup"?"Create Customer Account":m==="reset"?"Reset Password":"Customer Login";$("authSub").textContent=m==="signup"?"नाम, मोबाइल और पासवर्ड से ग्राहक खाता बनाएँ। ईमेल OTP सत्यापन जरूरी है।":m==="reset"?"ईमेल पर पासवर्ड रीसेट लिंक भेजा जाएगा।":"अपने Firebase खाते से लॉगिन करें।";["nameField","phoneField","confirmField"].forEach(x=>$(x).classList.toggle("hidden",m!=="signup"));$("authSubmit").textContent=m==="signup"?"Create Account":m==="reset"?"Send Reset Link":"Login";if(m!=="signup"){$("otpInline").classList.add("hidden");$("authSubmit").classList.remove("hidden");}else restorePendingOtp();$("authSwitch").classList.toggle("hidden",m==="reset");$("forgotLine").classList.toggle("hidden",m!=="login")}
+function showAuth(m="login"){$("authModal").classList.add("show");mode=m;$("authNotice").classList.remove("show");$("authTitle").textContent=m==="signup"?"ग्राहक खाता बनाएँ":m==="reset"?"पासवर्ड रीसेट":"ग्राहक लॉगिन";$("authSub").textContent=m==="signup"?"नाम, मोबाइल और पासवर्ड से ग्राहक खाता बनाएँ। ईमेल OTP सत्यापन जरूरी है।":m==="reset"?"ईमेल पर पासवर्ड रीसेट लिंक भेजा जाएगा।":"अपने Firebase खाते से लॉगिन करें।";["nameField","phoneField","confirmField"].forEach(x=>$(x).classList.toggle("hidden",m!=="signup"));$("authSubmit").textContent=m==="signup"?"खाता बनाएँ":m==="reset"?"रीसेट लिंक भेजें":"लॉगिन करें";if(m!=="signup"){$("otpInline").classList.add("hidden");$("authSubmit").classList.remove("hidden");}else restorePendingOtp();$("authSwitch").classList.toggle("hidden",m==="reset");$("forgotLine").classList.toggle("hidden",m!=="login")}
 function closeAuth(){$("authModal").classList.remove("show")}
 async function workerPost(path,body,token){
  const protectedPath=["/api/registerCustomerProfile","/api/applyStaffRegistration","/api/createOrder","/api/updateCustomerProfile"].includes(path)||!path.startsWith("/api/")?true:!["/api/checkRegistrationPhone","/api/sendRegistrationOtp","/api/verifyRegistrationOtp","/api/registrationOtpStatus"].includes(path);
@@ -210,7 +224,7 @@ async function workerPost(path,body,token){
 let otpTimer=null, pendingSignup=null;
 const OTP_STORAGE_KEY="sb_pending_registration_otp_v1";
 function readPendingOtp(){try{return JSON.parse(localStorage.getItem(OTP_STORAGE_KEY)||"null")}catch(_){return null}}
-function setOtpCountdown(){if(otpTimer)clearInterval(otpTimer);const tick=()=>{const p=readPendingOtp();if(!p){$("otpCountdown").textContent="";$("resendOtp").disabled=true;return}const left=Math.max(0,Math.ceil((p.resendAt-Date.now())/1000));$("otpCountdown").textContent=left>0?`Resend OTP ${left}s`:"अब OTP दोबारा भेज सकते हैं";$("resendOtp").disabled=left>0};tick();otpTimer=setInterval(tick,1000)}
+function setOtpCountdown(){if(otpTimer)clearInterval(otpTimer);const tick=()=>{const p=readPendingOtp();if(!p){$("otpCountdown").textContent="";$("resendOtp").disabled=true;return}const left=Math.max(0,Math.ceil((p.resendAt-Date.now())/1000));$("otpCountdown").textContent=left>0?`OTP दोबारा भेजें ${left}s`:"अब OTP दोबारा भेज सकते हैं";$("resendOtp").disabled=left>0};tick();otpTimer=setInterval(tick,1000)}
 function showInlineOtp(p){pendingSignup=p;$("otpInline").classList.remove("hidden");$("authSubmit").classList.add("hidden");$("otpHelp").textContent=`${p.email} पर 6 अंकों का OTP भेजा गया है। इस पेज से बाहर जाने पर भी यह चरण सुरक्षित रहेगा।`;setOtpCountdown()}
 function clearPendingOtp(){localStorage.removeItem(OTP_STORAGE_KEY);pendingSignup=null;if(otpTimer)clearInterval(otpTimer);$("otpInline").classList.add("hidden");$("authSubmit").classList.remove("hidden")}
 function restorePendingOtp(){const p=readPendingOtp();if(p&&p.email){$("email").value=p.email;$("fullName").value=p.name||"";$("mobile").value=p.mobile||"";showInlineOtp(p)}}
@@ -249,9 +263,17 @@ $("authForm").onsubmit=async e=>{e.preventDefault();const email=$("email").value
     await auth.signOut();
     throw new Error("प्रोफाइल सेव नहीं हुई: "+profileError.message+cleanupMessage);
    }
-   clearPendingOtp();authSuccess("आपका ग्राहक खाता बन गया है।");
+   clearPendingOtp();authNotice("आपका ग्राहक खाता बन गया है।");setTimeout(closeAuth,1200);
   } else if(mode==="reset") {await auth.sendPasswordResetEmail(email);authNotice("पासवर्ड रीसेट लिंक ईमेल पर भेज दिया गया है।")}
-  else {await auth.signInWithEmailAndPassword(email,password);authSuccess("Login सफल रहा।")}
+  else {
+   const credential=await auth.signInWithEmailAndPassword(email,password);
+   const profile=await db.collection("users").doc(credential.user.uid).get();
+   if(!profile.exists){await auth.signOut();throw new Error("ग्राहक प्रोफाइल नहीं मिली। सहायता से संपर्क करें।")}
+   const data=profile.data()||{};
+   if(data.active===false){await auth.signOut();throw new Error("आपका खाता निष्क्रिय है। सहायता से संपर्क करें।")}
+   if(data.role!=="customer"&&data.approved!==true){await auth.signOut();throw new Error("आपके खाते को अभी Admin मंजूरी नहीं मिली है।")}
+   authNotice("Login सफल रहा।");setTimeout(closeAuth,700)
+  }
  }catch(err){authNotice(err.message||"कुछ गलत हुआ। फिर प्रयास करें।")}finally{btn.disabled=false}
 };
 function collectGoogleProfile(defaultName){
@@ -274,47 +296,45 @@ async function completeGoogleLogin(user){
   snap=await ref.get();
  }
  if(!snap.exists)throw new Error("ग्राहक प्रोफाइल नहीं मिली।");
- authSuccess("Google Login सफल रहा।");
+ const profile=snap.data()||{};
+ if(profile.active===false){await auth.signOut();throw new Error("आपका खाता निष्क्रिय है। सहायता से संपर्क करें।")}
+ if(profile.role!=="customer"&&profile.approved!==true){await auth.signOut();throw new Error("आपके खाते को अभी Admin मंजूरी नहीं मिली है।")}
+ authNotice("Login सफल रहा।");setTimeout(closeAuth,700);
 }
 async function socialLogin(providerName){
  const btn=providerName==="google"?$("googleLogin"):$("appleLogin");btn.disabled=true;
  try{
   if(providerName!=="google")throw new Error("Apple Login अभी बंद है।");
   const provider=new firebase.auth.GoogleAuthProvider();
-  provider.setCustomParameters({prompt:"select_account"});
   const isMobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-  if(isMobile){
-   sessionStorage.setItem("sb_google_redirect_pending","1");
-   await auth.signInWithRedirect(provider);
-   return;
-  }
+  if(isMobile){sessionStorage.setItem("sb_google_redirect_pending","1");await auth.signInWithRedirect(provider);return;}
   const result=await auth.signInWithPopup(provider);
   if(result.user)await completeGoogleLogin(result.user);
  }catch(e){
   const code=e.code||"";
   let message=e.message||"Google Login पूरा नहीं हुआ।";
-  if(code==="auth/unauthorized-domain")message="यह वेबसाइट Firebase में Authorized domains में जोड़ी नहीं गई है। Firebase Console → Authentication → Settings → Authorized domains में sanchorebazaar.bg5.net जोड़ें।";
-  else if(code==="auth/operation-not-allowed")message="Firebase Console → Authentication → Sign-in method में Google Provider Enable करें।";
-  else if(code==="auth/popup-blocked"||code==="auth/popup-closed-by-user")message="Google popup ब्लॉक हुआ। पेज Safari/Chrome में खोलकर दोबारा कोशिश करें।";
+  if(code==="auth/unauthorized-domain")message="यह वेबसाइट Firebase Authorized domains में जोड़ें: sanchorebazaar.bg5.net";
+  else if(code==="auth/operation-not-allowed")message="Firebase Console में Google Sign-in Provider Enable करें।";
+  else if(code==="auth/popup-blocked"||code==="auth/popup-closed-by-user")message="Google popup ब्लॉक हुआ। Safari/Chrome में पेज खोलकर दोबारा प्रयास करें।";
   authNotice(message);
  }finally{btn.disabled=false;}
 }
 auth.getRedirectResult().then(async result=>{
  if(result&&result.user){
   sessionStorage.removeItem("sb_google_redirect_pending");
-  showAuth("login");
   await completeGoogleLogin(result.user);
  }
 }).catch(e=>{
  sessionStorage.removeItem("sb_google_redirect_pending");
  const code=e.code||"";
  let message=e.message||"Google Login पूरा नहीं हुआ।";
- if(code==="auth/unauthorized-domain")message="यह वेबसाइट Firebase में Authorized domains में जोड़ें: sanchorebazaar.bg5.net";
+ if(code==="auth/unauthorized-domain")message="यह वेबसाइट Firebase Authorized domains में जोड़ें: sanchorebazaar.bg5.net";
  else if(code==="auth/operation-not-allowed")message="Firebase Console में Google Sign-in Provider Enable करें।";
  showAuth("login");authNotice(message);
 });
 $("googleLogin").onclick=()=>socialLogin("google");$("appleLogin").onclick=()=>socialLogin("apple");
-auth.onAuthStateChanged(user=>{const b=$("accountBtn");if(b)b.innerHTML=user?"👤 <span>My Account</span>":"👤 <span>Account</span>"});
+let activeAccountUid=null;
+auth.onAuthStateChanged(user=>{const b=$("accountBtn");if(b)b.innerHTML=user?"👤 <span>मेरा खाता</span>":"👤 <span>खाता</span>";if(user){if(activeAccountUid&&activeAccountUid!==user.uid){cart=readStoredArray(`sb_cart_user_${user.uid}`,item=>item&&typeof item.id==="string"&&item.id.trim()&&item.id.length<=150?{id:item.id,qty:Math.min(99,Math.max(1,Math.floor(Number(item.qty)||1)))}:null);wishlist=readStoredArray(`sb_wishlist_user_${user.uid}`,id=>typeof id==="string"&&id.trim()&&id.length<=150?id:null);save();renderCart();renderProducts($("searchInput").value)}activeAccountUid=user.uid;syncFavoritesForUser(user);if(productsLoaded)syncCartForUser(user)}else{activeAccountUid=null;cart=readStoredArray("sb_cart",item=>item&&typeof item.id==="string"&&item.id.trim()&&item.id.length<=150?{id:item.id,qty:Math.min(99,Math.max(1,Math.floor(Number(item.qty)||1)))}:null);wishlist=readStoredArray("sb_wishlist",id=>typeof id==="string"&&id.trim()&&id.length<=150?id:null);save();renderCart();renderProducts($("searchInput").value)}});
 let activePaytmOrderId="", activePaytmWindow=null;
 async function browserLocation(){return new Promise(resolve=>{if(!navigator.geolocation)return resolve(null);navigator.geolocation.getCurrentPosition(p=>resolve({latitude:p.coords.latitude,longitude:p.coords.longitude}),()=>resolve(null),{enableHighAccuracy:true,timeout:8000,maximumAge:60000})})}
 async function openCheckoutModal(){
@@ -328,11 +348,11 @@ async function submitWebsiteCheckout(event){
  event.preventDefault();const user=auth.currentUser;if(!user){$("checkoutModal").classList.remove("show");showAuth("login");return}
  const address=$("checkoutAddress").value.trim(),pinCode=$("checkoutPin").value.trim(),customerName=$("checkoutName").value.trim(),customerPhone=$("checkoutPhone").value.trim(),paymentMethod=$("checkoutPayment").value;
  if(address.length<8||!/^[0-9]{6}$/.test(pinCode)||customerName.length<2||!/^[0-9]{10}$/.test(customerPhone)){return}
- const grouped=new Map();for(const line of cart){const p=products.find(x=>x.id===line.id);if(!p||!p.shopId)throw new Error("कार्ट में किसी सामान की दुकान की जानकारी नहीं मिली।");if(!grouped.has(p.shopId))grouped.set(p.shopId,[]);grouped.get(p.shopId).push({productId:p.id,quantity:line.qty})}
- const payWindow=paymentMethod==="paytm"?window.open("about:blank","_blank"):null;
- if(paymentMethod==="paytm"&&!payWindow)throw new Error("Paytm checkout विंडो नहीं खुल सकी। फिर प्रयास करें।");
+ let payWindow=null;
  const btn=$("placeOrderBtn");btn.disabled=true;btn.textContent="ऑर्डर बनाया जा रहा है…";
  try{
+  const grouped=new Map();for(const line of cart){const p=products.find(x=>x.id===line.id);if(!p||!p.shopId)throw new Error("कार्ट में किसी सामान की दुकान की जानकारी नहीं मिली।");if(!grouped.has(p.shopId))grouped.set(p.shopId,[]);grouped.get(p.shopId).push({productId:p.id,quantity:line.qty})}
+  if(paymentMethod==="paytm"){payWindow=window.open("about:blank","_blank");if(!payWindow)throw new Error("Paytm checkout विंडो नहीं खुल सकी। फिर प्रयास करें।");}
   const loc=await browserLocation();
   const result=await workerPost("/api/createOrder",{groups:Array.from(grouped,([shopId,items])=>({shopId,items})),address,pinCode,customerName,customerPhone,...(loc||{}),paymentMethod},await user.getIdToken());
   if(paymentMethod==="paytm"){
@@ -340,35 +360,76 @@ async function submitWebsiteCheckout(event){
    const init=await workerPost("/api/paytm/initiate",{sessionId:activePaytmOrderId},await user.getIdToken());payWindow.location.href=init.checkoutUrl;activePaytmWindow=payWindow;
    $("checkoutNotice").textContent="Paytm भुगतान पूरा करें। भुगतान की पुष्टि सर्वर से होगी।";
   }else{
-   cart=[];save();renderCart();$("cartDrawer").classList.remove("show");
+   cart=[];save();renderCart();await clearCloudCartForUser(user);$("cartDrawer").classList.remove("show");
    $("checkoutNotice").textContent="ऑर्डर दर्ज हो गया। Order ID: "+(result.orders||[]).map(x=>x.orderId).join(", ");
   }
   $("checkoutNotice").classList.add("show");
  }catch(err){if(payWindow&&!payWindow.closed)payWindow.close();$("checkoutNotice").textContent=err.message||"Checkout पूरा नहीं हुआ।";$("checkoutNotice").classList.add("show");}
- finally{btn.disabled=false;btn.textContent="Place Order Securely";}
+ finally{btn.disabled=false;btn.textContent="सुरक्षित तरीके से ऑर्डर करें";}
 }
 
-window.addEventListener("message",async event=>{const d=event.data;if(event.origin!==new URL(WORKER_BASE).origin||!d||d.source!=="sanchore-paytm"||d.value!=="VERIFY"||!activePaytmOrderId)return;try{const result=await workerPost("/api/paytm/verify",{orderId:activePaytmOrderId},await auth.currentUser.getIdToken());if(result.paid){cart=[];save();renderCart();$("cartDrawer").classList.remove("show");$("checkoutNotice").textContent="भुगतान सफल! आपका ऑर्डर कन्फर्म हो गया।";$("checkoutNotice").classList.add("show")}else{$("checkoutNotice").textContent="भुगतान अभी कन्फर्म नहीं हुआ। स्थिति: "+(result.paymentStatus||"pending");$("checkoutNotice").classList.add("show")}}catch(e){$("checkoutNotice").textContent="भुगतान की स्थिति जाँच नहीं सकी: "+e.message;$("checkoutNotice").classList.add("show")}finally{activePaytmOrderId="";activePaytmWindow=null}});
-function renderCart(){let box=$("cartItems");if(!cart.length){box.innerHTML='<div class="empty">🛒<br>Your cart is empty.</div>';$("cartFooter").innerHTML="";return}box.innerHTML=cart.map(x=>{let p=products.find(p=>p.id===x.id);if(!p)return "";const qty=Math.min(99,Math.max(1,Math.floor(Number(x.qty)||1)));return `<div class="cart-row"><div class="pic">${productEmoji(p)}</div><div class="grow"><b>${safeText(p.name)}</b><div>${money(p.price)}</div><div class="qty"><button data-dec="${safeText(p.id)}" ${qty<=1?"disabled":""}>−</button>${qty}<button data-inc="${safeText(p.id)}" ${qty>=99?"disabled":""}>+</button><button data-remove="${safeText(p.id)}" style="margin-left:auto">Remove</button></div></div></div>`}).join("");let total=cart.reduce((s,x)=>s+(Number(products.find(p=>p.id===x.id)?.price)||0)*x.qty,0);$("cartFooter").innerHTML=`<h3>Total: ${money(total)}</h3><button class="btn full" id="checkoutBtn">Proceed to Secure Checkout</button><p class="muted" style="font-size:12px">ऑर्डर सर्वर पर स्टॉक, डिलीवरी क्षेत्र और भुगतान की जाँच के बाद बनेगा।</p>`;$("checkoutBtn").onclick=async()=>{const b=$("checkoutBtn");b.disabled=true;try{await openCheckoutModal()}catch(e){console.error(e);$("checkoutNotice").textContent=e.message||"Checkout शुरू नहीं हुआ।";$("checkoutNotice").classList.add("show")}finally{if(b)b.disabled=false}}}
-function renderWishlist(){let box=$("wishlistItems");box.innerHTML=wishlist.length?wishlist.map(id=>{let p=products.find(x=>x.id===id);if(!p)return "";return `<div class="cart-row"><div class="pic">${productEmoji(p)}</div><div class="grow"><b>${safeText(p.name)}</b><div>${money(p.price)}</div><button class="softbtn" data-add="${safeText(p.id)}">Add to Cart</button> <button class="softbtn" data-unwish="${safeText(p.id)}">Remove</button></div></div>`}).join(""):'<div class="empty">♡<br>Your wishlist is empty.</div>'}
+window.addEventListener("message",async event=>{const d=event.data;if(event.origin!==new URL(WORKER_BASE).origin||!d||d.source!=="sanchore-paytm"||d.value!=="VERIFY"||!activePaytmOrderId)return;try{const result=await workerPost("/api/paytm/verify",{orderId:activePaytmOrderId},await auth.currentUser.getIdToken());if(result.paid){cart=[];save();renderCart();if(auth.currentUser)await clearCloudCartForUser(auth.currentUser);$("cartDrawer").classList.remove("show");$("checkoutNotice").textContent="भुगतान सफल! आपका ऑर्डर कन्फर्म हो गया।";$("checkoutNotice").classList.add("show")}else{$("checkoutNotice").textContent="भुगतान अभी कन्फर्म नहीं हुआ। स्थिति: "+(result.paymentStatus||"pending");$("checkoutNotice").classList.add("show")}}catch(e){$("checkoutNotice").textContent="भुगतान की स्थिति जाँच नहीं सकी: "+e.message;$("checkoutNotice").classList.add("show")}finally{activePaytmOrderId="";activePaytmWindow=null}});
+function renderCart(){let box=$("cartItems");if(!cart.length){box.innerHTML='<div class="empty">🛒<br>आपका कार्ट खाली है।</div>';$("cartFooter").innerHTML="";return}box.innerHTML=cart.map(x=>{let p=products.find(p=>p.id===x.id);if(!p)return "";const qty=Math.min(99,Math.max(1,Math.floor(Number(x.qty)||1)));return `<div class="cart-row"><div class="pic">${productEmoji(p)}</div><div class="grow"><b>${safeText(p.name)}</b><div>${money(p.price)} / ${unitLabel(p.unit)}</div><div class="qty"><button data-dec="${safeText(p.id)}" ${qty<=1?"disabled":""}>−</button>${qty}<button data-inc="${safeText(p.id)}" ${qty>=Math.min(99,Math.max(1,Math.floor(Number(p.stock)||1)))?"disabled":""}>+</button><button data-remove="${safeText(p.id)}" style="margin-left:auto">हटाएँ</button></div></div></div>`}).join("");let total=cart.reduce((s,x)=>s+(Number(products.find(p=>p.id===x.id)?.price)||0)*x.qty,0);$("cartFooter").innerHTML=`<h3>कुल राशि: ${money(total)}</h3><button class="btn full" id="checkoutBtn">सुरक्षित चेकआउट करें</button><p class="muted" style="font-size:12px">ऑर्डर सर्वर पर स्टॉक, डिलीवरी क्षेत्र और भुगतान की जाँच के बाद बनेगा।</p>`;$("checkoutBtn").onclick=async()=>{const b=$("checkoutBtn");b.disabled=true;try{await openCheckoutModal()}catch(e){console.error(e);$("checkoutNotice").textContent=e.message||"Checkout शुरू नहीं हुआ।";$("checkoutNotice").classList.add("show")}finally{if(b)b.disabled=false}}}
+function renderWishlist(){let box=$("wishlistItems");box.innerHTML=wishlist.length?wishlist.map(id=>{let p=products.find(x=>x.id===id);if(!p)return "";return `<div class="cart-row"><div class="pic">${productEmoji(p)}</div><div class="grow"><b>${safeText(p.name)}</b><div>${money(p.price)} / ${unitLabel(p.unit)}</div><button class="softbtn" data-add="${safeText(p.id)}">कार्ट में डालें</button> <button class="softbtn" data-unwish="${safeText(p.id)}">हटाएँ</button></div></div>`}).join(""):'<div class="empty">♡<br>आपकी पसंद की सूची खाली है।</div>'}
 function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function orderStatusLabel(value){return ({pending_payment:"Payment pending",placed:"Order placed",accepted:"Accepted by shop",preparing:"Preparing",ready:"Ready for pickup",assigned:"Delivery assigned",picked_up:"Picked up",on_the_way:"On the way",delivered:"Delivered",cancelled:"Cancelled",payment_failed:"Payment failed"})[String(value||"").toLowerCase()]||safeText(value||"Processing")}
+function unitLabel(value){const raw=String(value||"piece").trim().toLowerCase();const labels={piece:"नग",pcs:"नग",pc:"नग",unit:"नग","नग":"नग","पीस":"नग",kg:"किलो",kilogram:"किलो","किलो":"किलो","किलोग्राम":"किलो",gram:"ग्राम",g:"ग्राम","ग्राम":"ग्राम",litre:"लीटर",liter:"लीटर",l:"लीटर","लीटर":"लीटर",ml:"मिलीलीटर","मिलीलीटर":"मिलीलीटर",pack:"पैकेट",packet:"पैकेट","पैक":"पैकेट","पैकेट":"पैकेट",dozen:"दर्जन","दर्जन":"दर्जन",box:"बॉक्स","डिब्बा":"बॉक्स",bottle:"बोतल","बोतल":"बोतल",bundle:"बंडल","गट्ठर":"बंडल"};return safeText(labels[raw]||raw||"नग")}
+function orderStatusLabel(value,deliveryBoyId){const key=String(value||"").toLowerCase();if(key==="ready"&&String(deliveryBoyId||"").trim())return "डिलीवरी पार्टनर नियुक्त";return ({pending:"ऑर्डर प्राप्त हुआ",new:"ऑर्डर प्राप्त हुआ",confirmed:"ऑर्डर प्राप्त हुआ",placed:"ऑर्डर प्राप्त हुआ",pending_payment:"भुगतान की प्रतीक्षा है",accepted:"दुकानदार ने ऑर्डर स्वीकार किया",preparing:"सामान तैयार हो रहा है",ready:"ऑर्डर तैयार है",assigned:"डिलीवरी पार्टनर को भेजा गया",offered:"डिलीवरी पार्टनर को भेजा गया",picked_up:"सामान डिलीवरी के लिए निकल चुका है",on_the_way:"सामान रास्ते में है",delivered:"ऑर्डर सफलतापूर्वक पहुँच गया",cancelled:"ऑर्डर रद्द कर दिया गया",canceled:"ऑर्डर रद्द कर दिया गया",rejected:"ऑर्डर अस्वीकार कर दिया गया",payment_failed:"भुगतान असफल रहा",failed:"भुगतान असफल रहा"})[key]||"स्थिति अपडेट हो रही है"}
+function paymentStatusLabel(value){const key=String(value||"").toLowerCase();return ({paid:"भुगतान पूरा हुआ",verified:"भुगतान पूरा हुआ",pending:"भुगतान बाकी है",failed:"भुगतान असफल",payment_failed:"भुगतान असफल",refunded:"राशि वापस कर दी गई",not_requested:"भुगतान अनुरोध नहीं भेजा गया",cod:"सामान मिलने पर नकद",paytm:"ऑनलाइन भुगतान"})[key]||"भुगतान की स्थिति उपलब्ध नहीं"}
+function paymentMethodLabel(value){const key=String(value||"").toLowerCase();return ({cod:"सामान मिलने पर नकद",paytm:"Paytm ऑनलाइन"})[key]||paymentStatusLabel(key)}
+function refundStatusLabel(value){const key=String(value||"").toLowerCase();return ({pending:"जाँच की प्रतीक्षा",approved:"स्वीकृत",rejected:"अस्वीकृत",due:"रिफंड भुगतान बाकी",full_due:"पूरा रिफंड भुगतान बाकी",paid:"रिफंड भुगतान पूरा",completed:"पूरा हुआ"})[key]||"रिफंड स्थिति अपडेट हो रही है"}
 async function openOrders(){
  const user=auth.currentUser;
  if(!user){showAuth("login");authNotice("अपने ऑर्डर देखने के लिए लॉगिन करें।");return}
- $("ordersDrawer").classList.add("show");const box=$("orderItems");box.innerHTML='<p class="muted">Loading your orders…</p>';
+ $("ordersDrawer").classList.add("show");const box=$("orderItems");box.innerHTML='<p class="muted">आपके ऑर्डर लोड हो रहे हैं…</p>';
  try{
   const snap=await db.collection("orders").where("customerId","==",user.uid).get();
   const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>{const av=a.createdAt?.toDate?a.createdAt.toDate().getTime():0;const bv=b.createdAt?.toDate?b.createdAt.toDate().getTime():0;return bv-av});
   if(!rows.length){box.innerHTML='<div class="empty">📦<br>अभी कोई ऑर्डर नहीं है।</div>';return}
-  box.innerHTML=rows.map(o=>{const created=o.createdAt?.toDate?o.createdAt.toDate().toLocaleString("en-IN"):"";return `<article style="border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>Order #${safeText(o.id.slice(0,9))}</b><b>${money(o.customerTotal)}</b></div><p style="margin:7px 0">${safeText(orderStatusLabel(o.status))} · ${safeText(o.paymentStatus||o.paymentMethod||"payment pending")}</p><div class="muted" style="font-size:12px">${safeText(created)} · ${safeText(o.pinCode||"")}</div><div style="margin-top:8px;font-size:13px">${(o.items||[]).map(i=>`${safeText(i.name||i.productName||"Item")} × ${Number(i.quantity||1)}`).join("<br>")}</div></article>`}).join("");
+  box.innerHTML=rows.map(o=>{
+   const created=o.createdAt?.toDate?o.createdAt.toDate().toLocaleString("hi-IN"):"";
+   const delivered=o.status==="delivered"&&o.paymentStatus==="paid";
+   const refunded=o.refundFullyCompleted===true||o.refundApproved===true;
+   const itemRows=(o.items||[]).map(i=>`<div style="margin:4px 0">${safeText(i.name||"Item")} × ${Number(i.quantity||1)} ${unitLabel(i.unit)}</div>`).join("");
+   const refundForm=delivered&&!refunded&&o.refundRequestPending!==true?`<form data-refund-form="${safeText(o.id)}" style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px"><b>पूरे ऑर्डर का रिफंड अनुरोध</b><p class="muted" style="font-size:12px">यह अनुरोध पूरे ऑर्डर के सभी सामान के लिए होगा। Partial/item-wise refund उपलब्ध नहीं है। पूरा सामान वापस मिलने और दुकानदार की जाँच के बाद Admin पूरे ऑर्डर के रिफंड का निर्णय करेगा।</p>${itemRows}<select name="reasonType" required style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px"><option value="defective">खराब सामान</option><option value="wrong_item">गलत सामान</option><option value="expired">एक्सपायरी सामान</option><option value="damaged">क्षतिग्रस्त सामान</option><option value="changed_mind">अब जरूरत नहीं</option></select><textarea name="reason" required minlength="3" placeholder="रिफंड का कारण लिखें" style="width:100%;min-height:60px;padding:9px;border:1px solid var(--line);border-radius:8px;margin-top:8px"></textarea><label style="display:block;font-size:12px;margin:7px 0"><input type="checkbox" name="packageOpened"> पैकेट खोला गया था</label><button class="btn" type="submit">पूरे ऑर्डर का रिफंड अनुरोध भेजें</button></form>`:"";
+   const supportForm=`<form data-support-form="${safeText(o.id)}" style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px"><b>इस ऑर्डर में सहायता चाहिए?</b><input name="subject" required minlength="2" maxlength="120" placeholder="समस्या का शीर्षक" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;margin-top:7px"><textarea name="message" required minlength="2" maxlength="4000" placeholder="अपनी समस्या लिखें" style="width:100%;min-height:55px;padding:9px;border:1px solid var(--line);border-radius:8px;margin-top:7px"></textarea><button class="softbtn" type="submit">सहायता अनुरोध भेजें</button></form>`;
+   return `<article style="border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>Order #${safeText(o.id.slice(0,9))}</b><b>${money(o.customerTotal)}</b></div><p style="margin:7px 0">${safeText(orderStatusLabel(o.status,o.deliveryBoyId))} · ${safeText(o.paymentStatus?paymentStatusLabel(o.paymentStatus):paymentMethodLabel(o.paymentMethod))}</p><div class="muted" style="font-size:12px">${safeText(created)} · ${safeText(o.pinCode||"")}</div><div style="margin-top:8px;font-size:13px">${(o.items||[]).map(i=>`${safeText(i.name||i.productName||"सामान")} × ${Number(i.quantity||1)} ${unitLabel(i.unit)}`).join("<br>")}</div>${o.refundRequestPending?`<p class="muted" style="font-size:12px">रिफंड अनुरोध: दुकानदार की जाँच बाकी है</p>`:o.refundStatus?`<p class="muted" style="font-size:12px">रिफंड: ${safeText(refundStatusLabel(o.refundStatus))} · ₹${Number(o.refundTotalAmount||o.refundAmount||0).toFixed(2)}</p>`:""}${refundForm}${supportForm}</article>`;
+  }).join("");
  }catch(e){box.innerHTML=`<p class="muted">ऑर्डर लोड नहीं हुए: ${safeText(e.message||e)}</p>`}
 }
-$("productGrid").addEventListener("click",e=>{const buy=e.target.closest("[data-buy]"),wish=e.target.closest("[data-wish]");if(buy){addCartItem(buy.dataset.buy);$("cartDrawer").classList.add("show");renderCart()}if(wish){let id=wish.dataset.wish;wishlist.includes(id)?wishlist=wishlist.filter(x=>x!==id):wishlist.push(id);save();renderProducts($("searchInput").value)}});
-document.addEventListener("click",e=>{let a=e.target.closest("[data-add]"),d=e.target.closest("[data-dec]"),i=e.target.closest("[data-inc]"),r=e.target.closest("[data-remove]"),u=e.target.closest("[data-unwish]");if(a){addCartItem(a.dataset.add);if($("wishlistDrawer").classList.contains("show"))renderWishlist()}if(d){let x=cart.find(x=>x.id===d.dataset.dec);if(x)x.qty=Math.max(1,x.qty-1);renderCart();save()}if(i){let x=cart.find(x=>x.id===i.dataset.inc);if(x&&x.qty<99)x.qty++;renderCart();save()}if(r){cart=cart.filter(x=>x.id!==r.dataset.remove);renderCart();save()}if(u){wishlist=wishlist.filter(x=>x!==u.dataset.unwish);save();renderWishlist()}});
+document.addEventListener("submit",async event=>{
+ const refundForm=event.target.closest("[data-refund-form]");
+ const supportForm=event.target.closest("[data-support-form]");
+ if(!refundForm&&!supportForm)return;
+ event.preventDefault();
+ const user=auth.currentUser;if(!user){showAuth("login");return}
+ const form=event.target;const orderId=refundForm?refundForm.dataset.refundForm:supportForm.dataset.supportForm;
+ const submit=form.querySelector('button[type="submit"]');if(submit)submit.disabled=true;
+ try{
+  if(refundForm){
+   const result=await workerPost("/api/requestRefund",{orderId,reason:form.elements.reason.value.trim(),reasonType:form.elements.reasonType.value,packageOpened:form.elements.packageOpened.checked},await user.getIdToken());
+   form.innerHTML='<p class="notice show">पूरे ऑर्डर का रिफंड अनुरोध भेज दिया गया है। दुकानदार पूरे सामान की जाँच करेगा, उसके बाद Admin निर्णय लेगा।</p>';
+  }else{
+   await db.collection("support_tickets").add({userId:user.uid,subject:form.elements.subject.value.trim(),message:form.elements.message.value.trim(),orderId,status:"open",createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+   form.innerHTML='<p class="notice show">Support request sent successfully.</p>';
+  }
+ }catch(error){const msg=document.createElement("p");msg.className="notice show";msg.textContent=error.message||"Request failed.";form.prepend(msg);if(submit)submit.disabled=false}
+});
+$("productGrid").addEventListener("click",e=>{const buy=e.target.closest("[data-buy]"),wish=e.target.closest("[data-wish]");if(buy){addCartItem(buy.dataset.buy);$("cartDrawer").classList.add("show");renderCart()}if(wish){let id=wish.dataset.wish;const adding=!wishlist.includes(id);wishlist=adding?[...wishlist,id]:wishlist.filter(x=>x!==id);save();renderProducts($("searchInput").value);persistFavoriteForUser(id,adding)}});
+document.addEventListener("click",e=>{let a=e.target.closest("[data-add]"),d=e.target.closest("[data-dec]"),i=e.target.closest("[data-inc]"),r=e.target.closest("[data-remove]"),u=e.target.closest("[data-unwish]");if(a){addCartItem(a.dataset.add);if($("wishlistDrawer").classList.contains("show"))renderWishlist()}if(d){let x=cart.find(x=>x.id===d.dataset.dec);if(x){x.qty=Math.max(1,x.qty-1);persistCartItemForUser(x.id,x.qty)}renderCart();save()}if(i){let x=cart.find(x=>x.id===i.dataset.inc);if(x){const p=products.find(p=>p.id===x.id),maxQty=Math.min(99,Math.max(1,Math.floor(Number(p?.stock)||1)));if(x.qty<maxQty){x.qty++;persistCartItemForUser(x.id,x.qty)}}renderCart();save()}if(r){const id=r.dataset.remove;cart=cart.filter(x=>x.id!==id);persistCartItemForUser(id,0);renderCart();save()}if(u){const id=u.dataset.unwish;wishlist=wishlist.filter(x=>x!==id);save();renderWishlist();renderProducts($("searchInput").value);persistFavoriteForUser(id,false)}});
 $("checkoutForm").onsubmit=submitWebsiteCheckout;$("closeCheckout").onclick=()=>$("checkoutModal").classList.remove("show");$("checkoutModal").addEventListener("click",e=>{if(e.target.id==="checkoutModal")$("checkoutModal").classList.remove("show")});
 $("cartBtn").onclick=()=>{$("cartDrawer").classList.add("show");renderCart()};$("closeCart").onclick=()=>$ ("cartDrawer").classList.remove("show");$("wishlistBtn").onclick=()=>{$("wishlistDrawer").classList.add("show");renderWishlist()};$("closeWishlist").onclick=()=>$ ("wishlistDrawer").classList.remove("show");$("closeOrders").onclick=()=>$ ("ordersDrawer").classList.remove("show");
 $("searchForm").onsubmit=e=>{e.preventDefault();activeCategory="All";renderProducts($("searchInput").value);$("products").scrollIntoView({behavior:"smooth"})};$("categories").onclick=e=>{let b=e.target.closest("[data-cat]");if(!b)return;activeCategory=b.dataset.cat;renderProducts($("searchInput").value);$("products").scrollIntoView({behavior:"smooth"})};$("footerOrders").onclick=e=>{e.preventDefault();openOrders()};
 save();loadProducts();
+function syncCategoryButtons(){document.querySelectorAll("#categories [data-cat]").forEach(button=>{const active=button.dataset.cat===activeCategory;button.setAttribute("aria-pressed",String(active));button.classList.toggle("is-active",active)})}
+const originalRenderProducts=renderProducts;
+renderProducts=function(query=""){originalRenderProducts(query);syncCategoryButtons()};
+syncCategoryButtons();
+let siteInstallPrompt=null;
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();siteInstallPrompt=event;const button=$("installSiteBtn");if(button)button.hidden=false});
+$("installSiteBtn").addEventListener("click",async()=>{if(!siteInstallPrompt)return;siteInstallPrompt.prompt();await siteInstallPrompt.userChoice;siteInstallPrompt=null;$("installSiteBtn").hidden=true});
+window.addEventListener("appinstalled",()=>{$("installSiteBtn").hidden=true});
+function updateNetworkNotice(){const box=$("networkNotice");if(!box)return;box.textContent=navigator.onLine?"":"इंटरनेट कनेक्शन नहीं है। लाइव सामान, लॉगिन और ऑर्डर के लिए इंटरनेट चालू करें।";box.classList.toggle("show",!navigator.onLine)}
+window.addEventListener("online",updateNetworkNotice);window.addEventListener("offline",updateNetworkNotice);updateNetworkNotice();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(error=>console.warn("Offline support registration failed",error)))}
 </script>
 </body></html>
