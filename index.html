@@ -412,23 +412,34 @@ async function completeGoogleLogin(user){
  authNotice("Login सफल रहा।");setTimeout(()=>{closeAuth();showAccountProfile()},700);
 }
 async function socialLogin(providerName){
- const btn=providerName==="google"?$("googleLogin"):$("appleLogin");btn.disabled=true;
+ const btn=providerName==="google"?$("googleLogin"):$("appleLogin");
+ if(!btn)return;
+ btn.disabled=true;
  try{
   if(providerName!=="google")throw new Error("Apple Login अभी बंद है।");
   const provider=new firebase.auth.GoogleAuthProvider();
-  const isMobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-  if(isMobile){sessionStorage.setItem("sb_google_redirect_pending","1");await auth.signInWithRedirect(provider);return;}
-  const result=await auth.signInWithPopup(provider);
-  if(result.user)await completeGoogleLogin(result.user);
+  provider.setCustomParameters({prompt:"select_account"});
+  // Try popup first on every device. This avoids stale/cross-site redirect
+  // state on iOS Safari and still supports the normal desktop flow.
+  try{
+   const result=await auth.signInWithPopup(provider);
+   if(result&&result.user)await completeGoogleLogin(result.user);
+  }catch(popupError){
+   const code=popupError.code||"";
+   const canFallback=["auth/popup-blocked","auth/popup-closed-by-user","auth/operation-not-supported-in-this-environment"].includes(code);
+   if(!canFallback)throw popupError;
+   sessionStorage.setItem("sb_google_redirect_pending","1");
+   await auth.signInWithRedirect(provider);
+  }
  }catch(e){
   const code=e.code||"";
   let message=e.message||"Google Login पूरा नहीं हुआ।";
-  if(code==="auth/unauthorized-domain")message="यह वेबसाइट Firebase Authorized domains में जोड़ें: sanchorebazaar.bg5.net";
-  else if(code==="auth/operation-not-allowed")message="Firebase Console > Authentication > Sign-in method में Google Provider Enable करें।";
-  else if(code==="auth/invalid-oauth-provider"||code==="auth/invalid-client-id"||code==="auth/invalid-oauth-client-id")message="Google OAuth Client ID / Firebase Google Provider सेटिंग गलत या अधूरी है।";
-  else if(code==="auth/invalid-action-code"||code==="auth/invalid-credential")message="Google OAuth कार्रवाई अस्वीकार हुई। Firebase में Google Provider Enable करें और Authorized domains जाँचें।";
-  else if(code==="auth/popup-blocked"||code==="auth/popup-closed-by-user")message="Google popup ब्लॉक हुआ। Safari/Chrome में पेज खोलकर दोबारा प्रयास करें।";
-  authNotice(message);
+  if(code==="auth/unauthorized-domain")message="Firebase Authorized domains में sanchorebazaar.bg5.net जोड़ें।";
+  else if(code==="auth/operation-not-allowed")message="Firebase Authentication में Google Provider Enable नहीं है।";
+  else if(code==="auth/invalid-oauth-provider"||code==="auth/invalid-client-id"||code==="auth/invalid-oauth-client-id")message="Firebase Google Provider का OAuth Client ID गलत या अधूरा है।";
+  else if(code==="auth/invalid-credential"||code==="auth/invalid-action-code")message="Google OAuth credential अस्वीकार हुआ। Firebase Google Provider के Web SDK configuration की जाँच आवश्यक है।";
+  else if(code==="auth/popup-blocked"||code==="auth/popup-closed-by-user")message="Google Popup खुल नहीं पाया। पेज को Safari/Chrome में खोलकर फिर प्रयास करें।";
+  authNotice(message+" (Code: "+(code||"unknown")+")");
  }finally{btn.disabled=false;}
 }
 auth.getRedirectResult().then(async result=>{
@@ -440,9 +451,9 @@ auth.getRedirectResult().then(async result=>{
  sessionStorage.removeItem("sb_google_redirect_pending");
  const code=e.code||"";
  let message=e.message||"Google Login पूरा नहीं हुआ।";
- if(code==="auth/unauthorized-domain")message="यह वेबसाइट Firebase Authorized domains में जोड़ें: sanchorebazaar.bg5.net";
- else if(code==="auth/operation-not-allowed")message="Firebase Console में Google Sign-in Provider Enable करें।";
- showAuth("login");authNotice(message);
+ if(code==="auth/unauthorized-domain")message="Firebase Authorized domains में sanchorebazaar.bg5.net जोड़ें।";
+ else if(code==="auth/operation-not-allowed")message="Firebase Authentication में Google Provider Enable नहीं है।";
+ showAuth("login");authNotice(message+" (Code: "+(code||"unknown")+")");
 });
 $("googleLogin").onclick=()=>socialLogin("google");$("appleLogin").onclick=()=>socialLogin("apple");
 let activeAccountUid=null;
