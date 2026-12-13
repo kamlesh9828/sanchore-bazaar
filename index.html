@@ -426,7 +426,10 @@ async function socialLogin(providerName){
    if(result&&result.user)await completeGoogleLogin(result.user);
   }catch(popupError){
    const code=popupError.code||"";
-   const canFallback=["auth/popup-blocked","auth/popup-closed-by-user","auth/operation-not-supported-in-this-environment"].includes(code);
+   // A user-cancelled/closed popup is a completed attempt, not a reason
+   // to launch a second redirect flow. Keep the login screen retryable.
+   if(code==="auth/popup-closed-by-user")throw popupError;
+   const canFallback=["auth/popup-blocked","auth/operation-not-supported-in-this-environment"].includes(code);
    if(!canFallback)throw popupError;
    sessionStorage.setItem("sb_google_redirect_pending","1");
    await auth.signInWithRedirect(provider);
@@ -438,7 +441,8 @@ async function socialLogin(providerName){
   else if(code==="auth/operation-not-allowed")message="Firebase Authentication में Google Provider Enable नहीं है।";
   else if(code==="auth/invalid-oauth-provider"||code==="auth/invalid-client-id"||code==="auth/invalid-oauth-client-id")message="Firebase Google Provider का OAuth Client ID गलत या अधूरा है।";
   else if(code==="auth/invalid-credential"||code==="auth/invalid-action-code")message="Google OAuth credential अस्वीकार हुआ। Firebase Google Provider के Web SDK configuration की जाँच आवश्यक है।";
-  else if(code==="auth/popup-blocked"||code==="auth/popup-closed-by-user")message="Google Popup खुल नहीं पाया। पेज को Safari/Chrome में खोलकर फिर प्रयास करें।";
+  else if(code==="auth/popup-closed-by-user")message="Google Login विंडो बंद हो गई। दोबारा प्रयास करने के लिए Google बटन दबाएँ।";
+  else if(code==="auth/popup-blocked")message="Google Popup खुल नहीं पाया। पेज को Safari/Chrome में खोलकर फिर प्रयास करें।";
   authNotice(message+" (Code: "+(code||"unknown")+")");
  }finally{btn.disabled=false;}
 }
