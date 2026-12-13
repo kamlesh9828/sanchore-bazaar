@@ -419,15 +419,19 @@ async function socialLogin(providerName){
   if(providerName!=="google")throw new Error("Apple Login अभी बंद है।");
   const provider=new firebase.auth.GoogleAuthProvider();
   provider.setCustomParameters({prompt:"select_account"});
-  // Try popup first on every device. This avoids stale/cross-site redirect
-  // state on iOS Safari and still supports the normal desktop flow.
+  // Mobile Safari / iOS webviews should use a full-page redirect.
+  // Popup flows can leave the Google sign-in window in a broken state there.
+  const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(isIOS){
+   sessionStorage.setItem("sb_google_redirect_pending","1");
+   await auth.signInWithRedirect(provider);
+   return;
+  }
   try{
    const result=await auth.signInWithPopup(provider);
    if(result&&result.user)await completeGoogleLogin(result.user);
   }catch(popupError){
    const code=popupError.code||"";
-   // A user-cancelled/closed popup is a completed attempt, not a reason
-   // to launch a second redirect flow. Keep the login screen retryable.
    if(code==="auth/popup-closed-by-user")throw popupError;
    const canFallback=["auth/popup-blocked","auth/operation-not-supported-in-this-environment"].includes(code);
    if(!canFallback)throw popupError;
