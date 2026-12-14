@@ -411,62 +411,49 @@ async function completeGoogleLogin(user){
  if(profile.role!=="customer"&&profile.approved!==true){await auth.signOut();throw new Error("आपके खाते को अभी Admin मंजूरी नहीं मिली है।")}
  authNotice("Login सफल रहा।");setTimeout(()=>{closeAuth();showAccountProfile()},700);
 }
+let googleAuthReady=false;
+const googleAuthReadyPromise=auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(()=>{
+ googleAuthReady=true;
+ const button=$("googleLogin");if(button){button.disabled=false;button.dataset.busy="0";}
+}).catch(error=>{
+ console.error("Firebase auth persistence setup failed",error);
+ authNotice("Google Login शुरू नहीं हो पाया। पेज को Refresh करके फिर प्रयास करें।");
+});
+const initialGoogleButton=$("googleLogin");
+if(initialGoogleButton){initialGoogleButton.disabled=true;initialGoogleButton.dataset.busy="0";}
 async function socialLogin(providerName){
  const btn=providerName==="google"?$("googleLogin"):$("appleLogin");
  if(!btn||btn.dataset.busy==="1")return;
+ if(providerName!=="google"){authNotice("Apple Login अभी बंद है।");return;}
+ if(!googleAuthReady){authNotice("Google Login तैयार हो रहा है। एक क्षण बाद फिर दबाएँ।");return;}
  btn.dataset.busy="1";btn.disabled=true;
  try{
-  if(providerName!=="google")throw new Error("Apple Login अभी बंद है।");
-  await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
   const provider=new firebase.auth.GoogleAuthProvider();
   provider.setCustomParameters({prompt:"select_account"});
-  const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-  if(isIOS){
-   sessionStorage.setItem("sb_google_redirect_pending","1");
-   await auth.signInWithRedirect(provider);
-   return;
-  }
-  const result=await auth.signInWithPopup(provider);
+  // Start the popup synchronously inside the user's tap. This avoids Safari's
+  // third-party-storage problem with signInWithRedirect and preserves user activation.
+  const signInPromise=auth.signInWithPopup(provider);
+  const result=await signInPromise;
   if(result&&result.user)await completeGoogleLogin(result.user);
  }catch(e){
   const code=e.code||"";
   let message=e.message||"Google Login पूरा नहीं हुआ।";
-  if(code==="auth/unauthorized-domain")message="Firebase Authorized domains में वेबसाइट का सही domain जोड़ें।";
+  if(code==="auth/unauthorized-domain")message="Firebase Authorized domains में sanchorebazaar.bg5.net जोड़ें।";
   else if(code==="auth/operation-not-allowed")message="Firebase Authentication में Google Provider Enable नहीं है।";
-  else if(code==="auth/popup-closed-by-user")message="Google Login विंडो बंद हुई। फिर से Google बटन दबाएँ।";
-  else if(code==="auth/popup-blocked")message="Popup block हुआ। Safari/Chrome में वेबसाइट खोलकर फिर प्रयास करें।";
+  else if(code==="auth/popup-closed-by-user")message="Google अकाउंट चुनने की विंडो बंद हुई। फिर से Google बटन दबाएँ।";
+  else if(code==="auth/popup-blocked")message="ब्राउज़र ने Google Popup रोक दिया। Safari में वेबसाइट खोलकर फिर प्रयास करें।";
+  else if(code==="auth/cancelled-popup-request")message="Google Login का दूसरा प्रयास पहले से चल रहा है।";
   authNotice(message+" (Code: "+(code||"unknown")+")");
  }finally{
   btn.dataset.busy="0";btn.disabled=false;
  }
 }
-(async()=>{
- const wasRedirect=sessionStorage.getItem("sb_google_redirect_pending")==="1";
- try{
-  const result=await auth.getRedirectResult();
-  if(result&&result.user){
-   sessionStorage.removeItem("sb_google_redirect_pending");
-   await completeGoogleLogin(result.user);
-  }else if(wasRedirect){
-   sessionStorage.removeItem("sb_google_redirect_pending");
-   if(auth.currentUser)await completeGoogleLogin(auth.currentUser);
-   else{
-    showAuth("login");
-    authNotice("Google से वापसी हुई, लेकिन लॉगिन पूरा नहीं हुआ। Google बटन फिर दबाएँ और अकाउंट चुनें।");
-   }
-  }
- }catch(e){
-  sessionStorage.removeItem("sb_google_redirect_pending");
-  const code=e.code||"";
-  let message=e.message||"Google Login पूरा नहीं हुआ।";
-  if(code==="auth/unauthorized-domain")message="Firebase Authorized domains में वेबसाइट का सही domain जोड़ें।";
-  else if(code==="auth/operation-not-allowed")message="Firebase Authentication में Google Provider Enable नहीं है।";
-  showAuth("login");authNotice(message+" (Code: "+(code||"unknown")+")");
- }finally{
-  const googleButton=$("googleLogin");
-  if(googleButton){googleButton.dataset.busy="0";googleButton.disabled=false;}
- }
-})();
+auth.getRedirectResult().then(async result=>{
+ if(result&&result.user)await completeGoogleLogin(result.user);
+}).catch(e=>{
+ const code=e.code||"";
+ authNotice((e.message||"Google Login पूरा नहीं हुआ।")+" (Code: "+(code||"unknown")+")");
+});
 $("googleLogin").onclick=()=>socialLogin("google");$("appleLogin").onclick=()=>socialLogin("apple");
 let activeAccountUid=null;
 auth.onAuthStateChanged(user=>{const b=$("accountBtn");if(b)b.innerHTML=user?"👤 <span>मेरा खाता</span>":"👤 <span>खाता</span>";if(user){if(activeAccountUid&&activeAccountUid!==user.uid){cart=readStoredArray(`sb_cart_user_${user.uid}`,item=>item&&typeof item.id==="string"&&item.id.trim()&&item.id.length<=150?{id:item.id,qty:Math.min(99,Math.max(1,Math.floor(Number(item.qty)||1)))}:null);wishlist=readStoredArray(`sb_wishlist_user_${user.uid}`,id=>typeof id==="string"&&id.trim()&&id.length<=150?id:null);save();renderCart();renderProducts($("searchInput").value)}activeAccountUid=user.uid;syncFavoritesForUser(user);if(productsLoaded)syncCartForUser(user)}else{activeAccountUid=null;cart=readStoredArray("sb_cart",item=>item&&typeof item.id==="string"&&item.id.trim()&&item.id.length<=150?{id:item.id,qty:Math.min(99,Math.max(1,Math.floor(Number(item.qty)||1)))}:null);wishlist=readStoredArray("sb_wishlist",id=>typeof id==="string"&&id.trim()&&id.length<=150?id:null);save();renderCart();renderProducts($("searchInput").value)}});
