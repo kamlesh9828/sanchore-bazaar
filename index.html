@@ -294,8 +294,20 @@ async function loadProducts(){
 }
 function authNotice(t){$("authNotice").textContent=t;$("authNotice").classList.add("show")}
 function clearAuthFields(){["fullName","mobile","email","password","confirmPassword","registrationOtp"].forEach(id=>{const el=$(id);if(el)el.value=""});if(typeof clearPendingOtp==="function")clearPendingOtp()}
-// Clear authentication form contents and temporary OTP state when leaving or closing the page.
-window.addEventListener("pagehide",()=>{clearAuthFields();});
+// Do not clear the authentication form on pagehide: mobile browsers may preserve
+// this page in the back-forward cache while the Google sign-in window is open.
+// Clear only transient busy flags so controls remain usable when the user returns.
+function restoreAuthControls(){
+ const googleButton=$("googleLogin");
+ if(googleButton){googleButton.dataset.busy="0";googleButton.disabled=!googleAuthReady;}
+ const sendButton=$("sendRegistrationOtpBtn");
+ if(sendButton){sendButton.disabled=false;if(sendButton.textContent==="OTP भेजा जा रहा है…")sendButton.textContent="ईमेल पर OTP भेजें";}
+ const verifyButton=$("verifyOtpBtn");if(verifyButton&&verifyButton.dataset.busy==="1"){verifyButton.dataset.busy="0";verifyButton.disabled=false;}
+ const submitButton=$("authSubmit");if(submitButton&&submitButton.dataset.busy==="1"){submitButton.dataset.busy="0";submitButton.disabled=false;}
+ otpSending=false;
+}
+window.addEventListener("pagehide",restoreAuthControls);
+window.addEventListener("pageshow",restoreAuthControls);
 function showAuth(m="login"){clearAuthFields();$("authModal").classList.add("show");mode=m;$("authNotice").classList.remove("show");$("authTitle").textContent=m==="signup"?"ग्राहक खाता बनाएँ":m==="reset"?"पासवर्ड रीसेट":"ग्राहक लॉगिन";$("authSub").textContent=m==="signup"?"नाम, मोबाइल और पासवर्ड भरें। फिर OTP भेजें बटन दबाकर ईमेल सत्यापित करें।":m==="reset"?"ईमेल पर पासवर्ड रीसेट लिंक भेजा जाएगा।":"अपने Firebase खाते से लॉगिन करें।";["nameField","phoneField","confirmField"].forEach(x=>$(x).classList.toggle("hidden",m!=="signup"));$("authSubmit").textContent=m==="signup"?"खाता बनाएँ":m==="reset"?"रीसेट लिंक भेजें":"लॉगिन करें";if(m!=="signup"){$("otpInline").classList.add("hidden");$("authSubmit").classList.remove("hidden")}else{$("otpInline").classList.remove("hidden");$("authSubmit").classList.add("hidden");$("otpHelp").textContent="पहले नीचे OTP भेजें बटन दबाएँ।";$("registrationOtp").disabled=false}$("authSwitch").classList.toggle("hidden",m==="reset");$("forgotLine").classList.toggle("hidden",m!=="login")}
 function closeAuth(){$("authModal").classList.remove("show");clearAuthFields()}
 function closeAccount(){$("accountModal").classList.remove("show")}
