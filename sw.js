@@ -1,4 +1,4 @@
-const CACHE_NAME="sanchore-bazaar-site-v1-4-0";
+const CACHE_NAME="sanchore-bazaar-site-v1-4-1";
 const APP_SHELL=["/","/index.html","/privacy.html","/terms.html","/refund.html","/shipping.html","/faq.html","/contact.html","/offline.html","/manifest.webmanifest","/favicon.png","/icons/Icon-192.png","/icons/Icon-512.png","/icons/Icon-maskable-192.png","/icons/Icon-maskable-512.png"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("sanchore-bazaar-site-")&&key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
