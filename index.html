@@ -440,14 +440,9 @@ async function socialLogin(providerName){
  if(!googleAuthReady){authNotice("Google Login तैयार हो रहा है। एक क्षण बाद फिर दबाएँ।");return;}
  btn.dataset.busy="1";btn.disabled=true;
  try{
-  // If the user previously cancelled the profile form, Firebase may still hold
-  // the Google session. Resume profile completion directly instead of opening
-  // another popup or leaving the button locked behind a stale popup request.
-  const pendingGoogleUser=auth.currentUser;
-  if(pendingGoogleUser&&pendingGoogleUser.providerData?.some(p=>p.providerId==="google.com")){
-   await completeGoogleLogin(pendingGoogleUser);
-   return;
-  }
+  // Every deliberate tap must open the Google account popup again.
+  // Do not bypass the popup just because Firebase still has a Google session
+  // after the user returned from the previous sign-in window.
   const provider=new firebase.auth.GoogleAuthProvider();
   provider.setCustomParameters({prompt:"select_account"});
   // Start the popup synchronously inside the user's tap to preserve user activation.
