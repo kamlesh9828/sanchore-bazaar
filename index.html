@@ -411,7 +411,7 @@ async function completeGoogleLogin(user){
  const ref=db.collection("users").doc(user.uid);let snap=await ref.get();
  if(!snap.exists){
   const details=await collectGoogleProfile(user.displayName||"");
-  if(!details){await auth.signOut();throw new Error("प्रोफाइल पूरी किए बिना लॉगिन पूरा नहीं होगा।");}
+  if(!details){throw new Error("Google खाता जुड़ गया है। लॉगिन जारी रखने के लिए Google से जारी रखें दबाकर प्रोफाइल फिर खोलें।");}
   const token=await user.getIdToken(true);
   if(!token)throw new Error("Firebase ID token नहीं मिला। दोबारा लॉगिन करें।");
   await workerPost("/api/registerCustomerProfile",{name:details.name,phone:details.phone,email:user.email},token);
@@ -440,10 +440,17 @@ async function socialLogin(providerName){
  if(!googleAuthReady){authNotice("Google Login तैयार हो रहा है। एक क्षण बाद फिर दबाएँ।");return;}
  btn.dataset.busy="1";btn.disabled=true;
  try{
+  // If the user previously cancelled the profile form, Firebase may still hold
+  // the Google session. Resume profile completion directly instead of opening
+  // another popup or leaving the button locked behind a stale popup request.
+  const pendingGoogleUser=auth.currentUser;
+  if(pendingGoogleUser&&pendingGoogleUser.providerData?.some(p=>p.providerId==="google.com")){
+   await completeGoogleLogin(pendingGoogleUser);
+   return;
+  }
   const provider=new firebase.auth.GoogleAuthProvider();
   provider.setCustomParameters({prompt:"select_account"});
-  // Start the popup synchronously inside the user's tap. This avoids Safari's
-  // third-party-storage problem with signInWithRedirect and preserves user activation.
+  // Start the popup synchronously inside the user's tap to preserve user activation.
   const signInPromise=auth.signInWithPopup(provider);
   const result=await signInPromise;
   if(result&&result.user)await completeGoogleLogin(result.user);
