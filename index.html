@@ -423,15 +423,15 @@ async function completeGoogleLogin(user){
  if(profile.role!=="customer"&&profile.approved!==true){await auth.signOut();throw new Error("आपके खाते को अभी Admin मंजूरी नहीं मिली है।")}
  authNotice("Login सफल रहा।");setTimeout(()=>{closeAuth();showAccountProfile()},700);
 }
-let googleAuthReady=false,googleRedirectResultHandled=false;
-const googleRedirectResultPromise=auth.getRedirectResult().then(async result=>{
- if(result&&result.user)await completeGoogleLogin(result.user);
-}).catch(e=>{
- const code=e.code||"";
- authNotice((e.message||"Google Login पूरा नहीं हुआ।")+" (Code: "+(code||"unknown")+")");
-}).finally(()=>{googleRedirectResultHandled=true;});
+let googleAuthReady=false;
 const googleAuthReadyPromise=auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(async()=>{
- await googleRedirectResultPromise;
+ try{
+  const result=await auth.getRedirectResult();
+  if(result&&result.user)await completeGoogleLogin(result.user);
+ }catch(e){
+  const code=e.code||"";
+  authNotice((e.message||"Google Login पूरा नहीं हुआ।")+" (Code: "+(code||"unknown")+")");
+ }
  googleAuthReady=true;
  const button=$("googleLogin");if(button){button.disabled=false;button.dataset.busy="0";}
 }).catch(error=>{
@@ -444,7 +444,7 @@ async function socialLogin(providerName){
  const btn=providerName==="google"?$("googleLogin"):$("appleLogin");
  if(!btn||btn.dataset.busy==="1")return;
  if(providerName!=="google"){authNotice("Apple Login अभी बंद है।");return;}
- if(!googleAuthReady||!googleRedirectResultHandled){authNotice("Google Login तैयार हो रहा है। एक क्षण बाद फिर दबाएँ।");return;}
+ if(!googleAuthReady){authNotice("Google Login तैयार हो रहा है। एक क्षण बाद फिर दबाएँ।");return;}
  btn.dataset.busy="1";btn.disabled=true;
  try{
   const provider=new firebase.auth.GoogleAuthProvider();
