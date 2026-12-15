@@ -204,6 +204,27 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 @media(max-width:720px){#authModal .panel.aurora-panel{width:min(520px,100%);display:block;border-radius:22px}#authModal .aurora-scene{height:255px;min-height:255px;margin:0;border-radius:20px 20px 0 0}#authModal .cine-boy{left:3%;width:42%;height:70%}#authModal .cine-copy{left:43%;top:15%;right:3%}#authModal .cine-brand{font-size:24px}#authModal .cine-brand span{font-size:30px}#authModal .cine-chip{width:38px;height:38px;font-size:20px}#authModal #authTitle,#authModal #authSub,#authModal #authNotice,#authModal #authForm,#authModal .switch{margin-left:20px;margin-right:20px}#authModal #authTitle{margin-top:22px;font-size:24px}#authModal #authForm{margin-top:8px}#authModal .close{top:10px;right:10px}}
 @media(prefers-reduced-motion:reduce){#authModal *{animation:none!important;transition:none!important}}
 
+
+/* Blue cinematic login/signup finish: motion layers and visible brand marks. */
+.aurora-panel{background:#061b55!important;color:#fff!important;border:1px solid #39caff!important;box-shadow:0 0 0 1px #1b8dff66,0 0 38px #087bff66,0 24px 80px #00143dcc!important;overflow:hidden}
+.aurora-scene{background:radial-gradient(ellipse at 22% 55%,#147bdc 0,transparent 42%),linear-gradient(135deg,#041438,#073c9c 55%,#061c58)!important;min-height:190px!important}
+.cine-top-brand{position:absolute;z-index:9;left:14px;top:12px;display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:900;letter-spacing:.2px;text-shadow:0 2px 8px #001}
+.cine-top-brand b{color:#ff9c27}
+.cine-top-logo{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:linear-gradient(145deg,#ffb13b,#f36b19);color:#082d75;font-size:20px;font-weight:1000;box-shadow:0 0 18px #ff9c2788}
+.boy-brand-text{position:absolute;z-index:8;left:50%;top:62%;transform:translate(-50%,-50%);width:74px;text-align:center;color:#fff;font-size:7px;line-height:1.05;font-weight:900;text-shadow:0 1px 4px #001b54;pointer-events:none}
+.boy-brand-text b{color:#ffb13b;font-size:8px}
+.aurora-scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 28%,#9cecff22 48%,transparent 66%);transform:translateX(-110%);animation:cinematicSweep 6s ease-in-out infinite}
+.cine-boy{animation:cinematicBoyFloat 3.8s ease-in-out infinite;transform-origin:50% 90%}
+.cine-chip{animation:cinematicChipFloat 4s ease-in-out infinite alternate;filter:drop-shadow(0 0 10px #37caff99)}
+.cine-chip:nth-child(2n){animation-delay:-1.7s}
+@keyframes cinematicSweep{0%,22%{transform:translateX(-110%)}70%,100%{transform:translateX(110%)}}
+@keyframes cinematicBoyFloat{0%,100%{translate:0 0;rotate:-.4deg}50%{translate:0 -5px;rotate:.5deg}}
+@keyframes cinematicChipFloat{from{translate:0 4px}to{translate:0 -7px}}
+.aurora-panel h2,.aurora-panel>p,.aurora-panel .field label{color:#fff!important}
+.aurora-panel .field input{background:#f4f7ff!important;color:#08265f!important;border-color:#8fcfff!important}
+.aurora-panel .google-login-aurora{border-color:#54cfff!important;box-shadow:0 0 16px #168dff55}
+@media(prefers-reduced-motion:reduce){.aurora-scene:after,.cine-boy,.cine-chip{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -235,8 +256,8 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 <footer><div class="wrap"><div class="footgrid"><div><strong style="font-size:20px">🛍️ Sanchore Bazaar</strong><p>सांचोर, राजस्थान का स्थानीय ऑनलाइन बाज़ार।</p><p>Customer support: <a href="tel:+919828834349">+91 98288 34349</a></p></div><div><strong>ग्राहक सहायता</strong><a href="#products">सामान देखें</a><a href="#" id="footerAccount">मेरा खाता</a><a href="#" id="footerOrders">मेरे ऑर्डर</a><a href="mailto:support@sanchorebazaar.bg5.net">संपर्क करें</a></div><div><strong>महत्वपूर्ण जानकारी</strong><a href="/privacy">Privacy Policy</a><a href="/terms">Terms & Conditions</a><a href="/refund">Refund & Cancellation</a><a href="/shipping">Shipping & Delivery</a><a href="/faq">सामान्य सवाल (FAQ)</a><a href="/contact">संपर्क करें</a></div></div><div class="copyright">© 2026 Sanchore Bazaar. सभी अधिकार सुरक्षित।</div></div></footer>
 
 <div class="modal" id="authModal"><div class="panel aurora-panel"><div class="aurora-scene" aria-hidden="true">
-<div class="cine-grid"></div><div class="cine-glow"></div><div class="cine-circuit circuit-a"></div><div class="cine-circuit circuit-b"></div>
-<div class="cine-boy"><div class="boy-shadow"></div><div class="boy-legs"><i></i><b></b></div><div class="boy-body"><div class="boy-neck"></div><div class="boy-hood"></div><div class="boy-arm arm-left"></div><div class="boy-arm arm-right"></div><div class="boy-logo">S</div></div><div class="boy-head"><div class="boy-hair"></div><div class="boy-ear"></div><div class="boy-face"><i class="eye eye-left"></i><i class="eye eye-right"></i><i class="brow brow-left"></i><i class="brow brow-right"></i><i class="nose"></i><i class="smile"></i></div></div></div>
+<div class="cine-grid"></div><div class="cine-glow"></div><div class="cine-top-brand"><span class="cine-top-logo">S</span><span>Sanchore <b>Bazaar</b></span></div><div class="cine-circuit circuit-a"></div><div class="cine-circuit circuit-b"></div>
+<div class="cine-boy"><div class="boy-shadow"></div><div class="boy-legs"><i></i><b></b></div><div class="boy-body"><div class="boy-neck"></div><div class="boy-hood"></div><div class="boy-arm arm-left"></div><div class="boy-arm arm-right"></div><div class="boy-logo">S</div><div class="boy-brand-text">Sanchore<br><b>Bazaar</b></div></div><div class="boy-head"><div class="boy-hair"></div><div class="boy-ear"></div><div class="boy-face"><i class="eye eye-left"></i><i class="eye eye-right"></i><i class="brow brow-left"></i><i class="brow brow-right"></i><i class="nose"></i><i class="smile"></i></div></div></div>
 <div class="cine-copy"><div class="cine-brand"><span>🛍️</span> SANCHORE<br>BAZAAR</div><div class="cine-tagline">SHOP · SELL · CONNECT · GROW</div><div class="cine-chip chip-cart">🛒</div><div class="cine-chip chip-shop">🏪</div><div class="cine-chip chip-safe">🛡️</div></div>
 </div><button class="close" id="closeAuth">×</button><h2 id="authTitle">ग्राहक लॉगिन</h2><p id="authSub">खरीदारी जारी रखने के लिए लॉगिन करें।</p><div class="notice" id="authNotice"></div>
 <form id="authForm" autocomplete="off">
