@@ -273,6 +273,73 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 @media(prefers-reduced-motion:reduce){
   #authModal *{animation:none!important;transition:none!important}
 }
+
+/* One unified authentication box: mascot and login/registration form share one frame. */
+#authModal .sb-auth-stage{
+  display:grid;
+  grid-template-columns:minmax(0,.9fr) minmax(360px,1.1fr);
+  align-items:stretch;
+  gap:18px;
+  margin:8px 22px 20px;
+  padding:18px;
+  border:1.5px solid #29c5ff;
+  border-radius:26px;
+  background:linear-gradient(135deg,#061a49 0%,#0a347e 52%,#06183f 100%);
+  box-shadow:inset 0 0 38px #008cff33,0 0 28px #009dff22;
+}
+#authModal .sb-scene-left{
+  min-height:470px;
+  height:100%;
+  border:0;
+  border-radius:18px;
+  background:radial-gradient(circle at 30% 35%,#1a8cff55,transparent 58%),linear-gradient(180deg,#081c47aa 0%,#0f357a88 55%,#1f254f88 100%);
+  box-shadow:none;
+}
+#authModal .sb-right-col{min-width:0;width:100%;padding:0}
+#authModal .sb-auth-card{
+  width:100%;
+  max-width:500px;
+  margin:0 auto;
+  padding:38px 24px 22px;
+  border:0;
+  border-radius:18px;
+  background:transparent;
+  box-shadow:none;
+}
+#authModal .sb-card-avatar{top:-9px;right:14px;left:auto;transform:none;width:42px;height:42px;font-size:20px}
+#authModal .sb-safe-badge{display:none}
+@media(max-width:860px){
+  #authModal .sb-auth-stage{
+    grid-template-columns:minmax(0,1fr);
+    gap:4px;
+    margin:6px 10px 14px;
+    padding:10px;
+    border-radius:22px;
+  }
+  #authModal .sb-scene-left{
+    min-height:205px;
+    height:205px;
+    border-radius:15px;
+  }
+  #authModal .sb-mascot-wrap{height:198px;width:54%;max-width:250px}
+  #authModal .sb-mascot-img{max-height:195px;max-width:100%}
+  #authModal .sb-mascot-wrap:after{right:-28px;width:88px}
+  #authModal .sb-mascot-wrap:before{right:-31px}
+  #authModal .sb-auth-card{
+    max-width:none;
+    margin:0;
+    padding:18px 12px 14px;
+    border-radius:14px;
+  }
+  #authModal .sb-card-avatar{top:8px;right:10px}
+  #authModal .sb-auth-topbar{padding:12px 48px 5px 14px}
+  #authModal .sb-trust-bar{margin-top:0}
+}
+@media(max-width:370px){
+  #authModal .sb-auth-stage{margin-left:7px;margin-right:7px;padding:7px}
+  #authModal .sb-auth-card{padding-left:8px;padding-right:8px}
+}
+
 </style>
 </head>
 <body>
