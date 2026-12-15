@@ -145,6 +145,65 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 @keyframes auroraBrandIn{from{opacity:0;filter:blur(7px);transform:translate(-50%,-38%) scale(.92)}to{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1)}}
 @media(prefers-reduced-motion:reduce){.aurora-wave,.aurora-brand{animation:none!important}}
 @media(max-width:600px){.aurora-scene{height:174px}.aurora-brand{font-size:16px}.aurora-brand-icon{width:40px;height:40px}}
+
+/* 3D cinematic blue authentication experience */
+.modal#authModal{background:radial-gradient(ellipse at 50% 0%,#1453a6cc,#04152bea 72%);backdrop-filter:blur(12px);padding:16px}
+#authModal .panel.aurora-panel{width:min(1040px,100%);max-height:min(94vh,850px);padding:0;display:grid;grid-template-columns:minmax(300px,.92fr) minmax(390px,1.08fr);column-gap:0;overflow:auto;border:1px solid #59d9ff; border-radius:28px;background:linear-gradient(145deg,#073f91,#061d52 62%,#092e72);color:#fff;box-shadow:0 0 0 1px #ffffff28,0 0 48px #13b9ff66,0 28px 90px #0009}
+#authModal .aurora-scene{grid-column:1;grid-row:1 / span 8;position:relative;min-height:620px;height:100%;margin:0;border-radius:26px 0 0 26px;overflow:hidden;background:radial-gradient(ellipse at 45% 32%,#268aff 0,#0b4fae 42%,#06265f 100%);isolation:isolate}
+#authModal .aurora-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 35%,#66e5ff22 48%,transparent 63%);transform:translateX(-100%);animation:authSweep 7s ease-in-out infinite}
+.cine-grid{position:absolute;inset:0;background-image:linear-gradient(#73dfff18 1px,transparent 1px),linear-gradient(90deg,#73dfff18 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(transparent,#000 24%,#000 80%,transparent)}
+.cine-glow{position:absolute;width:270px;height:270px;border-radius:50%;left:10%;top:20%;background:#24aaff55;filter:blur(42px);animation:glowPulse 4s ease-in-out infinite alternate}
+.cine-circuit{position:absolute;border:2px solid #48dfff99;border-left:0;border-bottom:0;border-radius:0 30px 0 0;filter:drop-shadow(0 0 8px #24cfff);transform:skewY(-18deg)}
+.circuit-a{width:68%;height:34%;right:-4%;top:15%}.circuit-b{width:54%;height:24%;right:2%;bottom:13%;transform:scaleX(-1) skewY(-18deg)}
+.cine-boy{position:absolute;z-index:2;left:8%;bottom:7%;width:48%;height:67%;animation:boyFloat 4.2s ease-in-out infinite;filter:drop-shadow(0 16px 20px #001b4e99)}
+.boy-shadow{position:absolute;bottom:0;left:13%;width:78%;height:14px;border-radius:50%;background:#00112c99;filter:blur(7px)}
+.boy-legs{position:absolute;bottom:6px;left:28%;width:54%;height:33%;display:flex;gap:8px;justify-content:center}
+.boy-legs i,.boy-legs b{display:block;width:42%;height:100%;border-radius:18px 18px 10px 10px;background:linear-gradient(90deg,#123d88,#2769c7 55%,#0d367c);border:2px solid #0a2d69}
+.boy-body{position:absolute;bottom:25%;left:8%;width:88%;height:46%;border-radius:42% 42% 20% 20%;background:linear-gradient(115deg,#0874ed,#0750b7 60%,#063b91);border:3px solid #0a3180;box-shadow:inset 8px 0 15px #65c9ff66,inset -9px -8px 18px #001c59}
+.boy-hood{position:absolute;top:-9%;left:28%;width:46%;height:35%;border:7px solid #0a3c91;border-radius:48% 48% 40% 40%;background:linear-gradient(135deg,#168bff,#0750b7)}
+.boy-neck{position:absolute;top:-7%;left:42%;width:18%;height:20%;background:#c77c58;border-radius:8px}
+.boy-arm{position:absolute;top:20%;height:17%;width:57%;border-radius:24px;background:linear-gradient(180deg,#1683fa,#06469e);border:2px solid #073985}
+.arm-left{left:-32%;transform:rotate(34deg);transform-origin:right center}.arm-right{right:-42%;top:7%;transform:rotate(-34deg);transform-origin:left center;width:67%}
+.arm-right:after{content:"";position:absolute;right:-14px;top:-5px;width:28px;height:24px;border-radius:50%;background:linear-gradient(145deg,#ffd1b0,#d88c69)}
+.arm-left:after{content:"";position:absolute;left:-8px;top:-4px;width:22px;height:22px;border-radius:50%;background:#e5a17c}
+.boy-logo{position:absolute;left:42%;top:40%;width:38px;height:42px;border-radius:10px;background:linear-gradient(145deg,#ffbd36,#f47713);color:#fff;font-size:29px;font-weight:1000;text-align:center;line-height:42px;box-shadow:0 0 18px #ffad3888}
+.boy-head{position:absolute;z-index:3;left:23%;top:1%;width:53%;height:40%;animation:boyLook 5s ease-in-out infinite}
+.boy-face{position:absolute;inset:20% 7% 0;border-radius:45% 45% 48% 48%;background:linear-gradient(145deg,#ffd4b5,#e99a76 75%);box-shadow:inset -8px -5px 10px #b75f4c44}
+.boy-ear{position:absolute;z-index:1;left:0;top:45%;width:18%;height:22%;border-radius:50%;background:#eaa17f;box-shadow:125px 0 #eaa17f}
+.eye{position:absolute;top:43%;width:16%;height:19%;border-radius:50%;background:#fff;border:2px solid #633d37}
+.eye:after{content:"";position:absolute;width:55%;height:65%;left:25%;top:20%;border-radius:50%;background:#27324b;box-shadow:inset 2px 1px #fff}
+.eye-left{left:20%}.eye-right{right:20%}
+.brow{position:absolute;top:34%;width:19%;height:5px;border-radius:5px;background:#56362e}.brow-left{left:18%;transform:rotate(-8deg)}.brow-right{right:18%;transform:rotate(8deg)}
+.nose{position:absolute;left:48%;top:58%;width:7%;height:10%;border-radius:50%;background:#d98268}
+.smile{position:absolute;left:35%;bottom:14%;width:34%;height:13%;border-bottom:4px solid #8f3e3d;border-radius:0 0 50% 50%}
+.boy-hair{position:absolute;z-index:2;left:7%;top:0;width:88%;height:38%;border-radius:60% 45% 25% 20%;background:linear-gradient(145deg,#382c36,#171a2c 65%,#60434a);transform:rotate(-7deg);box-shadow:inset 12px 5px 0 #80607155}
+.boy-hair:before{content:"";position:absolute;left:12%;top:-12%;width:58%;height:45%;border-radius:90% 10% 80% 10%;background:linear-gradient(145deg,#59404a,#201b2b);transform:rotate(-18deg)}
+.cine-copy{position:absolute;z-index:4;left:8%;right:6%;top:7%;text-align:center;text-shadow:0 3px 12px #001a50}
+.cine-brand{font-size:clamp(23px,3vw,34px);font-weight:950;line-height:1.05;letter-spacing:-1px}.cine-brand span{display:block;font-size:40px;margin-bottom:8px}
+.cine-tagline{margin-top:12px;color:#aeeaff;font-weight:750;letter-spacing:1px;font-size:12px}
+.cine-chip{position:absolute;display:grid;place-items:center;width:54px;height:54px;border-radius:15px;background:linear-gradient(145deg,#ffffff44,#4bb8ff22);border:1px solid #9ceeff99;box-shadow:0 0 18px #27cfff55;font-size:27px;animation:chipFloat 3.5s ease-in-out infinite}
+.chip-cart{right:5%;top:220px}.chip-shop{right:0;bottom:90px;animation-delay:-1s}.chip-safe{left:0;bottom:160px;animation-delay:-2s}
+#authModal #authTitle,#authModal #authSub,#authModal #authNotice,#authModal #authForm,#authModal .switch{grid-column:2;margin-left:34px;margin-right:34px}
+#authModal #authTitle{grid-row:1;margin-top:48px;margin-bottom:0;font-size:29px;color:#fff}
+#authModal #authSub{grid-row:2;margin-top:4px;color:#c8eaff}
+#authModal #authNotice{grid-row:3}
+#authModal #authForm{grid-row:4;margin-top:8px}
+#authModal .switch{color:#d6ecff}
+#authModal .field{margin-bottom:12px}
+#authModal .field label{color:#d5edff;font-weight:750}
+#authModal input{background:#f3f7ff;border:1px solid #b9d6ff;color:#16365e;border-radius:14px;padding:13px 14px}
+#authModal .btn.full{background:linear-gradient(100deg,#087ef5,#345de8 58%,#ff9b22);border-radius:30px;padding:14px;font-size:16px;box-shadow:0 0 22px #169cff55}
+#authModal .google-login-aurora{border:1px solid #c6ddff;border-radius:28px;background:#fff;color:#24436d}
+#authModal .softbtn{border-color:#8ecfff66;background:#0b4c9b;color:#fff}
+#authModal .close{z-index:9;top:12px;right:14px;color:#fff;background:#ffffff22;border:1px solid #ffffff55}
+@keyframes authSweep{0%,30%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}
+@keyframes glowPulse{to{transform:scale(1.2);opacity:.7}}
+@keyframes boyFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+@keyframes boyLook{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1deg)}}
+@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:720px){#authModal .panel.aurora-panel{width:min(520px,100%);display:block;border-radius:22px}#authModal .aurora-scene{height:255px;min-height:255px;margin:0;border-radius:20px 20px 0 0}#authModal .cine-boy{left:3%;width:42%;height:70%}#authModal .cine-copy{left:43%;top:15%;right:3%}#authModal .cine-brand{font-size:24px}#authModal .cine-brand span{font-size:30px}#authModal .cine-chip{width:38px;height:38px;font-size:20px}#authModal #authTitle,#authModal #authSub,#authModal #authNotice,#authModal #authForm,#authModal .switch{margin-left:20px;margin-right:20px}#authModal #authTitle{margin-top:22px;font-size:24px}#authModal #authForm{margin-top:8px}#authModal .close{top:10px;right:10px}}
+@media(prefers-reduced-motion:reduce){#authModal *{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -175,7 +234,11 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 </main>
 <footer><div class="wrap"><div class="footgrid"><div><strong style="font-size:20px">🛍️ Sanchore Bazaar</strong><p>सांचोर, राजस्थान का स्थानीय ऑनलाइन बाज़ार।</p><p>Customer support: <a href="tel:+919828834349">+91 98288 34349</a></p></div><div><strong>ग्राहक सहायता</strong><a href="#products">सामान देखें</a><a href="#" id="footerAccount">मेरा खाता</a><a href="#" id="footerOrders">मेरे ऑर्डर</a><a href="mailto:support@sanchorebazaar.bg5.net">संपर्क करें</a></div><div><strong>महत्वपूर्ण जानकारी</strong><a href="/privacy">Privacy Policy</a><a href="/terms">Terms & Conditions</a><a href="/refund">Refund & Cancellation</a><a href="/shipping">Shipping & Delivery</a><a href="/faq">सामान्य सवाल (FAQ)</a><a href="/contact">संपर्क करें</a></div></div><div class="copyright">© 2026 Sanchore Bazaar. सभी अधिकार सुरक्षित।</div></div></footer>
 
-<div class="modal" id="authModal"><div class="panel aurora-panel"><div class="aurora-scene" aria-hidden="true"><div class="aurora-stars"></div><div class="aurora-wave wave-one"></div><div class="aurora-wave wave-two"></div><div class="aurora-wave wave-three"></div><div class="aurora-orb"></div><div class="aurora-brand"><span class="aurora-brand-icon">🛍️</span><span>SANCHORE BAZAAR</span></div><div class="aurora-tagline">APNA BAZAAR · APNI PEHCHAAN</div></div><button class="close" id="closeAuth">×</button><h2 id="authTitle">ग्राहक लॉगिन</h2><p id="authSub">खरीदारी जारी रखने के लिए लॉगिन करें।</p><div class="notice" id="authNotice"></div>
+<div class="modal" id="authModal"><div class="panel aurora-panel"><div class="aurora-scene" aria-hidden="true">
+<div class="cine-grid"></div><div class="cine-glow"></div><div class="cine-circuit circuit-a"></div><div class="cine-circuit circuit-b"></div>
+<div class="cine-boy"><div class="boy-shadow"></div><div class="boy-legs"><i></i><b></b></div><div class="boy-body"><div class="boy-neck"></div><div class="boy-hood"></div><div class="boy-arm arm-left"></div><div class="boy-arm arm-right"></div><div class="boy-logo">S</div></div><div class="boy-head"><div class="boy-hair"></div><div class="boy-ear"></div><div class="boy-face"><i class="eye eye-left"></i><i class="eye eye-right"></i><i class="brow brow-left"></i><i class="brow brow-right"></i><i class="nose"></i><i class="smile"></i></div></div></div>
+<div class="cine-copy"><div class="cine-brand"><span>🛍️</span> SANCHORE<br>BAZAAR</div><div class="cine-tagline">SHOP · SELL · CONNECT · GROW</div><div class="cine-chip chip-cart">🛒</div><div class="cine-chip chip-shop">🏪</div><div class="cine-chip chip-safe">🛡️</div></div>
+</div><button class="close" id="closeAuth">×</button><h2 id="authTitle">ग्राहक लॉगिन</h2><p id="authSub">खरीदारी जारी रखने के लिए लॉगिन करें।</p><div class="notice" id="authNotice"></div>
 <form id="authForm" autocomplete="off">
 <div class="field hidden" id="nameField"><label for="fullName">पूरा नाम</label><input id="fullName" autocomplete="name" placeholder="अपना नाम लिखें"></div>
 <div class="field hidden" id="phoneField"><label for="mobile">मोबाइल नंबर (ईमेल OTP सत्यापन)</label><input id="mobile" inputmode="tel" autocomplete="tel" placeholder="10 अंकों का मोबाइल नंबर"></div>
