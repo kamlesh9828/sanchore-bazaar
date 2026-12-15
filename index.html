@@ -225,6 +225,51 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
   .sb-trust-list{justify-content:center;gap:12px}
   .sb-made-for{width:100%;text-align:center}
 }
+
+/* Shared front-facing mascot points directly toward the active auth form. */
+.sb-mascot-wrap{overflow:visible;isolation:isolate}
+.sb-mascot-wrap:after{
+  content:"";position:absolute;z-index:8;right:-34px;top:43%;
+  width:124px;height:19px;border-radius:16px;
+  background:linear-gradient(90deg,#1683fa 0%,#0750b7 48%,#e9a17e 49%,#ffd1b0 100%);
+  border:1px solid #8bdfff88;box-shadow:0 0 15px #18baff66;
+  transform:rotate(-8deg);transform-origin:left center;
+  animation:sbPointGesture 2.8s ease-in-out infinite;
+}
+.sb-mascot-wrap:before{
+  content:"";position:absolute;z-index:9;right:-38px;top:40%;
+  width:33px;height:11px;border-radius:12px 12px 4px 4px;
+  background:linear-gradient(180deg,#ffd8bd,#df9675);
+  transform:rotate(-8deg);box-shadow:0 2px 5px #00123d66;
+}
+@keyframes sbPointGesture{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-12deg) translateY(-3px)}}
+@media(max-width:860px){
+  .sb-auth-stage{grid-template-columns:minmax(112px,.72fr) minmax(0,1.28fr);align-items:center;gap:8px;padding:8px 10px 16px}
+  .sb-scene-left{min-height:390px;border-radius:18px}
+  .sb-mascot-wrap{height:310px;width:100%;max-width:none}
+  .sb-mascot-img{max-height:305px;max-width:100%;object-fit:contain;object-position:center bottom}
+  .sb-mascot-wrap:after{right:-30px;top:44%;width:94px;height:15px}
+  .sb-mascot-wrap:before{right:-33px;top:41%;width:25px;height:9px}
+  .sb-shop-local{top:12%;left:5px;padding:6px 7px;font-size:9px}
+  .sb-chip{width:30px;height:30px;font-size:14px}
+  .sb-chip.c1{right:4%;top:5%}.sb-chip.c2{right:4%;top:21%}
+  .sb-chip.c3{right:4%;top:38%}.sb-chip.c4{right:4%;bottom:23%}.sb-chip.c5{right:4%;bottom:6%}
+  .sb-right-col{min-width:0;width:100%}
+  .sb-auth-card{width:100%;min-width:0;margin:0;padding:34px 11px 15px;border-radius:19px}
+  #authModal #authTitle{font-size:19px}
+  #authModal #authSub{font-size:11px}
+  #authModal .field input{padding:10px 9px;font-size:12px}
+  #authModal .field label{font-size:10.5px}
+  #authModal .btn.full{padding:10px 8px;font-size:13px}
+  #authModal .google-login-aurora{padding:8px 6px;font-size:11px;gap:6px}
+  #authModal .switch{font-size:11px}
+}
+@media(max-width:370px){
+  .sb-auth-stage{grid-template-columns:100px minmax(0,1fr);gap:6px;padding-left:7px;padding-right:7px}
+  .sb-auth-card{padding-left:8px;padding-right:8px}
+  .sb-mascot-wrap:after{right:-26px;width:78px}
+}
+
 @media(prefers-reduced-motion:reduce){
   #authModal *{animation:none!important;transition:none!important}
 }
