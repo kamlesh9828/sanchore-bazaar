@@ -340,6 +340,81 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
   #authModal .sb-auth-card{padding-left:8px;padding-right:8px}
 }
 
+
+/* Unified single-surface auth experience: header, mascot, form and trust footer */
+#authModal .aurora-panel{
+  background:linear-gradient(145deg,#061944 0%,#082d70 48%,#061944 100%) !important;
+  border:1.5px solid #29c5ff;
+  overflow:hidden;
+}
+#authModal .sb-auth-topbar,
+#authModal .sb-auth-stage,
+#authModal .sb-trust-bar{
+  background:transparent !important;
+}
+#authModal .sb-auth-stage{
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+  margin:0 !important;
+  padding:12px 26px 18px !important;
+  gap:16px !important;
+}
+#authModal .sb-scene-left,
+#authModal .sb-right-col,
+#authModal .sb-auth-card{
+  border:0 !important;
+  outline:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+#authModal .sb-scene-left{
+  min-height:470px;
+}
+#authModal .sb-auth-card{
+  max-width:500px;
+  padding:38px 24px 22px;
+}
+#authModal .sb-trust-bar{
+  border:0 !important;
+  border-top:0 !important;
+  box-shadow:none !important;
+  margin:0 !important;
+  padding:14px 26px 22px !important;
+  background:transparent !important;
+}
+#authModal .sb-auth-topbar{background:transparent !important}
+@media(max-width:860px){
+  #authModal .sb-auth-stage{
+    grid-template-columns:minmax(112px,.72fr) minmax(0,1.28fr) !important;
+    align-items:center !important;
+    gap:8px !important;
+    padding:8px 10px 12px !important;
+  }
+  #authModal .sb-scene-left{
+    min-height:390px;
+    height:100%;
+  }
+  #authModal .sb-auth-card{
+    width:100%;
+    min-width:0;
+    padding:34px 11px 15px;
+  }
+  #authModal .sb-trust-bar{
+    justify-content:center;
+    text-align:center;
+    padding:12px 12px 18px !important;
+  }
+  #authModal .sb-trust-list{justify-content:center;gap:12px}
+  #authModal .sb-made-for{width:100%;text-align:center}
+}
+@media(max-width:370px){
+  #authModal .sb-auth-stage{grid-template-columns:100px minmax(0,1fr) !important;gap:6px !important}
+  #authModal .sb-auth-card{padding-left:8px;padding-right:8px}
+}
+
 </style>
 </head>
 <body>
