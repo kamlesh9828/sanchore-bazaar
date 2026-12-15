@@ -145,6 +145,40 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 @keyframes auroraBrandIn{from{opacity:0;filter:blur(7px);transform:translate(-50%,-38%) scale(.92)}to{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1)}}
 @media(prefers-reduced-motion:reduce){.aurora-wave,.aurora-brand{animation:none!important}}
 @media(max-width:600px){.aurora-scene{height:174px}.aurora-brand{font-size:16px}.aurora-brand-icon{width:40px;height:40px}}
+
+/* Reactive 3D login companion: CSS-built character, no external assets. */
+.login-3d-scene{perspective:900px;overflow:hidden}
+.login-3d-scene .aurora-brand{left:28%;top:29%;transform:translate(-50%,-50%) scale(.86)}
+.login3d-boy{position:absolute;z-index:6;right:9%;bottom:13px;width:105px;height:139px;transform-style:preserve-3d;animation:boyFloat 3.2s ease-in-out infinite;filter:drop-shadow(0 10px 12px #001b3066)}
+.boy-shadow{position:absolute;bottom:0;left:13px;width:78px;height:12px;border-radius:50%;background:#06131c88;filter:blur(5px);animation:boyShadow 3.2s ease-in-out infinite}
+.boy-head{position:absolute;z-index:3;top:0;left:28px;width:54px;height:59px;border-radius:45% 45% 48% 48%;background:linear-gradient(145deg,#ffd7ad,#d99163);border:2px solid #794d3d;box-shadow:inset -7px -5px 0 #b86e5140}
+.boy-hair{position:absolute;left:1px;top:-5px;width:50px;height:23px;border-radius:60% 60% 22% 20%;background:linear-gradient(130deg,#263344,#101a29);transform:rotate(-5deg)}
+.boy-eye{position:absolute;top:27px;width:5px;height:7px;border-radius:50%;background:#172333}.boy-eye.left{left:15px}.boy-eye.right{right:14px}
+.boy-smile{position:absolute;left:19px;top:39px;width:16px;height:8px;border-bottom:2px solid #8e3f3b;border-radius:0 0 15px 15px}
+.boy-neck{position:absolute;top:53px;left:48px;width:16px;height:13px;background:#d9956b}
+.boy-shirt{position:absolute;top:62px;left:19px;width:72px;height:54px;border-radius:18px 18px 9px 9px;background:linear-gradient(145deg,#43d1a0,#08734f 65%,#064b3d);border:2px solid #073d36;color:#fff2c7;font-size:12px;font-weight:1000;text-align:center;padding-top:17px;box-shadow:inset 7px 0 0 #ffffff19,inset -8px -4px 0 #001f1b33}
+.boy-arm{position:absolute;z-index:2;top:68px;width:43px;height:12px;border-radius:12px;background:linear-gradient(#eeb58b,#bd795b);border:1px solid #875b4c;transform-origin:7px 6px}
+.boy-arm-left{left:1px;transform:rotate(28deg)}
+.boy-arm-right{right:-2px;transform:rotate(-32deg);animation:boyPoint 2.6s ease-in-out infinite}
+.boy-hand{position:absolute;z-index:4;right:-5px;top:48px;width:13px;height:13px;border-radius:50%;background:#edb58d;box-shadow:7px -7px 0 -4px #edb58d}
+.boy-leg{position:absolute;top:110px;width:17px;height:27px;border-radius:5px 5px 8px 8px;background:linear-gradient(90deg,#26374b,#101c2b)}
+.boy-leg.left{left:34px;transform:rotate(4deg)}.boy-leg.right{left:59px;transform:rotate(-4deg)}
+.login3d-speech{position:absolute;z-index:7;right:4%;top:9px;padding:6px 10px;border-radius:12px 12px 3px 12px;background:#f8fffc;color:#13553f;font-size:10px;font-weight:850;box-shadow:0 5px 18px #001a2b55;max-width:160px}
+.login3d-fall{position:absolute;z-index:8;inset:0;pointer-events:none;overflow:hidden}
+.login3d-fall span{position:absolute;top:-12px;width:6px;height:6px;border-radius:50%;background:#ff9c9c;box-shadow:0 0 8px #ff6c6c;animation:passwordDrop 1.5s linear forwards}
+.login-3d-scene.state-error{background:linear-gradient(180deg,#15243a,#633b48 72%,#b96c68)!important;box-shadow:inset 0 0 35px #ff666633}
+.login-3d-scene.state-error .login3d-speech{background:#ffe9e9;color:#9d3030}
+.login-3d-scene.state-error .boy-shirt{background:linear-gradient(145deg,#e99a9a,#a83f4b 70%,#702b3d)}
+.login-3d-scene.state-success{background:linear-gradient(180deg,#163b36,#5e7551 72%,#c7a56b)!important;box-shadow:inset 0 0 35px #b5e9a744}
+.login-3d-scene.state-success .login3d-speech{background:#fff4cf;color:#3e713c}
+.login-3d-scene.state-success .boy-shirt{background:linear-gradient(145deg,#d8bd6e,#4b9c67 70%,#176344)}
+@keyframes boyFloat{0%,100%{transform:translateY(0) rotateY(-7deg)}50%{transform:translateY(-7px) rotateY(7deg)}}
+@keyframes boyPoint{0%,100%{transform:rotate(-32deg)}50%{transform:rotate(-55deg)}}
+@keyframes boyShadow{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(.82);opacity:.4}}
+@keyframes passwordDrop{to{transform:translateY(190px) rotate(240deg);opacity:0}}
+@media(max-width:430px){.login-3d-scene .aurora-brand{left:29%;top:25%;transform:translate(-50%,-50%) scale(.7)}.login3d-boy{right:3%;transform:scale(.82);transform-origin:bottom right}.login3d-speech{right:2%;top:7px;font-size:9px;max-width:135px}}
+@media(prefers-reduced-motion:reduce){.login3d-boy,.boy-arm-right,.boy-shadow{animation:none!important}.login3d-fall span{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -175,7 +209,7 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 </main>
 <footer><div class="wrap"><div class="footgrid"><div><strong style="font-size:20px">🛍️ Sanchore Bazaar</strong><p>सांचोर, राजस्थान का स्थानीय ऑनलाइन बाज़ार।</p><p>Customer support: <a href="tel:+919828834349">+91 98288 34349</a></p></div><div><strong>ग्राहक सहायता</strong><a href="#products">सामान देखें</a><a href="#" id="footerAccount">मेरा खाता</a><a href="#" id="footerOrders">मेरे ऑर्डर</a><a href="mailto:support@sanchorebazaar.bg5.net">संपर्क करें</a></div><div><strong>महत्वपूर्ण जानकारी</strong><a href="/privacy">Privacy Policy</a><a href="/terms">Terms & Conditions</a><a href="/refund">Refund & Cancellation</a><a href="/shipping">Shipping & Delivery</a><a href="/faq">सामान्य सवाल (FAQ)</a><a href="/contact">संपर्क करें</a></div></div><div class="copyright">© 2026 Sanchore Bazaar. सभी अधिकार सुरक्षित।</div></div></footer>
 
-<div class="modal" id="authModal"><div class="panel aurora-panel"><div class="aurora-scene" aria-hidden="true"><div class="aurora-stars"></div><div class="aurora-wave wave-one"></div><div class="aurora-wave wave-two"></div><div class="aurora-wave wave-three"></div><div class="aurora-orb"></div><div class="aurora-brand"><span class="aurora-brand-icon">🛍️</span><span>SANCHORE BAZAAR</span></div><div class="aurora-tagline">APNA BAZAAR · APNI PEHCHAAN</div></div><button class="close" id="closeAuth">×</button><h2 id="authTitle">ग्राहक लॉगिन</h2><p id="authSub">खरीदारी जारी रखने के लिए लॉगिन करें।</p><div class="notice" id="authNotice"></div>
+<div class="modal" id="authModal"><div class="panel aurora-panel"><div class="aurora-scene login-3d-scene" id="login3dScene" aria-hidden="true"><div class="aurora-stars"></div><div class="aurora-wave wave-one"></div><div class="aurora-wave wave-two"></div><div class="aurora-wave wave-three"></div><div class="aurora-orb"></div><div class="aurora-brand"><span class="aurora-brand-icon">🛍️</span><span>SANCHORE BAZAAR</span></div><div class="aurora-tagline">APNA BAZAAR · APNI PEHCHAAN</div><div class="login3d-boy" id="login3dBoy"><div class="boy-shadow"></div><div class="boy-head"><i class="boy-hair"></i><i class="boy-eye left"></i><i class="boy-eye right"></i><i class="boy-smile"></i></div><div class="boy-neck"></div><div class="boy-shirt">SB</div><div class="boy-arm boy-arm-left"></div><div class="boy-arm boy-arm-right"></div><div class="boy-hand"></div><div class="boy-leg left"></div><div class="boy-leg right"></div></div><div class="login3d-speech" id="login3dSpeech">अपना ईमेल और पासवर्ड भरें</div><div class="login3d-fall" id="login3dFall"></div></div><button class="close" id="closeAuth">×</button><h2 id="authTitle">ग्राहक लॉगिन</h2><p id="authSub">खरीदारी जारी रखने के लिए लॉगिन करें।</p><div class="notice" id="authNotice"></div>
 <form id="authForm" autocomplete="off">
 <div class="field hidden" id="nameField"><label for="fullName">पूरा नाम</label><input id="fullName" autocomplete="name" placeholder="अपना नाम लिखें"></div>
 <div class="field hidden" id="phoneField"><label for="mobile">मोबाइल नंबर (ईमेल OTP सत्यापन)</label><input id="mobile" inputmode="tel" autocomplete="tel" placeholder="10 अंकों का मोबाइल नंबर"></div>
@@ -586,5 +620,27 @@ window.addEventListener("appinstalled",()=>{$("installSiteBtn").hidden=true});
 function updateNetworkNotice(){const box=$("networkNotice");if(!box)return;box.textContent=navigator.onLine?"":"इंटरनेट कनेक्शन नहीं है। लाइव सामान, लॉगिन और ऑर्डर के लिए इंटरनेट चालू करें।";box.classList.toggle("show",!navigator.onLine)}
 window.addEventListener("online",updateNetworkNotice);window.addEventListener("offline",updateNetworkNotice);updateNetworkNotice();
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(error=>console.warn("Offline support registration failed",error)))}
+</script>
+
+<script>
+(function(){
+ const scene=document.getElementById("login3dScene"),pass=document.getElementById("password"),email=document.getElementById("email"),speech=document.getElementById("login3dSpeech"),fall=document.getElementById("login3dFall");
+ if(!scene||!pass)return;
+ const say=t=>{if(speech)speech.textContent=t};
+ const normal=()=>{scene.classList.remove("state-error","state-success");say(pass===document.activeElement?"पासवर्ड यहाँ लिखें":"अपना ईमेल और पासवर्ड भरें")};
+ email?.addEventListener("focus",()=>{normal();say("अपना ईमेल यहाँ भरें")});
+ pass.addEventListener("focus",()=>{normal();say("पासवर्ड यहाँ लिखें")});
+ pass.addEventListener("input",()=>{normal();if(pass.value.length)say("पासवर्ड सुरक्षित रखा गया है")});
+ document.querySelectorAll("[data-toggle-password]").forEach(b=>b.addEventListener("click",()=>{say("पासवर्ड की गोपनीयता आपके हाथ में है")}));
+ const form=document.getElementById("authForm");
+ form?.addEventListener("submit",()=>{normal();say("लॉगिन जाँच रहा हूँ…")});
+ window.setSanchoreLogin3DState=function(state,message){
+  scene.classList.remove("state-error","state-success");
+  if(state==="error"){scene.classList.add("state-error");say(message||"पासवर्ड मेल नहीं हुआ");fall.innerHTML="";
+   for(let i=0;i<16;i++){const dot=document.createElement("span");dot.style.left=(8+Math.random()*84)+"%";dot.style.animationDelay=(Math.random()*.55)+"s";dot.style.opacity=".9";fall.appendChild(dot)}
+  }else if(state==="success"){scene.classList.add("state-success");say(message||"शानदार! लॉगिन सफल हुआ");fall.innerHTML=""}
+  else normal();
+ };
+})();
 </script>
 </body></html>
