@@ -1328,7 +1328,13 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.
  function translate(){
   const root=document.querySelector('#authModal');if(!root)return;
   root.querySelectorAll('label,h2,p,button,a,strong,span').forEach(el=>{
-   if(el.children.length===0){const t=el.textContent.trim();if(translations[t])el.textContent=english?translations[t]:Object.keys(translations).find(k=>translations[k]===t)||t;}
+   if(el.children.length===0){
+    const t=el.textContent.trim();
+    if(translations[t]){
+     const next=english?translations[t]:(Object.keys(translations).find(k=>translations[k]===t)||t);
+     if(el.textContent!==next)el.textContent=next;
+    }
+   }
   });
   root.querySelectorAll('input').forEach(el=>{
    const ph=el.getAttribute('placeholder');if(ph==='आपका ईमेल पता')el.placeholder=english?'Your email address':ph;
