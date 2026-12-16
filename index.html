@@ -824,6 +824,51 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
  #authModal .sb-auth-card{min-height:0!important;height:auto!important}
 }
 
+
+/* Single continuous cinematic scene — lamp and auth form share one surface */
+#authModal .panel.aurora-panel{
+  background:
+    radial-gradient(ellipse at 22% 46%,rgba(232,194,123,.19),transparent 38%),
+    radial-gradient(ellipse at 78% 55%,rgba(80,164,190,.13),transparent 48%),
+    linear-gradient(135deg,#0b2025 0%,#102a31 48%,#0a1c25 100%)!important;
+  border:1px solid rgba(155,197,175,.62)!important;
+  box-shadow:0 0 0 1px rgba(232,194,123,.12),0 18px 70px #000b,inset 0 1px #ffffff18!important;
+}
+#authModal .sb-auth-stage{
+  display:grid!important;grid-template-columns:minmax(250px,.95fr) minmax(330px,1.05fr)!important;
+  gap:clamp(12px,2vw,28px)!important;align-items:center!important;
+  padding:10px clamp(20px,3.5vw,42px) 28px!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+#authModal .sb-lamp-scene{
+  min-height:430px!important;height:100%!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;overflow:visible!important;
+}
+#authModal .sb-lamp-halo{background:radial-gradient(ellipse,rgba(232,194,123,.30),rgba(101,215,255,.10) 38%,transparent 72%)!important;filter:blur(24px)!important}
+#authModal .sb-lamp-beam{background:conic-gradient(from 230deg at 14% 4%,transparent 0deg,rgba(232,194,123,.18) 23deg,transparent 62deg)!important}
+#authModal .sb-right-col{background:transparent!important;border:0!important;box-shadow:none!important}
+#authModal .sb-auth-card{
+  width:100%!important;max-width:480px!important;min-height:0!important;height:auto!important;
+  margin:0 auto!important;padding:34px 30px 28px!important;
+  border:1px solid rgba(155,197,175,.62)!important;border-radius:22px!important;
+  background:rgba(8,27,33,.56)!important;backdrop-filter:blur(16px)!important;
+  box-shadow:0 12px 38px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.10)!important;
+}
+#authModal .sb-card-avatar{background:linear-gradient(145deg,#294d4b,#102b31)!important;border-color:#d4b879!important;box-shadow:0 0 18px rgba(232,194,123,.32)!important}
+#authModal .field input{background:rgba(5,22,28,.76)!important;border-color:rgba(143,179,177,.62)!important;color:#f5fbf8!important}
+#authModal .btn.full{background:linear-gradient(100deg,#c58f3c,#d4ad64 52%,#6d9d91)!important;border:1px solid #e3c98f!important;color:#102126!important;box-shadow:0 8px 24px rgba(197,143,60,.24)!important}
+#authModal .google-login-aurora{background:rgba(18,43,47,.88)!important;color:#e8f2ed!important;border-color:rgba(155,197,175,.62)!important}
+#authModal .sb-auth-topbar{padding:18px clamp(20px,3.5vw,42px) 8px!important}
+#authModal .sb-lang-pill{background:rgba(255,255,255,.08)!important;border-color:rgba(155,197,175,.45)!important}
+@media(max-width:760px){
+ #authModal .panel.aurora-panel{max-height:calc(100dvh - 24px)!important;border-radius:25px!important}
+ #authModal .sb-auth-stage{grid-template-columns:minmax(0,1fr)!important;gap:0!important;padding:0 14px 18px!important}
+ #authModal .sb-lamp-scene{height:205px!important;min-height:205px!important;margin:0!important}
+ #authModal .sb-desk-lamp{transform:scale(.66)!important;transform-origin:center center;margin-top:-20px!important}
+ #authModal .sb-lamp-caption{bottom:4px!important}
+ #authModal .sb-auth-card{padding:26px 18px 22px!important}
+}
+
 </style>
 </head>
 <body>
