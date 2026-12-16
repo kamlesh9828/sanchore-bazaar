@@ -1335,7 +1335,11 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.
    if(ph==='कम से कम 6 अक्षर')el.placeholder=english?'At least 6 characters':ph;
   });
   const title=root.querySelector('#authTitle');if(title&&english&&title.textContent.includes('ग्राहक'))title.textContent='Customer Sign In';
-  const toggle=root.querySelector('#authLanguageToggle');if(toggle)toggle.textContent=english?'🌐 English / हिन्दी':'🌐 हिन्दी / English';
+  const toggle=root.querySelector('#authLanguageToggle');
+  if(toggle){
+   const label=english?'🌐 English / हिन्दी':'🌐 हिन्दी / English';
+   if(toggle.textContent!==label)toggle.textContent=label;
+  }
  }
  document.addEventListener('click',e=>{if(e.target.closest('#authLanguageToggle')){english=!english;translate();}});
  document.addEventListener('DOMContentLoaded',()=>{translate();const root=document.querySelector('#authModal');if(root)new MutationObserver(()=>translate()).observe(root,{subtree:true,childList:true,characterData:true});});
