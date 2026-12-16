@@ -810,6 +810,20 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
  #authModal #authTitle{font-size:23px!important}
 }
 
+
+/* Matching separate lamp panel with the same glass palette as the auth form */
+#authModal .sb-auth-stage{background:radial-gradient(ellipse at 26% 48%,rgba(28,104,126,.18),transparent 48%),linear-gradient(135deg,rgba(7,19,27,.28),rgba(10,28,37,.12))!important;border:1px solid rgba(93,194,220,.18)!important;border-radius:30px!important;box-shadow:inset 0 1px rgba(255,255,255,.04),0 22px 65px rgba(0,0,0,.24)!important}
+#authModal .sb-scene-left{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:440px!important;padding:22px 18px 16px!important;border:1px solid rgba(98,201,240,.66)!important;border-radius:24px!important;background:linear-gradient(145deg,rgba(17,39,49,.88),rgba(7,17,24,.94))!important;box-shadow:0 24px 70px #0008,0 0 30px rgba(56,189,248,.16),inset 0 1px rgba(255,255,255,.13)!important;backdrop-filter:blur(22px) saturate(135%)!important;-webkit-backdrop-filter:blur(22px) saturate(135%)!important}
+#authModal .sb-lamp-caption{color:#b7d3df!important;text-shadow:0 0 14px rgba(101,215,255,.3)!important}
+#authModal .sb-right-col{display:flex!important;align-items:stretch!important;justify-content:center!important}
+#authModal .sb-auth-card{height:100%!important;min-height:440px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;border-color:rgba(98,201,240,.66)!important;background:linear-gradient(145deg,rgba(17,39,49,.88),rgba(7,17,24,.94))!important;box-shadow:0 24px 70px #0008,0 0 30px rgba(56,189,248,.16),inset 0 1px rgba(255,255,255,.13)!important}
+#authModal.sb-lamp-on .sb-scene-left{border-color:var(--sb-lamp-color,#65d7ff)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--sb-lamp-color,#65d7ff) 35%,transparent),0 0 34px color-mix(in srgb,var(--sb-lamp-color,#65d7ff) 25%,transparent),0 24px 70px #0008!important}
+@media(max-width:760px){
+ #authModal .sb-auth-stage{gap:14px!important;padding:12px!important;border-radius:24px!important}
+ #authModal .sb-scene-left{min-height:205px!important;height:205px!important;padding:8px 14px!important}
+ #authModal .sb-auth-card{min-height:0!important;height:auto!important}
+}
+
 </style>
 </head>
 <body>
