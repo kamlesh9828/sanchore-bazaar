@@ -494,6 +494,175 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
   #authModal .sb-auth-card{padding:24px 9px 14px !important}
 }
 
+
+/* Cinematic auth scene inspired by the supplied animation reference */
+#authModal .aurora-panel{
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 24% 42%,rgba(18,178,155,.28),transparent 42%),
+    radial-gradient(ellipse at 78% 55%,rgba(18,109,116,.22),transparent 48%),
+    linear-gradient(135deg,#071c1b 0%,#0b2928 48%,#081c20 100%) !important;
+  border:1px solid rgba(113,232,208,.24) !important;
+  border-radius:24px !important;
+  box-shadow:0 24px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06) !important;
+  overflow:hidden !important;
+  animation:sbSceneHue 18s ease-in-out infinite alternate;
+}
+#authModal .aurora-panel:before{
+  content:"";
+  position:absolute;inset:-35%;
+  z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 25% 50%,rgba(0,231,190,.20),transparent 34%);
+  filter:blur(35px);
+  animation:sbAmbient 8s ease-in-out infinite alternate;
+}
+#authModal .sb-auth-topbar,
+#authModal .sb-auth-stage,
+#authModal .sb-trust-bar{
+  position:relative;
+  background:transparent !important;
+}
+#authModal .sb-auth-topbar{padding:20px 24px 8px !important}
+#authModal .sb-auth-stage{
+  display:grid !important;
+  grid-template-columns:minmax(190px,.85fr) minmax(340px,1.15fr) !important;
+  align-items:center !important;
+  gap:26px !important;
+  margin:0 !important;
+  padding:20px 34px 26px !important;
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+}
+#authModal .sb-scene-left{
+  position:relative;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-width:0 !important;
+  min-height:430px !important;
+  height:100% !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+}
+#authModal .sb-street-glow{
+  position:absolute;inset:8% -20%;
+  background:radial-gradient(ellipse,rgba(31,226,190,.28),transparent 65%);
+  filter:blur(20px);
+  animation:sbLampGlow 4s ease-in-out infinite alternate;
+}
+#authModal .sb-circuit{opacity:.12}
+#authModal .sb-shop-local{
+  position:absolute;top:10%;left:50%;transform:translateX(-50%);
+  color:#d8fff5;background:rgba(4,22,22,.28);
+  border:1px solid rgba(155,255,230,.22);
+  border-radius:12px;padding:8px 12px;
+  letter-spacing:2px;font-size:11px;white-space:nowrap;
+}
+#authModal .sb-mascot-wrap{
+  position:relative;z-index:2;
+  display:flex !important;align-items:flex-end !important;justify-content:center !important;
+  width:100% !important;max-width:310px !important;height:390px !important;
+  margin:35px auto 0 !important;
+}
+#authModal .sb-mascot-img{
+  display:block;width:auto !important;height:auto !important;
+  max-width:100% !important;max-height:380px !important;
+  object-fit:contain !important;object-position:center bottom !important;
+  filter:drop-shadow(0 14px 24px rgba(0,0,0,.42));
+  animation:sbBoyFloat 4.5s ease-in-out infinite;
+}
+#authModal .sb-chip{opacity:.55;filter:saturate(.75)}
+#authModal .sb-right-col{
+  min-width:0 !important;width:100% !important;
+  border:0 !important;background:transparent !important;box-shadow:none !important;
+}
+#authModal .sb-auth-card{
+  position:relative;width:100% !important;max-width:480px !important;
+  margin:0 auto !important;padding:30px 28px 24px !important;
+  border:1px solid rgba(160,244,225,.17) !important;
+  border-radius:18px !important;
+  background:linear-gradient(145deg,rgba(7,26,27,.86),rgba(5,20,25,.78)) !important;
+  box-shadow:0 18px 55px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.07) !important;
+  backdrop-filter:blur(18px);
+}
+#authModal .sb-auth-card h2{color:#f0fff9}
+#authModal .sb-auth-card p,
+#authModal .sb-auth-card label,
+#authModal .sb-auth-card .switch{color:#c3d8d3}
+#authModal .sb-auth-card input{
+  color:#f4fffc !important;background:rgba(2,15,18,.62) !important;
+  border:1px solid rgba(159,220,207,.24) !important;
+}
+#authModal .sb-auth-card input::placeholder{color:#829b95}
+#authModal .sb-auth-card .btn,
+#authModal .sb-auth-card #authSubmit{
+  background:linear-gradient(100deg,#00c9ae,#0aa9c2) !important;
+  border:0 !important;color:#032522 !important;
+  box-shadow:0 8px 25px rgba(0,207,177,.2);
+}
+#authModal .google-login-aurora{
+  background:rgba(233,249,245,.96) !important;color:#102c2a !important;
+  border:1px solid rgba(255,255,255,.5) !important;
+}
+#authModal .sb-trust-bar{
+  border:0 !important;border-top:1px solid rgba(160,244,225,.10) !important;
+  margin:0 !important;padding:15px 24px 20px !important;
+  color:#b8d2cc !important;background:rgba(0,0,0,.08) !important;
+}
+#authModal .sb-safe-badge{display:none !important}
+@keyframes sbAmbient{from{transform:translate(-3%,2%) scale(.92);opacity:.65}to{transform:translate(5%,-3%) scale(1.12);opacity:1}}
+@keyframes sbLampGlow{from{opacity:.45;transform:scale(.92)}to{opacity:.95;transform:scale(1.08)}}
+@keyframes sbBoyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes sbSceneHue{0%,100%{--sb-accent:0deg}50%{--sb-accent:8deg}}
+@media(max-width:860px){
+  #authModal .aurora-panel{max-height:94vh !important;overflow-y:auto !important}
+  #authModal .sb-auth-topbar{padding:12px 48px 5px 14px !important}
+  #authModal .sb-auth-stage{
+    grid-template-columns:minmax(88px,.34fr) minmax(0,1fr) !important;
+    gap:8px !important;align-items:center !important;
+    padding:8px 10px 12px !important;
+  }
+  #authModal .sb-scene-left{
+    min-height:310px !important;height:100% !important;
+    overflow:hidden !important;align-items:flex-end !important;
+  }
+  #authModal .sb-shop-local{top:12%;font-size:8px;letter-spacing:1px;padding:5px 6px}
+  #authModal .sb-mascot-wrap{
+    width:100% !important;max-width:145px !important;
+    height:270px !important;margin:0 auto !important;
+  }
+  #authModal .sb-mascot-img{max-height:265px !important;max-width:100% !important}
+  #authModal .sb-chip{display:none !important}
+  #authModal .sb-auth-card{
+    width:100% !important;max-width:none !important;min-width:0 !important;
+    margin:0 !important;padding:26px 12px 16px !important;
+  }
+  #authModal .sb-auth-card h2{font-size:clamp(19px,5vw,26px)}
+  #authModal .sb-auth-card p{font-size:13px}
+  #authModal .sb-auth-card form,
+  #authModal .sb-auth-card .field,
+  #authModal .sb-auth-card .switch{width:100% !important;max-width:none !important}
+  #authModal .sb-trust-bar{padding:12px 10px 16px !important;text-align:center}
+  #authModal .sb-trust-list{justify-content:center;gap:10px}
+  #authModal .sb-made-for{width:100%;text-align:center}
+}
+@media(max-width:390px){
+  #authModal .sb-auth-stage{grid-template-columns:76px minmax(0,1fr) !important;gap:6px !important;padding:6px 7px 10px !important}
+  #authModal .sb-scene-left{min-height:280px !important}
+  #authModal .sb-mascot-wrap{height:245px !important}
+  #authModal .sb-mascot-img{max-height:240px !important}
+  #authModal .sb-auth-card{padding:22px 9px 13px !important}
+  #authModal .sb-auth-card input{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  #authModal .aurora-panel:before,#authModal .sb-street-glow,#authModal .sb-mascot-img{animation:none !important}
+}
+
 </style>
 </head>
 <body>
