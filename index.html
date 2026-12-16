@@ -415,6 +415,85 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
   #authModal .sb-auth-card{padding-left:8px;padding-right:8px}
 }
 
+
+/* Mobile correction: keep mascot compact and give the complete auth form full width */
+@media(max-width:860px){
+  #authModal .aurora-panel{
+    max-height:94vh !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+  }
+  #authModal .sb-auth-stage{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:0 !important;
+    padding:4px 14px 8px !important;
+    align-items:stretch !important;
+  }
+  #authModal .sb-scene-left{
+    width:100% !important;
+    min-height:0 !important;
+    height:148px !important;
+    max-height:148px !important;
+    overflow:hidden !important;
+    display:flex !important;
+    align-items:flex-end !important;
+    justify-content:center !important;
+  }
+  #authModal .sb-mascot-wrap{
+    width:100% !important;
+    max-width:180px !important;
+    height:145px !important;
+    max-height:145px !important;
+    margin:0 auto !important;
+    display:flex !important;
+    align-items:flex-end !important;
+    justify-content:center !important;
+  }
+  #authModal .sb-mascot-img{
+    display:block;
+    width:auto !important;
+    height:auto !important;
+    max-width:100% !important;
+    max-height:142px !important;
+    object-fit:contain !important;
+    object-position:center bottom !important;
+  }
+  #authModal .sb-mascot-wrap:before,
+  #authModal .sb-mascot-wrap:after{
+    display:none !important;
+  }
+  #authModal .sb-chip{transform:scale(.68);transform-origin:center}
+  #authModal .sb-right-col{
+    display:block !important;
+    width:100% !important;
+    min-width:0 !important;
+    margin:0 !important;
+  }
+  #authModal .sb-auth-card{
+    display:block !important;
+    width:100% !important;
+    max-width:none !important;
+    min-width:0 !important;
+    margin:0 !important;
+    padding:26px 12px 16px !important;
+  }
+  #authModal .sb-auth-card form,
+  #authModal .sb-auth-card .switch,
+  #authModal .sb-auth-card .field{
+    width:100% !important;
+    max-width:none !important;
+  }
+  #authModal .sb-auth-topbar{padding:12px 48px 5px 14px !important}
+  #authModal .sb-trust-bar{padding:12px 12px 18px !important}
+}
+@media(max-width:390px){
+  #authModal .sb-scene-left{height:128px !important;max-height:128px !important}
+  #authModal .sb-mascot-wrap{height:126px !important;max-height:126px !important}
+  #authModal .sb-mascot-img{max-height:124px !important}
+  #authModal .sb-auth-card{padding:24px 9px 14px !important}
+}
+
 </style>
 </head>
 <body>
