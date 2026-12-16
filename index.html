@@ -752,6 +752,35 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
  #authModal .sb-desk-lamp,#authModal .sb-lamp-halo,#authModal .sb-lamp-beam{animation:none!important}
 }
 
+
+/* Interactive pull-cord desk lamp: pull to illuminate, tap the end to cycle colors */
+#authModal .sb-lamp-scene{isolation:isolate}
+#authModal .sb-lamp-pull{position:absolute;z-index:8;left:143px;top:67px;width:34px;height:112px;padding:0;border:0;background:transparent;cursor:grab;touch-action:none;display:block}
+#authModal .sb-lamp-cord{position:absolute;top:0;left:16px;width:2px;height:78px;background:linear-gradient(90deg,#6f5831,#f1d28b,#72572c);border-radius:2px;box-shadow:0 0 5px #f4d58a66}
+#authModal .sb-lamp-pull-end{position:absolute;left:10px;top:73px;width:14px;height:20px;border-radius:7px 7px 9px 9px;background:linear-gradient(90deg,#775629,#f2d18a 48%,#76552a);box-shadow:0 2px 7px #0009,0 0 7px var(--sb-lamp-color,#e8b957)}
+#authModal .sb-lamp-pull:active{cursor:grabbing}
+#authModal .sb-lamp-pull:focus-visible{outline:2px solid #fff;outline-offset:5px;border-radius:12px}
+#authModal .sb-lamp-beam{opacity:.08;transition:opacity .45s ease,filter .45s ease;pointer-events:none}
+#authModal.sb-lamp-on .sb-lamp-beam{opacity:1;filter:blur(3px);background:radial-gradient(ellipse at 74% 48%,color-mix(in srgb,var(--sb-lamp-color,#f2c46b) 32%,transparent),transparent 65%);inset:0;width:auto;height:auto;left:0;top:0;clip-path:polygon(19% 18%,100% 0,100% 100%,19% 77%)}
+#authModal.sb-lamp-on .sb-lamp-halo{opacity:1;background:radial-gradient(ellipse,var(--sb-lamp-glow,#f4c56b55),transparent 70%)}
+#authModal .sb-auth-stage:after{content:"";position:absolute;z-index:1;pointer-events:none;inset:8% 1% 3% 36%;opacity:0;transition:opacity .5s ease;background:radial-gradient(ellipse at 58% 48%,var(--sb-lamp-glow,#f4c56b33),transparent 72%)}
+#authModal.sb-lamp-on .sb-auth-stage:after{opacity:1}
+#authModal .sb-right-col{position:relative;z-index:3}
+#authModal .sb-auth-card{position:relative!important;z-index:3!important;padding:25px 27px!important;border:1px solid #ffffff22!important;border-radius:19px!important;background:linear-gradient(145deg,#111b19eF,#09110ff2)!important;box-shadow:0 18px 48px #0008,inset 0 1px #ffffff17!important;transition:border-color .4s,box-shadow .4s,background .4s!important}
+#authModal.sb-lamp-on .sb-auth-card{border-color:color-mix(in srgb,var(--sb-lamp-color,#e8b957) 75%,white 10%)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--sb-lamp-color,#e8b957) 30%,transparent),0 0 38px var(--sb-lamp-glow,#e8b95755),0 18px 48px #0009!important}
+#authModal .sb-lamp-pull-end{transition:background .25s,box-shadow .25s}
+#authModal[data-lamp-tone="blue"]{--sb-lamp-color:#65d7ff;--sb-lamp-glow:#42cfff55}
+#authModal[data-lamp-tone="violet"]{--sb-lamp-color:#b99aff;--sb-lamp-glow:#9d70ff55}
+#authModal[data-lamp-tone="green"]{--sb-lamp-color:#80e0ad;--sb-lamp-glow:#57d89555}
+#authModal[data-lamp-tone="pink"]{--sb-lamp-color:#ff9fc7;--sb-lamp-glow:#ff70ad55}
+#authModal[data-lamp-tone="gold"]{--sb-lamp-color:#f2c46b;--sb-lamp-glow:#e8b95755}
+#authModal .sb-lamp-pull-end{background:linear-gradient(90deg,#775629,var(--sb-lamp-color,#f2c46b) 48%,#76552a)}
+@media(max-width:760px){
+ #authModal .sb-lamp-pull{left:calc(50% + 24px);top:8px;transform:scale(.72);transform-origin:top left}
+ #authModal .sb-auth-card{padding:20px 16px!important}
+ #authModal .sb-auth-stage:after{inset:0; background:radial-gradient(ellipse at 50% 50%,var(--sb-lamp-glow,#f4c56b33),transparent 75%)}
+}
+
 </style>
 </head>
 <body>
@@ -806,6 +835,7 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
           <div class="sb-lamp-arm"></div>
           <div class="sb-lamp-base"></div>
           <div class="sb-lamp-foot"></div>
+          <button class="sb-lamp-pull" id="sbLampPull" type="button" aria-label="खींचकर लैंप जलाएँ; सिरे को छूकर रंग बदलें" aria-pressed="false"><span class="sb-lamp-cord"></span><span class="sb-lamp-pull-end"></span></button>
         </div>
         <div class="sb-lamp-caption">SANChORE BAZAAR</div>
       </div>
@@ -1351,4 +1381,22 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.
  document.addEventListener('DOMContentLoaded',()=>{translate();const root=document.querySelector('#authModal');if(root)new MutationObserver(()=>translate()).observe(root,{subtree:true,childList:true,characterData:true});});
 })();
 </script>
+
+<script>
+/* Desk-lamp interaction: drag the cord down to switch the lamp on/off; tap its end to change light color. */
+(function(){
+ const modal=document.getElementById("authModal"),pull=document.getElementById("sbLampPull");
+ if(!modal||!pull)return;
+ const tones=["gold","blue","violet","green","pink"];let toneIndex=0,startY=0,dragged=false,pointerId=null;
+ function setTone(){const tone=tones[toneIndex];modal.dataset.lampTone=tone;pull.querySelector(".sb-lamp-pull-end").style.boxShadow="0 2px 7px #0009,0 0 10px var(--sb-lamp-color)";}
+ function toggleLamp(){const on=!modal.classList.contains("sb-lamp-on");modal.classList.toggle("sb-lamp-on",on);pull.setAttribute("aria-pressed",String(on));}
+ pull.addEventListener("pointerdown",e=>{startY=e.clientY;dragged=false;pointerId=e.pointerId;pull.setPointerCapture(pointerId);});
+ pull.addEventListener("pointermove",e=>{if(pointerId!==e.pointerId)return;if(Math.abs(e.clientY-startY)>12)dragged=true;});
+ pull.addEventListener("pointerup",e=>{if(pointerId!==e.pointerId)return;pointerId=null;if(dragged){pull.animate([{transform:"translateY(0)"},{transform:"translateY(15px)"},{transform:"translateY(0)"}],{duration:260,easing:"ease-out"});toggleLamp();}else{toneIndex=(toneIndex+1)%tones.length;setTone();}});
+ pull.addEventListener("pointercancel",()=>{pointerId=null;});
+ pull.addEventListener("click",e=>{if(e.detail===0){toneIndex=(toneIndex+1)%tones.length;setTone();}});
+ setTone();
+})();
+</script>
+
 </body></html>
