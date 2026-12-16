@@ -49,7 +49,7 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 .google-g{font:900 19px/1 Arial,sans-serif;color:#4285f4;text-shadow:1px 0 #34a853,-1px 1px #fbbc05}
 .google-login-arrow{margin-left:auto;color:#708078;font-size:19px}
 
-/* Video-Exact Interactive Desk Lamp + Side-by-Side Glassmorphic Auth Layout */
+/* Video-Exact Larger Desk Lamp + Side-by-Side Glassmorphic Auth Layout */
 .modal#authModal{--lamp-color:#e5a93b;--lamp-color-2:#f6cc6f;--lamp-glow:rgba(229,169,59,0.38);--lamp-room:rgba(229,169,59,0.18);--lamp-btn-ink:#111316;background:radial-gradient(circle at 30% 45%,rgba(16,19,23,0.96),rgba(5,7,9,0.99) 76%);backdrop-filter:blur(12px);padding:14px}
 #authModal[data-lamp-tone="gold"]{--lamp-color:#e5a93b;--lamp-color-2:#f6cc6f;--lamp-glow:rgba(229,169,59,0.38);--lamp-room:rgba(229,169,59,0.18);--lamp-btn-ink:#111316}
 #authModal[data-lamp-tone="blue"]{--lamp-color:#3b9cff;--lamp-color-2:#74bdff;--lamp-glow:rgba(59,156,255,0.38);--lamp-room:rgba(59,156,255,0.18);--lamp-btn-ink:#071324}
@@ -64,14 +64,14 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 .sb-bag-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(145deg,var(--lamp-color-2),var(--lamp-color));color:var(--lamp-btn-ink);display:grid;place-items:center;font-size:19px;font-weight:950;box-shadow:0 0 18px var(--lamp-glow);transition:background .4s,box-shadow .4s}
 .sb-auth-logo small{display:block;color:var(--lamp-color-2);font-size:13px;font-weight:800;letter-spacing:.3px;transition:color .4s}
 .sb-lang-pill{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:#e8edf2;padding:7px 14px;border-radius:22px;font-size:12px;font-weight:700}
-.sb-auth-stage{position:relative;z-index:3;display:grid;grid-template-columns:minmax(240px,.88fr) minmax(320px,1.12fr);align-items:center;gap:24px;padding:10px 34px 28px;min-height:460px}
+.sb-auth-stage{position:relative;z-index:3;display:grid;grid-template-columns:minmax(250px,.92fr) minmax(320px,1.08fr);align-items:center;gap:24px;padding:10px 34px 28px;min-height:460px}
 .sb-lamp-scene{position:relative;min-height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:visible;isolation:isolate;transition:transform .65s cubic-bezier(.22,1,.36,1)}
 #authModal:not(.sb-lamp-on) .sb-lamp-scene{transform:translateX(56%)}
-.sb-lamp-halo{position:absolute;width:290px;height:290px;border-radius:50%;top:12%;left:50%;transform:translateX(-50%);background:radial-gradient(circle,var(--lamp-glow),transparent 70%);filter:blur(28px);opacity:0;transition:opacity .55s ease,background .45s ease;pointer-events:none}
-.sb-lamp-beam{position:absolute;left:45%;top:27%;width:140%;height:76%;background:conic-gradient(from 214deg at 12% 4%,transparent 0deg,var(--lamp-glow) 28deg,transparent 66deg);filter:blur(16px);opacity:0;transition:opacity .55s ease;pointer-events:none}
+.sb-lamp-halo{position:absolute;width:320px;height:320px;border-radius:50%;top:10%;left:50%;transform:translateX(-50%);background:radial-gradient(circle,var(--lamp-glow),transparent 70%);filter:blur(28px);opacity:0;transition:opacity .55s ease,background .45s ease;pointer-events:none}
+.sb-lamp-beam{position:absolute;left:45%;top:24%;width:145%;height:80%;background:conic-gradient(from 214deg at 12% 4%,transparent 0deg,var(--lamp-glow) 28deg,transparent 66deg);filter:blur(16px);opacity:0;transition:opacity .55s ease;pointer-events:none}
 #authModal.sb-lamp-on .sb-lamp-halo{opacity:1}
 #authModal.sb-lamp-on .sb-lamp-beam{opacity:.95}
-.sb-desk-lamp{position:relative;width:210px;height:275px;flex-shrink:0;filter:drop-shadow(0 22px 24px rgba(0,0,0,0.88))}
+.sb-desk-lamp{position:relative;width:210px;height:275px;flex-shrink:0;transform:scale(1.22);transform-origin:center center;margin:26px 0 32px;filter:drop-shadow(0 22px 24px rgba(0,0,0,0.88))}
 .sb-lamp-shade{position:absolute;left:58px;top:16px;width:112px;height:56px;background:linear-gradient(155deg,#3b4046,#181b1f 70%);border:1.5px solid rgba(255,255,255,0.16);border-radius:56% 56% 18% 18% / 74% 74% 26% 26%;transform:rotate(-9deg);box-shadow:inset 0 -8px 14px rgba(0,0,0,0.75)}
 .sb-lamp-shade:after{content:"";position:absolute;left:14px;right:14px;bottom:-5px;height:8px;border-radius:50%;background:#333;transition:background .4s ease,box-shadow .4s ease}
 #authModal.sb-lamp-on .sb-lamp-shade:after{background:var(--lamp-color-2);box-shadow:0 0 28px 5px var(--lamp-color)}
@@ -123,20 +123,20 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 @media(max-width:760px){
   .modal#authModal{padding:6px}
   .sb-auth-topbar{padding:12px 48px 4px 14px}
-  .sb-auth-stage{grid-template-columns:96px minmax(0,1fr);align-items:center;gap:10px;padding:8px 10px 18px;min-height:380px}
-  .sb-lamp-scene{min-height:260px;overflow:visible;align-items:center;justify-content:center}
-  #authModal:not(.sb-lamp-on) .sb-lamp-scene{transform:translateX(115%)}
-  .sb-desk-lamp{transform:scale(.46);transform-origin:center center;margin:-62px -56px}
-  .sb-lamp-halo{width:170px;height:170px;top:16%}
-  .sb-lamp-beam{left:45%;top:12%;width:260%;height:78%}
+  .sb-auth-stage{grid-template-columns:116px minmax(0,1fr);align-items:center;gap:8px;padding:8px 10px 18px;min-height:390px}
+  .sb-lamp-scene{min-height:280px;overflow:visible;align-items:center;justify-content:center}
+  #authModal:not(.sb-lamp-on) .sb-lamp-scene{transform:translateX(92%)}
+  .sb-desk-lamp{transform:scale(.58);transform-origin:center center;margin:-50px -44px}
+  .sb-lamp-halo{width:210px;height:210px;top:12%}
+  .sb-lamp-beam{left:45%;top:10%;width:270%;height:82%}
   .sb-lamp-pull-tag{display:none}
-  .sb-lamp-hint{font-size:9.5px;line-height:1.25;margin-top:4px;max-width:94px}
+  .sb-lamp-hint{font-size:10px;line-height:1.25;margin-top:8px;max-width:110px}
   .sb-right-col{min-width:0;width:100%}
-  .sb-auth-card{width:100%;padding:16px 12px 14px;border-radius:16px}
+  .sb-auth-card{width:100%;padding:16px 11px 14px;border-radius:16px}
   .sb-space-tag{font-size:8.5px;letter-spacing:1.6px}
-  #authModal #authTitle{font-size:19px}
+  #authModal #authTitle{font-size:18.5px}
   #authModal #authSub{font-size:10.5px;margin-bottom:9px}
-  .sb-auth-tab{font-size:10.5px;padding:6px 4px}
+  .sb-auth-tab{font-size:10px;padding:6px 4px}
   #authModal .field{margin:7px 0}
   #authModal .field label{font-size:10px}
   #authModal .field input{padding:8px 9px;font-size:12px;border-radius:8px}
@@ -146,9 +146,9 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
   .sb-lamp-footer{justify-content:center;text-align:center;font-size:10.5px;padding:9px 12px}
 }
 @media(max-width:400px){
-  .sb-auth-stage{grid-template-columns:82px minmax(0,1fr);gap:6px;padding:6px 8px 14px}
-  .sb-desk-lamp{transform:scale(.40);margin:-72px -64px}
-  #authModal:not(.sb-lamp-on) .sb-lamp-scene{transform:translateX(128%)}
+  .sb-auth-stage{grid-template-columns:102px minmax(0,1fr);gap:6px;padding:6px 8px 14px}
+  .sb-desk-lamp{transform:scale(.50);margin:-60px -52px}
+  #authModal:not(.sb-lamp-on) .sb-lamp-scene{transform:translateX(104%)}
 }
 @media(prefers-reduced-motion:reduce){#authModal *{animation:none!important;transition:none!important}}
 </style>
@@ -313,6 +313,7 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
 <script>
 const firebaseConfig = {
   apiKey: window.SB_FIREBASE_WEB_API_KEY,
@@ -641,6 +642,7 @@ async function submitWebsiteCheckout(event){
  finally{btn.disabled=false;btn.textContent="सुरक्षित तरीके से ऑर्डर करें";}
 }
 window.addEventListener("message",async event=>{const d=event.data;if(event.origin!==new URL(WORKER_BASE).origin||!d||d.source!=="sanchore-paytm"||d.value!=="VERIFY"||!activePaytmOrderId)return;try{const result=await workerPost("/api/paytm/verify",{orderId:activePaytmOrderId},await auth.currentUser.getIdToken());if(result.paid){cart=[];save();renderCart();if(auth.currentUser)await clearCloudCartForUser(auth.currentUser);$("cartDrawer").classList.remove("show");$("checkoutNotice").textContent="भुगतान सफल! आपका ऑर्डर कन्फर्म हो गया।";$("checkoutNotice").classList.add("show")}else{$("checkoutNotice").textContent="भुगतान अभी कन्फर्म नहीं हुआ। स्थिति: "+(result.paymentStatus||"pending");$("checkoutNotice").classList.add("show")}}catch(e){$("checkoutNotice").textContent="भुगतान की स्थिति जाँच नहीं सकी: "+e.message;$("checkoutNotice").classList.add("show")}finally{activePaytmOrderId="";activePaytmWindow=null}});
+
 function renderCart(){let box=$("cartItems");if(!cart.length){box.innerHTML='<div class="empty">🛒<br>आपका कार्ट खाली है।</div>';$("cartFooter").innerHTML="";return}box.innerHTML=cart.map(x=>{let p=products.find(p=>p.id===x.id);if(!p)return "";const qty=Math.min(99,Math.max(1,Math.floor(Number(x.qty)||1)));return `<div class="cart-row"><div class="pic">${productEmoji(p)}</div><div class="grow"><b>${safeText(p.name)}</b><div>${money(p.price)} / ${unitLabel(p.unit)}</div><div class="qty"><button data-dec="${safeText(p.id)}" ${qty<=1?"disabled":""}>−</button>${qty}<button data-inc="${safeText(p.id)}" ${qty>=Math.min(99,Math.max(1,Math.floor(Number(p.stock)||1)))?"disabled":""}>+</button><button data-remove="${safeText(p.id)}" style="margin-left:auto">हटाएँ</button></div></div></div>`}).join("");let total=cart.reduce((s,x)=>s+(Number(products.find(p=>p.id===x.id)?.price)||0)*x.qty,0);$("cartFooter").innerHTML=`<h3>कुल राशि: ${money(total)}</h3><button class="btn full" id="checkoutBtn">सुरक्षित चेकआउट करें</button><p class="muted" style="font-size:12px">ऑर्डर सर्वर पर स्टॉक, डिलीवरी क्षेत्र और भुगतान की जाँच के बाद बनेगा।</p>`;$("checkoutBtn").onclick=async()=>{const b=$("checkoutBtn");b.disabled=true;try{await openCheckoutModal()}catch(e){console.error(e);$("checkoutNotice").textContent=e.message||"Checkout शुरू नहीं हुआ।";$("checkoutNotice").classList.add("show")}finally{if(b)b.disabled=false}}}
 function renderWishlist(){let box=$("wishlistItems");box.innerHTML=wishlist.length?wishlist.map(id=>{let p=products.find(x=>x.id===id);if(!p)return "";return `<div class="cart-row"><div class="pic">${productEmoji(p)}</div><div class="grow"><b>${safeText(p.name)}</b><div>${money(p.price)} / ${unitLabel(p.unit)}</div><button class="softbtn" data-add="${safeText(p.id)}">कार्ट में डालें</button> <button class="softbtn" data-unwish="${safeText(p.id)}">हटाएँ</button></div></div>`}).join(""):'<div class="empty">♡<br>आपकी पसंद की सूची खाली है।</div>'}
 function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
