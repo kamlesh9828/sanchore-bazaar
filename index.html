@@ -117,6 +117,48 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 #authModal .switch{margin-top:9px;text-align:center;font-size:12px;color:#9da8b2}
 #authModal .switch a{color:var(--lamp-color-2);font-weight:700}
 .sb-lamp-footer{position:relative;z-index:4;border-top:1px solid rgba(255,255,255,0.08);padding:10px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:#8f9aa4;background:rgba(0,0,0,0.22)}
+
+/* Otp Animation V15 */
+#authModal #otpInline.sb-otp-v15{background:#fff!important;color:#111827!important;border:1.5px solid #e2e8f0!important;border-radius:20px!important;padding:18px 14px 14px!important;box-shadow:0 18px 42px rgba(0,0,0,0.42)!important;text-align:center}
+#authModal #otpInline.sb-otp-v15 strong,#authModal #otpInline.sb-otp-v15 p,#authModal #otpInline.sb-otp-v15 span{color:#111827!important}
+#authModal #otpInline.sb-otp-v15 .muted{color:#64748b!important;font-size:11.5px}
+.sb-otp-badge{width:48px;height:48px;margin:0 auto 10px;border-radius:50%;background:#eef1ff;border:2px solid #dbe2ff;color:#5b52f5;display:grid;place-items:center;font-size:20px;transition:all .38s cubic-bezier(.34,1.56,.64,1)}
+.sb-otp-v15-title{font-size:18px;font-weight:800;margin:0 0 4px;color:#0f172a!important}
+.sb-otp-v15-sub{font-size:11.5px;color:#64748b!important;margin:0 0 12px;line-height:1.4}
+.sb-otp-slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0 8px}
+#authModal #otpInline .sb-otp-slot{width:100%!important;height:48px!important;padding:0!important;border-radius:12px!important;background:#fff!important;border:1.5px solid #dce3ec!important;color:#0f172a!important;font-size:20px!important;font-weight:800!important;text-align:center!important;box-shadow:0 5px 14px rgba(15,23,42,0.08)!important;transition:border-color .2s,box-shadow .2s,transform .2s,background .25s,color .25s!important}
+#authModal #otpInline .sb-otp-slot:focus{outline:0!important;border-color:#635bff!important;box-shadow:0 0 0 3px rgba(99,91,255,0.24),0 6px 14px rgba(99,91,255,0.14)!important;transform:translateY(-2px)}
+#authModal #otpInline .sb-otp-slot.has-val{animation:sbSlotRoll .24s cubic-bezier(.22,1,.36,1)}
+.sb-otp-raw-hide{position:absolute!important;opacity:0!important;pointer-events:none!important;height:1px!important;width:1px!important}
+.sb-v15-btn-wrap{position:relative;width:100%;height:46px;margin-top:10px;border-radius:13px;overflow:hidden;background:#eceff8;border:1px solid #dfe4f0;box-shadow:0 6px 18px rgba(99,91,255,0.16)}
+.sb-v15-btn-wrap[hidden]{display:none!important}
+.sb-v15-btn-base,.sb-v15-btn-fill-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:800;pointer-events:none;white-space:nowrap}
+.sb-v15-btn-base{color:#475569!important;z-index:1}
+.sb-v15-btn-fill{position:absolute;inset:0;background:linear-gradient(90deg,#5b52f5,#766bff);clip-path:inset(0 calc(100% - var(--otp-pct,0%)) 0 0);transition:clip-path .32s cubic-bezier(.22,1,.36,1);z-index:2;pointer-events:none}
+.sb-v15-btn-fill-text{color:#fff!important}
+.sb-v15-spin{display:none;width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,0.35);border-top-color:#fff;animation:sbSpin .7s linear infinite}
+#otpInline.is-verifying .sb-v15-spin{display:inline-block}
+#otpInline.is-verifying .sb-v15-btn-fill{clip-path:inset(0 10% 0 0);animation:sbVerifyingBar 1s ease-in-out infinite alternate}
+#authModal #otpInline.sb-otp-sent #verifyOtpBtn{position:relative;z-index:3;width:100%!important;height:100%!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;color:transparent!important;box-shadow:none!important}
+.sb-otp-err-msg{display:none;margin:6px 0 8px;font-size:11.5px;font-weight:700;color:#dc2626!important;align-items:center;justify-content:center;gap:5px}
+#authModal #otpInline.is-error .sb-otp-err-msg{display:flex}
+#authModal #otpInline.is-error .sb-otp-slots{animation:sbOtpShake .44s ease}
+#authModal #otpInline.is-error .sb-otp-slot{border-color:#ef4444!important;color:#dc2626!important;background:#fef2f2!important}
+#authModal #otpInline.is-error .sb-v15-btn-fill{clip-path:inset(0 100% 0 0)!important}
+#authModal #otpInline.is-verified .sb-otp-badge{background:#16a34a!important;border-color:#86efac!important;color:#fff!important;transform:scale(1.12)}
+#authModal #otpInline.is-verified .sb-otp-slot{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important;box-shadow:0 6px 14px rgba(22,163,74,0.28)!important;animation:sbOtpPop .36s cubic-bezier(.34,1.56,.64,1) backwards}
+#authModal #otpInline.is-verified .sb-otp-slot:nth-child(2){animation-delay:.05s}
+#authModal #otpInline.is-verified .sb-otp-slot:nth-child(3){animation-delay:.1s}
+#authModal #otpInline.is-verified .sb-otp-slot:nth-child(4){animation-delay:.15s}
+#authModal #otpInline.is-verified .sb-otp-slot:nth-child(5){animation-delay:.2s}
+#authModal #otpInline.is-verified .sb-otp-slot:nth-child(6){animation-delay:.25s}
+#authModal #otpInline.is-verified ~ #authSubmit{background:linear-gradient(90deg,#16a34a,#22c55e)!important;color:#fff!important;box-shadow:0 8px 24px rgba(22,163,74,0.38)!important}
+#authModal #otpInline.sb-otp-v15 #resendOtp,#authModal #otpInline.sb-otp-v15 #changeRegistrationEmailBtn{background:#f1f5f9!important;color:#334155!important;border-color:#cbd5e1!important;font-size:11.5px;padding:6px 10px}
+@keyframes sbSlotRoll{0%{transform:translateY(10px) scale(.88);opacity:.45;filter:blur(1.5px)}100%{transform:translateY(0) scale(1);opacity:1;filter:blur(0)}}
+@keyframes sbOtpPop{0%{transform:scale(.75)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes sbOtpShake{0%,100%{transform:translateX(0)}18%,54%{transform:translateX(-7px)}36%,72%{transform:translateX(7px)}90%{transform:translateX(-3px)}}
+@keyframes sbSpin{to{transform:rotate(360deg)}}
+@keyframes sbVerifyingBar{from{clip-path:inset(0 28% 0 0)}to{clip-path:inset(0 4% 0 0)}}
 @media(max-width:760px){
   .modal#authModal{padding:6px}
   .sb-auth-topbar{padding:12px 48px 4px 14px}
@@ -142,6 +184,12 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
   #authModal .google-login-aurora{min-height:38px;padding:6px 8px;font-size:11px;gap:6px}
   #authModal .switch,#authModal .sb-remember{font-size:10.5px}
   .sb-lamp-footer{justify-content:center;text-align:center;font-size:10.5px;padding:9px 12px}
+  #authModal #otpInline.sb-otp-v15{padding:12px 8px 10px!important}
+  .sb-otp-slots{gap:4px}
+  #authModal #otpInline .sb-otp-slot{height:38px!important;font-size:15px!important;border-radius:8px!important}
+  .sb-otp-v15-title{font-size:15px}
+  .sb-v15-btn-wrap{height:40px}
+  .sb-v15-btn-base,.sb-v15-btn-fill-text{font-size:12px}
 }
 @media(max-width:400px){
   .sb-auth-stage{grid-template-columns:116px minmax(0,1fr);gap:6px;padding:6px 8px 14px}
@@ -652,7 +700,7 @@ window.addEventListener("online",updateNetworkNotice);window.addEventListener("o
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(error=>console.warn("Offline support registration failed",error)))}
 </script>
 
-<!-- वीडियो जैसा डोरी खींचने, रंग बदलने व लाइट ON/OFF करने का पूरा लॉजिक -->
+<!-- 1. वीडियो जैसा डेस्क लैंप + साउंड + रंग व भाषा स्विचर -->
 <script>
 (function(){
  const modal=$("authModal"),pull=$("sbLampPull"),tag=$("pullTag"),hint=$("lampHint");
@@ -771,6 +819,139 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.
   if(toggle)toggle.textContent=english?'🌐 English / हिन्दी':'🌐 हिन्दी / English';
  };
  document.addEventListener('click',e=>{if(e.target.closest('#authLanguageToggle')){english=!english;window.sbTranslateAuth();}});
+})();
+</script>
+
+<!-- 2. Otp Animation V15 Exact Controller -->
+<script>
+(function(){
+ const box=$("otpInline"),raw=$("registrationOtp"),sendBtn=$("sendRegistrationOtpBtn"),verifyBtn=$("verifyOtpBtn"),notice=$("authNotice");
+ if(!box||!raw||!sendBtn||!verifyBtn)return;
+
+ const head=document.createElement("div");
+ head.className="sb-otp-v15-head";head.hidden=true;
+ head.innerHTML='<div class="sb-otp-badge" id="sbOtpBadge">🔒</div><h3 class="sb-otp-v15-title" id="sbOtpV15Title">Verify it\'s you</h3><p class="sb-otp-v15-sub" id="sbOtpV15Sub"></p>';
+ box.prepend(head);
+
+ const slotsWrap=document.createElement("div");
+ slotsWrap.className="sb-otp-slots";slotsWrap.hidden=true;
+ const slots=Array.from({length:6},(_,i)=>{
+  const inp=document.createElement("input");
+  inp.type="text";inp.inputMode="numeric";inp.maxLength=1;inp.className="sb-otp-slot";
+  inp.setAttribute("aria-label","OTP digit "+(i+1));
+  slotsWrap.appendChild(inp);return inp;
+ });
+ const errMsg=document.createElement("div");
+ errMsg.className="sb-otp-err-msg";
+ errMsg.innerHTML='<span>ⓘ</span><span>गलत OTP! कृपया सही कोड फिर से लिखें।</span>';
+ raw.parentElement.after(slotsWrap,errMsg);
+
+ const btnWrap=document.createElement("div");
+ btnWrap.className="sb-v15-btn-wrap";btnWrap.hidden=true;
+ const baseTxt=document.createElement("div");baseTxt.className="sb-v15-btn-base";
+ const fillBox=document.createElement("div");fillBox.className="sb-v15-btn-fill";
+ const fillTxt=document.createElement("div");fillTxt.className="sb-v15-btn-fill-text";
+ fillTxt.innerHTML='<i class="sb-v15-spin"></i><span></span>';
+ fillBox.appendChild(fillTxt);
+ verifyBtn.parentNode.insertBefore(btnWrap,verifyBtn);
+ btnWrap.append(baseTxt,fillBox,verifyBtn);
+
+ function syncBtnText(){
+  const txt=verifyBtn.textContent.trim()||"OTP Verify करें";
+  baseTxt.textContent=txt;
+  fillTxt.querySelector("span").textContent=txt;
+ }
+
+ function updateLineProgress(){
+  const count=slots.filter(s=>/^\d$/.test(s.value)).length;
+  const pct=box.classList.contains("is-error")?0:Math.round((count/6)*100);
+  btnWrap.style.setProperty("--otp-pct",pct+"%");
+ }
+
+ function maskEmail(em){
+  const p=String(em||"").split("@");if(p.length!==2||!p[0])return em;
+  return p[0][0]+"*****@"+p[1];
+ }
+ function syncRaw(){
+  raw.value=slots.map(s=>s.value).join("");
+  updateLineProgress();
+ }
+ function fillFromStr(val){
+  const d=String(val||"").replace(/\D/g,"").slice(0,6);
+  slots.forEach((s,i)=>{s.value=d[i]||"";s.classList.toggle("has-val",!!d[i]);});
+  syncRaw();
+ }
+
+ slots.forEach((s,i)=>{
+  s.addEventListener("input",e=>{
+   box.classList.remove("is-error");
+   const v=e.target.value.replace(/\D/g,"");
+   if(v.length>1){fillFromStr(v);slots[Math.min(5,v.length-1)].focus();return;}
+   s.value="";
+   requestAnimationFrame(()=>{s.value=v;s.classList.remove("has-val");void s.offsetWidth;s.classList.toggle("has-val",!!v);syncRaw();});
+   if(v&&i<5)slots[i+1].focus();
+  });
+  s.addEventListener("keydown",e=>{
+   if(e.key==="Backspace"&&!s.value&&i>0){slots[i-1].value="";slots[i-1].classList.remove("has-val");syncRaw();slots[i-1].focus();}
+  });
+  s.addEventListener("paste",e=>{
+   e.preventDefault();
+   box.classList.remove("is-error");
+   const txt=(e.clipboardData||window.clipboardData).getData("text");
+   fillFromStr(txt);
+   slots[Math.min(5,txt.replace(/\D/g,"").length)].focus();
+  });
+ });
+
+ function refreshState(){
+  const sent=sendBtn.hidden;
+  const verified=raw.disabled&&verifyBtn.hidden;
+  box.classList.toggle("sb-otp-v15",sent);
+  box.classList.toggle("sb-otp-sent",sent);
+  box.classList.toggle("is-verified",sent&&verified);
+  head.hidden=!sent;
+  slotsWrap.hidden=!sent;
+  btnWrap.hidden=!sent||verifyBtn.hidden;
+  raw.parentElement.classList.toggle("sb-otp-raw-hide",sent);
+  const oldTitle=box.querySelector(":scope > strong"),oldHelp=$("otpHelp");
+  if(oldTitle)oldTitle.hidden=sent;
+  if(oldHelp)oldHelp.hidden=sent;
+  syncBtnText();
+  if(sent){
+   const badge=$("sbOtpBadge"),t=$("sbOtpV15Title"),sub=$("sbOtpV15Sub");
+   if(verified){
+    badge.textContent="✓";
+    t.textContent="You're verified!";
+    sub.textContent="आपका ईमेल सफलतापूर्वक सत्यापित हो गया।";
+    slots.forEach(s=>s.disabled=true);
+    box.classList.remove("is-error","is-verifying");
+   }else{
+    badge.textContent="🔒";
+    t.textContent="Verify it's you";
+    sub.textContent="ईमेल "+maskEmail($("email")?.value)+" पर भेजा गया 6-अंकों का कोड लिखें";
+    slots.forEach(s=>s.disabled=false);
+    if(!raw.value)slots.forEach(s=>{s.value="";s.classList.remove("has-val");});
+   }
+  }
+  updateLineProgress();
+ }
+
+ verifyBtn.addEventListener("click",()=>{
+  box.classList.remove("is-error");
+  if(/^\d{6}$/.test(raw.value))box.classList.add("is-verifying");
+  updateLineProgress();
+ },true);
+
+ const obs=new MutationObserver(()=>{
+  const verifying=verifyBtn.disabled&&!verifyBtn.hidden;
+  box.classList.toggle("is-verifying",verifying);
+  if(!verifying&&notice&&notice.classList.contains("show")&&/OTP|कोड|सत्यापन नहीं|नहीं हुआ/i.test(notice.textContent)&&!raw.disabled){
+   box.classList.add("is-error");
+  }
+  refreshState();
+ });
+ [sendBtn,verifyBtn,raw,notice].forEach(el=>{if(el)obs.observe(el,{attributes:true,childList:true,characterData:true,subtree:true});});
+ refreshState();
 })();
 </script>
 </body></html>
