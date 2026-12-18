@@ -226,7 +226,7 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
           <div class="sb-v15-btn-text">Verify code</div><div class="sb-v15-btn-bar" id="sbOtpBar">Verify code</div><button type="button" id="verifyOtpBtn">Verify</button>
         </div>
         <div style="margin-top:12px;font-size:12px;color:#64748b"><span id="otpCountdown">Didn't get a code? ⟳ 0:60</span> <button type="button" id="resendOtp" style="background:0;border:0;color:#5b52f5;font-weight:700" hidden>⟳ Resend</button></div>
-        <button type="button" id="changeRegistrationEmailBtn" style="background:0;border:0;color:#64748b;font-size:11px;text-decoration:underline;margin-top:6px" hidden>← ईमेल बदलें</button>
+        <button type="button" id="changeRegistrationEmailBtn" style="background:0;border:0;color:#64748b;font-size:12px;text-decoration:underline;margin-top:8px">← वापस जाएँ / ईमेल बदलें</button>
       </div>
     </div>
 
@@ -381,7 +381,7 @@ function startOtpTimer(){
  },1000);
 }
 $("resendOtp").onclick=()=>$("sendRegistrationOtpBtn").click();
-$("changeRegistrationEmailBtn").onclick=()=>{pendingOtp=null;clearInterval(otpTimer);$("authCard").classList.remove("is-otp-view");$("sendRegistrationOtpBtn").hidden=false;$("sbOtpCard").hidden=true;$("email").focus();};
+$("changeRegistrationEmailBtn").onclick=()=>{clearTimeout(autoVerifyTimer);pendingOtp=null;generatedOtp=null;clearInterval(otpTimer);$("authCard").classList.remove("is-otp-view");$("sendRegistrationOtpBtn").hidden=false;$("sbOtpCard").hidden=true;$("sbOtpCard").classList.remove("is-err","is-verified");$("sbOtpIcon").textContent="🔒";$("sbOtpTitle").textContent="Verify it’s you";$("sbOtpBar").textContent="Verify code";$("sbOtpBtnBox").hidden=false;$("otpCountdown").textContent="Didn’t get a code? ⟳ 0:60";$("resendOtp").hidden=true;v15Slots.forEach(s=>{s.value="";s.disabled=false;});updateV15Progress();authNotice("अपना ईमेल पता बदलें और नया OTP भेजें।");$("email").focus();};
 
 async function verifyOtp(){
  const code=v15Slots.map(s=>s.value).join("");if(code.length!==6||!pendingOtp)return;
@@ -392,7 +392,7 @@ async function verifyOtp(){
   pendingOtp.verified=true;
   $("sbOtpCard").classList.remove("is-err");$("sbOtpCard").classList.add("is-verified");
   $("sbOtpIcon").textContent="✓";$("sbOtpTitle").textContent="You're verified";$("sbOtpSub").textContent="Account verified. Click below to continue.";
-  v15Slots.forEach(s=>s.disabled=true);$("sbOtpBtnBox").hidden=true;
+  v15Slots.forEach(s=>s.disabled=true);$("sbOtpBtnBox").hidden=true;$("changeRegistrationEmailBtn").hidden=true;
   $("authSubmit").textContent="Continue →";$("authNotice").classList.remove("show");
  }else{
   $("sbOtpCard").classList.add("is-err");$("sbOtpBar").textContent="Verify code";
