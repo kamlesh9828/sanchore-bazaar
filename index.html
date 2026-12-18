@@ -4,851 +4,509 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#124b35">
-<meta name="color-scheme" content="light">
 <meta name="application-name" content="Sanchore Bazaar">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Sanchore Bazaar">
-<meta property="og:site_name" content="Sanchore Bazaar">
-<meta property="og:locale" content="en_IN">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Sanchore Bazaar | स्थानीय ऑनलाइन बाज़ार">
-<meta property="og:description" content="Sanchore में फल, सब्ज़ियाँ, किराना, डेयरी और रोज़मर्रा का सामान ऑनलाइन ऑर्डर करें।">
-<meta property="og:url" content="https://sanchorebazaar.bg5.net/">
-<meta property="og:image" content="https://sanchorebazaar.bg5.net/icons/Icon-512.png">
-<meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/icons/Icon-192.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-<meta name="description" content="Sanchore Bazaar से Sanchore में फल, सब्ज़ियाँ, किराना, डेयरी और रोज़मर्रा का सामान ऑनलाइन देखें और ऑर्डर करें।">
-<link rel="canonical" href="https://sanchorebazaar.bg5.net/">
 <title>Sanchore Bazaar | Shop Local in Sanchore</title>
 <style>
-:root{--green:#124b35;--green2:#1b704c;--mint:#e9f5ed;--orange:#f4a928;--ink:#17251d;--muted:#68776e;--line:#e4ebe6;--bg:#f7f9f7;--white:#fff;--shadow:0 12px 34px rgba(20,55,35,.09)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,select{font:inherit}button,a{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f4a928;outline-offset:2px}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}
+:root{--green:#124b35;--green2:#1b704c;--mint:#e9f5ed;--orange:#f4a928;--ink:#17251d;--muted:#68776e;--line:#e4ebe6;--bg:#f7f9f7;--shadow:0 12px 34px rgba(20,55,35,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,sans-serif}button,input,select,textarea{font:inherit}button,a{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}
 .topline{background:#0d3928;color:#e9f5ed;font-size:12px;padding:7px 0}.topline .wrap{display:flex;justify-content:space-between;gap:12px}
-header{background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}.head{height:76px;display:flex;align-items:center;gap:22px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--green);font-size:21px;white-space:nowrap}.logo{width:42px;height:42px;border-radius:13px;background:var(--green);color:white;display:grid;place-items:center;font-size:23px}.search{flex:1;display:flex;background:#f4f7f4;border:1px solid var(--line);border-radius:12px;padding:4px 7px 4px 14px;gap:8px}.search input{border:0;outline:0;background:transparent;width:100%;min-width:0}.search button,.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--green);color:#fff;font-weight:750}.head-actions{display:flex;align-items:center;gap:9px}.softbtn{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:10px;padding:9px 12px;font-weight:700}.mobile-menu{display:none}
-.hero{padding:34px 0 20px}.hero-box{background:linear-gradient(115deg,#e5f3e9 0%,#fff3d9 100%);border-radius:24px;min-height:275px;padding:36px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;overflow:hidden}.eyebrow{display:inline-block;border:1px solid #c9dfce;color:var(--green);background:#fff9;padding:6px 11px;border-radius:30px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(30px,4.2vw,48px);line-height:1.08;max-width:620px;margin:15px 0 12px;color:#123d2d}.hero p{color:#596b60;max-width:560px;margin:0}.hero-art{font-size:112px;text-align:center;filter:drop-shadow(0 14px 12px #567a4a22)}.hero-cta{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.outline{background:#fff;color:var(--green);border:1px solid #cbded0}
-.ad-slot{margin:18px auto;background:#fff;border:1px dashed #c6d3c9;border-radius:14px;min-height:76px;display:flex;align-items:center;justify-content:center;text-align:center;color:#819087;font-size:12px;padding:12px}.ad-slot strong{display:block;color:#63766a;font-size:13px}
-section{padding:22px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:15px}.section-head h2{font-size:23px;margin:0;color:#183b2b}.muted{color:var(--muted)}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px 10px;text-align:center;transition:.2s}.cat:hover,.product:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.cat.is-active{border-color:var(--green2);background:var(--mint);box-shadow:inset 0 0 0 1px var(--green2)}.cat .emoji{font-size:30px;display:block;margin-bottom:6px}.cat b{font-size:13px}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.product{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s;position:relative}.product-img{height:155px;display:grid;place-items:center;background:linear-gradient(140deg,#f0f6f1,#fff7e8);font-size:64px}.product-body{padding:13px}.product h3{font-size:15px;margin:0 0 4px}.price{font-weight:850;color:var(--green);font-size:17px}.old{font-size:12px;color:#9aa59e;text-decoration:line-through;margin-left:5px}.product-actions{display:flex;gap:7px;margin-top:10px}.product-actions button{flex:1}.wish{position:absolute;right:10px;top:10px;border:0;background:#fff;border-radius:50%;width:34px;height:34px;font-size:18px;box-shadow:0 3px 12px #0001}.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.benefit{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}.benefit strong{display:block;color:var(--green);margin:6px 0}
-footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}.footgrid a{display:block;color:#d4e3d8;margin:7px 0;font-size:13px}.footgrid p{color:#c2d4c8;font-size:13px}.copyright{border-top:1px solid #ffffff20;margin-top:22px;padding-top:15px;color:#b8cbbd;font-size:12px}
-.modal{position:fixed;inset:0;background:#0c2018a8;display:none;align-items:center;justify-content:center;padding:18px;z-index:50}.modal.show{display:flex}.panel{background:#fff;border-radius:20px;width:min(440px,100%);padding:24px;box-shadow:0 24px 70px #0003;position:relative;max-height:92vh;overflow:auto}
-.close{position:absolute;right:15px;top:12px;border:0;background:#f0f4f0;border-radius:50%;width:34px;height:34px;font-size:19px}.panel h2{margin:0 36px 6px 0;color:var(--green)}.panel p{color:var(--muted);font-size:13px}.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:5px}.field input{width:100%;border:1px solid #d9e3dc;border-radius:10px;padding:12px;outline-color:var(--green)}.full{width:100%;margin-top:8px}.switch{font-size:13px;text-align:center;margin-top:14px}.switch a{color:var(--green);font-weight:800}.notice{background:#edf7ef;color:#235d3c;border-radius:10px;padding:11px;font-size:13px;margin:12px 0;display:none}.notice.show{display:block}.drawer{position:fixed;right:0;top:0;height:100%;width:min(420px,100%);background:#fff;z-index:60;box-shadow:-15px 0 40px #0002;padding:22px;transform:translateX(105%);transition:.25s;overflow:auto}.drawer.show{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center}.cart-row{display:flex;gap:12px;border-bottom:1px solid var(--line);padding:13px 0}.cart-row .pic{font-size:32px}.cart-row .grow{flex:1}.qty{display:flex;align-items:center;gap:9px;margin-top:5px}.qty button{border:1px solid var(--line);background:#f7faf7;border-radius:7px;padding:2px 9px}.empty{text-align:center;padding:35px 10px;color:var(--muted)}
-.hidden{display:none!important}
-@media(max-width:850px){.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.head{gap:10px}.head-actions .softbtn span{display:none}.hero-box{grid-template-columns:1fr .5fr;padding:26px}.hero-art{font-size:78px}}
-@media(max-width:600px){.categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cat{padding:12px 7px}.topline .wrap span:last-child{display:none}.head{height:auto;min-height:68px;flex-wrap:wrap;padding:10px 0}.brand{font-size:18px}.logo{width:36px;height:36px}.search{order:3;flex-basis:100%;height:42px}.head-actions{margin-left:auto}.head-actions .softbtn{padding:8px}.hero{padding-top:18px}.hero-box{grid-template-columns:1fr;padding:24px;min-height:0}.hero-art{display:none}.hero h1{font-size:32px}.categories{grid-template-columns:repeat(3,1fr);gap:8px}.cat{padding:12px 5px}.products{gap:10px}.product-img{height:125px;font-size:52px}.product-body{padding:10px}.product-actions{flex-direction:column}.benefits{grid-template-columns:1fr}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}}
+header{background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}.head{height:76px;display:flex;align-items:center;gap:22px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--green);font-size:21px;white-space:nowrap}.logo{width:42px;height:42px;border-radius:13px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:23px}.search{flex:1;display:flex;background:#f4f7f4;border:1px solid var(--line);border-radius:12px;padding:4px 7px 4px 14px;gap:8px}.search input{border:0;outline:0;background:transparent;width:100%}.search button,.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--green);color:#fff;font-weight:750}.head-actions{display:flex;align-items:center;gap:9px}.softbtn{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:10px;padding:9px 12px;font-weight:700}
+.hero{padding:34px 0 20px}.hero-box{background:linear-gradient(115deg,#e5f3e9,#fff3d9);border-radius:24px;padding:36px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center}.hero h1{font-size:clamp(28px,4vw,48px);line-height:1.1;margin:15px 0 12px;color:#123d2d}.hero-cta{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.outline{background:#fff;color:var(--green);border:1px solid #cbded0}
+.ad-slot{margin:18px auto;background:#fff;border:1px dashed #c6d3c9;border-radius:14px;padding:14px;text-align:center;color:#819087;font-size:12px}
+section{padding:22px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:15px}.section-head h2{font-size:23px;margin:0;color:#183b2b}.muted{color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:12px}.cat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px 8px;text-align:center;transition:.2s}.cat:hover,.product:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.cat.is-active{border-color:var(--green2);background:var(--mint)}.cat .emoji{font-size:28px;display:block;margin-bottom:4px}.cat b{font-size:12.5px}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px}.product{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative}.product-img{height:145px;display:grid;place-items:center;background:linear-gradient(140deg,#f0f6f1,#fff7e8);font-size:58px}.product-body{padding:13px}.product h3{font-size:15px;margin:0 0 4px}.price{font-weight:850;color:var(--green);font-size:17px}.product-actions{display:flex;gap:7px;margin-top:10px}.product-actions button{flex:1}.wish{position:absolute;right:10px;top:10px;border:0;background:#fff;border-radius:50%;width:34px;height:34px;font-size:18px;box-shadow:0 3px 12px #0001}
+.benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.benefit{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}.benefit strong{display:block;color:var(--green);margin-bottom:4px}
+footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}.footgrid a{display:block;color:#d4e3d8;margin:7px 0;font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;backdrop-filter:blur(8px)}.modal.show{display:flex}.panel{background:#fff;border-radius:20px;width:min(460px,100%);padding:24px;box-shadow:0 24px 70px #0004;position:relative;max-height:92vh;overflow:auto}
+.close{position:absolute;right:14px;top:14px;border:0;background:#f0f4f0;border-radius:50%;width:32px;height:32px;font-size:18px;z-index:10}.field{margin:11px 0}.field label{display:block;font-size:11.5px;font-weight:750;margin-bottom:4px}.field input{width:100%;border:1px solid #d9e3dc;border-radius:10px;padding:11px;outline:0}.full{width:100%;margin-top:8px}.switch{font-size:12.5px;text-align:center;margin-top:12px}.notice{background:#edf7ef;color:#235d3c;border-radius:10px;padding:10px;font-size:12.5px;margin:10px 0;display:none}.notice.show{display:block}.hidden{display:none!important}
+.drawer{position:fixed;right:0;top:0;height:100%;width:min(400px,100%);background:#fff;z-index:60;box-shadow:-15px 0 40px #0002;padding:20px;transform:translateX(105%);transition:.25s;overflow:auto}.drawer.show{transform:translateX(0)}.cart-row{display:flex;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
 
-.account-panel{width:min(560px,100%)}.account-profile-head{display:flex;align-items:center;gap:13px;background:#eff7f1;border-radius:14px;padding:14px;margin:12px 0}.account-avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#d9ecdf;font-size:27px}.account-section{border-top:1px solid var(--line);padding:14px 0}.account-section h3{margin:0 0 10px;font-size:15px;color:var(--green)}.account-order{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;font-size:13px}.account-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.account-actions button{width:100%}
-
-.google-login-aurora{width:100%;min-height:48px;margin-top:4px;border:1px solid #d8e0e5;border-radius:12px;background:#fff;color:#25313a;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 14px;font-weight:800;box-shadow:0 3px 10px #102d3a0b;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
-.google-login-aurora:hover:not(:disabled){transform:translateY(-1px);border-color:#a9c5bd;box-shadow:0 8px 22px #102d3a14}
-.google-login-aurora:disabled{opacity:.58;cursor:wait}
-.google-g{font:900 19px/1 Arial,sans-serif;color:#4285f4;text-shadow:1px 0 #34a853,-1px 1px #fbbc05}
-.google-login-arrow{margin-left:auto;color:#708078;font-size:19px}
-
-/* Video-Exact Larger Connected SVG Desk Lamp + Side-by-Side Glassmorphic Auth */
-.modal#authModal{--lamp-color:#e5a93b;--lamp-color-2:#f6cc6f;--lamp-glow:rgba(229,169,59,0.38);--lamp-room:rgba(229,169,59,0.18);--lamp-btn-ink:#111316;background:radial-gradient(circle at 30% 45%,rgba(16,19,23,0.96),rgba(5,7,9,0.99) 76%);backdrop-filter:blur(12px);padding:14px}
-#authModal[data-lamp-tone="gold"]{--lamp-color:#e5a93b;--lamp-color-2:#f6cc6f;--lamp-glow:rgba(229,169,59,0.38);--lamp-room:rgba(229,169,59,0.18);--lamp-btn-ink:#111316}
-#authModal[data-lamp-tone="blue"]{--lamp-color:#3b9cff;--lamp-color-2:#74bdff;--lamp-glow:rgba(59,156,255,0.38);--lamp-room:rgba(59,156,255,0.18);--lamp-btn-ink:#071324}
-#authModal[data-lamp-tone="pink"]{--lamp-color:#ff4f8b;--lamp-color-2:#ff85ae;--lamp-glow:rgba(255,79,139,0.38);--lamp-room:rgba(255,79,139,0.18);--lamp-btn-ink:#fff}
-#authModal[data-lamp-tone="green"]{--lamp-color:#26c97f;--lamp-color-2:#6be8ae;--lamp-glow:rgba(38,201,127,0.36);--lamp-room:rgba(38,201,127,0.17);--lamp-btn-ink:#042014}
-#authModal[data-lamp-tone="white"]{--lamp-color:#dfe6ee;--lamp-color-2:#ffffff;--lamp-glow:rgba(235,242,250,0.34);--lamp-room:rgba(235,242,250,0.15);--lamp-btn-ink:#101317}
-#authModal .panel.lamp-panel{width:min(920px,100%);max-height:calc(100dvh - 24px);padding:0;overflow-x:hidden;overflow-y:auto;border-radius:24px;border:1px solid rgba(255,255,255,0.1);background:radial-gradient(ellipse at 25% 50%,var(--lamp-room),transparent 54%),linear-gradient(135deg,#131619 0%,#0b0d10 56%,#07090b 100%);color:#f4f6f8;box-shadow:0 32px 95px rgba(0,0,0,0.88),inset 0 1px 0 rgba(255,255,255,0.07);position:relative;transition:background .6s ease}
-#authModal:not(.sb-lamp-on) .panel.lamp-panel{--lamp-room:rgba(255,255,255,0.01)}
-#authModal .close{position:absolute;top:14px;right:14px;z-index:25;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.22);color:#fff;font-size:19px}
-.sb-auth-topbar{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px 56px 4px 26px}
-.sb-auth-logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;line-height:1.08;color:#f5f6f8}
-.sb-bag-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(145deg,var(--lamp-color-2),var(--lamp-color));color:var(--lamp-btn-ink);display:grid;place-items:center;font-size:19px;font-weight:950;box-shadow:0 0 18px var(--lamp-glow);transition:background .4s,box-shadow .4s}
-.sb-auth-logo small{display:block;color:var(--lamp-color-2);font-size:13px;font-weight:800;letter-spacing:.3px;transition:color .4s}
-.sb-lang-pill{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:#e8edf2;padding:7px 14px;border-radius:22px;font-size:12px;font-weight:700}
-.sb-auth-stage{position:relative;z-index:3;display:grid;grid-template-columns:minmax(250px,.92fr) minmax(320px,1.08fr);align-items:center;gap:24px;padding:10px 34px 28px;min-height:460px}
-.sb-lamp-scene{position:relative;min-height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:visible;isolation:isolate;transition:transform .65s cubic-bezier(.22,1,.36,1)}
-#authModal:not(.sb-lamp-on) .sb-lamp-scene{transform:translateX(56%)}
-.sb-lamp-halo{position:absolute;width:320px;height:320px;border-radius:50%;top:10%;left:50%;transform:translateX(-50%);background:radial-gradient(circle,var(--lamp-glow),transparent 70%);filter:blur(28px);opacity:0;transition:opacity .55s ease,background .45s ease;pointer-events:none}
-.sb-lamp-beam{position:absolute;left:45%;top:24%;width:145%;height:80%;background:conic-gradient(from 214deg at 12% 4%,transparent 0deg,var(--lamp-glow) 28deg,transparent 66deg);filter:blur(16px);opacity:0;transition:opacity .55s ease;pointer-events:none}
-#authModal.sb-lamp-on .sb-lamp-halo{opacity:1}
-#authModal.sb-lamp-on .sb-lamp-beam{opacity:.95}
-.sb-desk-lamp{position:relative;width:290px;height:355px;flex-shrink:0;margin:4px 0 6px;filter:drop-shadow(0 24px 28px rgba(0,0,0,0.9))}
-.sb-lamp-svg{width:100%;height:100%;display:block;overflow:visible}
-.sb-svg-rim{fill:#23272c;transition:fill .45s ease,filter .45s ease}
-.sb-svg-bulb{fill:#3c424a;transition:fill .45s ease,filter .45s ease}
-#authModal.sb-lamp-on .sb-svg-rim{fill:var(--lamp-color);opacity:.9;filter:drop-shadow(0 0 12px var(--lamp-color))}
-#authModal.sb-lamp-on .sb-svg-bulb{fill:var(--lamp-color-2);filter:drop-shadow(0 0 18px var(--lamp-color))}
-.sb-lamp-pull{position:absolute;z-index:10;left:calc(57.5% - 22px);top:34%;width:44px;height:118px;padding:0;border:0;background:transparent;cursor:grab;touch-action:none}
-.sb-lamp-cord{position:absolute;top:0;left:21px;width:2px;height:78px;background:linear-gradient(180deg,#646a72,#e2e6ec);border-radius:2px;transition:height .12s}
-.sb-lamp-pull-end{position:absolute;left:14px;top:74px;width:16px;height:22px;border-radius:8px 8px 10px 10px;background:linear-gradient(145deg,var(--lamp-color-2),var(--lamp-color));box-shadow:0 3px 10px rgba(0,0,0,0.85),0 0 14px var(--lamp-glow);transition:background .35s,box-shadow .35s,transform .15s}
-.sb-lamp-pull-tag{position:absolute;left:36px;top:76px;white-space:nowrap;font-size:10.5px;font-weight:700;color:#aeb7c0;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);padding:3px 8px;border-radius:10px;pointer-events:none}
-.sb-lamp-pull:hover .sb-lamp-pull-end{transform:scale(1.15)}
-.sb-lamp-pull:active{cursor:grabbing}
-.sb-lamp-hint{margin-top:2px;font-size:11.5px;color:#aeb7c0;text-align:center}
-.sb-right-col{width:100%;min-width:0;opacity:0;transform:translateX(24px) scale(0.95);pointer-events:none;transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+/* Video-Exact 3D Desk Lamp & Glassmorphic Card */
+.modal#authModal{--lamp:#e5a93b;--lamp2:#f6cc6f;--glow:rgba(229,169,59,.38);background:radial-gradient(circle at 30% 45%,rgba(16,19,23,.96),rgba(5,7,9,.99) 76%)}
+#authModal[data-tone="gold"]{--lamp:#e5a93b;--lamp2:#f6cc6f;--glow:rgba(229,169,59,.38)}
+#authModal[data-tone="blue"]{--lamp:#3b9cff;--lamp2:#74bdff;--glow:rgba(59,156,255,.38)}
+#authModal[data-tone="pink"]{--lamp:#ff4f8b;--lamp2:#ff85ae;--glow:rgba(255,79,139,.38)}
+#authModal[data-tone="green"]{--lamp:#26c97f;--lamp2:#6be8ae;--glow:rgba(38,201,127,.36)}
+#authModal .lamp-panel{width:min(920px,100%);max-height:calc(100dvh - 20px);padding:0;border-radius:24px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(135deg,#131619,#07090b);color:#f4f6f8;position:relative}
+.sb-topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 50px 4px 22px}
+.sb-auth-logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:16px;color:#f5f6f8}
+.sb-bag-icon{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,var(--lamp2),var(--lamp));color:#111;display:grid;place-items:center;font-weight:950;box-shadow:0 0 16px var(--glow)}
+.sb-lang-pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#e8edf2;padding:6px 12px;border-radius:20px;font-size:11.5px;font-weight:700}
+.sb-stage{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(310px,1.1fr);align-items:center;gap:20px;padding:8px 30px 24px;min-height:450px}
+.sb-lamp-scene{position:relative;min-height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+#authModal:not(.sb-lamp-on) .sb-lamp-scene{transform:translateX(54%)}
+.sb-lamp-halo{position:absolute;width:300px;height:300px;border-radius:50%;top:10%;left:50%;transform:translateX(-50%);background:radial-gradient(circle,var(--glow),transparent 70%);filter:blur(28px);opacity:0;transition:opacity .5s}
+.sb-lamp-beam{position:absolute;left:45%;top:24%;width:140%;height:80%;background:conic-gradient(from 214deg at 12% 4%,transparent 0deg,var(--glow) 28deg,transparent 66deg);filter:blur(16px);opacity:0;transition:opacity .5s;pointer-events:none}
+#authModal.sb-lamp-on .sb-lamp-halo,#authModal.sb-lamp-on .sb-lamp-beam{opacity:1}
+.sb-desk-lamp{position:relative;width:280px;height:340px;filter:drop-shadow(0 20px 24px rgba(0,0,0,.9))}
+.sb-desk-lamp svg{width:100%;height:100%;display:block}
+.sb-rim{fill:#23272c;transition:fill .4s}
+#authModal.sb-lamp-on .sb-rim{fill:var(--lamp2);filter:drop-shadow(0 0 16px var(--lamp))}
+.sb-pull{position:absolute;z-index:10;left:calc(57% - 20px);top:34%;width:40px;height:115px;padding:0;border:0;background:transparent;cursor:grab;touch-action:none}
+.sb-cord{position:absolute;top:0;left:19px;width:2px;height:76px;background:linear-gradient(180deg,#646a72,#e2e6ec);border-radius:2px}
+.sb-knob{position:absolute;left:12px;top:72px;width:16px;height:22px;border-radius:8px 8px 10px 10px;background:linear-gradient(145deg,var(--lamp2),var(--lamp));box-shadow:0 3px 10px rgba(0,0,0,.85),0 0 14px var(--glow);transition:background .3s}
+.sb-lamp-hint{margin-top:2px;font-size:11px;color:#aeb7c0;text-align:center}
+.sb-right-col{opacity:0;transform:translateX(24px) scale(.96);pointer-events:none;transition:opacity .5s,transform .5s}
 #authModal.sb-lamp-on .sb-right-col{opacity:1;transform:translateX(0) scale(1);pointer-events:auto}
-.sb-auth-card{position:relative;width:min(395px,100%);margin:0 auto;padding:24px 24px 20px;border-radius:20px;background:linear-gradient(155deg,rgba(255,255,255,0.085),rgba(255,255,255,0.025));border:1px solid color-mix(in srgb,var(--lamp-color) 40%,rgba(255,255,255,0.14));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 24px 65px rgba(0,0,0,0.62),0 0 38px var(--lamp-glow),inset 0 1px 0 rgba(255,255,255,0.16);transition:border-color .45s,box-shadow .45s}
-.sb-space-tag{text-align:center;font-size:10px;font-weight:800;letter-spacing:2.4px;color:#8f9aa4;text-transform:uppercase;margin-bottom:4px}
-#authModal #authTitle{margin:0;text-align:center;font-size:24px;font-weight:800;color:#fff}
-#authModal #authSub{margin:3px 0 13px;text-align:center;font-size:12px;color:#9da8b2}
-.sb-auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(0,0,0,0.38);border:1px solid rgba(255,255,255,0.09);border-radius:11px;padding:4px;margin-bottom:13px}
-.sb-auth-tab{border:0;border-radius:8px;padding:8px 10px;background:transparent;color:#9da8b2;font-size:12.5px;font-weight:700;transition:background .25s,color .25s}
-.sb-auth-tab.is-active{background:rgba(255,255,255,0.14);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,0.28)}
-#authModal #authNotice{margin:8px 0 10px;border-radius:10px;background:rgba(255,255,255,0.1);color:#fff;border:1px solid var(--lamp-color);font-size:12.5px}
-#authModal .field{margin:9px 0}
-#authModal .field label{display:block;font-size:11.5px;font-weight:700;color:#c3ccd4;margin-bottom:4px}
-.sb-pass-label-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
-.sb-pass-label-row label{margin-bottom:0!important}
-.sb-pass-label-row a{font-size:11.5px;font-weight:700;color:var(--lamp-color-2)}
-#authModal .field input{width:100%;padding:10px 12px;border-radius:10px;background:rgba(9,11,14,0.72)!important;border:1px solid rgba(255,255,255,0.14)!important;color:#f5f7f9!important;font-size:13.5px;transition:border-color .25s,box-shadow .25s}
-#authModal .field input::placeholder{color:#727d87}
-#authModal .field input:focus{outline:0!important;border-color:var(--lamp-color)!important;box-shadow:0 0 0 3px var(--lamp-glow)!important}
-.sb-remember{display:flex;align-items:center;gap:8px;margin:8px 0 4px;font-size:12px;color:#aeb7c0;cursor:pointer}
-.sb-remember input{accent-color:var(--lamp-color);width:15px;height:15px}
-#authModal .softbtn{background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.16);color:#eef2f5;border-radius:10px}
-#authModal .btn.full{width:100%;margin-top:8px;padding:12px 16px;border:0;border-radius:24px;background:linear-gradient(100deg,var(--lamp-color),var(--lamp-color-2));color:var(--lamp-btn-ink);font-size:14.5px;font-weight:800;box-shadow:0 8px 24px var(--lamp-glow);transition:filter .2s,transform .2s,background .4s,box-shadow .4s}
-#authModal .btn.full:hover{filter:brightness(1.06);transform:translateY(-1px)}
-.sb-or-line{display:flex;align-items:center;gap:10px;margin:12px 0 8px;font-size:10px;letter-spacing:1.2px;color:#828c96;text-transform:uppercase}
-.sb-or-line:before,.sb-or-line:after{content:"";flex:1;height:1px;background:rgba(255,255,255,0.1)}
-#authModal .google-login-aurora{min-height:42px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);color:#f2f5f8;font-size:13px;font-weight:700}
-#authModal .google-login-aurora:hover:not(:disabled){background:rgba(255,255,255,0.14);border-color:var(--lamp-color)}
-#authModal .google-login-arrow{color:#a8b2bc}
-#authModal .switch{margin-top:9px;text-align:center;font-size:12px;color:#9da8b2}
-#authModal .switch a{color:var(--lamp-color-2);font-weight:700}
-.sb-lamp-footer{position:relative;z-index:4;border-top:1px solid rgba(255,255,255,0.08);padding:10px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:#8f9aa4;background:rgba(0,0,0,0.22)}
+.sb-card{width:min(390px,100%);margin:0 auto;padding:24px 22px 20px;border-radius:20px;background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid color-mix(in srgb,var(--lamp) 35%,rgba(255,255,255,.14));backdrop-filter:blur(22px);box-shadow:0 24px 65px rgba(0,0,0,.6),0 0 36px var(--glow);transition:all .45s}
+.sb-card h2{margin:0;text-align:center;font-size:23px;color:#fff}.sb-card p{margin:3px 0 12px;text-align:center;font-size:12px;color:#9da8b2}
+.sb-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.09);border-radius:11px;padding:4px;margin-bottom:12px}
+.sb-tab{border:0;border-radius:8px;padding:8px 10px;background:transparent;color:#9da8b2;font-size:12px;font-weight:700}.sb-tab.is-active{background:rgba(255,255,255,.14);color:#fff}
+.sb-card .field input{width:100%;padding:10px 12px;border-radius:10px;background:rgba(9,11,14,.72);border:1px solid rgba(255,255,255,.14);color:#f5f7f9;font-size:13px}.sb-card .field input:focus{border-color:var(--lamp);box-shadow:0 0 0 3px var(--glow)}
+.sb-remember{display:flex;align-items:center;gap:8px;margin:8px 0 4px;font-size:12px;color:#aeb7c0;cursor:pointer}.sb-remember input{accent-color:var(--lamp)}
+.sb-card .btn.full{width:100%;margin-top:8px;padding:12px;border:0;border-radius:24px;background:linear-gradient(100deg,var(--lamp),var(--lamp2));color:#111;font-size:14px;font-weight:800;box-shadow:0 8px 24px var(--glow)}
+.sb-card .google-login-aurora{width:100%;min-height:42px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#f2f5f8;font-size:13px;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}
 
-/* Video-Exact Otp Animation V15 (Native Full-Card Flow) */
-#authModal #otpInline:not(.sb-otp-sent){background:transparent!important;border:0!important;padding:0!important;margin:8px 0!important;box-shadow:none!important}
-#authModal .sb-auth-card.sb-otp-fullscreen{background:#fff!important;border:1.5px solid #e2e8f0!important;padding:24px 20px 20px!important;box-shadow:0 24px 65px rgba(0,0,0,0.55)!important}
-#authModal .sb-auth-card.sb-otp-fullscreen .sb-space-tag,#authModal .sb-auth-card.sb-otp-fullscreen #authTitle,#authModal .sb-auth-card.sb-otp-fullscreen #authSub,#authModal .sb-auth-card.sb-otp-fullscreen .sb-auth-tabs,#authModal .sb-auth-card.sb-otp-fullscreen #nameField,#authModal .sb-auth-card.sb-otp-fullscreen #phoneField,#authModal .sb-auth-card.sb-otp-fullscreen .sb-hide-on-otp,#authModal .sb-auth-card.sb-otp-fullscreen #confirmField,#authModal .sb-auth-card.sb-otp-fullscreen .sb-remember,#authModal .sb-auth-card.sb-otp-fullscreen .sb-or-line,#authModal .sb-auth-card.sb-otp-fullscreen #googleLogin,#authModal .sb-auth-card.sb-otp-fullscreen #authSwitch{display:none!important}
-#authModal #otpInline.sb-otp-v15{background:transparent!important;color:#111827!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important;text-align:center}
-.sb-otp-badge{width:54px;height:54px;margin:0 auto 12px;border-radius:50%;background:#eef1ff;border:2px solid #dbe2ff;color:#5b52f5;display:grid;place-items:center;font-size:22px;transition:all .38s cubic-bezier(.34,1.56,.64,1)}
-.sb-otp-v15-title{font-size:20px;font-weight:800;margin:0 0 5px;color:#0f172a!important}
-.sb-otp-v15-sub{font-size:12px;color:#64748b!important;margin:0 0 14px;line-height:1.45}
-.sb-otp-slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:12px 0 10px}
-#authModal #otpInline .sb-otp-slot{width:100%!important;height:52px!important;padding:0!important;border-radius:12px!important;background:#fff!important;border:1.5px solid #dce3ec!important;color:#0f172a!important;font-size:21px!important;font-weight:800!important;text-align:center!important;box-shadow:0 5px 14px rgba(15,23,42,0.08)!important;transition:border-color .2s,box-shadow .2s,transform .2s,background .25s,color .25s!important}
-#authModal #otpInline .sb-otp-slot:focus{outline:0!important;border-color:#635bff!important;box-shadow:0 0 0 3px rgba(99,91,255,0.24),0 6px 14px rgba(99,91,255,0.14)!important;transform:translateY(-2px)}
-#authModal #otpInline .sb-otp-slot.has-val{animation:sbSlotRoll .24s cubic-bezier(.22,1,.36,1)}
-.sb-v15-btn-wrap{position:relative;width:100%;height:48px;margin-top:12px;border-radius:14px;overflow:hidden;background:#eceff8;border:1px solid #dfe4f0;box-shadow:0 6px 18px rgba(99,91,255,0.14)}
-.sb-v15-btn-wrap[hidden]{display:none!important}
-.sb-v15-btn-base,.sb-v15-btn-fill-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14.5px;font-weight:800;pointer-events:none;white-space:nowrap}
-.sb-v15-btn-base{color:#94a3b8!important;z-index:1}
-.sb-v15-btn-fill{position:absolute;inset:0;background:linear-gradient(90deg,#5b52f5,#766bff);clip-path:inset(0 calc(100% - var(--otp-pct,0%)) 0 0);transition:clip-path .3s cubic-bezier(.22,1,.36,1);z-index:2;pointer-events:none}
-.sb-v15-btn-fill-text{color:#fff!important}
-.sb-v15-spin{display:none;width:16px;height:16px;border-radius:50%;border:2.2px solid rgba(255,255,255,0.35);border-top-color:#fff;animation:sbSpin .7s linear infinite}
-#otpInline.is-verifying .sb-v15-spin{display:inline-block}
-#otpInline.is-verifying .sb-v15-btn-fill{clip-path:inset(0 12% 0 0);animation:sbVerifyingBar .9s ease-in-out infinite alternate}
-#authModal #otpInline.sb-otp-sent #verifyOtpBtn{position:relative;z-index:3;width:100%!important;height:100%!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;color:transparent!important;box-shadow:none!important}
-.sb-otp-err-msg{display:none;margin:6px 0 8px;font-size:12px;font-weight:700;color:#dc2626!important;align-items:center;justify-content:center;gap:6px}
-#authModal #otpInline.is-error .sb-otp-err-msg{display:flex}
-#authModal #otpInline.is-error .sb-otp-slots{animation:sbOtpShake .44s ease}
-#authModal #otpInline.is-error .sb-otp-slot{border-color:#fca5a5!important;color:#dc2626!important;background:#fef2f2!important}
-#authModal #otpInline.is-error .sb-v15-btn-wrap{background:#f1f5f9!important;box-shadow:none!important}
-#authModal #otpInline.is-error .sb-v15-btn-fill{clip-path:inset(0 100% 0 0)!important}
-#authModal #otpInline.is-verified .sb-otp-badge{background:#16a34a!important;border-color:#86efac!important;color:#fff!important;transform:scale(1.12)}
-#authModal #otpInline.is-verified .sb-otp-slot{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important;box-shadow:0 6px 14px rgba(22,163,74,0.28)!important;animation:sbOtpPop .36s cubic-bezier(.34,1.56,.64,1) backwards}
-#authModal #otpInline.is-verified .sb-otp-slot:nth-child(2){animation-delay:.05s}
-#authModal #otpInline.is-verified .sb-otp-slot:nth-child(3){animation-delay:.1s}
-#authModal #otpInline.is-verified .sb-otp-slot:nth-child(4){animation-delay:.15s}
-#authModal #otpInline.is-verified .sb-otp-slot:nth-child(5){animation-delay:.2s}
-#authModal #otpInline.is-verified .sb-otp-slot:nth-child(6){animation-delay:.25s}
-#authModal #otpInline.is-verified ~ #authSubmit{background:linear-gradient(90deg,#16a34a,#15803d)!important;color:#fff!important;border-radius:14px!important;height:48px;font-size:15px;box-shadow:0 8px 24px rgba(22,163,74,0.36)!important;margin-top:14px!important}
-.sb-v15-resend-row{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;font-size:12px;color:#64748b!important}
-#authModal #otpInline.sb-otp-v15 #resendOtp{background:transparent!important;border:0!important;color:#5b52f5!important;font-weight:800;font-size:12px;padding:2px 4px!important}
-#authModal #otpInline.sb-otp-v15 #changeRegistrationEmailBtn{background:transparent!important;border:0!important;color:#64748b!important;font-size:11.5px!important;font-weight:700;text-decoration:underline;margin-top:8px!important;padding:4px!important}
-@keyframes sbSlotRoll{0%{transform:translateY(10px) scale(.88);opacity:.45;filter:blur(1.5px)}100%{transform:translateY(0) scale(1);opacity:1;filter:blur(0)}}
-@keyframes sbOtpPop{0%{transform:scale(.75)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
-@keyframes sbOtpShake{0%,100%{transform:translateX(0)}18%,54%{transform:translateX(-7px)}36%,72%{transform:translateX(7px)}90%{transform:translateX(-3px)}}
-@keyframes sbSpin{to{transform:rotate(360deg)}}
-@keyframes sbVerifyingBar{from{clip-path:inset(0 25% 0 0)}to{clip-path:inset(0 4% 0 0)}}
+/* OTP V15 Exact Video Match Full-Card Screen */
+#authModal .sb-card.is-otp-view{background:#fff!important;border:1.5px solid #e2e8f0!important;padding:26px 20px 22px!important;box-shadow:0 24px 65px rgba(0,0,0,.55)!important}
+#authModal .sb-card.is-otp-view :is(#authTitle,#authSub,.sb-tabs,#nameField,#phoneField,.sb-auth-inputs,.sb-remember,.google-login-aurora,#authSwitch,#forgotLine){display:none!important}
+#authModal .sb-card.is-otp-view #otpInline{display:block!important}
+.sb-v15-wrap{text-align:center;color:#0f172a}
+.sb-v15-icon{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:#eef1ff;border:2px solid #dbe2ff;color:#5b52f5;display:grid;place-items:center;font-size:22px;transition:all .35s}
+.sb-v15-title{font-size:20px;font-weight:800;margin:0 0 4px;color:#0f172a}
+.sb-v15-sub{font-size:12px;color:#64748b;margin:0 0 14px}
+.sb-v15-slots{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0 10px}
+.sb-v15-slot{width:100%;height:50px;border-radius:12px;background:#fff;border:1.5px solid #dce3ec;color:#0f172a;font-size:20px;font-weight:800;text-align:center;outline:0;box-shadow:0 4px 10px rgba(15,23,42,.06);transition:all .2s}
+.sb-v15-slot:focus{border-color:#635bff;box-shadow:0 0 0 3px rgba(99,91,255,.24)}
+.sb-v15-btn-box{position:relative;width:100%;height:46px;margin-top:12px;border-radius:14px;overflow:hidden;background:#eceff8;box-shadow:0 6px 18px rgba(99,91,255,.14)}
+.sb-v15-btn-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:800;color:#94a3b8;pointer-events:none}
+.sb-v15-btn-bar{position:absolute;inset:0;background:linear-gradient(90deg,#5b52f5,#766bff);clip-path:inset(0 calc(100% - var(--otp-pct,0%)) 0 0);transition:clip-path .25s ease;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px}
+.sb-v15-btn-box button{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.sb-v15-err{display:none;color:#dc2626;font-size:12px;font-weight:700;margin:6px 0;gap:5px;align-items:center;justify-content:center}
+.is-err .sb-v15-err{display:flex}
+.is-err .sb-v15-slots{animation:sbShake .4s ease}
+.is-err .sb-v15-slot{border-color:#fca5a5!important;background:#fef2f2!important;color:#dc2626!important}
+.is-verified .sb-v15-icon{background:#16a34a!important;border-color:#86efac!important;color:#fff!important}
+.is-verified .sb-v15-slot{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important;animation:sbPop .35s backwards}
+.is-verified #authSubmit{background:linear-gradient(90deg,#16a34a,#15803d)!important;color:#fff!important;border-radius:14px!important;height:46px;margin-top:12px!important;display:block!important}
+@keyframes sbShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes sbPop{0%{transform:scale(.75)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
 @media(max-width:760px){
-  .modal#authModal{padding:6px}
-  .sb-auth-topbar{padding:12px 48px 4px 14px}
-  .sb-auth-stage{grid-template-columns:132px minmax(0,1fr);align-items:center;gap:8px;padding:8px 10px 18px;min-height:390px}
-  .sb-lamp-scene{min-height:280px;overflow:visible;align-items:center;justify-content:center}
-  #authModal:not(.sb-lamp-on) .sb-lamp-scene{transform:translateX(82%)}
-  .sb-desk-lamp{width:142px;height:180px;margin:0}
-  .sb-lamp-pull{transform:scale(.76);transform-origin:top center}
-  .sb-lamp-halo{width:220px;height:220px;top:12%}
-  .sb-lamp-beam{left:45%;top:10%;width:270%;height:82%}
-  .sb-lamp-pull-tag{display:none}
-  .sb-lamp-hint{font-size:10px;line-height:1.25;margin-top:6px;max-width:124px}
-  .sb-right-col{min-width:0;width:100%}
-  .sb-auth-card{width:100%;padding:16px 11px 14px;border-radius:16px}
-  #authModal .sb-auth-card.sb-otp-fullscreen{padding:16px 10px 14px!important}
-  .sb-space-tag{font-size:8.5px;letter-spacing:1.6px}
-  #authModal #authTitle{font-size:18.5px}
-  #authModal #authSub{font-size:10.5px;margin-bottom:9px}
-  .sb-auth-tab{font-size:10px;padding:6px 4px}
-  #authModal .field{margin:7px 0}
-  #authModal .field label{font-size:10px}
-  #authModal .field input{padding:8px 9px;font-size:12px;border-radius:8px}
-  #authModal .btn.full{padding:10px 10px;font-size:12.5px}
-  #authModal .google-login-aurora{min-height:38px;padding:6px 8px;font-size:11px;gap:6px}
-  #authModal .switch,#authModal .sb-remember{font-size:10.5px}
-  .sb-lamp-footer{justify-content:center;text-align:center;font-size:10.5px;padding:9px 12px}
-  .sb-otp-slots{gap:4px}
-  #authModal #otpInline .sb-otp-slot{height:38px!important;font-size:15px!important;border-radius:8px!important}
-  .sb-otp-v15-title{font-size:15.5px}
-  .sb-v15-btn-wrap{height:40px}
-  .sb-v15-btn-base,.sb-v15-btn-fill-text{font-size:12px}
+  .sb-topbar{padding:12px 48px 4px 14px}.sb-stage{grid-template-columns:120px 1fr;gap:8px;padding:6px 10px 16px;min-height:360px}
+  #authModal:not(.sb-lamp-on) .sb-lamp-scene{transform:translateX(88%)}
+  .sb-desk-lamp{width:130px;height:170px}.sb-pull{transform:scale(.72);transform-origin:top center}
+  .sb-card{padding:16px 12px}.sb-card.is-otp-view{padding:16px 10px!important}.sb-v15-slot{height:38px;font-size:16px}
 }
-@media(max-width:400px){
-  .sb-auth-stage{grid-template-columns:116px minmax(0,1fr);gap:6px;padding:6px 8px 14px}
-  .sb-desk-lamp{width:124px;height:158px}
-  #authModal:not(.sb-lamp-on) .sb-lamp-scene{transform:translateX(94%)}
-}
-@media(prefers-reduced-motion:reduce){#authModal *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="topline"><div class="wrap"><span>Sanchore Bazaar में आपका स्वागत है — आपका स्थानीय ऑनलाइन बाज़ार</span><span>ग्राहक सहायता: +91 98288 34349</span></div></div>
 <header><div class="wrap head">
 <a class="brand" href="#"><span class="logo">🛍️</span><span>SANCHORE BAZAAR</span></a>
-<form class="search" id="searchForm"><input id="searchInput" placeholder="सामान या श्रेणी खोजें…" aria-label="सामान खोजें"><button type="submit">खोजें</button></form>
+<form class="search" id="searchForm"><input id="searchInput" placeholder="सामान खोजें…"><button type="submit">खोजें</button></form>
 <div class="head-actions"><button class="softbtn" id="accountBtn">👤 <span>खाता</span></button><button class="softbtn" id="wishlistBtn">♡ <span>पसंद</span></button><button class="softbtn" id="cartBtn">🛒 <span>कार्ट</span> (<b id="cartCount">0</b>)</button></div>
 </div></header>
+
 <main class="wrap">
-<div class="hero"><div class="hero-box"><div><span class="eyebrow">सांचोर का स्थानीय बाज़ार</span><h1>अपने शहर में खरीदारी, घर बैठे।</h1><p>फल, सब्ज़ियाँ, किराना, दूध-डेयरी, बेकरी और रोज़मर्रा का सामान — सब एक ही जगह देखें और ऑर्डर करें।</p><div class="hero-cta"><a class="btn" href="#products">सामान देखें</a><button class="btn outline" id="heroAccount">ग्राहक खाता बनाएँ</button><button class="softbtn" id="installSiteBtn" type="button" hidden>फोन में इंस्टॉल करें</button></div></div><div class="hero-art" aria-hidden="true">🛍️🥬📦</div></div></div>
-<div id="networkNotice" class="notice" role="status" aria-live="polite"></div>
-<div class="ad-slot" id="topAd"><div><strong>विज्ञापन</strong>स्वीकृत विज्ञापन यहाँ दिखेंगे</div></div>
-<section><div class="section-head"><h2>श्रेणी के अनुसार सामान</h2><span class="muted">दुकानदार ऐप में चुनी गई श्रेणियाँ</span></div><div class="categories" id="categories">
+<div class="hero"><div class="hero-box"><div><span class="eyebrow" style="font-size:12px;font-weight:800;color:var(--green)">सांचोर का स्थानीय बाज़ार</span><h1>अपने शहर में खरीदारी, घर बैठे।</h1><p>फल, सब्ज़ियाँ, किराना, डेयरी और रोज़मर्रा का सामान — सब एक ही जगह देखें और ऑर्डर करें।</p><div class="hero-cta"><a class="btn" href="#products">सामान देखें</a><button class="btn outline" id="heroAccount">ग्राहक खाता बनाएँ</button><button class="softbtn" id="installSiteBtn" type="button" hidden>फोन में इंस्टॉल करें</button></div></div><div style="font-size:90px;text-align:center">🛍️🥬📦</div></div></div>
+<div id="networkNotice" class="notice"></div>
+<div class="ad-slot"><strong>विज्ञापन</strong>स्वीकृत विज्ञापन यहाँ दिखेंगे</div>
+<section><div class="section-head"><h2>श्रेणी के अनुसार सामान</h2><span class="muted">दुकानदार श्रेणियाँ</span></div><div class="categories" id="categories">
 <button class="cat" data-cat="All" aria-pressed="true"><span class="emoji">🛍️</span><b>सभी</b></button>
-<button class="cat" data-cat="फल" aria-pressed="false"><span class="emoji">🍎</span><b>फल</b></button>
-<button class="cat" data-cat="सब्ज़ियाँ" aria-pressed="false"><span class="emoji">🥬</span><b>सब्ज़ियाँ</b></button>
-<button class="cat" data-cat="किराना" aria-pressed="false"><span class="emoji">🌾</span><b>किराना</b></button>
-<button class="cat" data-cat="दूध एवं डेयरी" aria-pressed="false"><span class="emoji">🥛</span><b>दूध एवं डेयरी</b></button>
-<button class="cat" data-cat="बेकरी" aria-pressed="false"><span class="emoji">🥐</span><b>बेकरी</b></button>
-<button class="cat" data-cat="घरेलू सामान" aria-pressed="false"><span class="emoji">🏠</span><b>घरेलू सामान</b></button>
-<button class="cat" data-cat="पेय पदार्थ" aria-pressed="false"><span class="emoji">🧃</span><b>पेय पदार्थ</b></button>
-<button class="cat" data-cat="अन्य" aria-pressed="false"><span class="emoji">🎁</span><b>अन्य</b></button>
+<button class="cat" data-cat="फल"><span class="emoji">🍎</span><b>फल</b></button>
+<button class="cat" data-cat="सब्ज़ियाँ"><span class="emoji">🥬</span><b>सब्ज़ियाँ</b></button>
+<button class="cat" data-cat="किराना"><span class="emoji">🌾</span><b>किराना</b></button>
+<button class="cat" data-cat="दूध एवं डेयरी"><span class="emoji">🥛</span><b>दूध एवं डेयरी</b></button>
+<button class="cat" data-cat="बेकरी"><span class="emoji">🥐</span><b>बेकरी</b></button>
+<button class="cat" data-cat="घरेलू सामान"><span class="emoji">🏠</span><b>घरेलू सामान</b></button>
+<button class="cat" data-cat="पेय पदार्थ"><span class="emoji">🧃</span><b>पेय पदार्थ</b></button>
 </div></section>
 <section id="products"><div class="section-head"><h2>उपलब्ध सामान</h2><span class="muted" id="resultCount">सामान लोड हो रहा है…</span></div><div class="products" id="productGrid"></div></section>
-<div class="ad-slot"><div><strong>विज्ञापन</strong>विज्ञापन स्पष्ट रूप से दिखेंगे और खरीदारी में बाधा नहीं डालेंगे</div></div>
-<section><div class="section-head"><h2>खरीदारी आसान और सुरक्षित</h2></div><div class="benefits"><div class="benefit">🚚<strong>स्थानीय डिलीवरी</strong><span class="muted">ऑर्डर केवल सक्रिय सेवा क्षेत्र और उपलब्ध दुकानों के लिए स्वीकार होंगे।</span></div><div class="benefit">🔒<strong>सुरक्षित ग्राहक खाता</strong><span class="muted">ईमेल सत्यापन के बाद अपने ऑर्डर और सहायता अनुरोध देखें।</span></div><div class="benefit">🎁<strong>रिवॉर्ड पॉइंट</strong><span class="muted">योग्य विज्ञापन पूरा होने और सर्वर सत्यापन के बाद ही रिवॉर्ड जोड़े जाते हैं।</span></div></div></section>
+<div class="ad-slot"><strong>विज्ञापन</strong>स्थानीय व्यापार प्रचार</div>
+<section><div class="benefits"><div class="benefit">🚚<strong>स्थानीय डिलीवरी</strong><span>सक्रिय सेवा क्षेत्र में तेज़ डिलीवरी।</span></div><div class="benefit">🔒<strong>सुरक्षित खाता</strong><span>ईमेल सत्यापन के साथ सुरक्षित खरीदारी।</span></div><div class="benefit">🎁<strong>रिवॉर्ड पॉइंट</strong><span>हर ऑर्डर पर आकर्षक रिवॉर्ड।</span></div></div></section>
 </main>
-<footer><div class="wrap"><div class="footgrid"><div><strong style="font-size:20px">🛍️ Sanchore Bazaar</strong><p>सांचोर, राजस्थान का स्थानीय ऑनलाइन बाज़ार।</p><p>Customer support: <a href="tel:+919828834349">+91 98288 34349</a></p></div><div><strong>ग्राहक सहायता</strong><a href="#products">सामान देखें</a><a href="#" id="footerAccount">मेरा खाता</a><a href="#" id="footerOrders">मेरे ऑर्डर</a><a href="mailto:support@sanchorebazaar.bg5.net">संपर्क करें</a></div><div><strong>महत्वपूर्ण जानकारी</strong><a href="/privacy">Privacy Policy</a><a href="/terms">Terms & Conditions</a><a href="/refund">Refund & Cancellation</a><a href="/shipping">Shipping & Delivery</a><a href="/faq">सामान्य सवाल (FAQ)</a><a href="/contact">संपर्क करें</a></div></div><div class="copyright">© 2026 Sanchore Bazaar. सभी अधिकार सुरक्षित।</div></div></footer>
 
-<div class="modal" id="authModal" data-lamp-tone="gold">
-<div class="panel aurora-panel lamp-panel">
-<button class="close" id="closeAuth" type="button" aria-label="बंद करें">×</button>
-<div class="sb-auth-topbar"><div class="sb-auth-logo"><span class="sb-bag-icon">S</span><div><span>Sanchore</span><small>Bazaar</small></div></div><button class="sb-lang-pill" id="authLanguageToggle" type="button" aria-label="Switch language">🌐 हिन्दी / English</button></div>
-<div class="sb-auth-stage">
+<footer><div class="wrap"><div class="footgrid"><div><strong>🛍️ Sanchore Bazaar</strong><p>सांचोर, राजस्थान का ऑनलाइन बाज़ार।<br>Helpline: +91 98288 34349</p></div><div><strong>सहायता</strong><a href="#products">सामान देखें</a><a href="#" id="footerAccount">मेरा खाता</a><a href="#" id="footerOrders">मेरे ऑर्डर</a></div><div><strong>जानकारी</strong><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund">Refund</a></div></div><div style="border-top:1px solid rgba(255,255,255,.1);margin-top:20px;padding-top:10px;text-align:center;font-size:12px;color:#aeb">© 2026 Sanchore Bazaar. All rights reserved.</div></div></footer>
+
+<!-- AUTH MODAL WITH 3D DESK LAMP & V15 OTP -->
+<div class="modal" id="authModal" data-tone="gold">
+<div class="panel lamp-panel">
+<button class="close" id="closeAuth" type="button">×</button>
+<div class="sb-topbar"><div class="sb-auth-logo"><span class="sb-bag-icon">S</span><div><span>Sanchore</span><small style="color:var(--lamp2);display:block">Bazaar</small></div></div><button class="sb-lang-pill" id="authLanguageToggle" type="button">🌐 हिन्दी / English</button></div>
+<div class="sb-stage">
 <div class="sb-lamp-scene">
-<div class="sb-lamp-halo" aria-hidden="true"></div><div class="sb-lamp-beam" aria-hidden="true"></div>
-<div class="sb-desk-lamp">
-<svg class="sb-lamp-svg" viewBox="0 0 260 330" aria-hidden="true">
-<defs>
-<linearGradient id="sbShadeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#454b52"/><stop offset="55%" stop-color="#22262b"/><stop offset="100%" stop-color="#111316"/></linearGradient>
-<linearGradient id="sbRodGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#353a40"/><stop offset="50%" stop-color="#8b929c"/><stop offset="100%" stop-color="#25282c"/></linearGradient>
-<radialGradient id="sbJointGrad" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#9aa2ad"/><stop offset="65%" stop-color="#3a3f46"/><stop offset="100%" stop-color="#1a1d21"/></radialGradient>
-</defs>
-<ellipse cx="118" cy="300" rx="68" ry="15" fill="#181b1f" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
-<ellipse cx="118" cy="295" rx="64" ry="12" fill="url(#sbShadeGrad)"/>
-<path d="M 103 293 L 107 278 L 129 278 L 133 293 Z" fill="#4b5159" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
-<line x1="118" y1="282" x2="68" y2="182" stroke="url(#sbRodGrad)" stroke-width="11" stroke-linecap="round"/>
-<line x1="68" y1="182" x2="130" y2="86" stroke="url(#sbRodGrad)" stroke-width="9" stroke-linecap="round"/>
-<circle cx="68" cy="182" r="13" fill="url(#sbJointGrad)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-<circle cx="68" cy="182" r="5" fill="#23272c"/>
-<circle cx="130" cy="86" r="9" fill="#4e545c" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
-<path d="M 116 80 Q 124 58 148 58 L 160 72 L 122 88 Z" fill="#2f343a" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
-<path d="M 116 78 Q 140 50 166 62 L 208 106 Q 162 128 112 118 Z" fill="url(#sbShadeGrad)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
-<ellipse cx="160" cy="112" rx="47" ry="12" transform="rotate(-10 160 112)" class="sb-svg-rim"/>
-<ellipse cx="160" cy="112" rx="16" ry="9" transform="rotate(-10 160 112)" class="sb-svg-bulb"/>
-</svg>
-<button class="sb-lamp-pull" id="sbLampPull" type="button" aria-label="डोरी खींचकर लाइट जलाएँ या बंद करें; सिरे पर टैप करके रंग बदलें" aria-pressed="false"><span class="sb-lamp-cord"></span><span class="sb-lamp-pull-end"></span><span class="sb-lamp-pull-tag" id="pullTag">+ डोरी खींचें</span></button>
+  <div class="sb-lamp-halo"></div><div class="sb-lamp-beam"></div>
+  <div class="sb-desk-lamp">
+    <svg viewBox="0 0 260 330">
+      <defs>
+        <linearGradient id="sbShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#454b52"/><stop offset="60%" stop-color="#1f2327"/><stop offset="100%" stop-color="#111316"/></linearGradient>
+        <linearGradient id="sbRod" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#353a40"/><stop offset="50%" stop-color="#8b929c"/><stop offset="100%" stop-color="#25282c"/></linearGradient>
+      </defs>
+      <ellipse cx="118" cy="300" rx="68" ry="15" fill="#181b1f" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/>
+      <ellipse cx="118" cy="295" rx="64" ry="12" fill="url(#sbShade)"/>
+      <line x1="118" y1="282" x2="68" y2="182" stroke="url(#sbRod)" stroke-width="11" stroke-linecap="round"/>
+      <line x1="68" y1="182" x2="130" y2="86" stroke="url(#sbRod)" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="68" cy="182" r="13" fill="#3a3f46" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+      <circle cx="130" cy="86" r="9" fill="#4e545c"/>
+      <path d="M 116 78 Q 140 50 166 62 L 208 106 Q 162 128 112 118 Z" fill="url(#sbShade)" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>
+      <ellipse cx="160" cy="112" rx="47" ry="12" transform="rotate(-10 160 112)" class="sb-rim"/>
+    </svg>
+    <button class="sb-pull" id="sbLampPull" type="button"><span class="sb-cord"></span><span class="sb-knob"></span></button>
+  </div>
+  <div class="sb-lamp-hint" id="lampHint">डोरी खींचें: लाइट ON/OFF · सिरे पर टैप: रंग बदलें</div>
 </div>
-<div class="sb-lamp-hint" id="lampHint">डोरी को नीचे खींचकर लाइट जलाएँ</div>
-</div>
+
 <div class="sb-right-col">
-<div class="sb-auth-card" id="authCard3d">
-<div class="sb-space-tag">SANCHORE BAZAAR</div>
-<h2 id="authTitle">ग्राहक लॉगिन</h2>
-<p id="authSub">खरीदारी जारी रखने के लिए लॉगिन करें।</p>
-<div class="sb-auth-tabs" role="tablist"><button type="button" class="sb-auth-tab is-active" id="tabLoginBtn">लॉगिन (Sign In)</button><button type="button" class="sb-auth-tab" id="tabSignupBtn">खाता बनाएँ (Sign Up)</button></div>
-<div class="notice" id="authNotice"></div>
-<form id="authForm" autocomplete="off">
-<div class="field hidden" id="nameField"><label for="fullName">पूरा नाम</label><input id="fullName" autocomplete="name" placeholder="अपना नाम लिखें"></div>
-<div class="field hidden" id="phoneField"><label for="mobile">मोबाइल नंबर (ईमेल OTP सत्यापन)</label><input id="mobile" inputmode="tel" autocomplete="tel" placeholder="10 अंकों का मोबाइल नंबर"></div>
-<div class="field sb-hide-on-otp"><label for="email">ईमेल पता</label><input id="email" type="email" required autocomplete="email" placeholder="आपका ईमेल पता"></div>
-<div class="field sb-hide-on-otp"><div class="sb-pass-label-row"><label for="password">पासवर्ड</label><span id="forgotLine"><a href="#" id="forgotBtn">भूल गए?</a></span></div><div style="display:flex;align-items:center;gap:8px"><input id="password" type="password" autocomplete="new-password" required minlength="6" placeholder="कम से कम 6 अक्षर" style="flex:1;min-width:0"><button class="softbtn" type="button" data-toggle-password="password" aria-label="पासवर्ड दिखाएँ">👁️</button></div></div>
-<div class="field hidden" id="confirmField"><label for="confirmPassword">पासवर्ड दोबारा लिखें</label><div style="display:flex;align-items:center;gap:8px"><input id="confirmPassword" type="password" autocomplete="new-password" minlength="6" placeholder="पासवर्ड फिर से लिखें" style="flex:1;min-width:0"><button class="softbtn" type="button" data-toggle-password="confirmPassword" aria-label="पासवर्ड दिखाएँ">👁️</button></div></div>
-<label class="sb-remember"><input id="rememberMe" type="checkbox" checked> <span>मुझे याद रखें (Remember me)</span></label>
-<div id="otpInline" class="hidden">
-<span id="otpHelp" hidden></span>
-<input id="registrationOtp" type="hidden">
-<button class="btn full" id="sendRegistrationOtpBtn" type="button">ईमेल पर OTP भेजें</button>
-<div id="sbOtpV15Card" hidden>
-<div class="sb-otp-badge" id="sbOtpBadge">🔒</div>
-<h3 class="sb-otp-v15-title" id="sbOtpV15Title">Verify it's you</h3>
-<p class="sb-otp-v15-sub" id="sbOtpV15Sub"></p>
-<div class="sb-otp-slots" id="sbOtpSlots">
-<input type="text" inputmode="numeric" maxlength="1" class="sb-otp-slot" aria-label="OTP 1">
-<input type="text" inputmode="numeric" maxlength="1" class="sb-otp-slot" aria-label="OTP 2">
-<input type="text" inputmode="numeric" maxlength="1" class="sb-otp-slot" aria-label="OTP 3">
-<input type="text" inputmode="numeric" maxlength="1" class="sb-otp-slot" aria-label="OTP 4">
-<input type="text" inputmode="numeric" maxlength="1" class="sb-otp-slot" aria-label="OTP 5">
-<input type="text" inputmode="numeric" maxlength="1" class="sb-otp-slot" aria-label="OTP 6">
+<div class="sb-card" id="authCard">
+  <h2 id="authTitle">ग्राहक लॉगिन</h2>
+  <p id="authSub">खरीदारी जारी रखने के लिए लॉगिन करें।</p>
+  <div class="sb-tabs"><button type="button" class="sb-tab is-active" id="tabLoginBtn">लॉगिन</button><button type="button" class="sb-tab" id="tabSignupBtn">खाता बनाएँ</button></div>
+  <div class="notice" id="authNotice"></div>
+
+  <form id="authForm" autocomplete="off">
+    <div class="field hidden" id="nameField"><label>पूरा नाम</label><input id="fullName" placeholder="अपना नाम लिखें"></div>
+    <div class="field hidden" id="phoneField"><label>मोबाइल नंबर</label><input id="mobile" inputmode="tel" placeholder="10 अंकों का मोबाइल नंबर"></div>
+    <div class="sb-auth-inputs">
+      <div class="field"><label>ईमेल पता</label><input id="email" type="email" required placeholder="आपका ईमेल पता"></div>
+      <div class="field"><div style="display:flex;justify-content:space-between"><label>पासवर्ड</label><span id="forgotLine"><a href="#" id="forgotBtn" style="color:var(--lamp2);font-size:11px">भूल गए?</a></span></div><input id="password" type="password" required minlength="6" placeholder="कम से कम 6 अक्षर"></div>
+    </div>
+    <div class="field hidden" id="confirmField"><label>पासवर्ड दोबारा लिखें</label><input id="confirmPassword" type="password" minlength="6" placeholder="पासवर्ड फिर से लिखें"></div>
+    <label class="sb-remember"><input id="rememberMe" type="checkbox" checked> <span>मुझे याद रखें (Remember me)</span></label>
+
+    <!-- OTP CONTAINER -->
+    <div id="otpInline" class="hidden">
+      <input id="registrationOtp" type="hidden">
+      <button class="btn full" id="sendRegistrationOtpBtn" type="button">ईमेल पर OTP भेजें</button>
+      <div class="sb-v15-wrap" id="sbOtpCard" hidden>
+        <div class="sb-v15-icon" id="sbOtpIcon">🔒</div>
+        <div class="sb-v15-title" id="sbOtpTitle">Verify it's you</div>
+        <div class="sb-v15-sub" id="sbOtpSub">Enter the 6-digit code we sent</div>
+        <div class="sb-v15-slots">
+          <input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot">
+          <input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot">
+          <input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot">
+          <input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot">
+          <input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot">
+          <input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot">
+        </div>
+        <div class="sb-v15-err" id="sbOtpErr"><span>ⓘ</span><span>That code didn't match. Try again.</span></div>
+        <div class="sb-v15-btn-box" id="sbOtpBtnBox">
+          <div class="sb-v15-btn-text">Verify code</div>
+          <div class="sb-v15-btn-bar" id="sbOtpBar">Verify code</div>
+          <button type="button" id="verifyOtpBtn">Verify</button>
+        </div>
+        <div style="margin-top:12px;font-size:12px;color:#64748b"><span id="otpCountdown">Didn't get a code? ⟳ 0:60</span> <button type="button" id="resendOtp" style="background:0;border:0;color:#5b52f5;font-weight:700" hidden>⟳ Resend</button></div>
+        <button type="button" id="changeRegistrationEmailBtn" style="background:0;border:0;color:#64748b;font-size:11px;text-decoration:underline;margin-top:6px" hidden>← ईमेल बदलें</button>
+      </div>
+    </div>
+
+    <button class="btn full" id="authSubmit" type="submit">लॉगिन करें →</button>
+  </form>
+
+  <button class="google-login-aurora" id="googleLogin" type="button"><span style="color:#4285f4;font-weight:900">G</span><span>Google से जारी रखें</span></button>
+  <div class="switch" id="authSwitch">नए ग्राहक हैं? <a href="#" id="showSignup" style="color:var(--lamp2);font-weight:700">खाता बनाएँ</a></div>
 </div>
-<div class="sb-otp-err-msg" id="sbOtpErr"><span>ⓘ</span><span>That code didn't match. Try again.</span></div>
-<div class="sb-v15-btn-wrap" id="sbV15BtnWrap" style="--otp-pct:0%">
-<div class="sb-v15-btn-base" id="sbV15BaseTxt">Verify code</div>
-<div class="sb-v15-btn-fill"><div class="sb-v15-btn-fill-text"><i class="sb-v15-spin"></i><span id="sbV15FillTxt">Verify code</span></div></div>
-<button class="btn full" id="verifyOtpBtn" type="button">Verify code</button>
-</div>
-<div class="sb-v15-resend-row" id="sbV15ResendRow">
-<span id="otpCountdown">Didn't get a code? ⟳ Resend in 0:60</span>
-<button class="softbtn" id="resendOtp" type="button" hidden>⟳ Resend code</button>
-</div>
-<button class="softbtn full" id="changeRegistrationEmailBtn" type="button" hidden>← ईमेल / जानकारी बदलें</button>
 </div>
 </div>
-<button class="btn full" id="authSubmit" type="submit">लॉगिन करें →</button>
-</form>
-<div class="sb-or-line"><span>या इसके साथ जारी रखें</span></div>
-<button class="google-login-aurora" id="googleLogin" type="button"><span class="google-g" aria-hidden="true">G</span><span>Google से जारी रखें</span><span class="google-login-arrow" aria-hidden="true">→</span></button>
-<button class="softbtn full" id="appleLogin" style="display:none" type="button">Apple से जारी रखें</button>
-<div class="switch" id="authSwitch">नए ग्राहक हैं? <a href="#" id="showSignup">खाता बनाएँ</a></div>
-</div>
-</div>
-</div>
-<div class="sb-lamp-footer"><span>🛡️ सुरक्षित खाता · ⚡ तेज़ स्थानीय डिलीवरी</span><span>Made with ❤️ for Sanchore Community</span></div>
 </div>
 </div>
 
-<div class="modal" id="accountModal"><div class="panel account-panel"><button class="close" id="closeAccount">×</button><h2>मेरा ग्राहक खाता</h2><p>आपकी प्रोफाइल और खरीदारी की जानकारी</p><div id="accountProfileContent"><div class="empty">प्रोफाइल लोड हो रही है…</div></div></div></div>
-<div class="modal" id="googleProfileModal"><div class="panel"><h2>ग्राहक प्रोफाइल पूरी करें</h2><p>Google खाते से लॉगिन के बाद अपना मोबाइल नंबर जोड़ें। अलग OTP की जरूरत नहीं है।</p><div class="notice" id="googleProfileNotice"></div><form id="googleProfileForm"><div class="field"><label for="googleProfileName">पूरा नाम</label><input id="googleProfileName" required minlength="2" autocomplete="name"></div><div class="field"><label for="googleProfilePhone">मोबाइल नंबर</label><input id="googleProfilePhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel"></div><button class="btn full" id="saveGoogleProfile" type="submit">प्रोफाइल सेव करें</button><button class="softbtn full" id="cancelGoogleProfile" type="button">बाद में</button></form></div></div>
-<div class="modal" id="checkoutModal"><div class="panel"><button class="close" id="closeCheckout" type="button">×</button><h2>सुरक्षित चेकआउट</h2><p>अपना सही डिलीवरी पता भरें। सर्वर ऑर्डर और उपलब्धता की जाँच करेगा।</p><div class="notice" id="checkoutNotice"></div><form id="checkoutForm"><div class="field"><label for="checkoutName">पूरा नाम</label><input id="checkoutName" required minlength="2" autocomplete="name"></div><div class="field"><label for="checkoutPhone">मोबाइल नंबर</label><input id="checkoutPhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel"></div><div class="field"><label for="checkoutAddress">पूरा डिलीवरी पता</label><input id="checkoutAddress" required minlength="8" autocomplete="street-address" placeholder="मकान नंबर, गली, मोहल्ला"></div><div class="field"><label for="checkoutPin">पिन कोड</label><input id="checkoutPin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code" placeholder="6 अंकों का PIN code"></div><div class="field"><label for="checkoutPayment">भुगतान का तरीका</label><select id="checkoutPayment" required style="width:100%;border:1px solid #d9e3dc;border-radius:10px;padding:12px"><option value="cod">सामान मिलने पर नकद (COD)</option><option value="paytm">Paytm ऑनलाइन भुगतान</option></select></div><button class="btn full" id="placeOrderBtn" type="submit">सुरक्षित तरीके से ऑर्डर करें</button></form></div></div>
-<aside class="drawer" id="cartDrawer"><div class="drawer-head"><h2>आपका कार्ट</h2><button class="softbtn" id="closeCart">बंद करें</button></div><div id="cartItems"></div><div id="cartFooter"></div></aside>
-<aside class="drawer" id="wishlistDrawer"><div class="drawer-head"><h2>आपकी पसंद</h2><button class="softbtn" id="closeWishlist">बंद करें</button></div><div id="wishlistItems"></div></aside>
-<aside class="drawer" id="ordersDrawer"><div class="drawer-head"><h2>मेरे ऑर्डर</h2><button class="softbtn" id="closeOrders">बंद करें</button></div><div id="orderItems"><p class="muted">आपके ऑर्डर यहाँ दिखाई देंगे।</p></div></aside>
+<!-- ACCOUNT / PROFILE / CART / CHECKOUT MODALS -->
+<div class="modal" id="accountModal"><div class="panel"><button class="close" id="closeAccount">×</button><h2>मेरा ग्राहक खाता</h2><div id="accountProfileContent"><div class="muted">प्रोफाइल लोड हो रही है…</div></div></div></div>
+<div class="modal" id="googleProfileModal"><div class="panel"><h2>प्रोफाइल पूरी करें</h2><p class="muted">अपना 10 अंकों का मोबाइल नंबर जोड़ें</p><div class="notice" id="googleProfileNotice"></div><form id="googleProfileForm"><div class="field"><label>पूरा नाम</label><input id="googleProfileName" required></div><div class="field"><label>मोबाइल नंबर</label><input id="googleProfilePhone" required maxlength="10"></div><button class="btn full" type="submit">सेव करें</button><button class="softbtn full" id="cancelGoogleProfile" type="button" style="margin-top:6px">बाद में</button></form></div></div>
+<div class="modal" id="checkoutModal"><div class="panel"><button class="close" id="closeCheckout">×</button><h2>चेकआउट</h2><div class="notice" id="checkoutNotice"></div><form id="checkoutForm"><div class="field"><label>नाम</label><input id="checkoutName" required></div><div class="field"><label>मोबाइल</label><input id="checkoutPhone" required maxlength="10"></div><div class="field"><label>डिलीवरी पता</label><input id="checkoutAddress" required minlength="8"></div><div class="field"><label>पिन कोड</label><input id="checkoutPin" required maxlength="6"></div><div class="field"><label>भुगतान</label><select id="checkoutPayment" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc"><option value="cod">Cash on Delivery (COD)</option><option value="paytm">Paytm Online</option></select></div><button class="btn full" id="placeOrderBtn" type="submit">ऑर्डर करें</button></form></div></div>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Sanchore Bazaar","url":"https://sanchorebazaar.bg5.net/","telephone":"+91-98288-34349","description":"Sanchore, Rajasthan का स्थानीय ऑनलाइन बाज़ार।","address":{"@type":"PostalAddress","addressLocality":"Sanchore","addressRegion":"Rajasthan","addressCountry":"IN"},"areaServed":{"@type":"City","name":"Sanchore"}}</script>
+<aside class="drawer" id="cartDrawer"><div style="display:flex;justify-content:space-between;align-items:center"><h2>कार्ट</h2><button class="softbtn" id="closeCart">बंद करें</button></div><div id="cartItems"></div><div id="cartFooter"></div></aside>
+<aside class="drawer" id="wishlistDrawer"><div style="display:flex;justify-content:space-between;align-items:center"><h2>पसंद</h2><button class="softbtn" id="closeWishlist">बंद करें</button></div><div id="wishlistItems"></div></aside>
+<aside class="drawer" id="ordersDrawer"><div style="display:flex;justify-content:space-between;align-items:center"><h2>मेरे ऑर्डर</h2><button class="softbtn" id="closeOrders">बंद करें</button></div><div id="orderItems"></div></aside>
+
 <script src="./firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
 <script>
-const firebaseConfig = {
-  apiKey: window.SB_FIREBASE_WEB_API_KEY,
-  authDomain: "sanchore-bazaar.firebaseapp.com",
-  projectId: "sanchore-bazaar",
-  storageBucket: "sanchore-bazaar.firebasestorage.app",
-  messagingSenderId: "427408783867",
-  appId: "1:427408783867:web:f3d1ad4f2138573bbaf35e"
-};
-const WORKER_BASE = "https://sanchore-bazaar-api.kamlesh9828-kp.workers.dev";
+const firebaseConfig={apiKey:window.SB_FIREBASE_WEB_API_KEY,authDomain:"sanchore-bazaar.firebaseapp.com",projectId:"sanchore-bazaar",storageBucket:"sanchore-bazaar.firebasestorage.app",messagingSenderId:"427408783867",appId:"1:427408783867:web:f3d1ad4f2138573bbaf35e"};
+const WORKER_BASE="https://sanchore-bazaar-api.kamlesh9828-kp.workers.dev";
 firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
-const products = [];
-let productsLoaded=false;
-function readStoredArray(key, normalize){
- try {const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value.map(normalize).filter(Boolean):[];}
- catch(_){try{localStorage.removeItem(key)}catch(__){}return [];}
-}
-const storedCart=readStoredArray("sb_cart",item=>{
- if(!item||typeof item!=="object"||typeof item.id!=="string"||!item.id.trim()||item.id.length>150)return null;
- const qty=Math.min(99,Math.max(1,Math.floor(Number(item.qty)||1)));
- return {id:item.id,qty};
-});
-const storedWishlist=[...new Set(readStoredArray("sb_wishlist",id=>typeof id==="string"&&id.trim()&&id.length<=150?id:null))];
-let cart=storedCart, wishlist=storedWishlist, mode="login", activeCategory="All";
-const $=id=>document.getElementById(id), money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+const auth=firebase.auth(),db=firebase.firestore();
+const products=[];let productsLoaded=false,cart=[],wishlist=[],mode="login",activeCategory="All";
+const $=id=>document.getElementById(id),money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+
+function readStored(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(_){return[]}}
+cart=readStored("sb_cart");wishlist=readStored("sb_wishlist");
+
 function save(){
- cart=cart.map(x=>({id:String(x.id),qty:Math.min(99,Math.max(1,Math.floor(Number(x.qty)||1)))})).filter(x=>x.id&&x.id.length<=150);
- wishlist=[...new Set(wishlist.filter(id=>typeof id==="string"&&id.trim()&&id.length<=150))];
- try{const cartKey=auth.currentUser?`sb_cart_user_${auth.currentUser.uid}`:"sb_cart";const wishlistKey=auth.currentUser?`sb_wishlist_user_${auth.currentUser.uid}`:"sb_wishlist";localStorage.setItem(cartKey,JSON.stringify(cart));localStorage.setItem(wishlistKey,JSON.stringify(wishlist));}catch(e){console.warn("Cart/wishlist could not be saved on this device.",e)}
- $("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0)
+ localStorage.setItem("sb_cart",JSON.stringify(cart));
+ localStorage.setItem("sb_wishlist",JSON.stringify(wishlist));
+ $("cartCount").textContent=cart.reduce((s,x)=>s+(x.qty||1),0);
 }
-async function syncFavoritesForUser(user){
- if(!user)return;
- const normalize=id=>typeof id==="string"&&id.trim()&&id.length<=150?id:null;
- const local=readStoredArray(`sb_wishlist_user_${user.uid}`,normalize);
- const merged=new Set([...local,...wishlist]);
- try{
-  const ref=db.collection("users").doc(user.uid).collection("favorites");
-  const snap=await ref.get();
-  const cloudIds=[];
-  snap.docs.forEach(doc=>{const data=doc.data()||{};const id=normalize(data.itemId||doc.id.replace(/^product_/,""));if(data.type==="product"&&id){merged.add(id);cloudIds.push(id)}});
-  wishlist=[...merged];save();renderProducts($("searchInput").value);
-  await Promise.all(wishlist.filter(id=>!cloudIds.includes(id)).map(id=>ref.doc(`product_${id}`).set({type:"product",itemId:id,createdAt:firebase.firestore.FieldValue.serverTimestamp()})));
- }catch(error){console.warn("Favorites sync failed; local favorites remain available.",error)}
-}
-async function persistFavoriteForUser(productId,shouldAdd){
- const user=auth.currentUser;if(!user)return;
- const ref=db.collection("users").doc(user.uid).collection("favorites").doc(`product_${productId}`);
- try{if(shouldAdd)await ref.set({type:"product",itemId:productId,createdAt:firebase.firestore.FieldValue.serverTimestamp()});else await ref.delete()}
- catch(error){console.warn("Favorite could not sync to account.",error)}
-}
-async function persistCartItemForUser(productId,quantity){
- const user=auth.currentUser;if(!user)return;
- const ref=db.collection("carts").doc(user.uid).collection("items").doc(productId);
- try{
-  if(quantity<=0){await ref.delete();return}
-  const product=products.find(item=>item.id===productId);
-  if(!product||!product.shopId||Number(product.stock||0)<1)return;
-  const safeQuantity=Math.min(99,Math.max(1,Math.floor(Number(quantity)||1)),Math.max(1,Math.floor(Number(product.stock)||1)));
-  await ref.set({productId,shopId:product.shopId,name:product.name||"सामान",price:Number(product.price)||0,unit:product.unit||"piece",productEmoji:product.productEmoji||productEmoji(product),quantity:safeQuantity,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
- }catch(error){console.warn("Cart could not sync to account.",error)}
-}
-async function syncCartForUser(user){
- if(!user)return;
- const normalize=item=>{if(!item||typeof item!=="object"||typeof item.id!=="string"||!item.id.trim()||item.id.length>150)return null;return{id:item.id,qty:Math.min(99,Math.max(1,Math.floor(Number(item.qty)||1)))}};
- const userLocal=readStoredArray(`sb_cart_user_${user.uid}`,normalize);
- const guestLocal=readStoredArray("sb_cart",normalize);
- const ref=db.collection("carts").doc(user.uid).collection("items");
- try{
-  const snap=await ref.get();
-  const merged=new Map();
-  snap.docs.forEach(doc=>{const data=doc.data()||{};const id=String(data.productId||doc.id);const qty=Math.floor(Number(data.quantity)||0);if(id&&qty>0)merged.set(id,{id,qty:Math.min(99,qty),cloud:true})});
-  for(const item of [...userLocal,...guestLocal,...cart])if(!merged.has(item.id))merged.set(item.id,{...item,cloud:false});
-  const invalid=[];
-  const normalized=[];
-  for(const item of merged.values()){
-   const product=products.find(p=>p.id===item.id);
-   if(!product||!product.shopId||Number(product.stock||0)<1){if(item.cloud)invalid.push(item.id);continue}
-   normalized.push({id:item.id,qty:Math.min(99,item.qty,Math.floor(Number(product.stock)||1))});
-  }
-  cart=normalized;save();renderCart();
-  await Promise.all(invalid.map(id=>ref.doc(id).delete().catch(()=>{})));
-  const cloudIds=new Set(snap.docs.map(doc=>doc.id));
-  await Promise.all(cart.filter(item=>!cloudIds.has(item.id)).map(item=>persistCartItemForUser(item.id,item.qty)));
- }catch(error){console.warn("Shared cart sync failed; local cart remains available.",error)}
-}
-async function clearCloudCartForUser(user){
- if(!user)return;
- try{const ref=db.collection("carts").doc(user.uid).collection("items");const snap=await ref.get();await Promise.all(snap.docs.map(doc=>doc.ref.delete()))}
- catch(error){console.warn("Cloud cart cleanup failed after order creation.",error)}
-}
-function addCartItem(id){
- const product=products.find(p=>p.id===id);if(!product||Number(product.stock||0)<1)return false;
- const item=cart.find(x=>x.id===id),maxQty=Math.min(99,Math.max(1,Math.floor(Number(product.stock)||1)));
- if(item){if(item.qty>=maxQty)return false;item.qty=Math.min(maxQty,item.qty+1)}
- else cart.push({id,qty:1});
- save();persistCartItemForUser(id,item?item.qty:1);return true;
-}
-function productEmoji(p){const categoryEmoji={"फल":"🍎","सब्ज़ियाँ":"🥬","किराना":"🌾","दूध एवं डेयरी":"🥛","बेकरी":"🥐","घरेलू सामान":"🏠","पेय पदार्थ":"🧃","अन्य":"🛍️"};const icon=p.productEmoji||categoryEmoji[p.category]||"🛍️";return safeText(icon==="cashew"?"काजू":icon)}
-function renderProducts(query=""){
- let list=products.filter(p=>(activeCategory==="All"||String(p.category||"").toLowerCase()===activeCategory.toLowerCase())&&(`${p.name||""} ${p.category||""}`.toLowerCase().includes(query.toLowerCase())));
+function productEmoji(p){return p.productEmoji||{"फल":"🍎","सब्ज़ियाँ":"🥬","किराना":"🌾","दूध एवं डेयरी":"🥛","बेकरी":"🥐"}[p.category]||"🛍️"}
+
+function renderProducts(q=""){
+ let list=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(`${p.name||""} ${p.category||""}`.toLowerCase().includes(q.toLowerCase())));
  $("resultCount").textContent=list.length+" सामान उपलब्ध";
- $("productGrid").innerHTML=list.map(p=>{const id=safeText(p.id),stock=Math.max(0,Number(p.stock||0)),image=productEmoji(p);return `<article class="product"><button class="wish" data-wish="${id}" aria-label="Add to wishlist">${wishlist.includes(p.id)?"♥":"♡"}</button><div class="product-img">${image}</div><div class="product-body"><div class="muted" style="font-size:11px">${safeText(p.category||"Local product")}</div><h3>${safeText(p.name||"Product")}</h3><div class="price">${money(p.price)} <small style="font-size:11px;color:#68776e">/ ${unitLabel(p.unit)}</small></div><div class="muted" style="font-size:11px">${stock>0?`उपलब्ध स्टॉक: ${stock}`:"स्टॉक उपलब्ध नहीं"}</div><div class="product-actions"><button class="btn" data-add="${id}" ${stock<1?"disabled":""}>कार्ट में डालें</button><button class="softbtn" data-buy="${id}" ${stock<1?"disabled":""}>जोड़ें और कार्ट देखें</button></div></div></article>`}).join("")||'<p class="muted">अभी इस श्रेणी में कोई उपलब्ध प्रोडक्ट नहीं है।</p>';
+ $("productGrid").innerHTML=list.map(p=>`<article class="product"><button class="wish" data-wish="${p.id}">${wishlist.includes(p.id)?"♥":"♡"}</button><div class="product-img">${productEmoji(p)}</div><div class="product-body"><div class="muted" style="font-size:11px">${p.category||"Local"}</div><h3>${p.name||"Product"}</h3><div class="price">${money(p.price)}</div><div class="product-actions"><button class="btn" data-add="${p.id}">कार्ट में डालें</button></div></div></article>`).join("")||'<p class="muted">कोई प्रोडक्ट नहीं मिला।</p>';
 }
 async function loadProducts(){
- $("resultCount").textContent="लाइव सामान लोड हो रहा है…";
- try {const snap=await db.collection("products").where("active","==",true).get();products.splice(0,products.length,...snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>Number(p.stock||0)>0 && (!p.expiryDate || String(p.expiryDate) >= new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()))));renderProducts($("searchInput").value);productsLoaded=true;if(auth.currentUser)syncCartForUser(auth.currentUser);}
- catch(e){$("resultCount").textContent="सामान लोड नहीं हो सका";$("productGrid").innerHTML='<p class="muted">Firebase से प्रोडक्ट नहीं मिल पाए। Firestore Rules और इंटरनेट कनेक्शन जाँचें।</p>';console.error(e)}
+ try{const s=await db.collection("products").where("active","==",true).get();products.push(...s.docs.map(d=>({id:d.id,...d.data()})));renderProducts();productsLoaded=true;}catch(e){$("resultCount").textContent="प्रोडक्ट लोड नहीं हुए";}
 }
-function authNotice(t){$("authNotice").textContent=t;$("authNotice").classList.add("show")}
-function clearAuthFields(){["fullName","mobile","email","password","confirmPassword","registrationOtp"].forEach(id=>{const el=$(id);if(el)el.value=""});if(typeof clearPendingOtp==="function")clearPendingOtp()}
-function restoreAuthControls(){
- const googleButton=$("googleLogin");
- if(googleButton){googleButton.dataset.busy="0";googleButton.disabled=!googleAuthReady;}
- const sendButton=$("sendRegistrationOtpBtn");
- if(sendButton){sendButton.disabled=false;if(sendButton.textContent==="OTP भेजा जा रहा है…")sendButton.textContent="ईमेल पर OTP भेजें";}
- const verifyButton=$("verifyOtpBtn");if(verifyButton&&verifyButton.dataset.busy==="1"){verifyButton.dataset.busy="0";verifyButton.disabled=false;}
- const submitButton=$("authSubmit");if(submitButton&&submitButton.dataset.busy==="1"){submitButton.dataset.busy="0";submitButton.disabled=false;}
- otpSending=false;
-}
-window.addEventListener("pagehide",restoreAuthControls);
-window.addEventListener("pageshow",restoreAuthControls);
-function showAuth(m="login"){
- clearAuthFields();
- $("authModal").classList.add("show");
- mode=m;
- $("authNotice").classList.remove("show");
- $("authTitle").textContent=m==="signup"?"ग्राहक खाता बनाएँ":m==="reset"?"पासवर्ड रीसेट":"ग्राहक लॉगिन";
- $("authSub").textContent=m==="signup"?"नाम, मोबाइल और पासवर्ड भरें। फिर OTP भेजें बटन दबाकर ईमेल सत्यापित करें।":m==="reset"?"ईमेल पर पासवर्ड रीसेट लिंक भेजा जाएगा।":"खरीदारी जारी रखने के लिए लॉगिन करें।";
- ["nameField","phoneField","confirmField"].forEach(x=>$(x).classList.toggle("hidden",m!=="signup"));
- $("authSubmit").textContent=m==="signup"?"खाता बनाएँ →":m==="reset"?"रीसेट लिंक भेजें":"लॉगिन करें →";
- if(m!=="signup"){$("otpInline").classList.add("hidden");$("authSubmit").classList.remove("hidden")}
- else{$("otpInline").classList.remove("hidden");$("authSubmit").classList.add("hidden");$("otpHelp").textContent="पहले नीचे OTP भेजें बटन दबाएँ।";$("registrationOtp").disabled=false}
- $("authSwitch").classList.toggle("hidden",m==="reset");
- $("forgotLine").classList.toggle("hidden",m!=="login");
- const tLogin=$("tabLoginBtn"),tSignup=$("tabSignupBtn");
- if(tLogin&&tSignup){tLogin.classList.toggle("is-active",m!=="signup");tSignup.classList.toggle("is-active",m==="signup")}
- if(typeof window.sbTranslateAuth==="function")window.sbTranslateAuth();
-}
-function closeAuth(){$("authModal").classList.remove("show");$("authModal").classList.remove("sb-lamp-on");clearAuthFields()}
-function closeAccount(){$("accountModal").classList.remove("show")}
-function accountAddressText(a){if(!a||typeof a!=="object")return "";return [a.house,a.street,a.area,a.landmark,a.city,a.district,a.state,a.pinCode,a.fullAddress].filter(Boolean).join(", ")}
-async function showAccountProfile(){
- const user=auth.currentUser;if(!user){showAuth("login");return}
- const modal=$("accountModal"),content=$("accountProfileContent");modal.classList.add("show");content.innerHTML='<div class="empty">आपकी प्रोफाइल लोड हो रही है…</div>';
- try{
-  const ref=db.collection("users").doc(user.uid),snap=await ref.get();if(!snap.exists)throw new Error("ग्राहक प्रोफाइल नहीं मिली।");
-  const d=snap.data()||{},addressesSnap=await ref.collection("addresses").get().catch(()=>null),ordersSnap=await db.collection("orders").where("customerId","==",user.uid).limit(8).get().catch(()=>null);
-  const addresses=addressesSnap?addressesSnap.docs.map(x=>({id:x.id,...x.data()})):[],orders=ordersSnap?ordersSnap.docs.map(x=>({id:x.id,...x.data()})):[];
-  const addressText=a=>[a.house,a.street,a.area,a.landmark,a.city,a.district,a.state,a.pinCode,a.address].filter(Boolean).join(", ");
-  const addressCards=addresses.length?addresses.map(a=>'<div class="account-order"><strong>'+safeText(a.label||"पता")+'</strong><br>'+safeText(addressText(a))+'<div style="display:flex;gap:8px;margin-top:8px"><button class="softbtn" type="button" data-edit-address="'+safeText(a.id)+'">संपादित करें</button><button class="softbtn" type="button" data-delete-address="'+safeText(a.id)+'">हटाएँ</button></div></div>').join(""):'<div class="muted">अतिरिक्त पता उपलब्ध नहीं है।</div>';
-  content.innerHTML='<div class="account-profile-head"><div class="account-avatar">'+(user.photoURL?'<img src="'+safeText(user.photoURL)+'" alt="Profile" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':'👤')+'</div><div><strong>'+safeText(d.name||user.displayName||"ग्राहक")+'</strong><div class="muted">'+safeText(user.email||"")+'</div></div></div>'+
-  '<div class="account-section"><h3>व्यक्तिगत जानकारी</h3><form id="accountEditForm"><div class="field"><label for="accountName">पूरा नाम</label><input id="accountName" required minlength="2" value="'+safeText(d.name||user.displayName||"")+'"></div><div class="field"><label for="accountPhone">मोबाइल नंबर</label><input id="accountPhone" inputmode="numeric" maxlength="10" value="'+safeText(d.phone||"")+'"></div><button class="btn full" type="submit" id="accountSave">प्रोफाइल सेव करें</button></form><form id="accountEmailForm" style="margin-top:12px"><div class="field"><label for="accountNewEmail">नया ईमेल पता</label><input id="accountNewEmail" type="email" required placeholder="नया ईमेल लिखें"></div><button class="softbtn full" type="submit" id="accountEmailSave">ईमेल बदलने का सत्यापन लिंक भेजें</button><p class="muted" style="font-size:12px">नए ईमेल पर लिंक खोलने के बाद ही ईमेल बदलेगा।</p></form></div>'+
-  '<div class="account-section"><h3>मेरे पते ('+addresses.length+')</h3><div id="accountAddressList">'+addressCards+'</div><form id="accountAddressForm" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><h4 id="addressFormTitle">नया डिलीवरी पता जोड़ें</h4><div class="field"><label for="addressLabel">पते का नाम</label><input id="addressLabel" value="घर" required></div><div class="field"><label for="addressHouse">मकान / फ्लैट नंबर</label><input id="addressHouse"></div><div class="field"><label for="addressStreet">गली / सड़क</label><input id="addressStreet"></div><div class="field"><label for="addressArea">मोहल्ला / क्षेत्र</label><input id="addressArea"></div><div class="field"><label for="addressLandmark">नज़दीकी पहचान</label><input id="addressLandmark"></div><div class="field"><label for="addressCity">गाँव / शहर</label><input id="addressCity"></div><div class="field"><label for="addressDistrict">जिला</label><input id="addressDistrict"></div><div class="field"><label for="addressState">राज्य</label><input id="addressState" value="Rajasthan"></div><div class="field"><label for="addressPin">PIN Code</label><input id="addressPin" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required></div><button class="softbtn full" type="button" id="accountGpsAddress">मेरी लाइव लोकेशन से पता भरें</button><p id="accountGpsNotice" class="muted" style="font-size:12px">लोकेशन अनुमति देने पर पता भरेगा; सेव करने से पहले जाँच लें।</p><button class="btn full" type="submit" id="accountAddressSave">पता सेव करें</button><button class="softbtn full" type="button" id="accountAddressCancel" hidden>संपादन रद्द करें</button></form></div>'+
-  '<div class="account-section"><h3>मेरे ऑर्डर ('+orders.length+')</h3>'+(orders.length?orders.map(o=>'<div class="account-order"><strong>ऑर्डर '+safeText(o.id.slice(0,9))+'</strong><br>स्थिति: '+safeText(o.status||"जानकारी उपलब्ध नहीं")+' · राशि: ₹'+safeText(o.customerTotal??o.subtotal??0)+'</div>').join(""):'<div class="muted">अभी कोई ऑर्डर उपलब्ध नहीं है।</div>')+'</div><div class="account-actions"><button class="softbtn" id="accountResetPassword">पासवर्ड बदलें</button><button class="softbtn" id="accountLogout">लॉगआउट</button></div>';
-  $("accountEditForm").onsubmit=async ev=>{ev.preventDefault();const b=$("accountSave");b.disabled=true;try{await workerPost("/api/updateCustomerProfile",{name:$("accountName").value.trim(),phone:$("accountPhone").value.trim()},await user.getIdToken(true));await user.updateProfile({displayName:$("accountName").value.trim()});alert("प्रोफाइल सेव हो गई।");showAccountProfile()}catch(err){alert("प्रोफाइल सेव नहीं हुई: "+(err.message||"फिर प्रयास करें।"))}finally{b.disabled=false}};
-  $("accountEmailForm").onsubmit=async ev=>{ev.preventDefault();const b=$("accountEmailSave");b.disabled=true;try{await user.verifyBeforeUpdateEmail($("accountNewEmail").value.trim());alert("नए ईमेल पर सत्यापन लिंक भेज दिया गया है। लिंक खोलने के बाद ईमेल अपडेट होगा।")}catch(err){alert(err.code==="auth/requires-recent-login"?"सुरक्षा के लिए दोबारा लॉगिन करके फिर प्रयास करें।":(err.message||"ईमेल बदलने का अनुरोध पूरा नहीं हुआ।"))}finally{b.disabled=false}};
-  let editingId=null,lat=null,lon=null;const ids=["addressLabel","addressHouse","addressStreet","addressArea","addressLandmark","addressCity","addressDistrict","addressState","addressPin"];
-  function editAddress(a,id){editingId=id;[a.label||"घर",a.house||"",a.street||"",a.area||"",a.landmark||"",a.city||"",a.district||"",a.state||"Rajasthan",a.pinCode||""].forEach((v,i)=>$(ids[i]).value=v);lat=typeof a.latitude==="number"?a.latitude:null;lon=typeof a.longitude==="number"?a.longitude:null;if(a.location&&typeof a.location.latitude==="number"){lat=a.location.latitude;lon=a.location.longitude}$("addressFormTitle").textContent="पता संपादित करें";$("accountAddressSave").textContent="पता अपडेट करें";$("accountAddressCancel").hidden=false;$("accountAddressForm").scrollIntoView({behavior:"smooth"})}
-  $("accountAddressCancel").onclick=()=>{editingId=null;ids.forEach((id,i)=>$(id).value=i===0?"घर":i===7?"Rajasthan":"");lat=null;lon=null;$("addressFormTitle").textContent="नया डिलीवरी पता जोड़ें";$("accountAddressSave").textContent="पता सेव करें";$("accountAddressCancel").hidden=true};
-  $("accountAddressList").addEventListener("click",async ev=>{const ed=ev.target.closest("[data-edit-address]"),del=ev.target.closest("[data-delete-address]");if(ed){const a=addresses.find(x=>x.id===ed.dataset.editAddress);if(a)editAddress(a,a.id)}if(del&&confirm("क्या यह पता हटाना चाहते हैं?")){try{await ref.collection("addresses").doc(del.dataset.deleteAddress).delete();showAccountProfile()}catch(err){alert("पता नहीं हटाया जा सका: "+err.message)}}});
-  $("accountGpsAddress").onclick=async()=>{const n=$("accountGpsNotice");n.textContent="अनुमति मिलने पर लोकेशन ली जा रही है…";try{const loc=await browserLocation();if(!loc)throw new Error("लोकेशन अनुमति नहीं मिली या GPS उपलब्ध नहीं है।");lat=loc.latitude;lon=loc.longitude;const u=new URL("https://nominatim.openstreetmap.org/reverse");u.search=new URLSearchParams({format:"jsonv2",lat:String(lat),lon:String(lon),addressdetails:"1"}).toString();const r=await fetch(u.toString());if(!r.ok)throw new Error("लोकेशन से पता नहीं मिला।");const a=(await r.json()).address||{};$("addressHouse").value=a.house_number||"";$("addressStreet").value=a.road||a.pedestrian||"";$("addressArea").value=a.suburb||a.neighbourhood||a.village||"";$("addressCity").value=a.city||a.town||a.village||a.county||"";$("addressDistrict").value=a.state_district||a.county||"";$("addressState").value=a.state||"Rajasthan";$("addressPin").value=a.postcode||"";n.textContent=$("addressPin").value?"पता और PIN भर गया—कृपया जाँचकर सेव करें।":"पता मिला, PIN उपलब्ध नहीं; स्वयं भरें।"}catch(err){n.textContent=err.message||"GPS से पता नहीं मिला।"}};
-  $("accountAddressForm").onsubmit=async ev=>{ev.preventDefault();const pin=$("addressPin").value.trim();if(!/^[0-9]{6}$/.test(pin)){alert("6 अंकों का PIN Code भरें।");return}const b=$("accountAddressSave");b.disabled=true;const a={label:$("addressLabel").value.trim(),house:$("addressHouse").value.trim(),street:$("addressStreet").value.trim(),area:$("addressArea").value.trim(),landmark:$("addressLandmark").value.trim(),city:$("addressCity").value.trim(),district:$("addressDistrict").value.trim(),state:$("addressState").value.trim(),pinCode:pin,latitude:lat,longitude:lon};a.address=[a.house,a.street,a.area,a.landmark,a.city,a.district,a.state,a.pinCode].filter(Boolean).join(", ");a.fullAddress=a.address;try{const c=ref.collection("addresses");if(editingId)await c.doc(editingId).set({...a,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});else await c.add({...a,createdAt:firebase.firestore.FieldValue.serverTimestamp()});await ref.set({defaultAddress:a,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});showAccountProfile()}catch(err){alert("पता सेव नहीं हुआ: "+(err.message||"फिर प्रयास करें।"))}finally{b.disabled=false}};
-  $("accountResetPassword").onclick=async()=>{try{await auth.sendPasswordResetEmail(user.email);alert("पासवर्ड रीसेट लिंक आपके ईमेल पर भेज दिया गया है।")}catch(err){alert(err.message||"रीसेट लिंक नहीं भेजा जा सका।")}};
-  $("accountLogout").onclick=async()=>{await auth.signOut();closeAccount()};
- }catch(err){content.innerHTML='<div class="notice show">'+safeText(err.message||"प्रोफाइल लोड नहीं हुई।")+'</div>'}
-}
-$("closeAccount").onclick=closeAccount;
+function authNotice(t){const n=$("authNotice");n.textContent=t;n.classList.add("show");}
 
-async function workerPost(path,body,token){
- const protectedPath=["/api/registerCustomerProfile","/api/applyStaffRegistration","/api/createOrder","/api/updateCustomerProfile"].includes(path)||!path.startsWith("/api/")?true:!["/api/checkRegistrationPhone","/api/sendRegistrationOtp","/api/verifyRegistrationOtp","/api/registrationOtpStatus"].includes(path);
- if(protectedPath&&(!token||!String(token).trim()))throw new Error("Firebase login token नहीं मिला; पहले लॉगिन करें और फिर प्रयास करें।");
- const headers={"Content-Type":"application/json"};if(token)headers.Authorization="Bearer "+token;
- const r=await fetch(WORKER_BASE+path,{method:"POST",headers,body:JSON.stringify(body)});
- const data=await r.json().catch(()=>({}));
- if(!r.ok||data.success===false){const message=data.error||data.message||`Server error ${r.status}`;if(r.status===401&&/login required/i.test(message))throw new Error("Cloudflare Worker को Firebase Authorization token नहीं मिला। वेबसाइट और Worker का नया संस्करण deploy करें; फिर से लॉगिन करके प्रयास करें।");throw new Error(message)}
- return data;
+/* WORKING REMEMBER ME */
+const remInput=$("rememberMe");
+if(remInput){
+ if(localStorage.getItem("sb_rem")==="0")remInput.checked=false;
+ remInput.addEventListener("change",()=>localStorage.setItem("sb_rem",remInput.checked?"1":"0"));
 }
-let otpTimer=null, pendingSignup=null, authSubmitting=false, otpSending=false, otpVerifying=false, sbAutoTimer=null;
-document.querySelectorAll("[data-toggle-password]").forEach(button=>{button.addEventListener("click",()=>{const input=$(button.dataset.togglePassword);if(!input)return;const visible=input.type==="password";input.type=visible?"text":"password";button.textContent=visible?"🙈":"👁️";button.setAttribute("aria-label",visible?"पासवर्ड छिपाएँ":"पासवर्ड दिखाएँ");});});
-(function(){const em=$("email")?.closest(".field"),pw=$("password")?.closest(".field");if(em)em.classList.add("sb-hide-on-otp");if(pw)pw.classList.add("sb-hide-on-otp");})();
-const sbSlots=Array.from(document.querySelectorAll("#sbOtpSlots .sb-otp-slot"));
-function sbMaskEmail(em){const p=String(em||"").split("@");return p.length===2&&p[0]?p[0][0]+"*****@"+p[1]:em;}
-function sbSyncSlots(){
- $("registrationOtp").value=sbSlots.map(s=>s.value).join("");
- const box=$("otpInline"),wrap=$("sbV15BtnWrap");
- const count=sbSlots.filter(s=>/^\d$/.test(s.value)).length;
- if(wrap)wrap.style.setProperty("--otp-pct",(box?.classList.contains("is-error")?0:Math.round((count/6)*100))+"%");
+
+function showAuth(m="login"){
+ mode=m;
+ $("authModal").classList.add("show","sb-lamp-on");
+ $("authNotice").classList.remove("show");
+ $("authTitle").textContent=m==="signup"?"ग्राहक खाता बनाएँ":"ग्राहक लॉगिन";
+ $("authSub").textContent=m==="signup"?"जानकारी भरें और OTP से सत्यापित करें।":"खरीदारी जारी रखने के लिए लॉगिन करें।";
+ ["nameField","phoneField","confirmField"].forEach(id=>$(id).classList.toggle("hidden",m!=="signup"));
+ $("otpInline").classList.toggle("hidden",m!=="signup");
+ $("authSubmit").textContent=m==="signup"?"खाता बनाएँ →":"लॉगिन करें →";
+ $("tabLoginBtn").classList.toggle("is-active",m!=="signup");
+ $("tabSignupBtn").classList.toggle("is-active",m==="signup");
+ $("authCard").classList.remove("is-otp-view");
+ if(m==="login"&&remInput?.checked){const em=localStorage.getItem("sb_email");if(em)$("email").value=em;}
 }
-function sbSetBtnText(t){if($("sbV15BaseTxt"))$("sbV15BaseTxt").textContent=t;if($("sbV15FillTxt"))$("sbV15FillTxt").textContent=t;}
-function sbFillSlots(val){const d=String(val||"").replace(/\D/g,"").slice(0,6);sbSlots.forEach((s,i)=>{s.value=d[i]||"";s.classList.toggle("has-val",!!d[i]);});sbSyncSlots();}
-sbSlots.forEach((s,i)=>{
- s.addEventListener("input",e=>{
-  clearTimeout(sbAutoTimer);$("otpInline")?.classList.remove("is-error");
-  const v=e.target.value.replace(/\D/g,"");
-  if(v.length>1){sbFillSlots(v);sbSlots[Math.min(5,v.length-1)].focus();if(v.length===6)sbAutoTimer=setTimeout(()=>$("verifyOtpBtn")?.click(),220);return;}
-  s.value="";requestAnimationFrame(()=>{s.value=v;s.classList.remove("has-val");void s.offsetWidth;s.classList.toggle("has-val",!!v);sbSyncSlots();if(/^\d{6}$/.test($("registrationOtp").value))sbAutoTimer=setTimeout(()=>$("verifyOtpBtn")?.click(),220);});
-  if(v&&i<5)sbSlots[i+1].focus();
- });
- s.addEventListener("keydown",e=>{if(e.key==="Backspace"&&!s.value&&i>0){sbSlots[i-1].value="";sbSlots[i-1].classList.remove("has-val");sbSyncSlots();sbSlots[i-1].focus();}});
- s.addEventListener("paste",e=>{e.preventDefault();$("otpInline")?.classList.remove("is-error");const t=(e.clipboardData||window.clipboardData).getData("text");sbFillSlots(t);sbSlots[Math.min(5,t.replace(/\D/g,"").length)].focus();if(/^\d{6}$/.test($("registrationOtp").value))sbAutoTimer=setTimeout(()=>$("verifyOtpBtn")?.click(),220);});
-});
-function readPendingOtp(){return pendingSignup}
-function setOtpCountdown(){if(otpTimer)clearInterval(otpTimer);const tick=()=>{const p=readPendingOtp();if(!p||p.verified){$("otpCountdown").textContent="";$("resendOtp").hidden=true;$("resendOtp").disabled=true;return}const left=Math.max(0,Math.ceil((p.resendAt-Date.now())/1000));$("otpCountdown").textContent=left>0?`Didn't get a code? ⟳ Resend in 0:${String(left).padStart(2,"0")}`:"Didn't get a code?";$("resendOtp").hidden=left>0;$("resendOtp").disabled=left>0};tick();otpTimer=setInterval(tick,1000)}
-function showInlineOtp(p){
- pendingSignup=p;const box=$("otpInline"),card=$("authCard3d");
- box.classList.remove("hidden","is-error","is-verifying","is-verified");
- box.classList.add("sb-otp-v15","sb-otp-sent");card?.classList.add("sb-otp-fullscreen");
- $("sendRegistrationOtpBtn").hidden=true;$("sbOtpV15Card").hidden=false;$("sbV15BtnWrap").hidden=false;
- $("sbV15ResendRow").style.display="flex";$("changeRegistrationEmailBtn").hidden=false;
- $("sbOtpBadge").textContent="🔒";$("sbOtpV15Title").textContent="Verify it's you";
- $("sbOtpV15Sub").textContent="Enter the 6-digit code we just sent to "+sbMaskEmail(p.email);
- sbSlots.forEach(s=>{s.disabled=false;s.value="";s.classList.remove("has-val");});sbSyncSlots();
- sbSetBtnText("Verify code");$("verifyOtpBtn").disabled=false;$("authSubmit").classList.add("hidden");
- setOtpCountdown();setTimeout(()=>sbSlots[0]?.focus(),60);
-}
-function clearPendingOtp(){
- pendingSignup=null;clearTimeout(sbAutoTimer);if(otpTimer)clearInterval(otpTimer);
- const box=$("otpInline");box.classList.add("hidden");box.classList.remove("sb-otp-v15","sb-otp-sent","is-error","is-verifying","is-verified");
- $("authCard3d")?.classList.remove("sb-otp-fullscreen");$("sbOtpV15Card").hidden=true;$("sendRegistrationOtpBtn").hidden=false;
- $("authSubmit").classList.remove("hidden");sbSlots.forEach(s=>{s.disabled=false;s.value="";s.classList.remove("has-val");});sbSyncSlots();
-}
-function restorePendingOtp(){clearPendingOtp();if(mode==="signup")$("otpInline").classList.remove("hidden");}
-$("sendRegistrationOtpBtn").onclick=async()=>{if(mode!=="signup"||otpSending)return;const email=$("email").value.trim().toLowerCase(),name=$("fullName").value.trim(),mobile=$("mobile").value.trim(),password=$("password").value;if(name.length<2||!/^[0-9]{10}$/.test(mobile)){authNotice("पहले पूरा नाम और 10 अंकों का मोबाइल नंबर भरें।");return}if(!email||!$("email").checkValidity()){authNotice("सही ईमेल पता भरें।");$("email").focus();return}if(password.length<6||password!==$("confirmPassword").value){authNotice("दोनों पासवर्ड समान हों और कम से कम 6 अक्षर के हों।");return}const b=$("sendRegistrationOtpBtn");otpSending=true;b.disabled=true;b.textContent="OTP भेजा जा रहा है…";try{await workerPost("/api/checkRegistrationPhone",{phone:mobile,email});await workerPost("/api/sendRegistrationOtp",{email});$("authNotice").classList.remove("show");showInlineOtp({email,name,mobile,resendAt:Date.now()+60000,verified:false});}catch(e){authNotice("OTP नहीं भेजा जा सका: "+e.message)}finally{otpSending=false;b.disabled=false;b.textContent="ईमेल पर OTP भेजें"}};
-$("changeRegistrationEmailBtn").onclick=()=>{const p=readPendingOtp();if(p){$("email").value=p.email||$("email").value;$("fullName").value=p.name||$("fullName").value;$("mobile").value=p.mobile||$("mobile").value;}clearPendingOtp();$("otpInline").classList.remove("hidden");$("authSubmit").classList.add("hidden");$("email").focus();};
-$("resendOtp").onclick=async()=>{const p=readPendingOtp();if(!p||Date.now()<p.resendAt||otpSending)return;const b=$("resendOtp");otpSending=true;b.disabled=true;try{await workerPost("/api/sendRegistrationOtp",{email:p.email});p.resendAt=Date.now()+60000;p.verified=false;pendingSignup=p;$("otpInline").classList.remove("is-error");sbFillSlots("");setOtpCountdown();sbSlots[0]?.focus();}catch(e){authNotice("OTP दोबारा नहीं भेजा जा सका: "+e.message)}finally{otpSending=false;b.disabled=false;setOtpCountdown()}};
-$("verifyOtpBtn").onclick=async()=>{const p=readPendingOtp(),code=$("registrationOtp").value.trim(),b=$("verifyOtpBtn"),box=$("otpInline");if(!p||otpVerifying)return;if(!/^\d{6}$/.test(code)){box.classList.add("is-error");sbSyncSlots();return}otpVerifying=true;b.disabled=true;box.classList.remove("is-error");box.classList.add("is-verifying");sbSetBtnText("Verifying");try{const result=await workerPost("/api/verifyRegistrationOtp",{email:p.email,otp:code});if(result.verified!==true)throw new Error("Invalid code");p.verified=true;pendingSignup=p;box.classList.remove("is-verifying","is-error");box.classList.add("is-verified");$("sbOtpBadge").textContent="✓";$("sbOtpV15Title").textContent="You're verified";$("sbOtpV15Sub").textContent="Your account has been verified";sbSlots.forEach(s=>s.disabled=true);$("sbV15BtnWrap").hidden=true;$("sbV15ResendRow").style.display="none";$("changeRegistrationEmailBtn").hidden=true;$("authNotice").classList.remove("show");$("authSubmit").textContent="Continue →";$("authSubmit").classList.remove("hidden");setOtpCountdown();}catch(e){box.classList.remove("is-verifying");box.classList.add("is-error");sbSetBtnText("Verify code");sbSyncSlots();sbSlots[0]?.focus();}finally{otpVerifying=false;b.disabled=false;}};
-$("accountBtn").onclick=$("heroAccount").onclick=$("footerAccount").onclick=()=>auth.currentUser?showAccountProfile():showAuth("login");$("footerOrders").onclick=e=>{e.preventDefault();auth.currentUser?showAccountProfile():showAuth("login")};$("closeAuth").onclick=closeAuth;
-$("showSignup").onclick=e=>{e.preventDefault();showAuth("signup")};$("forgotBtn").onclick=e=>{e.preventDefault();showAuth("reset")};
+function closeAuth(){$("authModal").classList.remove("show");}
+$("closeAuth").onclick=closeAuth;
+$("accountBtn").onclick=$("heroAccount").onclick=$("footerAccount").onclick=()=>auth.currentUser?showAccountProfile():showAuth("login");
 $("tabLoginBtn").onclick=()=>showAuth("login");$("tabSignupBtn").onclick=()=>showAuth("signup");
-$("authForm").onsubmit=async e=>{e.preventDefault();if(authSubmitting)return;authSubmitting=true;const email=$("email").value.trim().toLowerCase(),password=$("password").value,fullName=$("fullName").value.trim(),mobile=$("mobile").value.trim();const btn=$("authSubmit");btn.disabled=true;
+$("showSignup").onclick=e=>{e.preventDefault();showAuth("signup")};
+
+/* WORKER API FOR OTP */
+async function workerPost(path,body,token){
+ const h={"Content-Type":"application/json"};if(token)h.Authorization="Bearer "+token;
+ const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),8000);
+ try{
+  const r=await fetch(WORKER_BASE+path,{method:"POST",headers:h,body:JSON.stringify(body),signal:ctrl.signal});
+  clearTimeout(t);
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||d.success===false)throw new Error(d.error||d.message||`Server Error ${r.status}`);
+  return d;
+ }catch(err){
+  clearTimeout(t);
+  if(err.name==="AbortError")throw new Error("OTP सर्वर से संपर्क नहीं हो पाया (Timeout)।");
+  if(err.message&&err.message.includes("Failed to fetch"))throw new Error("OTP सर्वर (Cloudflare Worker) ब्लॉक या बंद है।");
+  throw err;
+ }
+}
+
+/* OTP V15 EXACT FLOW */
+let pendingOtp=null,otpTimer=null,autoVerifyTimer=null;
+const v15Slots=Array.from(document.querySelectorAll(".sb-v15-slot"));
+
+function updateV15Progress(){
+ const cnt=v15Slots.filter(s=>/^\d$/.test(s.value)).length;
+ const pct=$("sbOtpCard").classList.contains("is-err")?0:Math.round(cnt/6*100);
+ $("sbOtpBtnBox").style.setProperty("--otp-pct",pct+"%");
+}
+
+function sbFillSlots(val){
+ const d=String(val||"").replace(/\D/g,"").slice(0,6);
+ v15Slots.forEach((s,i)=>{s.value=d[i]||"";});
+ updateV15Progress();
+}
+
+v15Slots.forEach((s,i)=>{
+ s.addEventListener("input",e=>{
+  clearTimeout(autoVerifyTimer);
+  $("sbOtpCard").classList.remove("is-err");
+  const v=e.target.value.replace(/\D/g,"");
+  if(v.length>1){
+   sbFillSlots(v);v15Slots[Math.min(5,v.length-1)].focus();
+   if(v.length>=6)autoVerifyTimer=setTimeout(()=>verifyOtp(),200);
+   return;
+  }
+  s.value=v;updateV15Progress();
+  if(v&&i<5)v15Slots[i+1].focus();
+  if(v15Slots.every(x=>x.value.length===1)){
+   autoVerifyTimer=setTimeout(()=>verifyOtp(),220);
+  }
+ });
+ s.addEventListener("keydown",e=>{
+  if(e.key==="Backspace"&&!s.value&&i>0){
+   v15Slots[i-1].value="";updateV15Progress();v15Slots[i-1].focus();
+  }
+ });
+ s.addEventListener("paste",e=>{
+  e.preventDefault();
+  $("sbOtpCard").classList.remove("is-err");
+  const t=(e.clipboardData||window.clipboardData).getData("text");
+  sbFillSlots(t);
+  v15Slots[Math.min(5,t.replace(/\D/g,"").length)].focus();
+  if(t.replace(/\D/g,"").length>=6)autoVerifyTimer=setTimeout(()=>verifyOtp(),200);
+ });
+});
+
+$("sendRegistrationOtpBtn").onclick=async()=>{
+ const em=$("email").value.trim().toLowerCase(),nm=$("fullName").value.trim(),ph=$("mobile").value.trim(),pw=$("password").value;
+ if(nm.length<2||!/^\d{10}$/.test(ph)){authNotice("पूरा नाम और 10 अंकों का फोन नंबर भरें।");return}
+ if(!em||pw.length<6){authNotice("सही ईमेल और कम से कम 6 अक्षर का पासवर्ड भरें।");return}
+ const b=$("sendRegistrationOtpBtn");b.disabled=true;b.textContent="OTP भेजा जा रहा है…";
+ try{
+  await workerPost("/api/checkRegistrationPhone",{phone:ph,email:em});
+  await workerPost("/api/sendRegistrationOtp",{email:em});
+  pendingOtp={email:em,name:nm,phone:ph,verified:false,at:Date.now()+60000};
+  $("authCard").classList.add("is-otp-view");
+  $("sendRegistrationOtpBtn").hidden=true;
+  $("sbOtpCard").hidden=false;
+  $("sbOtpSub").textContent="Enter code sent to "+em.replace(/(.{2})(.*)(@.*)/,"$1***$3");
+  v15Slots.forEach(s=>{s.value="";s.disabled=false;});updateV15Progress();
+  setTimeout(()=>v15Slots[0].focus(),60);startOtpTimer();
+ }catch(err){authNotice("OTP नहीं भेजा जा सका: "+err.message);}
+ finally{b.disabled=false;b.textContent="ईमेल पर OTP भेजें";}
+};
+
+function startOtpTimer(){
+ clearInterval(otpTimer);
+ otpTimer=setInterval(()=>{
+  if(!pendingOtp||pendingOtp.verified){clearInterval(otpTimer);return;}
+  const rem=Math.max(0,Math.ceil((pendingOtp.at-Date.now())/1000));
+  $("otpCountdown").textContent=rem>0?`Didn't get a code? ⟳ 0:${String(rem).padStart(2,"0")}`:"Didn't get a code?";
+  $("resendOtp").hidden=rem>0;
+ },1000);
+}
+$("resendOtp").onclick=async()=>{
+ if(!pendingOtp)return;
+ try{
+  await workerPost("/api/sendRegistrationOtp",{email:pendingOtp.email});
+  pendingOtp.at=Date.now()+60000;startOtpTimer();
+  v15Slots.forEach(s=>s.value="");updateV15Progress();
+  $("sbOtpCard").classList.remove("is-err");v15Slots[0].focus();
+ }catch(e){authNotice(e.message);}
+};
+$("changeRegistrationEmailBtn").onclick=()=>{
+ pendingOtp=null;clearInterval(otpTimer);
+ $("authCard").classList.remove("is-otp-view");
+ $("sendRegistrationOtpBtn").hidden=false;$("sbOtpCard").hidden=true;
+ $("email").focus();
+};
+
+async function verifyOtp(){
+ const code=v15Slots.map(s=>s.value).join("");
+ if(code.length!==6||!pendingOtp)return;
+ $("sbOtpBar").textContent="Verifying...";
+ try{
+  const res=await workerPost("/api/verifyRegistrationOtp",{email:pendingOtp.email,otp:code});
+  if(!res.verified)throw new Error("Invalid");
+  pendingOtp.verified=true;
+  $("sbOtpCard").classList.remove("is-err");
+  $("sbOtpCard").classList.add("is-verified");
+  $("sbOtpIcon").textContent="✓";
+  $("sbOtpTitle").textContent="You're verified";
+  $("sbOtpSub").textContent="Account verified. Click below to continue.";
+  v15Slots.forEach(s=>s.disabled=true);
+  $("sbOtpBtnBox").hidden=true;
+  $("authSubmit").textContent="Continue →";
+ }catch(_){
+  $("sbOtpCard").classList.add("is-err");
+  $("sbOtpBar").textContent="Verify code";
+  v15Slots.forEach(s=>s.value="");updateV15Progress();v15Slots[0].focus();
+ }
+}
+$("verifyOtpBtn").onclick=verifyOtp;
+
+/* FORM SUBMIT */
+$("authForm").onsubmit=async e=>{
+ e.preventDefault();
+ const em=$("email").value.trim().toLowerCase(),pw=$("password").value;
+ if(remInput?.checked)localStorage.setItem("sb_email",em);else localStorage.removeItem("sb_email");
  try{
   if(mode==="signup"){
-   if(fullName.length<2||!/^\d{10}$/.test(mobile))throw new Error("पूरा नाम और 10 अंकों का मोबाइल नंबर डालें।");
-   if(password!==$("confirmPassword").value||password.length<6)throw new Error("पासवर्ड कम से कम 6 अक्षर का हो और दोनों पासवर्ड समान हों।");
-   const pending=readPendingOtp();
-   if(!pending||pending.email!==email||!pending.verified){authNotice("पहले ऊपर “ईमेल पर OTP भेजें” बटन दबाएँ, फिर OTP लिखकर Verify करें।");return;}
-   if(pending.mobile!==mobile||pending.name!==fullName)throw new Error("OTP के लिए इस्तेमाल की गई जानकारी बदल गई है। OTP दोबारा भेजें।");
-   const credential=await auth.createUserWithEmailAndPassword(email,password);
-   try{
-    await credential.user.reload();
-    const activeUser=auth.currentUser;
-    if(!activeUser||activeUser.uid!==credential.user.uid)throw new Error("Firebase login session नहीं मिला। फिर से लॉगिन करके प्रयास करें।");
-    const token=await activeUser.getIdToken(true);
-    if(!token)throw new Error("Firebase ID token नहीं मिला। फिर से लॉगिन करके प्रयास करें।");
-    await workerPost("/api/registerCustomerProfile",{name:fullName,phone:mobile,email},token);
-   }catch(profileError){
-    let cleanupMessage="";
-    try{const activeUser=auth.currentUser;if(activeUser&&activeUser.uid===credential.user.uid)await activeUser.delete();}
-    catch(cleanupError){cleanupMessage=" Firebase खाता बना रह गया है; उसी ईमेल से दोबारा रजिस्ट्रेशन न करें, सहायता से संपर्क करें।";}
-    await auth.signOut();
-    throw new Error("प्रोफाइल सेव नहीं हुई: "+profileError.message+cleanupMessage);
-   }
-   clearPendingOtp();authNotice("आपका ग्राहक खाता बन गया है।");setTimeout(()=>{closeAuth();showAccountProfile()},900);
-  } else if(mode==="reset") {await auth.sendPasswordResetEmail(email);authNotice("पासवर्ड रीसेट लिंक ईमेल पर भेज दिया गया है।")}
-  else {
-   const credential=await auth.signInWithEmailAndPassword(email,password);
-   const profile=await db.collection("users").doc(credential.user.uid).get();
-   if(!profile.exists){await auth.signOut();throw new Error("ग्राहक प्रोफाइल नहीं मिली। सहायता से संपर्क करें।")}
-   const data=profile.data()||{};
-   if(data.active===false){await auth.signOut();throw new Error("आपका खाता निष्क्रिय है। सहायता से संपर्क करें।")}
-   if(data.role!=="customer"&&data.approved!==true){await auth.signOut();throw new Error("आपके खाते को अभी Admin मंजूरी नहीं मिली है।")}
-   authNotice("Login सफल रहा।");setTimeout(()=>{closeAuth();showAccountProfile()},700)
+   if(!pendingOtp||!pendingOtp.verified)throw new Error("पहले OTP Verify करें।");
+   const b=$("authSubmit");b.disabled=true;b.textContent="खाता बन रहा है…";
+   const cred=await auth.createUserWithEmailAndPassword(em,pw);
+   const tok=await cred.user.getIdToken();
+   await workerPost("/api/registerCustomerProfile",{name:pendingOtp.name,phone:pendingOtp.phone,email:em},tok);
+   closeAuth();location.reload();
+  }else{
+   await auth.signInWithEmailAndPassword(em,pw);
+   closeAuth();location.reload();
   }
- }catch(err){authNotice(err.message||"कुछ गलत हुआ। फिर प्रयास करें।");const pending=readPendingOtp();if(mode==="signup"&&pending?.verified){$("authSubmit").classList.remove("hidden");$("authSubmit").textContent="Continue →"}}finally{authSubmitting=false;btn.disabled=false}
+ }catch(err){
+  authNotice(err.message||"कुछ गड़बड़ हुई। दोबारा प्रयास करें।");
+  if($("authSubmit")){
+   $("authSubmit").disabled=false;
+   $("authSubmit").textContent=mode==="signup"?"Continue →":"लॉगिन करें →";
+  }
+ }
 };
-function collectGoogleProfile(defaultName){
- return new Promise(resolve=>{
-  $("googleProfileName").value=defaultName||"";$("googleProfilePhone").value="";$("googleProfileNotice").classList.remove("show");
-  $("googleProfileModal").classList.add("show");let settled=false;
-  const finish=value=>{if(settled)return;settled=true;$("googleProfileModal").classList.remove("show");$("googleProfileForm").onsubmit=null;$("cancelGoogleProfile").onclick=null;resolve(value)};
-  $("cancelGoogleProfile").onclick=()=>finish(null);
-  $("googleProfileForm").onsubmit=async e=>{e.preventDefault();const name=$("googleProfileName").value.trim(),phone=$("googleProfilePhone").value.trim(),button=$("saveGoogleProfile");if(name.length<2||!/^\d{10}$/.test(phone)){return}button.disabled=true;try{await workerPost("/api/checkRegistrationPhone",{phone,email:auth.currentUser?.email||""});finish({name,phone})}catch(err){$("googleProfileNotice").textContent=err.message||"मोबाइल नंबर जाँच नहीं हो सकी।";$("googleProfileNotice").classList.add("show")}finally{button.disabled=false}};
+
+/* GOOGLE LOGIN */
+$("googleLogin").onclick=async()=>{
+ try{
+  const p=new firebase.auth.GoogleAuthProvider();
+  const res=await auth.signInWithPopup(p);
+  const snap=await db.collection("users").doc(res.user.uid).get();
+  if(!snap.exists){
+   $("googleProfileModal").classList.add("show");
+   $("googleProfileName").value=res.user.displayName||"";
+   $("googleProfileForm").onsubmit=async ev=>{
+    ev.preventDefault();
+    const tok=await res.user.getIdToken();
+    await workerPost("/api/registerCustomerProfile",{name:$("googleProfileName").value,phone:$("googleProfilePhone").value,email:res.user.email},tok);
+    $("googleProfileModal").classList.remove("show");location.reload();
+   };
+  }else{closeAuth();location.reload();}
+ }catch(e){authNotice(e.message);}
+};
+
+/* LAMP INTERACTION */
+const modal=$("authModal"),pull=$("sbLampPull");
+const tones=["gold","blue","pink","green"];let toneIdx=0;
+if(pull){
+ let startY=0,dragged=false;
+ pull.addEventListener("pointerdown",e=>{startY=e.clientY;dragged=false;pull.setPointerCapture(e.pointerId);});
+ pull.addEventListener("pointermove",e=>{if(Math.abs(e.clientY-startY)>12)dragged=true;});
+ pull.addEventListener("pointerup",()=>{
+  if(dragged){
+   modal.classList.toggle("sb-lamp-on");
+  }else{
+   toneIdx=(toneIdx+1)%tones.length;
+   modal.dataset.tone=tones[toneIdx];
+  }
  });
 }
-async function completeGoogleLogin(user){
- const ref=db.collection("users").doc(user.uid);let snap=await ref.get();
- if(!snap.exists){
-  const details=await collectGoogleProfile(user.displayName||"");
-  if(!details){throw new Error("Google खाता जुड़ गया है। लॉगिन जारी रखने के लिए Google से जारी रखें दबाकर प्रोफाइल फिर खोलें।");}
-  const token=await user.getIdToken(true);
-  if(!token)throw new Error("Firebase ID token नहीं मिला। दोबारा लॉगिन करें।");
-  await workerPost("/api/registerCustomerProfile",{name:details.name,phone:details.phone,email:user.email},token);
-  snap=await ref.get();
- }
- if(!snap.exists)throw new Error("ग्राहक प्रोफाइल नहीं मिली।");
- const profile=snap.data()||{};
- if(profile.active===false){await auth.signOut();throw new Error("आपका खाता निष्क्रिय है। सहायता से संपर्क करें।")}
- if(profile.role!=="customer"&&profile.approved!==true){await auth.signOut();throw new Error("आपके खाते को अभी Admin मंजूरी नहीं मिली है।")}
- authNotice("Login सफल रहा।");setTimeout(()=>{closeAuth();showAccountProfile()},700);
-}
-let googleAuthReady=false;
-const googleAuthReadyPromise=auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(async()=>{
- try{
-  const result=await auth.getRedirectResult();
-  if(result&&result.user)await completeGoogleLogin(result.user);
- }catch(e){
-  const code=e.code||"";
-  authNotice((e.message||"Google Login पूरा नहीं हुआ।")+" (Code: "+(code||"unknown")+")");
- }
- googleAuthReady=true;
- const button=$("googleLogin");if(button){button.disabled=false;button.dataset.busy="0";}
-}).catch(error=>{
- console.error("Firebase auth initialization failed",error);
- authNotice("Google Login शुरू नहीं हो पाया। पेज को Refresh करके फिर प्रयास करें।");
-});
-const initialGoogleButton=$("googleLogin");
-if(initialGoogleButton){initialGoogleButton.disabled=true;initialGoogleButton.dataset.busy="0";}
-async function socialLogin(providerName){
- const btn=providerName==="google"?$("googleLogin"):$("appleLogin");
- if(!btn||btn.dataset.busy==="1")return;
- if(providerName!=="google"){authNotice("Apple Login अभी बंद है।");return;}
- if(!googleAuthReady){authNotice("Google Login तैयार हो रहा है। एक क्षण बाद फिर दबाएँ।");return;}
- btn.dataset.busy="1";btn.disabled=true;
- try{
-  const provider=new firebase.auth.GoogleAuthProvider();
-  provider.setCustomParameters({prompt:"select_account"});
-  await auth.signInWithRedirect(provider);
- }catch(e){
-  const code=e.code||"";
-  let message=e.message||"Google Login पूरा नहीं हुआ।";
-  if(code==="auth/unauthorized-domain")message="Firebase Authorized domains में sanchorebazaar.bg5.net जोड़ें।";
-  else if(code==="auth/operation-not-allowed")message="Firebase Authentication में Google Provider Enable नहीं है।";
-  authNotice(message+" (Code: "+(code||"unknown")+")");
- }finally{
-  btn.dataset.busy="0";btn.disabled=!googleAuthReady;
- }
-}
-$("googleLogin").onclick=()=>socialLogin("google");$("appleLogin").onclick=()=>socialLogin("apple");
-let activeAccountUid=null;
-auth.onAuthStateChanged(user=>{const b=$("accountBtn");if(b)b.innerHTML=user?"👤 <span>मेरा खाता</span>":"👤 <span>खाता</span>";if(user){if(activeAccountUid&&activeAccountUid!==user.uid){cart=readStoredArray(`sb_cart_user_${user.uid}`,item=>item&&typeof item.id==="string"&&item.id.trim()&&item.id.length<=150?{id:item.id,qty:Math.min(99,Math.max(1,Math.floor(Number(item.qty)||1)))}:null);wishlist=readStoredArray(`sb_wishlist_user_${user.uid}`,id=>typeof id==="string"&&id.trim()&&id.length<=150?id:null);save();renderCart();renderProducts($("searchInput").value)}activeAccountUid=user.uid;syncFavoritesForUser(user);if(productsLoaded)syncCartForUser(user)}else{activeAccountUid=null;cart=readStoredArray("sb_cart",item=>item&&typeof item.id==="string"&&item.id.trim()&&item.id.length<=150?{id:item.id,qty:Math.min(99,Math.max(1,Math.floor(Number(item.qty)||1)))}:null);wishlist=readStoredArray("sb_wishlist",id=>typeof id==="string"&&id.trim()&&id.length<=150?id:null);save();renderCart();renderProducts($("searchInput").value)}});
-let activePaytmOrderId="", activePaytmWindow=null;
-async function browserLocation(){return new Promise(resolve=>{if(!navigator.geolocation)return resolve(null);navigator.geolocation.getCurrentPosition(p=>resolve({latitude:p.coords.latitude,longitude:p.coords.longitude}),()=>resolve(null),{enableHighAccuracy:true,timeout:8000,maximumAge:60000})})}
-async function openCheckoutModal(){
- const user=auth.currentUser;
- if(!user){showAuth("login");authNotice("ऑर्डर देने के लिए पहले लॉगिन करें।");return}
- if(!cart.length){return}
- try{const profile=await db.collection("users").doc(user.uid).get();const data=profile.exists?profile.data():{};$("checkoutName").value=data.name||user.displayName||"";$("checkoutPhone").value=data.phone||"";}catch(_){$("checkoutName").value=user.displayName||""}
- $("checkoutNotice").classList.remove("show");$("checkoutNotice").textContent="";$("checkoutModal").classList.add("show");
-}
-async function submitWebsiteCheckout(event){
- event.preventDefault();const user=auth.currentUser;if(!user){$("checkoutModal").classList.remove("show");showAuth("login");return}
- const address=$("checkoutAddress").value.trim(),pinCode=$("checkoutPin").value.trim(),customerName=$("checkoutName").value.trim(),customerPhone=$("checkoutPhone").value.trim(),paymentMethod=$("checkoutPayment").value;
- if(address.length<8||!/^[0-9]{6}$/.test(pinCode)||customerName.length<2||!/^[0-9]{10}$/.test(customerPhone)){return}
- let payWindow=null;
- const btn=$("placeOrderBtn");btn.disabled=true;btn.textContent="ऑर्डर बनाया जा रहा है…";
- try{
-  const grouped=new Map();for(const line of cart){const p=products.find(x=>x.id===line.id);if(!p||!p.shopId)throw new Error("कार्ट में किसी सामान की दुकान की जानकारी नहीं मिली।");if(!grouped.has(p.shopId))grouped.set(p.shopId,[]);grouped.get(p.shopId).push({productId:p.id,quantity:line.qty})}
-  if(paymentMethod==="paytm"){payWindow=window.open("about:blank","_blank");if(!payWindow)throw new Error("Paytm checkout विंडो नहीं खुल सकी। फिर प्रयास करें।");}
-  const loc=await browserLocation();
-  const result=await workerPost("/api/createOrder",{groups:Array.from(grouped,([shopId,items])=>({shopId,items})),address,pinCode,customerName,customerPhone,...(loc||{}),paymentMethod},await user.getIdToken());
-  if(paymentMethod==="paytm"){
-   activePaytmOrderId=result.paymentSessionId;if(!activePaytmOrderId)throw new Error("Paytm payment session नहीं मिला।");
-   const init=await workerPost("/api/paytm/initiate",{sessionId:activePaytmOrderId},await user.getIdToken());payWindow.location.href=init.checkoutUrl;activePaytmWindow=payWindow;
-   $("checkoutNotice").textContent="Paytm भुगतान पूरा करें। भुगतान की पुष्टि सर्वर से होगी।";
-  }else{
-   cart=[];save();renderCart();await clearCloudCartForUser(user);$("cartDrawer").classList.remove("show");
-   $("checkoutNotice").textContent="ऑर्डर दर्ज हो गया। Order ID: "+(result.orders||[]).map(x=>x.orderId).join(", ");
-  }
-  $("checkoutNotice").classList.add("show");
- }catch(err){if(payWindow&&!payWindow.closed)payWindow.close();$("checkoutNotice").textContent=err.message||"Checkout पूरा नहीं हुआ।";$("checkoutNotice").classList.add("show");}
- finally{btn.disabled=false;btn.textContent="सुरक्षित तरीके से ऑर्डर करें";}
-}
-window.addEventListener("message",async event=>{const d=event.data;if(event.origin!==new URL(WORKER_BASE).origin||!d||d.source!=="sanchore-paytm"||d.value!=="VERIFY"||!activePaytmOrderId)return;try{const result=await workerPost("/api/paytm/verify",{orderId:activePaytmOrderId},await auth.currentUser.getIdToken());if(result.paid){cart=[];save();renderCart();if(auth.currentUser)await clearCloudCartForUser(auth.currentUser);$("cartDrawer").classList.remove("show");$("checkoutNotice").textContent="भुगतान सफल! आपका ऑर्डर कन्फर्म हो गया।";$("checkoutNotice").classList.add("show")}else{$("checkoutNotice").textContent="भुगतान अभी कन्फर्म नहीं हुआ। स्थिति: "+(result.paymentStatus||"pending");$("checkoutNotice").classList.add("show")}}catch(e){$("checkoutNotice").textContent="भुगतान की स्थिति जाँच नहीं सकी: "+e.message;$("checkoutNotice").classList.add("show")}finally{activePaytmOrderId="";activePaytmWindow=null}});
 
-function renderCart(){let box=$("cartItems");if(!cart.length){box.innerHTML='<div class="empty">🛒<br>आपका कार्ट खाली है।</div>';$("cartFooter").innerHTML="";return}box.innerHTML=cart.map(x=>{let p=products.find(p=>p.id===x.id);if(!p)return "";const qty=Math.min(99,Math.max(1,Math.floor(Number(x.qty)||1)));return `<div class="cart-row"><div class="pic">${productEmoji(p)}</div><div class="grow"><b>${safeText(p.name)}</b><div>${money(p.price)} / ${unitLabel(p.unit)}</div><div class="qty"><button data-dec="${safeText(p.id)}" ${qty<=1?"disabled":""}>−</button>${qty}<button data-inc="${safeText(p.id)}" ${qty>=Math.min(99,Math.max(1,Math.floor(Number(p.stock)||1)))?"disabled":""}>+</button><button data-remove="${safeText(p.id)}" style="margin-left:auto">हटाएँ</button></div></div></div>`}).join("");let total=cart.reduce((s,x)=>s+(Number(products.find(p=>p.id===x.id)?.price)||0)*x.qty,0);$("cartFooter").innerHTML=`<h3>कुल राशि: ${money(total)}</h3><button class="btn full" id="checkoutBtn">सुरक्षित चेकआउट करें</button><p class="muted" style="font-size:12px">ऑर्डर सर्वर पर स्टॉक, डिलीवरी क्षेत्र और भुगतान की जाँच के बाद बनेगा।</p>`;$("checkoutBtn").onclick=async()=>{const b=$("checkoutBtn");b.disabled=true;try{await openCheckoutModal()}catch(e){console.error(e);$("checkoutNotice").textContent=e.message||"Checkout शुरू नहीं हुआ।";$("checkoutNotice").classList.add("show")}finally{if(b)b.disabled=false}}}
-function renderWishlist(){let box=$("wishlistItems");box.innerHTML=wishlist.length?wishlist.map(id=>{let p=products.find(x=>x.id===id);if(!p)return "";return `<div class="cart-row"><div class="pic">${productEmoji(p)}</div><div class="grow"><b>${safeText(p.name)}</b><div>${money(p.price)} / ${unitLabel(p.unit)}</div><button class="softbtn" data-add="${safeText(p.id)}">कार्ट में डालें</button> <button class="softbtn" data-unwish="${safeText(p.id)}">हटाएँ</button></div></div>`}).join(""):'<div class="empty">♡<br>आपकी पसंद की सूची खाली है।</div>'}
-function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function unitLabel(value){const raw=String(value||"piece").trim().toLowerCase();const labels={piece:"नग",pcs:"नग",pc:"नग",unit:"नग","नग":"नग","पीस":"नग",kg:"किलो",kilogram:"किलो","किलो":"किलो","किलोग्राम":"किलो",gram:"ग्राम",g:"ग्राम","ग्राम":"ग्राम",litre:"लीटर",liter:"लीटर",l:"लीटर","लीटर":"लीटर",ml:"मिलीलीटर","मिलीलीटर":"मिलीलीटर",pack:"पैकेट",packet:"पैकेट","पैक":"पैकेट","पैकेट":"पैकेट",dozen:"दर्जन","दर्जन":"दर्जन",box:"बॉक्स","डिब्बा":"बॉक्स",bottle:"बोतल","बोतल":"बोतल",bundle:"बंडल","गट्ठर":"बंडल"};return safeText(labels[raw]||raw||"नग")}
-function orderStatusLabel(value,deliveryBoyId){const key=String(value||"").toLowerCase();if(key==="ready"&&String(deliveryBoyId||"").trim())return "डिलीवरी पार्टनर नियुक्त";return ({pending:"ऑर्डर प्राप्त हुआ",new:"ऑर्डर प्राप्त हुआ",confirmed:"ऑर्डर प्राप्त हुआ",placed:"ऑर्डर प्राप्त हुआ",pending_payment:"भुगतान की प्रतीक्षा है",accepted:"दुकानदार ने ऑर्डर स्वीकार किया",preparing:"सामान तैयार हो रहा है",ready:"ऑर्डर तैयार है",assigned:"डिलीवरी पार्टनर को भेजा गया",offered:"डिलीवरी पार्टनर को भेजा गया",picked_up:"सामान डिलीवरी के लिए निकल चुका है",on_the_way:"सामान रास्ते में है",delivered:"ऑर्डर सफलतापूर्वक पहुँच गया",cancelled:"ऑर्डर रद्द कर दिया गया",canceled:"ऑर्डर रद्द कर दिया गया",rejected:"ऑर्डर अस्वीकार कर दिया गया",payment_failed:"भुगतान असफल रहा",failed:"भुगतान असफल रहा"})[key]||"स्थिति अपडेट हो रही है"}
-function paymentStatusLabel(value){const key=String(value||"").toLowerCase();return ({paid:"भुगतान पूरा हुआ",verified:"भुगतान पूरा हुआ",pending:"भुगतान बाकी है",failed:"भुगतान असफल",payment_failed:"भुगतान असफल",refunded:"राशि वापस कर दी गई",not_requested:"भुगतान अनुरोध नहीं भेजा गया",cod:"सामान मिलने पर नकद",paytm:"ऑनलाइन भुगतान"})[key]||"भुगतान की स्थिति उपलब्ध नहीं"}
-function paymentMethodLabel(value){const key=String(value||"").toLowerCase();return ({cod:"सामान मिलने पर नकद",paytm:"Paytm ऑनलाइन"})[key]||paymentStatusLabel(key)}
-function refundStatusLabel(value){const key=String(value||"").toLowerCase();return ({pending:"जाँच की प्रतीक्षा",approved:"स्वीकृत",rejected:"अस्वीकृत",due:"रिफंड भुगतान बाकी",full_due:"पूरा रिफंड भुगतान बाकी",paid:"रिफंड भुगतान पूरा",completed:"पूरा हुआ"})[key]||"रिफंड स्थिति अपडेट हो रही है"}
-async function openOrders(){
- const user=auth.currentUser;
- if(!user){showAuth("login");authNotice("अपने ऑर्डर देखने के लिए लॉगिन करें।");return}
- $("ordersDrawer").classList.add("show");const box=$("orderItems");box.innerHTML='<p class="muted">आपके ऑर्डर लोड हो रहे हैं…</p>';
- try{
-  const snap=await db.collection("orders").where("customerId","==",user.uid).get();
-  const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>{const av=a.createdAt?.toDate?a.createdAt.toDate().getTime():0;const bv=b.createdAt?.toDate?b.createdAt.toDate().getTime():0;return bv-av});
-  if(!rows.length){box.innerHTML='<div class="empty">📦<br>अभी कोई ऑर्डर नहीं है।</div>';return}
-  box.innerHTML=rows.map(o=>{
-   const created=o.createdAt?.toDate?o.createdAt.toDate().toLocaleString("hi-IN"):"";
-   const delivered=o.status==="delivered"&&o.paymentStatus==="paid";
-   const refunded=o.refundFullyCompleted===true||o.refundApproved===true;
-   const itemRows=(o.items||[]).map(i=>`<div style="margin:4px 0">${safeText(i.name||"Item")} × ${Number(i.quantity||1)} ${unitLabel(i.unit)}</div>`).join("");
-   const refundForm=delivered&&!refunded&&o.refundRequestPending!==true?`<form data-refund-form="${safeText(o.id)}" style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px"><b>पूरे ऑर्डर का रिफंड अनुरोध</b><p class="muted" style="font-size:12px">यह अनुरोध पूरे ऑर्डर के सभी सामान के लिए होगा। Partial/item-wise refund उपलब्ध नहीं है। पूरा सामान वापस मिलने और दुकानदार की जाँच के बाद Admin पूरे ऑर्डर के रिफंड का निर्णय करेगा।</p>${itemRows}<select name="reasonType" required style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px"><option value="defective">खराब सामान</option><option value="wrong_item">गलत सामान</option><option value="expired">एक्सपायरी सामान</option><option value="damaged">क्षतिग्रस्त सामान</option><option value="changed_mind">अब जरूरत नहीं</option></select><textarea name="reason" required minlength="3" placeholder="रिफंड का कारण लिखें" style="width:100%;min-height:60px;padding:9px;border:1px solid var(--line);border-radius:8px;margin-top:8px"></textarea><label style="display:block;font-size:12px;margin:7px 0"><input type="checkbox" name="packageOpened"> पैकेट खोला गया था</label><button class="btn" type="submit">पूरे ऑर्डर का रिफंड अनुरोध भेजें</button></form>`:"";
-   const supportForm=`<form data-support-form="${safeText(o.id)}" style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px"><b>इस ऑर्डर में सहायता चाहिए?</b><input name="subject" required minlength="2" maxlength="120" placeholder="समस्या का शीर्षक" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;margin-top:7px"><textarea name="message" required minlength="2" maxlength="4000" placeholder="अपनी समस्या लिखें" style="width:100%;min-height:55px;padding:9px;border:1px solid var(--line);border-radius:8px;margin-top:7px"></textarea><button class="softbtn" type="submit">सहायता अनुरोध भेजें</button></form>`;
-   return `<article style="border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>Order #${safeText(o.id.slice(0,9))}</b><b>${money(o.customerTotal)}</b></div><p style="margin:7px 0">${safeText(orderStatusLabel(o.status,o.deliveryBoyId))} · ${safeText(o.paymentStatus?paymentStatusLabel(o.paymentStatus):paymentMethodLabel(o.paymentMethod))}</p><div class="muted" style="font-size:12px">${safeText(created)} · ${safeText(o.pinCode||"")}</div><div style="margin-top:8px;font-size:13px">${(o.items||[]).map(i=>`${safeText(i.name||i.productName||"सामान")} × ${Number(i.quantity||1)} ${unitLabel(i.unit)}`).join("<br>")}</div>${o.refundRequestPending?`<p class="muted" style="font-size:12px">रिफंड अनुरोध: दुकानदार की जाँच बाकी है</p>`:o.refundStatus?`<p class="muted" style="font-size:12px">रिफंड: ${safeText(refundStatusLabel(o.refundStatus))} · ₹${Number(o.refundTotalAmount||o.refundAmount||0).toFixed(2)}</p>`:""}${refundForm}${supportForm}</article>`;
-  }).join("");
- }catch(e){box.innerHTML=`<p class="muted">ऑर्डर लोड नहीं हुए: ${safeText(e.message||e)}</p>`}
-}
-document.addEventListener("submit",async event=>{
- const refundForm=event.target.closest("[data-refund-form]");
- const supportForm=event.target.closest("[data-support-form]");
- if(!refundForm&&!supportForm)return;
- event.preventDefault();
- const user=auth.currentUser;if(!user){showAuth("login");return}
- const form=event.target;const orderId=refundForm?refundForm.dataset.refundForm:supportForm.dataset.supportForm;
- const submit=form.querySelector('button[type="submit"]');if(submit)submit.disabled=true;
- try{
-  if(refundForm){
-   const result=await workerPost("/api/requestRefund",{orderId,reason:form.elements.reason.value.trim(),reasonType:form.elements.reasonType.value,packageOpened:form.elements.packageOpened.checked},await user.getIdToken());
-   form.innerHTML='<p class="notice show">पूरे ऑर्डर का रिफंड अनुरोध भेज दिया गया है। दुकानदार पूरे सामान की जाँच करेगा, उसके बाद Admin निर्णय लेगा।</p>';
-  }else{
-   await db.collection("support_tickets").add({userId:user.uid,subject:form.elements.subject.value.trim(),message:form.elements.message.value.trim(),orderId,status:"open",createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-   form.innerHTML='<p class="notice show">Support request sent successfully.</p>';
-  }
- }catch(error){const msg=document.createElement("p");msg.className="notice show";msg.textContent=error.message||"Request failed.";form.prepend(msg);if(submit)submit.disabled=false}
+/* CART & CHECKOUT */
+document.addEventListener("click",e=>{
+ const add=e.target.closest("[data-add]"),w=e.target.closest("[data-wish]");
+ if(add){const id=add.dataset.add;const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});save();$("cartDrawer").classList.add("show");renderCart();}
+ if(w){const id=w.dataset.wish;const i=wishlist.indexOf(id);if(i>-1)wishlist.splice(i,1);else wishlist.push(id);save();renderProducts();}
 });
-$("productGrid").addEventListener("click",e=>{const buy=e.target.closest("[data-buy]"),wish=e.target.closest("[data-wish]");if(buy){addCartItem(buy.dataset.buy);$("cartDrawer").classList.add("show");renderCart()}if(wish){let id=wish.dataset.wish;const adding=!wishlist.includes(id);wishlist=adding?[...wishlist,id]:wishlist.filter(x=>x!==id);save();renderProducts($("searchInput").value);persistFavoriteForUser(id,adding)}});
-document.addEventListener("click",e=>{let a=e.target.closest("[data-add]"),d=e.target.closest("[data-dec]"),i=e.target.closest("[data-inc]"),r=e.target.closest("[data-remove]"),u=e.target.closest("[data-unwish]");if(a){addCartItem(a.dataset.add);if($("wishlistDrawer").classList.contains("show"))renderWishlist()}if(d){let x=cart.find(x=>x.id===d.dataset.dec);if(x){x.qty=Math.max(1,x.qty-1);persistCartItemForUser(x.id,x.qty)}renderCart();save()}if(i){let x=cart.find(x=>x.id===i.dataset.inc);if(x){const p=products.find(p=>p.id===x.id),maxQty=Math.min(99,Math.max(1,Math.floor(Number(p?.stock)||1)));if(x.qty<maxQty){x.qty++;persistCartItemForUser(x.id,x.qty)}}renderCart();save()}if(r){const id=r.dataset.remove;cart=cart.filter(x=>x.id!==id);persistCartItemForUser(id,0);renderCart();save()}if(u){const id=u.dataset.unwish;wishlist=wishlist.filter(x=>x!==id);save();renderWishlist();renderProducts($("searchInput").value);persistFavoriteForUser(id,false)}});
-$("checkoutForm").onsubmit=submitWebsiteCheckout;$("closeCheckout").onclick=()=>$("checkoutModal").classList.remove("show");$("checkoutModal").addEventListener("click",e=>{if(e.target.id==="checkoutModal")$("checkoutModal").classList.remove("show")});
-$("cartBtn").onclick=()=>{$("cartDrawer").classList.add("show");renderCart()};$("closeCart").onclick=()=>$("cartDrawer").classList.remove("show");$("wishlistBtn").onclick=()=>{$("wishlistDrawer").classList.add("show");renderWishlist()};$("closeWishlist").onclick=()=>$("wishlistDrawer").classList.remove("show");$("closeOrders").onclick=()=>$("ordersDrawer").classList.remove("show");
-$("searchForm").onsubmit=e=>{e.preventDefault();activeCategory="All";renderProducts($("searchInput").value);$("products").scrollIntoView({behavior:"smooth"})};$("categories").onclick=e=>{let b=e.target.closest("[data-cat]");if(!b)return;activeCategory=b.dataset.cat;renderProducts($("searchInput").value);$("products").scrollIntoView({behavior:"smooth"})};$("footerOrders").onclick=e=>{e.preventDefault();openOrders()};
+function renderCart(){
+ $("cartItems").innerHTML=cart.map(c=>{const p=products.find(x=>x.id===c.id)||{};return `<div class="cart-row"><div>${productEmoji(p)}</div><div style="flex:1"><b>${p.name||"Item"}</b><div>${money(p.price)} × ${c.qty}</div></div><button class="softbtn" onclick="removeFromCart('${c.id}')">✕</button></div>`}).join("")||'<p class="muted">कार्ट खाली है।</p>';
+ const tot=cart.reduce((s,c)=>s+(Number(products.find(p=>p.id===c.id)?.price)||0)*c.qty,0);
+ $("cartFooter").innerHTML=tot?`<h3>कुल: ${money(tot)}</h3><button class="btn full" onclick="$('checkoutModal').classList.add('show')">चेकआउट</button>`:"";
+}
+window.removeFromCart=id=>{cart=cart.filter(x=>x.id!==id);save();renderCart();};
+$("cartBtn").onclick=()=>{$("cartDrawer").classList.add("show");renderCart();};
+$("closeCart").onclick=()=>$("cartDrawer").classList.remove("show");
+$("wishlistBtn").onclick=()=>$("wishlistDrawer").classList.add("show");
+$("closeWishlist").onclick=()=>$("wishlistDrawer").classList.remove("show");
+$("closeCheckout").onclick=()=>$("checkoutModal").classList.remove("show");
+
+$("checkoutForm").onsubmit=async e=>{
+ e.preventDefault();if(!auth.currentUser){showAuth("login");return}
+ const tok=await auth.currentUser.getIdToken();
+ try{
+  await workerPost("/api/createOrder",{address:$("checkoutAddress").value,pinCode:$("checkoutPin").value,customerName:$("checkoutName").value,customerPhone:$("checkoutPhone").value,paymentMethod:$("checkoutPayment").value},tok);
+  alert("ऑर्डर सफल रहा!");cart=[];save();location.reload();
+ }catch(err){authNotice(err.message);}
+};
+
+async function showAccountProfile(){
+ $("accountModal").classList.add("show");
+ const u=auth.currentUser;
+ if(!u)return;
+ $("accountProfileContent").innerHTML=`<p><b>ईमेल:</b> ${u.email}</p><button class="btn" onclick="auth.signOut();location.reload();">लॉगआउट</button>`;
+}
+$("closeAccount").onclick=()=>$("accountModal").classList.remove("show");
+
 save();loadProducts();
-function syncCategoryButtons(){document.querySelectorAll("#categories [data-cat]").forEach(button=>{const active=button.dataset.cat===activeCategory;button.setAttribute("aria-pressed",String(active));button.classList.toggle("is-active",active)})}
-const originalRenderProducts=renderProducts;
-renderProducts=function(query=""){originalRenderProducts(query);syncCategoryButtons()};
-syncCategoryButtons();
-let siteInstallPrompt=null;
-window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();siteInstallPrompt=event;const button=$("installSiteBtn");if(button)button.hidden=false});
-$("installSiteBtn").addEventListener("click",async()=>{if(!siteInstallPrompt)return;siteInstallPrompt.prompt();await siteInstallPrompt.userChoice;siteInstallPrompt=null;$("installSiteBtn").hidden=true});
-window.addEventListener("appinstalled",()=>{$("installSiteBtn").hidden=true});
-function updateNetworkNotice(){const box=$("networkNotice");if(!box)return;box.textContent=navigator.onLine?"":"इंटरनेट कनेक्शन नहीं है। लाइव सामान, लॉगिन और ऑर्डर के लिए इंटरनेट चालू करें।";box.classList.toggle("show",!navigator.onLine)}
-window.addEventListener("online",updateNetworkNotice);window.addEventListener("offline",updateNetworkNotice);updateNetworkNotice();
-if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(error=>console.warn("Offline support registration failed",error)))}
 </script>
-
-<script>
-(function(){
- const modal=$("authModal"),pull=$("sbLampPull"),tag=$("pullTag"),hint=$("lampHint");
- const tones=["gold","blue","pink","green","white"];
- let toneIndex=0,audioCtx=null;
- function playLampSound(turningOn){
-  try{
-   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-   if(!audioCtx)audioCtx=new AC();
-   if(audioCtx.state==="suspended")audioCtx.resume();
-   const now=audioCtx.currentTime;
-   const click=audioCtx.createOscillator(),clickGain=audioCtx.createGain();
-   click.type="triangle";click.frequency.setValueAtTime(turningOn?780:520,now);
-   clickGain.gain.setValueAtTime(0.08,now);
-   clickGain.gain.exponentialRampToValueAtTime(0.001,now+0.045);
-   click.connect(clickGain);clickGain.connect(audioCtx.destination);
-   click.start(now);click.stop(now+0.05);
-   if(turningOn){
-    const hum=audioCtx.createOscillator(),humGain=audioCtx.createGain();
-    hum.type="sine";hum.frequency.setValueAtTime(120,now+0.05);
-    humGain.gain.setValueAtTime(0.001,now);
-    humGain.gain.linearRampToValueAtTime(0.06,now+0.08);
-    humGain.gain.exponentialRampToValueAtTime(0.001,now+0.35);
-    hum.connect(humGain);humGain.connect(audioCtx.destination);
-    hum.start(now+0.05);hum.stop(now+0.38);
-   }
-  }catch(_){}
- }
- function updateLabels(isOn){
-  if(tag)tag.textContent=isOn?"टैप: रंग · खींचें: बंद":"+ डोरी खींचें";
-  if(hint)hint.textContent=isOn?"सिरे पर टैप: रंग बदलें · डोरी खींचें: बंद":"डोरी खींचकर लाइट जलाएँ";
- }
- ["accountBtn","heroAccount","footerAccount","footerOrders"].forEach(id=>{
-  const el=$(id);
-  if(el)el.addEventListener("click",()=>{
-   if(!auth.currentUser){modal.classList.remove("sb-lamp-on");if(pull)pull.setAttribute("aria-pressed","false");updateLabels(false);}
-  },true);
- });
- if(pull){
-  let startY=0,dragY=0,pid=null;
-  const cord=pull.querySelector(".sb-lamp-cord"),knob=pull.querySelector(".sb-lamp-pull-end");
-  pull.addEventListener("pointerdown",e=>{startY=e.clientY;dragY=0;pid=e.pointerId;pull.setPointerCapture(pid);});
-  pull.addEventListener("pointermove",e=>{if(pid!==e.pointerId)return;dragY=Math.max(0,Math.min(34,e.clientY-startY));if(cord)cord.style.height=(78+dragY)+"px";if(knob)knob.style.transform=`translateY(${dragY}px)`;});
-  function finishPull(){
-   if(cord)cord.style.height="78px";if(knob)knob.style.transform="";
-   const isOn=modal.classList.contains("sb-lamp-on"),wasDragged=dragY>=12;
-   if(!isOn){modal.classList.add("sb-lamp-on");pull.setAttribute("aria-pressed","true");updateLabels(true);playLampSound(true);}
-   else if(wasDragged){modal.classList.remove("sb-lamp-on");pull.setAttribute("aria-pressed","false");updateLabels(false);playLampSound(false);}
-   else{toneIndex=(toneIndex+1)%tones.length;modal.dataset.lampTone=tones[toneIndex];playLampSound(true);}
-   dragY=0;
-  }
-  pull.addEventListener("pointerup",e=>{if(pid!==e.pointerId)return;pid=null;finishPull();});
-  pull.addEventListener("pointercancel",()=>{pid=null;if(cord)cord.style.height="78px";if(knob)knob.style.transform="";});
- }
- updateLabels(false);
-})();
-(function(){
- const pairs=[
-  ['ग्राहक लॉगिन','Welcome'],['खरीदारी जारी रखने के लिए लॉगिन करें।','Sign in to continue to your account'],
-  ['ग्राहक खाता बनाएँ','Sign Up'],['नाम, मोबाइल और पासवर्ड भरें। फिर OTP भेजें बटन दबाकर ईमेल सत्यापित करें।','Create your account to get started'],
-  ['ईमेल पता','Username or Email'],['पासवर्ड','Password'],['लॉगिन करें →','Sign In →'],['खाता बनाएँ →','Create Account →'],
-  ['Google से जारी रखें','Continue with Google'],['नए ग्राहक हैं?','New customer?'],['खाता बनाएँ','Create account'],
-  ['भूल गए?','Forgot?'],['मुझे याद रखें (Remember me)','Remember me'],['पूरा नाम','Full Name'],
-  ['मोबाइल नंबर (ईमेल OTP सत्यापन)','Mobile Number (Email OTP)'],['पासवर्ड दोबारा लिखें','Confirm Password'],
-  ['या इसके साथ जारी रखें','OR CONTINUE WITH'],['लॉगिन (Sign In)','Sign In'],['खाता बनाएँ (Sign Up)','Sign Up']
- ];
- let english=false;
- window.sbTranslateAuth=function(){
-  const root=document.querySelector('#authModal');if(!root)return;
-  root.querySelectorAll('label,h2,p,button,a,strong,span').forEach(el=>{
-   if(el.children.length>0)return;const t=el.textContent.trim();
-   for(const [hi,en] of pairs){if(english&&t===hi){el.textContent=en;break;}if(!english&&t===en){el.textContent=hi;break;}}
-  });
-  const toggle=$('authLanguageToggle');if(toggle)toggle.textContent=english?'🌐 English / हिन्दी':'🌐 हिन्दी / English';
- };
- document.addEventListener('click',e=>{if(e.target.closest('#authLanguageToggle')){english=!english;window.sbTranslateAuth();}});
-})();
-(function(){
- const rem=$("rememberMe")||document.querySelector("#authForm .sb-remember input");
- if(!rem)return;
- if(localStorage.getItem("sb_remember_pref")==="0")rem.checked=false;
- function applyRemember(){
-  const keep=rem.checked;localStorage.setItem("sb_remember_pref",keep?"1":"0");
-  if(!keep)localStorage.removeItem("sb_remember_email");
-  if(typeof auth!=="undefined"&&firebase?.auth?.Auth?.Persistence){auth.setPersistence(keep?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION).catch(()=>{});}
- }
- rem.addEventListener("change",applyRemember);applyRemember();
- $("authForm")?.addEventListener("submit",()=>{const em=$("email")?.value.trim();if(rem.checked&&em)localStorage.setItem("sb_remember_email",em);else localStorage.removeItem("sb_remember_email");},true);
- ["accountBtn","heroAccount","footerAccount","footerOrders","tabLoginBtn"].forEach(id=>{
-  $(id)?.addEventListener("click",()=>{setTimeout(()=>{const em=localStorage.getItem("sb_remember_email");if(rem.checked&&em&&$("email")&&!$("email").value)$("email").value=em;},30);});
- });
-})();
-</script>
-</body></html>
+</body>
+</html>
