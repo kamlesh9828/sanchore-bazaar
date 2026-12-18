@@ -26,12 +26,13 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;backdrop-filter:blur(8px)}.modal.show{display:flex}.panel{background:#fff;border-radius:20px;width:min(460px,100%);padding:24px;box-shadow:0 24px 70px #0004;position:relative;max-height:92vh;overflow:auto}
 .close{position:absolute;right:14px;top:14px;border:0;background:#f0f4f0;border-radius:50%;width:32px;height:32px;font-size:18px;z-index:25}.field{margin:11px 0}.field label{display:block;font-size:11.5px;font-weight:750;margin-bottom:4px}.field input{width:100%;border:1px solid #d9e3dc;border-radius:10px;padding:11px;outline:0}.full{width:100%;margin-top:8px}.switch{font-size:12.5px;text-align:center;margin-top:12px}.notice{background:#edf7ef;color:#235d3c;border-radius:10px;padding:10px;font-size:12.5px;margin:10px 0;display:none}.notice.show{display:block}.hidden{display:none!important}
 .drawer{position:fixed;right:0;top:0;height:100%;width:min(400px,100%);background:#fff;z-index:60;box-shadow:-15px 0 40px #0002;padding:20px;transform:translateX(105%);transition:.25s;overflow:auto}.drawer.show{transform:translateX(0)}.cart-row{display:flex;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
+
 @media(max-width:850px){.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.head{gap:10px}.head-actions .softbtn span{display:none}.hero-box{grid-template-columns:1fr .5fr;padding:26px}.hero-art{font-size:78px}}
 @media(max-width:600px){.categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cat{padding:12px 7px}.topline .wrap span:last-child{display:none}.head{height:auto;min-height:68px;flex-wrap:wrap;padding:10px 0}.brand{font-size:18px}.logo{width:36px;height:36px}.search{order:3;flex-basis:100%;height:42px}.head-actions{margin-left:auto}.head-actions .softbtn{padding:8px}.hero{padding-top:18px}.hero-box{grid-template-columns:1fr;padding:24px;min-height:0}.hero-art{display:none}.hero h1{font-size:32px}.products{gap:10px}.product-img{height:125px;font-size:52px}.product-body{padding:10px}.product-actions{flex-direction:column}.benefits{grid-template-columns:1fr}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}}
 .account-panel{width:min(560px,100%)}.account-profile-head{display:flex;align-items:center;gap:13px;background:#eff7f1;border-radius:14px;padding:14px;margin:12px 0}.account-avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#d9ecdf;font-size:27px}.account-section{border-top:1px solid var(--line);padding:14px 0}.account-section h3{margin:0 0 10px;font-size:15px;color:var(--green)}.account-order{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;font-size:13px}.account-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.account-actions button{width:100%}
-.google-login-aurora{width:100%;min-height:42px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#f2f5f8;font-size:13px;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}
+.google-login-aurora{width:100%;min-height:42px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#f2f5f8;font-size:13px;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;font-weight:800}
 
-/* Video-Exact 3D Desk Lamp & Auth Layout */
+/* Video-Exact 3D Desk Lamp & Glassmorphic Card */
 .modal#authModal{--lamp:#e5a93b;--lamp2:#f6cc6f;--glow:rgba(229,169,59,.42);background:radial-gradient(circle at 30% 45%,rgba(16,19,23,.96),rgba(5,7,9,.99) 76%)}
 #authModal[data-tone="gold"]{--lamp:#e5a93b;--lamp2:#f6cc6f;--glow:rgba(229,169,59,.42)}
 #authModal[data-tone="blue"]{--lamp:#3b9cff;--lamp2:#74bdff;--glow:rgba(59,156,255,.42)}
@@ -56,12 +57,50 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 .sb-svg-bulb{fill:#3c424a;transition:fill .45s ease}
 #authModal.sb-lamp-on .sb-svg-bulb{fill:var(--lamp2);filter:drop-shadow(0 0 18px var(--lamp))}
 
-/* PULL CORD - ZERO GLOW WHEN OFF */
-.sb-pull{position:absolute;z-index:50;left:calc(57.5% - 22px);top:32%;width:44px;height:120px;padding:0;border:0;background:transparent;cursor:grab;touch-action:none}
-.sb-cord{position:absolute;top:0;left:21px;width:2px;height:78px;background:linear-gradient(180deg,#646a72,#e2e6ec);border-radius:2px}
-.sb-knob{position:absolute;left:14px;top:74px;width:16px;height:22px;border-radius:8px 8px 10px 10px;background:#474d55;box-shadow:0 3px 8px rgba(0,0,0,.85);transition:background .35s,box-shadow .35s}
-#authModal.sb-lamp-on .sb-knob{background:linear-gradient(145deg,var(--lamp2),var(--lamp));box-shadow:0 3px 10px rgba(0,0,0,.85),0 0 16px var(--glow)}
-.sb-lamp-hint{margin-top:2px;font-size:11.5px;color:#aeb7c0;text-align:center}
+/* 3D BEADED METALLIC BALL-CHAIN (डोरी की जगह मोतियों वाली असली चेन) */
+.sb-pull{position:absolute;z-index:50;left:calc(57.5% - 22px);top:32%;width:44px;height:130px;padding:0;border:0;background:transparent;cursor:grab;touch-action:none;transform-origin:top center}
+.sb-cord{
+  position:absolute;top:0;left:19px;width:6px;height:78px;
+  background-image:radial-gradient(circle at 35% 30%,#ffffff 0%,#cbd5e1 35%,#64748b 70%,#1e293b 100%);
+  background-size:6px 7px;
+  background-repeat:repeat-y;
+  filter:drop-shadow(1px 2px 2px rgba(0,0,0,0.7));
+  border-radius:3px;
+}
+#authModal.sb-lamp-on .sb-cord{
+  background-image:radial-gradient(circle at 35% 30%,#ffffff 0%,color-mix(in srgb,var(--lamp2) 45%,#cbd5e1) 35%,#475569 75%,#1e293b 100%);
+  filter:drop-shadow(1px 2px 3px rgba(0,0,0,0.7)) drop-shadow(0 0 5px var(--glow));
+}
+/* KNOB: बंद लैंप पर डार्क, केवल ON पर रंगीन और चमकेगा */
+.sb-knob{
+  position:absolute;left:12px;top:74px;width:20px;height:24px;
+  border-radius:5px 5px 10px 10px;
+  background:linear-gradient(145deg,#505760,#24282e);
+  border:1px solid rgba(255,255,255,0.15);
+  box-shadow:0 4px 10px rgba(0,0,0,0.85);
+  transition:background .35s,box-shadow .35s,border-color .35s;
+}
+.sb-knob:before{
+  content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);
+  width:10px;height:4px;border-radius:2px;background:#64748b;
+}
+#authModal.sb-lamp-on .sb-knob{
+  background:linear-gradient(145deg,var(--lamp2),var(--lamp));
+  border-color:rgba(255,255,255,0.45);
+  box-shadow:0 4px 12px rgba(0,0,0,.85),0 0 18px var(--glow);
+}
+#authModal.sb-lamp-on .sb-knob:before{background:var(--lamp2)}
+.sb-lamp-hint{margin-top:4px;font-size:11.5px;color:#aeb7c0;text-align:center}
+
+@keyframes sbCordSway{
+  0%{transform:rotate(0deg)}
+  20%{transform:rotate(6deg)}
+  40%{transform:rotate(-5deg)}
+  60%{transform:rotate(3deg)}
+  80%{transform:rotate(-1.5deg)}
+  100%{transform:rotate(0deg)}
+}
+.sb-pull.swaying{animation:sbCordSway .85s cubic-bezier(.25,1,.5,1)}
 
 /* Card visibility linked strictly to lamp ON / OFF */
 .sb-right-col{opacity:0;visibility:hidden;pointer-events:none;transform:translateX(30px) scale(.95);transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1),visibility .45s}
@@ -203,9 +242,9 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 </div>
 </div>
 
-<!-- ACCOUNT / PROFILE / CART / CHECKOUT MODALS -->
+<!-- MODALS -->
 <div class="modal" id="accountModal"><div class="panel account-panel"><button class="close" id="closeAccount">×</button><h2>मेरा ग्राहक खाता</h2><div id="accountProfileContent"><div class="muted">प्रोफाइल लोड हो रही है…</div></div></div></div>
-<div class="modal" id="googleProfileModal"><div class="panel"><h2>प्रोफाइल पूरी करें</h2><p class="muted">अपना 10 अंकों का मोबाइल नंबर जोड़ें</p><div class="notice" id="googleProfileNotice"></div><form id="googleProfileForm"><div class="field"><label>पूरा नाम</label><input id="googleProfileName" required minlength="2"></div><div class="field"><label>मोबाइल नंबर</label><input id="googleProfilePhone" required maxlength="10"></div><button class="btn full" type="submit">सेव करें</button><button class="softbtn full" id="cancelGoogleProfile" type="button" style="margin-top:6px">बाद में</button></form></div></div>
+<div class="modal" id="googleProfileModal"><div class="panel"><h2>ग्राहक प्रोफाइल पूरी करें</h2><p class="muted">अपना 10 अंकों का मोबाइल नंबर जोड़ें</p><div class="notice" id="googleProfileNotice"></div><form id="googleProfileForm"><div class="field"><label>पूरा नाम</label><input id="googleProfileName" required></div><div class="field"><label>मोबाइल नंबर</label><input id="googleProfilePhone" required maxlength="10"></div><button class="btn full" type="submit">सेव करें</button><button class="softbtn full" id="cancelGoogleProfile" type="button" style="margin-top:6px">बाद में</button></form></div></div>
 <div class="modal" id="checkoutModal"><div class="panel"><button class="close" id="closeCheckout">×</button><h2>चेकआउट</h2><div class="notice" id="checkoutNotice"></div><form id="checkoutForm"><div class="field"><label>नाम</label><input id="checkoutName" required></div><div class="field"><label>मोबाइल</label><input id="checkoutPhone" required maxlength="10"></div><div class="field"><label>डिलीवरी पता</label><input id="checkoutAddress" required minlength="8"></div><div class="field"><label>पिन कोड</label><input id="checkoutPin" required maxlength="6"></div><div class="field"><label>भुगतान</label><select id="checkoutPayment" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc"><option value="cod">Cash on Delivery (COD)</option><option value="paytm">Paytm Online</option></select></div><button class="btn full" id="placeOrderBtn" type="submit">ऑर्डर करें</button></form></div></div>
 
 <aside class="drawer" id="cartDrawer"><div style="display:flex;justify-content:space-between;align-items:center"><h2>कार्ट</h2><button class="softbtn" id="closeCart">बंद करें</button></div><div id="cartItems"></div><div id="cartFooter"></div></aside>
@@ -252,13 +291,13 @@ if(remInput){
  remInput.addEventListener("change",()=>localStorage.setItem("sb_rem",remInput.checked?"1":"0"));
 }
 
-/* AUTH MODAL CONTROLLER - STARTS OFF, PRESERVES STATE ON TAB SWITCH */
+/* AUTH MODAL CONTROLLER */
 function showAuth(m="login"){
- const isAlreadyOpen = $("authModal").classList.contains("show");
+ const isAlreadyOpen=$("authModal").classList.contains("show");
  mode=m;
  $("authModal").classList.add("show");
  if(!isAlreadyOpen){
-   $("authModal").classList.remove("sb-lamp-on"); // पहली बार हमेशा लाइट OFF
+   $("authModal").classList.remove("sb-lamp-on");
  }
  $("authNotice").classList.remove("show");
  $("authTitle").textContent=m==="signup"?"ग्राहक खाता बनाएँ":m==="reset"?"पासवर्ड रीसेट":"ग्राहक लॉगिन";
@@ -304,7 +343,7 @@ $("accountBtn").onclick=$("heroAccount").onclick=$("footerAccount").onclick=()=>
 $("tabLoginBtn").onclick=()=>showAuth("login");$("tabSignupBtn").onclick=()=>showAuth("signup");
 $("forgotBtn").onclick=e=>{e.preventDefault();showAuth("reset")};
 
-/* DIRECT FIREBASE & RESILIENT AUTH SYSTEM */
+/* OTP & RESILIENT SYSTEM */
 let pendingOtp=null,otpTimer=null,autoVerifyTimer=null,generatedOtp=null;
 const v15Slots=Array.from(document.querySelectorAll(".sb-v15-slot"));
 
@@ -372,6 +411,16 @@ $("sendRegistrationOtpBtn").onclick=async()=>{
    if(r.ok&&d.success!==false)sentByWorker=true;
   }catch(_){}
 
+  if(!sentByWorker){
+   try{
+     await db.collection("otp_requests").doc(em).set({
+      email:em,phone:ph,name:nm,otp:generatedOtp,
+      createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+      expiresAt:Date.now()+300000
+     });
+   }catch(_){}
+  }
+
   pendingOtp={email:em,name:nm,phone:ph,verified:false,at:Date.now()+60000};
   $("authCard").classList.add("is-otp-view");
   $("sendRegistrationOtpBtn").hidden=true;
@@ -411,6 +460,13 @@ async function verifyOtp(){
  $("sbOtpBar").textContent="Verifying...";
 
  let isValid=(code===generatedOtp);
+ if(!isValid){
+  try{
+   const snap=await db.collection("otp_requests").doc(pendingOtp.email).get();
+   if(snap.exists&&snap.data().otp===code&&snap.data().expiresAt>Date.now())isValid=true;
+  }catch(_){}
+ }
+
  if(isValid){
   pendingOtp.verified=true;
   $("sbOtpCard").classList.remove("is-err");
@@ -491,124 +547,75 @@ $("googleLogin").onclick=async()=>{
  }catch(e){authNotice(e.message);}
 };
 
-/* 3D DESK LAMP WITH REALISTIC SOUND & PERFECT PULL INTERACTION */
-const modal = $("authModal"), pull = $("sbLampPull");
-const tones = ["gold", "blue", "pink", "green", "white"]; 
-let toneIdx = 0;
-let audioCtx = null;
+/* 3D DESK LAMP CONTROLLER (BALL CHAIN + SWAY) */
+const modal=$("authModal"),pull=$("sbLampPull");
+const tones=["gold","blue","pink","green","white"];
+let toneIdx=0,audioCtx=null;
 
-function playLampSound(on) {
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext; 
-    if (!AC) return;
-    if (!audioCtx) audioCtx = new AC();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    const now = audioCtx.currentTime;
-    const click = audioCtx.createOscillator(), clickGain = audioCtx.createGain();
-    click.type = "triangle"; click.frequency.setValueAtTime(on ? 760 : 480, now);
-    clickGain.gain.setValueAtTime(0.08, now);
-    clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
-    click.connect(clickGain); clickGain.connect(audioCtx.destination);
-    click.start(now); click.stop(now + 0.05);
-    if (on) {
-      const hum = audioCtx.createOscillator(), humGain = audioCtx.createGain();
-      hum.type = "sine"; hum.frequency.setValueAtTime(115, now + 0.04);
-      humGain.gain.setValueAtTime(0.001, now);
-      humGain.gain.linearRampToValueAtTime(0.05, now + 0.07);
-      humGain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
-      hum.connect(humGain); humGain.connect(audioCtx.destination);
-      hum.start(now + 0.04); hum.stop(now + 0.34);
-    }
-  } catch (_) { }
-}
-
-if (pull) {
-  let startY = 0, dragY = 0, dragging = false;
-  const cord = pull.querySelector(".sb-cord"), knob = pull.querySelector(".sb-knob");
-
-  function onStart(y) {
-    startY = y; dragY = 0; dragging = true;
-    if (cord) cord.style.transition = "none";
-    if (knob) knob.style.transition = "none";
-  }
-  function onMove(y) {
-    if (!dragging) return;
-    dragY = Math.max(0, Math.min(42, y - startY));
-    if (cord) cord.style.height = (76 + dragY) + "px";
-    if (knob) knob.style.transform = `translateY(${dragY}px)`;
-  }
-  function onEnd() {
-    if (!dragging) return;
-    dragging = false;
-
-    if (cord) {
-      cord.style.transition = "height 0.28s cubic-bezier(0.34, 1.56, 0.64, 1)";
-      cord.style.height = "76px";
-    }
-    if (knob) {
-      knob.style.transition = "transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s, box-shadow 0.3s";
-      knob.style.transform = "translateY(0px)";
-    }
-
-    const wasDragged = dragY >= 12;
-    const isCurrentlyOn = modal.classList.contains("sb-lamp-on");
-
-    if (wasDragged) {
-      if (!isCurrentlyOn) {
-        modal.classList.add("sb-lamp-on");
-        playLampSound(true);
-      } else {
-        modal.classList.remove("sb-lamp-on");
-        playLampSound(false);
-      }
-    } else if (dragY < 5) {
-      if (!isCurrentlyOn) {
-        modal.classList.add("sb-lamp-on");
-        playLampSound(true);
-      } else {
-        toneIdx = (toneIdx + 1) % tones.length;
-        modal.dataset.tone = tones[toneIdx];
-        playLampSound(true);
-      }
-    }
-    dragY = 0;
-  }
-
-  pull.addEventListener("pointerdown", e => {
-    e.preventDefault();
-    onStart(e.clientY);
-    try { pull.setPointerCapture(e.pointerId); } catch (_) {}
-  });
-  pull.addEventListener("pointermove", e => {
-    if (dragging) onMove(e.clientY);
-  });
-  pull.addEventListener("pointerup", e => {
-    onEnd();
-    try { pull.releasePointerCapture(e.pointerId); } catch (_) {}
-  });
-  pull.addEventListener("pointercancel", e => {
-    onEnd();
-    try { pull.releasePointerCapture(e.pointerId); } catch (_) {}
-  });
-}
-
-/* ACCOUNT PROFILE & ADDRESSES */
-function accountAddressText(a){if(!a||typeof a!=="object")return "";return [a.house,a.street,a.area,a.landmark,a.city,a.district,a.state,a.pinCode].filter(Boolean).join(", ")}
-async function showAccountProfile(){
- const user=auth.currentUser;if(!user){showAuth("login");return}
- const m=$("accountModal"),content=$("accountProfileContent");m.classList.add("show");
- content.innerHTML='<div class="empty">प्रोफाइल लोड हो रही है…</div>';
+function playLampSound(on){
  try{
-  const ref=db.collection("users").doc(user.uid),snap=await ref.get();
-  const d=snap.exists?snap.data():{};
-  const ordersSnap=await db.collection("orders").where("customerId","==",user.uid).limit(5).get().catch(()=>null);
-  const orders=ordersSnap?ordersSnap.docs.map(x=>({id:x.id,...x.data()})):[];
-  content.innerHTML=`<div class="account-profile-head"><div class="account-avatar">👤</div><div><strong>${d.name||user.displayName||"ग्राहक"}</strong><div class="muted">${user.email||""}</div><div>${d.phone||""}</div></div></div><div class="account-section"><h3>मेरे हालिया ऑर्डर (${orders.length})</h3>${orders.length?orders.map(o=>`<div class="account-order"><b>Order #${o.id.slice(0,8)}</b> - ${money(o.customerTotal||0)}<br>स्थिति: ${o.status||"pending"}</div>`).join(""):'<div class="muted">कोई ऑर्डर नहीं मिला।</div>'}</div><div style="margin-top:16px"><button class="btn full" onclick="auth.signOut();location.reload();">लॉगआउट</button></div>`;
- }catch(err){content.innerHTML=`<div class="notice show">${err.message}</div>`;}
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  if(!audioCtx)audioCtx=new AC();if(audioCtx.state==="suspended")audioCtx.resume();
+  const now=audioCtx.currentTime,click=audioCtx.createOscillator(),clickGain=audioCtx.createGain();
+  click.type="triangle";click.frequency.setValueAtTime(on?760:480,now);
+  clickGain.gain.setValueAtTime(0.08,now);clickGain.gain.exponentialRampToValueAtTime(0.001,now+0.045);
+  click.connect(clickGain);clickGain.connect(audioCtx.destination);click.start(now);click.stop(now+0.05);
+  if(on){
+   const hum=audioCtx.createOscillator(),humGain=audioCtx.createGain();
+   hum.type="sine";hum.frequency.setValueAtTime(115,now+0.04);
+   humGain.gain.setValueAtTime(0.001,now);humGain.gain.linearRampToValueAtTime(0.05,now+0.07);humGain.gain.exponentialRampToValueAtTime(0.001,now+0.32);
+   hum.connect(humGain);humGain.connect(audioCtx.destination);hum.start(now+0.04);hum.stop(now+0.34);
+  }
+ }catch(_){}
 }
-$("closeAccount").onclick=()=>$("accountModal").classList.remove("show");
 
-/* CART & CHECKOUT */
+if(pull){
+ let startY=0,dragY=0,dragging=false;
+ const cord=pull.querySelector(".sb-cord"),knob=pull.querySelector(".sb-knob");
+ 
+ function onStart(y){
+  startY=y;dragY=0;dragging=true;
+  if(cord)cord.style.transition="none";
+  if(knob)knob.style.transition="none";
+ }
+ function onMove(y){
+  if(!dragging)return;
+  dragY=Math.max(0,Math.min(42,y-startY));
+  if(cord)cord.style.height=(78+dragY)+"px";
+  if(knob)knob.style.transform=`translateY(${dragY}px)`;
+ }
+ function onEnd(){
+  if(!dragging)return;dragging=false;
+  if(cord){cord.style.transition="height .28s cubic-bezier(.34,1.56,.64,1)";cord.style.height="78px";}
+  if(knob){knob.style.transition="transform .28s cubic-bezier(.34,1.56,.64,1),background .35s,box-shadow .35s";knob.style.transform="translateY(0)";}
+  
+  pull.classList.add("swaying");
+  setTimeout(()=>pull.classList.remove("swaying"),850);
+  
+  const isCurrentlyOn=modal.classList.contains("sb-lamp-on");
+  const wasDragged=dragY>=12;
+  
+  if(wasDragged){
+   if(!isCurrentlyOn){modal.classList.add("sb-lamp-on");playLampSound(true);}
+   else{modal.classList.remove("sb-lamp-on");playLampSound(false);}
+  }else if(dragY<5){
+   if(!isCurrentlyOn){modal.classList.add("sb-lamp-on");playLampSound(true);}
+   else{
+    toneIdx=(toneIdx+1)%tones.length;
+    modal.dataset.tone=tones[toneIdx];
+    playLampSound(true);
+   }
+  }
+  dragY=0;
+ }
+
+ pull.addEventListener("pointerdown",e=>{e.preventDefault();onStart(e.clientY);pull.setPointerCapture(e.pointerId);});
+ pull.addEventListener("pointermove",e=>{if(dragging)onMove(e.clientY);});
+ pull.addEventListener("pointerup",e=>{onEnd();try{pull.releasePointerCapture(e.pointerId);}catch(_){}});
+ pull.addEventListener("pointercancel",e=>{onEnd();try{pull.releasePointerCapture(e.pointerId);}catch(_){}});
+}
+
+/* CART, ORDERS & SYSTEM */
 document.addEventListener("click",e=>{
  const add=e.target.closest("[data-add]"),w=e.target.closest("[data-wish]");
  if(add){const id=add.dataset.add;const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});save();$("cartDrawer").classList.add("show");renderCart();}
@@ -638,6 +645,13 @@ $("checkoutForm").onsubmit=async e=>{
   alert("ऑर्डर सफल रहा!");cart=[];save();location.reload();
  }catch(err){authNotice(err.message);}
 };
+
+async function showAccountProfile(){
+ $("accountModal").classList.add("show");
+ const u=auth.currentUser;if(!u)return;
+ $("accountProfileContent").innerHTML=`<p><b>ईमेल:</b> ${u.email}</p><button class="btn full" onclick="auth.signOut();location.reload();">लॉगआउट</button>`;
+}
+$("closeAccount").onclick=()=>$("accountModal").classList.remove("show");
 
 save();loadProducts();
 </script>
