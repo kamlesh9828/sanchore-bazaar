@@ -23,38 +23,40 @@ section{padding:22px 0}.section-head{display:flex;justify-content:space-between;
 .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px}.product{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative}.product-img{height:145px;display:grid;place-items:center;background:linear-gradient(140deg,#f0f6f1,#fff7e8);font-size:58px}.product-body{padding:13px}.product h3{font-size:15px;margin:0 0 4px}.price{font-weight:850;color:var(--green);font-size:17px}.product-actions{display:flex;gap:7px;margin-top:10px}.product-actions button{flex:1}.wish{position:absolute;right:10px;top:10px;border:0;background:#fff;border-radius:50%;width:34px;height:34px;font-size:18px;box-shadow:0 3px 12px #0001}
 .benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.benefit{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}.benefit strong{display:block;color:var(--green);margin-bottom:4px}
 footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}.footgrid a{display:block;color:#d4e3d8;margin:7px 0;font-size:13px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;backdrop-filter:blur(8px)}.modal.show{display:flex}.panel{background:#fff;border-radius:20px;width:min(460px,100%);padding:24px;box-shadow:0 24px 70px #0004;position:relative;max-height:92vh;overflow:auto}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;backdrop-filter:blur(8px)}.modal.show{display:flex}.panel{background:#fff;border-radius:20px;width:min(460px,100%);padding:24px;box-shadow:0 24px 70px #0004;position:relative;max-height:92vh;overflow:auto}
 .close{position:absolute;right:14px;top:14px;border:0;background:#f0f4f0;border-radius:50%;width:32px;height:32px;font-size:18px;z-index:10}.field{margin:11px 0}.field label{display:block;font-size:11.5px;font-weight:750;margin-bottom:4px}.field input{width:100%;border:1px solid #d9e3dc;border-radius:10px;padding:11px;outline:0}.full{width:100%;margin-top:8px}.switch{font-size:12.5px;text-align:center;margin-top:12px}.notice{background:#edf7ef;color:#235d3c;border-radius:10px;padding:10px;font-size:12.5px;margin:10px 0;display:none}.notice.show{display:block}.hidden{display:none!important}
 .drawer{position:fixed;right:0;top:0;height:100%;width:min(400px,100%);background:#fff;z-index:60;box-shadow:-15px 0 40px #0002;padding:20px;transform:translateX(105%);transition:.25s;overflow:auto}.drawer.show{transform:translateX(0)}.cart-row{display:flex;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
 
-/* Video-Exact 3D Desk Lamp & Glassmorphic Card */
-.modal#authModal{--lamp:#e5a93b;--lamp2:#f6cc6f;--glow:rgba(229,169,59,.38);background:radial-gradient(circle at 30% 45%,rgba(16,19,23,.96),rgba(5,7,9,.99) 76%)}
-#authModal[data-tone="gold"]{--lamp:#e5a93b;--lamp2:#f6cc6f;--glow:rgba(229,169,59,.38)}
-#authModal[data-tone="blue"]{--lamp:#3b9cff;--lamp2:#74bdff;--glow:rgba(59,156,255,.38)}
-#authModal[data-tone="pink"]{--lamp:#ff4f8b;--lamp2:#ff85ae;--glow:rgba(255,79,139,.38)}
-#authModal[data-tone="green"]{--lamp:#26c97f;--lamp2:#6be8ae;--glow:rgba(38,201,127,.36)}
+/* Video-Exact 3D Desk Lamp & Interactive States */
+.modal#authModal{--lamp:#e5a93b;--lamp2:#f6cc6f;--glow:rgba(229,169,59,.42);background:radial-gradient(circle at 30% 45%,rgba(16,19,23,.96),rgba(5,7,9,.99) 76%)}
+#authModal[data-tone="gold"]{--lamp:#e5a93b;--lamp2:#f6cc6f;--glow:rgba(229,169,59,.42)}
+#authModal[data-tone="blue"]{--lamp:#3b9cff;--lamp2:#74bdff;--glow:rgba(59,156,255,.42)}
+#authModal[data-tone="pink"]{--lamp:#ff4f8b;--lamp2:#ff85ae;--glow:rgba(255,79,139,.42)}
+#authModal[data-tone="green"]{--lamp:#26c97f;--lamp2:#6be8ae;--glow:rgba(38,201,127,.42)}
 #authModal .lamp-panel{width:min(920px,100%);max-height:calc(100dvh - 20px);padding:0;border-radius:24px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(135deg,#131619,#07090b);color:#f4f6f8;position:relative}
 .sb-topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 50px 4px 22px}
 .sb-auth-logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:16px;color:#f5f6f8}
 .sb-bag-icon{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,var(--lamp2),var(--lamp));color:#111;display:grid;place-items:center;font-weight:950;box-shadow:0 0 16px var(--glow)}
 .sb-lang-pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#e8edf2;padding:6px 12px;border-radius:20px;font-size:11.5px;font-weight:700}
 .sb-stage{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(310px,1.1fr);align-items:center;gap:20px;padding:8px 30px 24px;min-height:450px}
-.sb-lamp-scene{position:relative;min-height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.sb-lamp-scene{position:relative;min-height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .55s cubic-bezier(.22,1,.36,1)}
 #authModal:not(.sb-lamp-on) .sb-lamp-scene{transform:translateX(54%)}
-.sb-lamp-halo{position:absolute;width:300px;height:300px;border-radius:50%;top:10%;left:50%;transform:translateX(-50%);background:radial-gradient(circle,var(--glow),transparent 70%);filter:blur(28px);opacity:0;transition:opacity .5s}
-.sb-lamp-beam{position:absolute;left:45%;top:24%;width:140%;height:80%;background:conic-gradient(from 214deg at 12% 4%,transparent 0deg,var(--glow) 28deg,transparent 66deg);filter:blur(16px);opacity:0;transition:opacity .5s;pointer-events:none}
+.sb-lamp-halo{position:absolute;width:300px;height:300px;border-radius:50%;top:10%;left:50%;transform:translateX(-50%);background:radial-gradient(circle,var(--glow),transparent 70%);filter:blur(28px);opacity:0;transition:opacity .45s ease}
+.sb-lamp-beam{position:absolute;left:45%;top:24%;width:140%;height:80%;background:conic-gradient(from 214deg at 12% 4%,transparent 0deg,var(--glow) 28deg,transparent 66deg);filter:blur(16px);opacity:0;transition:opacity .45s ease;pointer-events:none}
 #authModal.sb-lamp-on .sb-lamp-halo,#authModal.sb-lamp-on .sb-lamp-beam{opacity:1}
 .sb-desk-lamp{position:relative;width:280px;height:340px;filter:drop-shadow(0 20px 24px rgba(0,0,0,.9))}
 .sb-desk-lamp svg{width:100%;height:100%;display:block}
-.sb-rim{fill:#23272c;transition:fill .4s}
+.sb-rim{fill:#23272c;transition:fill .35s ease}
 #authModal.sb-lamp-on .sb-rim{fill:var(--lamp2);filter:drop-shadow(0 0 16px var(--lamp))}
-.sb-pull{position:absolute;z-index:10;left:calc(57% - 20px);top:34%;width:40px;height:115px;padding:0;border:0;background:transparent;cursor:grab;touch-action:none}
-.sb-cord{position:absolute;top:0;left:19px;width:2px;height:76px;background:linear-gradient(180deg,#646a72,#e2e6ec);border-radius:2px}
-.sb-knob{position:absolute;left:12px;top:72px;width:16px;height:22px;border-radius:8px 8px 10px 10px;background:linear-gradient(145deg,var(--lamp2),var(--lamp));box-shadow:0 3px 10px rgba(0,0,0,.85),0 0 14px var(--glow);transition:background .3s}
-.sb-lamp-hint{margin-top:2px;font-size:11px;color:#aeb7c0;text-align:center}
-.sb-right-col{opacity:0;transform:translateX(24px) scale(.96);pointer-events:none;transition:opacity .5s,transform .5s}
-#authModal.sb-lamp-on .sb-right-col{opacity:1;transform:translateX(0) scale(1);pointer-events:auto}
-.sb-card{width:min(390px,100%);margin:0 auto;padding:24px 22px 20px;border-radius:20px;background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid color-mix(in srgb,var(--lamp) 35%,rgba(255,255,255,.14));backdrop-filter:blur(22px);box-shadow:0 24px 65px rgba(0,0,0,.6),0 0 36px var(--glow);transition:all .45s}
+.sb-pull{position:absolute;z-index:10;left:calc(57% - 20px);top:34%;width:40px;height:120px;padding:0;border:0;background:transparent;cursor:grab;touch-action:none}
+.sb-cord{position:absolute;top:0;left:19px;width:2px;height:76px;background:linear-gradient(180deg,#646a72,#e2e6ec);border-radius:2px;transition:height .15s ease}
+.sb-knob{position:absolute;left:12px;top:72px;width:16px;height:22px;border-radius:8px 8px 10px 10px;background:linear-gradient(145deg,var(--lamp2),var(--lamp));box-shadow:0 3px 10px rgba(0,0,0,.85),0 0 14px var(--glow);transition:background .3s,transform .15s ease}
+.sb-lamp-hint{margin-top:4px;font-size:11px;color:#aeb7c0;text-align:center}
+
+/* Card visibility linked strictly to lamp ON / OFF */
+.sb-right-col{opacity:0;visibility:hidden;pointer-events:none;transform:translateX(30px) scale(.95);transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1),visibility .45s}
+#authModal.sb-lamp-on .sb-right-col{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(0) scale(1)}
+.sb-card{width:min(390px,100%);margin:0 auto;padding:24px 22px 20px;border-radius:20px;background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid color-mix(in srgb,var(--lamp) 35%,rgba(255,255,255,.14));backdrop-filter:blur(22px);box-shadow:0 24px 65px rgba(0,0,0,.6),0 0 36px var(--glow);transition:border-color .4s}
 .sb-card h2{margin:0;text-align:center;font-size:23px;color:#fff}.sb-card p{margin:3px 0 12px;text-align:center;font-size:12px;color:#9da8b2}
 .sb-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.09);border-radius:11px;padding:4px;margin-bottom:12px}
 .sb-tab{border:0;border-radius:8px;padding:8px 10px;background:transparent;color:#9da8b2;font-size:12px;font-weight:700}.sb-tab.is-active{background:rgba(255,255,255,.14);color:#fff}
@@ -63,7 +65,7 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 .sb-card .btn.full{width:100%;margin-top:8px;padding:12px;border:0;border-radius:24px;background:linear-gradient(100deg,var(--lamp),var(--lamp2));color:#111;font-size:14px;font-weight:800;box-shadow:0 8px 24px var(--glow)}
 .sb-card .google-login-aurora{width:100%;min-height:42px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#f2f5f8;font-size:13px;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}
 
-/* OTP V15 Exact Video Match Full-Card Screen */
+/* OTP V15 Full-Card Exact Video Match */
 #authModal .sb-card.is-otp-view{background:#fff!important;border:1.5px solid #e2e8f0!important;padding:26px 20px 22px!important;box-shadow:0 24px 65px rgba(0,0,0,.55)!important}
 #authModal .sb-card.is-otp-view :is(#authTitle,#authSub,.sb-tabs,#nameField,#phoneField,.sb-auth-inputs,.sb-remember,.google-login-aurora,#authSwitch,#forgotLine){display:none!important}
 #authModal .sb-card.is-otp-view #otpInline{display:block!important}
@@ -256,9 +258,11 @@ if(remInput){
  remInput.addEventListener("change",()=>localStorage.setItem("sb_rem",remInput.checked?"1":"0"));
 }
 
+/* AUTH MODAL CONTROLLER - STARTS STRICTLY OFF (VIDEO EXACT) */
 function showAuth(m="login"){
  mode=m;
- $("authModal").classList.add("show","sb-lamp-on");
+ $("authModal").classList.add("show");
+ $("authModal").classList.remove("sb-lamp-on"); // हमेशा पहले लाइट OFF रहेगी
  $("authNotice").classList.remove("show");
  $("authTitle").textContent=m==="signup"?"ग्राहक खाता बनाएँ":"ग्राहक लॉगिन";
  $("authSub").textContent=m==="signup"?"जानकारी भरें और OTP से सत्यापित करें।":"खरीदारी जारी रखने के लिए लॉगिन करें।";
@@ -270,7 +274,7 @@ function showAuth(m="login"){
  $("authCard").classList.remove("is-otp-view");
  if(m==="login"&&remInput?.checked){const em=localStorage.getItem("sb_email");if(em)$("email").value=em;}
 }
-function closeAuth(){$("authModal").classList.remove("show");}
+function closeAuth(){$("authModal").classList.remove("show","sb-lamp-on");}
 $("closeAuth").onclick=closeAuth;
 $("accountBtn").onclick=$("heroAccount").onclick=$("footerAccount").onclick=()=>auth.currentUser?showAccountProfile():showAuth("login");
 $("tabLoginBtn").onclick=()=>showAuth("login");$("tabSignupBtn").onclick=()=>showAuth("signup");
@@ -345,7 +349,7 @@ $("sendRegistrationOtpBtn").onclick=async()=>{
    if(r.ok&&d.success!==false)sentByWorker=true;
   }catch(_){}
 
-  // 2. Direct Firestore Backup (अगर Worker Down हो तो भी कभी लोड फेल नहीं होगा)
+  // 2. Direct Firestore Backup (Worker बंद हो तो भी एरर नहीं आएगा)
   if(!sentByWorker){
    await db.collection("otp_requests").doc(em).set({
     email:em,phone:ph,name:nm,otp:generatedOtp,
@@ -362,7 +366,7 @@ $("sendRegistrationOtpBtn").onclick=async()=>{
   v15Slots.forEach(s=>{s.value="";s.disabled=false;});updateV15Progress();
   setTimeout(()=>v15Slots[0].focus(),60);startOtpTimer();
  }catch(err){
-  authNotice("OTP भेजने में रुकावट: "+err.message);
+  authNotice("OTP प्रक्रिया में रुकावट: "+err.message);
  }finally{
   b.disabled=false;b.textContent="ईमेल पर OTP भेजें";
  }
@@ -466,21 +470,72 @@ $("googleLogin").onclick=async()=>{
  }catch(e){authNotice(e.message);}
 };
 
-/* 3D DESK LAMP CONTROLLER */
+/* 3D DESK LAMP CONTROLLER WITH REALISTIC SOUND & DRAG-PULL */
 const modal=$("authModal"),pull=$("sbLampPull");
 const tones=["gold","blue","pink","green"];let toneIdx=0;
+let audioCtx=null;
+
+function playLampSound(on){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  if(!audioCtx)audioCtx=new AC();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const now=audioCtx.currentTime;
+  const click=audioCtx.createOscillator(),clickGain=audioCtx.createGain();
+  click.type="triangle";click.frequency.setValueAtTime(on?760:480,now);
+  clickGain.gain.setValueAtTime(0.08,now);
+  clickGain.gain.exponentialRampToValueAtTime(0.001,now+0.045);
+  click.connect(clickGain);clickGain.connect(audioCtx.destination);
+  click.start(now);click.stop(now+0.05);
+  if(on){
+   const hum=audioCtx.createOscillator(),humGain=audioCtx.createGain();
+   hum.type="sine";hum.frequency.setValueAtTime(115,now+0.04);
+   humGain.gain.setValueAtTime(0.001,now);
+   humGain.gain.linearRampToValueAtTime(0.05,now+0.07);
+   humGain.gain.exponentialRampToValueAtTime(0.001,now+0.32);
+   hum.connect(humGain);humGain.connect(audioCtx.destination);
+   hum.start(now+0.04);hum.stop(now+0.34);
+  }
+ }catch(_){}
+}
+
 if(pull){
- let startY=0,dragged=false;
- pull.addEventListener("pointerdown",e=>{startY=e.clientY;dragged=false;pull.setPointerCapture(e.pointerId);});
- pull.addEventListener("pointermove",e=>{if(Math.abs(e.clientY-startY)>12)dragged=true;});
- pull.addEventListener("pointerup",()=>{
-  if(dragged){
-   modal.classList.toggle("sb-lamp-on");
+ let startY=0,dragY=0,pid=null;
+ const cord=pull.querySelector(".sb-cord"),knob=pull.querySelector(".sb-knob");
+
+ pull.addEventListener("pointerdown",e=>{
+  startY=e.clientY;dragY=0;pid=e.pointerId;
+  pull.setPointerCapture(pid);
+ });
+ pull.addEventListener("pointermove",e=>{
+  if(pid!==e.pointerId)return;
+  dragY=Math.max(0,Math.min(30,e.clientY-startY));
+  if(cord)cord.style.height=(76+dragY)+"px";
+  if(knob)knob.style.transform=`translateY(${dragY}px)`;
+ });
+ function releasePull(e){
+  if(cord)cord.style.height="76px";
+  if(knob)knob.style.transform="";
+  const wasDragged=dragY>=8;
+  const isCurrentlyOn=modal.classList.contains("sb-lamp-on");
+
+  // अगर डोरी खींची गई है (या लाइट बंद रहने पर क्लिक किया) -> लाइट ON / OFF
+  if(!isCurrentlyOn){
+   modal.classList.add("sb-lamp-on");
+   playLampSound(true);
+  }else if(wasDragged){
+   modal.classList.remove("sb-lamp-on");
+   playLampSound(false);
   }else{
+   // चालू लाइट में सिरे पर हल्का टैप -> रंग बदलें
    toneIdx=(toneIdx+1)%tones.length;
    modal.dataset.tone=tones[toneIdx];
+   playLampSound(true);
   }
- });
+  dragY=0;
+ }
+ pull.addEventListener("pointerup",e=>{if(pid!==e.pointerId)return;pid=null;releasePull(e);});
+ pull.addEventListener("pointercancel",()=>{pid=null;if(cord)cord.style.height="76px";if(knob)knob.style.transform="";});
 }
 
 /* CART, ORDERS & SYSTEM */
