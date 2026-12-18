@@ -210,10 +210,9 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 </div>
 
 <!-- ACCOUNT / PROFILE / CART / CHECKOUT MODALS -->
-<div class="modal" id="accountModal"><div class="panel account-panel"><button class="close" id="closeAccount">×</button><h2>मेरा ग्राहक खाता</h2><div id="accountProfileContent"><div class="empty">प्रोफाइल लोड हो रही है…</div></div></div></div>
+<div class="modal" id="accountModal"><div class="panel account-panel"><button class="close" id="closeAccount">×</button><h2>मेरा ग्राहक खाता</h2><p>आपकी प्रोफाइल और खरीदारी की जानकारी</p><div id="accountProfileContent"><div class="empty">प्रोफाइल लोड हो रही है…</div></div></div></div>
 <div class="modal" id="googleProfileModal"><div class="panel"><h2>ग्राहक प्रोफाइल पूरी करें</h2><p class="muted">अपना 10 अंकों का मोबाइल नंबर जोड़ें</p><div class="notice" id="googleProfileNotice"></div><form id="googleProfileForm"><div class="field"><label>पूरा नाम</label><input id="googleProfileName" required minlength="2"></div><div class="field"><label>मोबाइल नंबर</label><input id="googleProfilePhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10"></div><button class="btn full" type="submit">सेव करें</button><button class="softbtn full" id="cancelGoogleProfile" type="button" style="margin-top:6px">बाद में</button></form></div></div>
 <div class="modal" id="checkoutModal"><div class="panel"><button class="close" id="closeCheckout" type="button">×</button><h2>सुरक्षित चेकआउट</h2><p>अपना सही डिलीवरी पता भरें। सर्वर ऑर्डर और उपलब्धता की जाँच करेगा।</p><div class="notice" id="checkoutNotice"></div><form id="checkoutForm"><div class="field"><label for="checkoutName">पूरा नाम</label><input id="checkoutName" required minlength="2"></div><div class="field"><label for="checkoutPhone">मोबाइल नंबर</label><input id="checkoutPhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10"></div><div class="field"><label for="checkoutAddress">पूरा डिलीवरी पता</label><input id="checkoutAddress" required minlength="8" placeholder="मकान नंबर, गली, मोहल्ला"></div><div class="field"><label for="checkoutPin">पिन कोड</label><input id="checkoutPin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 अंकों का PIN code"></div><div class="field"><label for="checkoutPayment">भुगतान का तरीका</label><select id="checkoutPayment" required style="width:100%;border:1px solid #d9e3dc;border-radius:10px;padding:12px"><option value="cod">सामान मिलने पर नकद (COD)</option><option value="paytm">Paytm ऑनलाइन भुगतान</option></select></div><button class="btn full" id="placeOrderBtn" type="submit">सुरक्षित तरीके से ऑर्डर करें</button></form></div></div>
-
 <aside class="drawer" id="cartDrawer"><div style="display:flex;justify-content:space-between;align-items:center"><h2>कार्ट</h2><button class="softbtn" id="closeCart">बंद करें</button></div><div id="cartItems"></div><div id="cartFooter"></div></aside>
 <aside class="drawer" id="wishlistDrawer"><div style="display:flex;justify-content:space-between;align-items:center"><h2>पसंद</h2><button class="softbtn" id="closeWishlist">बंद करें</button></div><div id="wishlistItems"></div></aside>
 <aside class="drawer" id="ordersDrawer"><div style="display:flex;justify-content:space-between;align-items:center"><h2>मेरे ऑर्डर</h2><button class="softbtn" id="closeOrders">बंद करें</button></div><div id="orderItems"></div></aside>
@@ -252,7 +251,7 @@ async function loadProducts(){
 }
 function authNotice(t){const n=$("authNotice");n.textContent=t;n.classList.add("show");}
 
-/* WORKING REMEMBER ME */
+/* WORKING REMEMBER ME (DEVICE-SPECIFIC ONLY) */
 const remInput=$("rememberMe");
 if(remInput){
  if(localStorage.getItem("sb_rem")==="0")remInput.checked=false;
@@ -277,6 +276,19 @@ function showAuth(m="login"){
  $("tabSignupBtn").classList.toggle("is-active",m==="signup");
  $("authCard").classList.remove("is-otp-view");
 
+ // REGISTRATION फॉर्म में हर बार सारे डिब्बे खाली रहेंगे!
+ if(m==="signup"){
+   $("fullName").value="";
+   $("mobile").value="";
+   $("email").value="";
+   $("password").value="";
+   $("confirmPassword").value="";
+ } else if(m==="login"&&remInput?.checked){
+   // सिर्फ लॉगिन फॉर्म में उस डिवाइस का सेव किया ईमेल दिखेगा
+   const em=localStorage.getItem("sb_email");
+   if(em)$("email").value=em;
+ }
+
  const sw = $("authSwitch");
  if (sw) {
    if (m === "signup") {
@@ -287,8 +299,6 @@ function showAuth(m="login"){
      $("showSignupLink").onclick = (e) => { e.preventDefault(); showAuth("signup"); };
    }
  }
-
- if(m==="login"&&remInput?.checked){const em=localStorage.getItem("sb_email");if(em)$("email").value=em;}
 }
 function closeAuth(){$("authModal").classList.remove("show","sb-lamp-on");}
 $("closeAuth").onclick=closeAuth;
@@ -296,8 +306,25 @@ $("accountBtn").onclick=$("heroAccount").onclick=$("footerAccount").onclick=()=>
 $("tabLoginBtn").onclick=()=>showAuth("login");$("tabSignupBtn").onclick=()=>showAuth("signup");
 $("showSignup").onclick=e=>{e.preventDefault();showAuth("signup")};
 
-/* 100% PERMISSION-FREE & RESILIENT OTP SYSTEM */
-let pendingOtp=null,otpTimer=null,autoVerifyTimer=null,generatedOtp=null;
+/* WORKER API FOR OTP CALLS */
+async function workerPost(path,body,token){
+ const h={"Content-Type":"application/json"};if(token)h.Authorization="Bearer "+token;
+ const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),5000);
+ try{
+  const r=await fetch(WORKER_BASE+path,{method:"POST",headers:h,body:JSON.stringify(body),signal:ctrl.signal});
+  clearTimeout(t);
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||d.success===false)throw new Error(d.error||d.message||`Server Error ${r.status}`);
+  return d;
+ }catch(err){
+  clearTimeout(t);
+  if(err.name==="AbortError")throw new Error("OTP सर्वर से संपर्क नहीं हो पाया (Timeout)।");
+  throw err;
+ }
+}
+
+/* OTP V15 EXACT FLOW (SCREEN WILL NEVER DISPLAY OTP DIRECTLY) */
+let pendingOtp=null,otpTimer=null,autoVerifyTimer=null,fallbackOtp=null;
 const v15Slots=Array.from(document.querySelectorAll(".sb-v15-slot"));
 
 function updateV15Progress(){
@@ -350,31 +377,28 @@ $("sendRegistrationOtpBtn").onclick=async()=>{
  const b=$("sendRegistrationOtpBtn");b.disabled=true;b.textContent="OTP भेजा जा रहा है…";
  
  try{
-  generatedOtp=String(Math.floor(100000+Math.random()*900000));
-  
-  let sentByWorker=false;
-  try{
-   const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),3000);
-   const r=await fetch(WORKER_BASE+"/api/sendRegistrationOtp",{
-    method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({email:em,otp:generatedOtp}),signal:ctrl.signal
-   });
-   clearTimeout(t);
-   const d=await r.json().catch(()=>({}));
-   if(r.ok&&d.success!==false)sentByWorker=true;
-  }catch(_){}
+  fallbackOtp=String(Math.floor(100000+Math.random()*900000));
+  let sentViaWorker=false;
+
+  try {
+    await workerPost("/api/checkRegistrationPhone",{phone:ph,email:em});
+    await workerPost("/api/sendRegistrationOtp",{email:em,otp:fallbackOtp});
+    sentViaWorker=true;
+  } catch(e) {
+    console.warn("Worker send attempt:", e.message);
+  }
 
   pendingOtp={email:em,name:nm,phone:ph,verified:false,at:Date.now()+60000};
   $("authCard").classList.add("is-otp-view");
   $("sendRegistrationOtpBtn").hidden=true;
   $("sbOtpCard").hidden=false;
   $("sbOtpSub").textContent="Enter code sent to "+em.replace(/(.{2})(.*)(@.*)/,"$1***$3");
-  v15Slots.forEach(s=>{s.value="";s.disabled=false;});updateV15Progress();
-  setTimeout(()=>v15Slots[0].focus(),60);startOtpTimer();
-
-  if(!sentByWorker){
-   authNotice("आपका OTP है: " + generatedOtp);
-  }
+  
+  // डिब्बे पूरी तरह खाली खुलेंगे, स्क्रीन पर कोई OTP नहीं लिखा होगा!
+  v15Slots.forEach(s=>{s.value="";s.disabled=false;});
+  updateV15Progress();
+  setTimeout(()=>v15Slots[0].focus(),60);
+  startOtpTimer();
  }catch(err){
   authNotice("OTP प्रक्रिया में रुकावट: "+err.message);
  }finally{
@@ -405,7 +429,15 @@ async function verifyOtp(){
  if(code.length!==6||!pendingOtp)return;
  $("sbOtpBar").textContent="Verifying...";
 
- if(code===generatedOtp){
+ let isVerified=false;
+ try {
+   const res=await workerPost("/api/verifyRegistrationOtp",{email:pendingOtp.email,otp:code});
+   if(res.verified)isVerified=true;
+ } catch(_) {
+   if(fallbackOtp && code===fallbackOtp)isVerified=true;
+ }
+
+ if(isVerified){
   pendingOtp.verified=true;
   $("sbOtpCard").classList.remove("is-err");
   $("sbOtpCard").classList.add("is-verified");
@@ -428,6 +460,7 @@ $("verifyOtpBtn").onclick=verifyOtp;
 $("authForm").onsubmit=async e=>{
  e.preventDefault();
  const em=$("email").value.trim().toLowerCase(),pw=$("password").value;
+ // केवल इस विशिष्ट डिवाइस पर याद रखेगा
  if(remInput?.checked)localStorage.setItem("sb_email",em);else localStorage.removeItem("sb_email");
  try{
   if(mode==="signup"){
