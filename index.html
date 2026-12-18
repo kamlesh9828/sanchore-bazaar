@@ -525,70 +525,109 @@ $("googleLogin").onclick=async()=>{
  }catch(e){authNotice(e.message);}
 };
 
-/* 3D DESK LAMP WITH REALISTIC SOUND & PULL INTERACTION */
-const modal=$("authModal"),pull=$("sbLampPull");
-const tones=["gold","blue","pink","green","white"];let toneIdx=0;
-let audioCtx=null;
+/* 3D DESK LAMP WITH REALISTIC SOUND & PERFECT PULL INTERACTION */
+const modal = $("authModal"), pull = $("sbLampPull");
+const tones = ["gold", "blue", "pink", "green"]; 
+let toneIdx = 0;
+let audioCtx = null;
 
-function playLampSound(on){
- try{
-  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-  if(!audioCtx)audioCtx=new AC();
-  if(audioCtx.state==="suspended")audioCtx.resume();
-  const now=audioCtx.currentTime;
-  const click=audioCtx.createOscillator(),clickGain=audioCtx.createGain();
-  click.type="triangle";click.frequency.setValueAtTime(on?760:480,now);
-  clickGain.gain.setValueAtTime(0.08,now);
-  clickGain.gain.exponentialRampToValueAtTime(0.001,now+0.045);
-  click.connect(clickGain);clickGain.connect(audioCtx.destination);
-  click.start(now);click.stop(now+0.05);
-  if(on){
-   const hum=audioCtx.createOscillator(),humGain=audioCtx.createGain();
-   hum.type="sine";hum.frequency.setValueAtTime(115,now+0.04);
-   humGain.gain.setValueAtTime(0.001,now);
-   humGain.gain.linearRampToValueAtTime(0.05,now+0.07);
-   humGain.gain.exponentialRampToValueAtTime(0.001,now+0.32);
-   hum.connect(humGain);humGain.connect(audioCtx.destination);
-   hum.start(now+0.04);hum.stop(now+0.34);
-  }
- }catch(_){}
+function playLampSound(on) {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; 
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const click = audioCtx.createOscillator(), clickGain = audioCtx.createGain();
+    click.type = "triangle"; click.frequency.setValueAtTime(on ? 760 : 480, now);
+    clickGain.gain.setValueAtTime(0.08, now);
+    clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+    click.connect(clickGain); clickGain.connect(audioCtx.destination);
+    click.start(now); click.stop(now + 0.05);
+    if (on) {
+      const hum = audioCtx.createOscillator(), humGain = audioCtx.createGain();
+      hum.type = "sine"; hum.frequency.setValueAtTime(115, now + 0.04);
+      humGain.gain.setValueAtTime(0.001, now);
+      humGain.gain.linearRampToValueAtTime(0.05, now + 0.07);
+      humGain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+      hum.connect(humGain); humGain.connect(audioCtx.destination);
+      hum.start(now + 0.04); hum.stop(now + 0.34);
+    }
+  } catch (_) { }
 }
 
-if(pull){
- let startY=0,dragY=0,pid=null;
- const cord=pull.querySelector(".sb-lamp-cord"),knob=pull.querySelector(".sb-lamp-pull-end");
+if (pull) {
+  let startY = 0, dragY = 0, dragging = false;
+  const cord = pull.querySelector(".sb-lamp-cord"), knob = pull.querySelector(".sb-lamp-pull-end");
 
- pull.addEventListener("pointerdown",e=>{
-  startY=e.clientY;dragY=0;pid=e.pointerId;
-  pull.setPointerCapture(pid);
- });
- pull.addEventListener("pointermove",e=>{
-  if(pid!==e.pointerId)return;
-  dragY=Math.max(0,Math.min(30,e.clientY-startY));
-  if(cord)cord.style.height=(76+dragY)+"px";
-  if(knob)knob.style.transform=`translateY(${dragY}px)`;
- });
- function releasePull(){
-  if(cord)cord.style.height="76px";
-  if(knob)knob.style.transform="";
-  const wasDragged=dragY>=8;
-  const isCurrentlyOn=modal.classList.contains("sb-lamp-on");
-
-  if(!isCurrentlyOn){
-   modal.classList.add("sb-lamp-on");
-   playLampSound(true);
-  }else if(wasDragged){
-   modal.classList.remove("sb-lamp-on");
-   playLampSound(false);
-  }else{
-   toneIdx=(toneIdx+1)%tones.length;
-   modal.dataset.tone=tones[toneIdx];
-   playLampSound(true);
+  // ड्रैग शुरू (खींचना शुरू)
+  function startDrag(y) {
+    startY = y;
+    dragY = 0;
+    dragging = true;
+    if (cord) cord.style.transition = "none";
+    if (knob) knob.style.transition = "none";
   }
-  dragY=0;
- }
- pull.addEventListener("pointerup",e=>{if(pid!==e.pointerId)return;pid=null;releasePull();});
- pull.addEventListener("pointercancel",()=>{pid=null;if(cord)cord.style.height="76px";if(knob)knob.style.transform="";});
+
+  // ड्रैग करते समय (उंगली के साथ नीचे आना)
+  function moveDrag(y) {
+    if (!dragging) return;
+    dragY = Math.max(0, Math.min(42, y - startY)); // 42px तक खींच सकते हैं
+    if (cord) cord.style.height = (76 + dragY) + "px";
+    if (knob) knob.style.transform = `translateY(${dragY}px)`;
+  }
+
+  // ड्रैग छोड़ना (उंगली हटाना)
+  function stopDrag() {
+    if (!dragging) return;
+    dragging = false;
+
+    // स्प्रिंग की तरह बाउंस होकर वापस जाने का एनिमेशन
+    if (cord) {
+      cord.style.transition = "height 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)";
+      cord.style.height = "76px";
+    }
+    if (knob) {
+      knob.style.transition = "transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s";
+      knob.style.transform = "translateY(0px)";
+    }
+
+    const wasDragged = dragY >= 14; // कम से कम 14px खींचने पर ही ON/OFF होगा
+    const isCurrentlyOn = modal.classList.contains("sb-lamp-on");
+
+    if (wasDragged) {
+      // 1. डोरी खींचने पर ON / OFF
+      if (!isCurrentlyOn) {
+        modal.classList.add("sb-lamp-on");
+        playLampSound(true);
+      } else {
+        modal.classList.remove("sb-lamp-on");
+        playLampSound(false);
+      }
+    } else if (dragY < 5) {
+      // 2. सिर्फ टैप (क्लिक) करने पर
+      if (!isCurrentlyOn) {
+        modal.classList.add("sb-lamp-on");
+        playLampSound(true);
+      } else {
+        toneIdx = (toneIdx + 1) % tones.length;
+        modal.dataset.tone = tones[toneIdx];
+        playLampSound(true);
+      }
+    }
+    dragY = 0;
+  }
+
+  // माउस (कंप्यूटर) के लिए
+  pull.addEventListener("mousedown", e => { e.preventDefault(); startDrag(e.clientY); });
+  window.addEventListener("mousemove", e => { if (dragging) moveDrag(e.clientY); });
+  window.addEventListener("mouseup", () => { if (dragging) stopDrag(); });
+
+  // टच (मोबाइल) के लिए
+  pull.addEventListener("touchstart", e => { startDrag(e.touches[0].clientY); }, { passive: true });
+  window.addEventListener("touchmove", e => { if (dragging) moveDrag(e.touches[0].clientY); }, { passive: true });
+  window.addEventListener("touchend", () => { if (dragging) stopDrag(); });
+  window.addEventListener("touchcancel", () => { if (dragging) stopDrag(); });
 }
 
 /* ACCOUNT PROFILE & ADDRESSES */
