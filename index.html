@@ -81,8 +81,9 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 
 /* OTP V15 Full-Card Exact Video Match (CRYSTAL CLEAR CENTERED DIGITS) */
 #authModal .sb-card.is-otp-view{background:#fff!important;border:1.5px solid #e2e8f0!important;padding:26px 20px 22px!important;box-shadow:0 24px 65px rgba(0,0,0,.55)!important}
-#authModal .sb-card.is-otp-view :is(#authTitle,#authSub,.sb-tabs,#nameField,#phoneField,.sb-auth-inputs,.sb-remember,.google-login-aurora,#authSwitch,#forgotLine){display:none!important}
+#authModal .sb-card.is-otp-view :is(#authTitle,#authSub,.sb-tabs,#nameField,#phoneField,.sb-auth-inputs,#confirmField,.sb-remember,.google-login-aurora,#authSwitch,#forgotLine,#authSubmit){display:none!important}
 #authModal .sb-card.is-otp-view #otpInline{display:block!important}
+#authModal .sb-card.is-otp-view.is-verified #authSubmit{background:linear-gradient(90deg,#16a34a,#15803d)!important;color:#fff!important;border-radius:14px!important;height:46px;margin-top:12px!important;display:block!important}
 .sb-v15-wrap{text-align:center;color:#0f172a}
 .sb-v15-icon{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:#eef1ff;border:2px solid #dbe2ff;color:#5b52f5;display:grid;place-items:center;font-size:22px;transition:all .35s}
 .sb-v15-title{font-size:20px;font-weight:800;margin:0 0 4px;color:#0f172a}
@@ -91,9 +92,9 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 .sb-v15-slot{
   width:100%!important;
   height:52px!important;
-  padding:0!important; /* पैडिंग हटाने से अंक कभी नहीं कटेगा */
+  padding:0!important;
   margin:0!important;
-  line-height:50px!important; /* अंक बिल्कुल सेंटर में दिखेगा */
+  line-height:50px!important;
   border-radius:12px!important;
   background:#fff!important;
   border:1.5px solid #dce3ec!important;
@@ -116,7 +117,6 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 .is-err .sb-v15-slot{border-color:#fca5a5!important;background:#fef2f2!important;color:#dc2626!important}
 .is-verified .sb-v15-icon{background:#16a34a!important;border-color:#86efac!important;color:#fff!important}
 .is-verified .sb-v15-slot{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important;animation:sbPop .35s backwards}
-.is-verified #authSubmit{background:linear-gradient(90deg,#16a34a,#15803d)!important;color:#fff!important;border-radius:14px!important;height:46px;margin-top:12px!important;display:block!important}
 @keyframes sbShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 @keyframes sbPop{0%{transform:scale(.75)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
 @media(max-width:760px){
@@ -274,32 +274,61 @@ if(remInput){
  remInput.addEventListener("change",()=>localStorage.setItem("sb_rem",remInput.checked?"1":"0"));
 }
 
-/* AUTH MODAL CONTROLLER - PRESERVES ON/OFF STATE & HIDES "FORGOT" ON SIGNUP */
+let pendingOtp=null,otpTimer=null,autoVerifyTimer=null,generatedOtp=null;
+const v15Slots=Array.from(document.querySelectorAll(".sb-v15-slot"));
+function updateV15Progress(){const cnt=v15Slots.filter(s=>/^\d$/.test(s.value)).length;const pct=$("sbOtpCard").classList.contains("is-err")?0:Math.round(cnt/6*100);$("sbOtpBtnBox").style.setProperty("--otp-pct",pct+"%");}
+function sbFillSlots(val){const d=String(val||"").replace(/\D/g,"").slice(0,6);v15Slots.forEach((s,i)=>{s.value=d[i]||"";});updateV15Progress();}
+
+function resetOtpUi(){
+ clearTimeout(autoVerifyTimer);clearInterval(otpTimer);
+ pendingOtp=null;generatedOtp=null;
+ $("authCard").classList.remove("is-otp-view","is-verified");
+ $("sendRegistrationOtpBtn").hidden=false;
+ $("sbOtpCard").hidden=true;
+ $("sbOtpCard").classList.remove("is-err","is-verified");
+ $("sbOtpIcon").textContent="🔒";
+ $("sbOtpTitle").textContent="Verify it's you";
+ $("sbOtpSub").textContent="Enter the 6-digit code we sent";
+ $("sbOtpBar").textContent="Verify code";
+ $("sbOtpBtnBox").hidden=false;
+ $("changeRegistrationEmailBtn").hidden=false;
+ $("otpCountdown").textContent="Didn't get a code? ⟳ 0:60";
+ $("resendOtp").hidden=true;
+ v15Slots.forEach(s=>{s.value="";s.disabled=false;});
+ updateV15Progress();
+}
+
+/* AUTH MODAL CONTROLLER - PRESERVES ON/OFF STATE & RESETS OTP CLEANLY */
 function showAuth(m="login"){
  const isAlreadyOpen=$("authModal").classList.contains("show");
  mode=m;$("authModal").classList.add("show");
  if(!isAlreadyOpen)$("authModal").classList.remove("sb-lamp-on");
  $("authNotice").classList.remove("show");
  $("authTitle").textContent=m==="signup"?"ग्राहक खाता बनाएँ":m==="reset"?"पासवर्ड रीसेट":"ग्राहक लॉगिन";
- $("authSub").textContent=m==="signup"?"जानकारी भरें और OTP से सत्यापित करें।":m==="reset"?"अपना ईमेल डालें, हम पासवर्ड रीसेट लिंक भेजेंगे।":"खरीदारी जारी रखने के लिए लॉगिन करें।";
+ $("authSub").textContent=m==="signup"?"जानकारी भरें और ईमेल पर OTP भेजें।":m==="reset"?"अपना ईमेल डालें, हम पासवर्ड रीसेट लिंक भेजेंगे।":"खरीदारी जारी रखने के लिए लॉगिन करें।";
  ["nameField","phoneField","confirmField"].forEach(id=>$(id).classList.toggle("hidden",m!=="signup"));
  $("otpInline").classList.toggle("hidden",m!=="signup");
- 
+
+ resetOtpUi();
+
  const pwF=$("password")?.closest(".field"),rB=remInput?.closest("label");
  if(m==="reset"){
    if(pwF)pwF.classList.add("hidden");if(rB)rB.classList.add("hidden");
-   $("password").required=false;$("authSubmit").textContent="लिंक भेजें →";
+   $("password").required=false;$("authSubmit").classList.remove("hidden");$("authSubmit").textContent="लिंक भेजें →";
+ }else if(m==="signup"){
+   if(pwF)pwF.classList.remove("hidden");if(rB)rB.classList.remove("hidden");
+   $("password").required=true;
+   $("authSubmit").classList.add("hidden");
+   $("authSubmit").textContent="Continue →";
  }else{
    if(pwF)pwF.classList.remove("hidden");if(rB)rB.classList.remove("hidden");
-   $("password").required=true;$("authSubmit").textContent=m==="signup"?"खाता बनाएँ →":"लॉगिन करें →";
+   $("password").required=true;$("authSubmit").classList.remove("hidden");$("authSubmit").textContent="लॉगिन करें →";
  }
 
- // पंजीकरण (Registration) में "भूल गए?" लिंक कभी नहीं दिखेगा!
  if($("forgotLine")) $("forgotLine").style.display = (m === "login") ? "inline-block" : "none";
 
  $("tabLoginBtn").classList.toggle("is-active",m!=="signup"&&m!=="reset");
  $("tabSignupBtn").classList.toggle("is-active",m==="signup");
- $("authCard").classList.remove("is-otp-view");
 
  if(m==="signup"){
    $("fullName").value="";$("mobile").value="";$("email").value="";$("password").value="";$("confirmPassword").value="";
@@ -321,17 +350,11 @@ function showAuth(m="login"){
    }
  }
 }
-function closeAuth(){$("authModal").classList.remove("show","sb-lamp-on");}
+function closeAuth(){resetOtpUi();$("authModal").classList.remove("show","sb-lamp-on");}
 $("closeAuth").onclick=closeAuth;$("accountBtn").onclick=$("heroAccount").onclick=$("footerAccount").onclick=()=>auth.currentUser?showAccountProfile():showAuth("login");
 $("tabLoginBtn").onclick=()=>showAuth("login");$("tabSignupBtn").onclick=()=>showAuth("signup");$("forgotBtn").onclick=e=>{e.preventDefault();showAuth("reset")};
 
-/* OTP V15 SYSTEM WITH SAFE BACKUP */
-let pendingOtp=null,otpTimer=null,autoVerifyTimer=null,generatedOtp=null;
-const v15Slots=Array.from(document.querySelectorAll(".sb-v15-slot"));
-
-function updateV15Progress(){const cnt=v15Slots.filter(s=>/^\d$/.test(s.value)).length;const pct=$("sbOtpCard").classList.contains("is-err")?0:Math.round(cnt/6*100);$("sbOtpBtnBox").style.setProperty("--otp-pct",pct+"%");}
-function sbFillSlots(val){const d=String(val||"").replace(/\D/g,"").slice(0,6);v15Slots.forEach((s,i)=>{s.value=d[i]||"";});updateV15Progress();}
-
+/* OTP V15 SYSTEM */
 v15Slots.forEach((s,i)=>{
  s.addEventListener("input",e=>{
   clearTimeout(autoVerifyTimer);$("sbOtpCard").classList.remove("is-err");
@@ -346,28 +369,36 @@ v15Slots.forEach((s,i)=>{
 });
 
 $("sendRegistrationOtpBtn").onclick=async()=>{
- const em=$("email").value.trim().toLowerCase(),nm=$("fullName").value.trim(),ph=$("mobile").value.trim(),pw=$("password").value;
+ const em=$("email").value.trim().toLowerCase(),nm=$("fullName").value.trim(),ph=$("mobile").value.trim(),pw=$("password").value,cpw=$("confirmPassword").value;
  if(nm.length<2||!/^\d{10}$/.test(ph)){authNotice("कृपया पूरा नाम और 10 अंकों का फोन नंबर भरें।");return}
  if(!em||pw.length<6){authNotice("सही ईमेल और कम से कम 6 अक्षर का पासवर्ड भरें।");return}
+ if(pw!==cpw){authNotice("दोनों पासवर्ड एक जैसे होने चाहिए।");return}
+
  const b=$("sendRegistrationOtpBtn");b.disabled=true;b.textContent="OTP भेजा जा रहा है…";
  try{
   generatedOtp=String(Math.floor(100000+Math.random()*900000));
   let sentByWorker=false;
   try{
-   const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),3000);
+   const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),8000);
    const r=await fetch(WORKER_BASE+"/api/sendRegistrationOtp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,otp:generatedOtp}),signal:ctrl.signal});
    clearTimeout(t);const d=await r.json().catch(()=>({}));
    if(r.ok&&d.success!==false)sentByWorker=true;
   }catch(_){}
 
+  if(!sentByWorker){
+   generatedOtp=null;
+   authNotice("ईमेल पर OTP भेजने में समस्या आई। कृपया थोड़ी देर बाद दोबारा कोशिश करें।");
+   return;
+  }
+
+  $("authNotice").classList.remove("show");
   pendingOtp={email:em,name:nm,phone:ph,verified:false,at:Date.now()+60000};
-  $("authCard").classList.add("is-otp-view");$("sendRegistrationOtpBtn").hidden=true;$("sbOtpCard").hidden=false;
+  $("authCard").classList.add("is-otp-view");
+  $("sendRegistrationOtpBtn").hidden=true;
+  $("sbOtpCard").hidden=false;
   $("sbOtpSub").textContent="Enter code sent to "+em.replace(/(.{2})(.*)(@.*)/,"$1***$3");
   v15Slots.forEach(s=>{s.value="";s.disabled=false;});updateV15Progress();
   setTimeout(()=>v15Slots[0].focus(),60);startOtpTimer();
-  if(!sentByWorker){
-   try{await db.collection("otp_requests").doc(em).set({email:em,phone:ph,name:nm,otp:generatedOtp,createdAt:firebase.firestore.FieldValue.serverTimestamp(),expiresAt:Date.now()+300000});}catch(_){}
-  }
  }catch(err){authNotice("OTP प्रक्रिया में रुकावट: "+err.message);}finally{b.disabled=false;b.textContent="ईमेल पर OTP भेजें";}
 };
 
@@ -381,7 +412,12 @@ function startOtpTimer(){
  },1000);
 }
 $("resendOtp").onclick=()=>$("sendRegistrationOtpBtn").click();
-$("changeRegistrationEmailBtn").onclick=()=>{clearTimeout(autoVerifyTimer);pendingOtp=null;generatedOtp=null;clearInterval(otpTimer);$("authCard").classList.remove("is-otp-view");$("sendRegistrationOtpBtn").hidden=false;$("sbOtpCard").hidden=true;$("sbOtpCard").classList.remove("is-err","is-verified");$("sbOtpIcon").textContent="🔒";$("sbOtpTitle").textContent="Verify it’s you";$("sbOtpBar").textContent="Verify code";$("sbOtpBtnBox").hidden=false;$("otpCountdown").textContent="Didn’t get a code? ⟳ 0:60";$("resendOtp").hidden=true;v15Slots.forEach(s=>{s.value="";s.disabled=false;});updateV15Progress();authNotice("अपना ईमेल पता बदलें और नया OTP भेजें।");$("email").focus();};
+$("changeRegistrationEmailBtn").onclick=()=>{
+ resetOtpUi();
+ $("authSubmit").classList.add("hidden");
+ authNotice("अपना ईमेल पता बदलें और नया OTP भेजें।");
+ $("email").focus();
+};
 
 async function verifyOtp(){
  const code=v15Slots.map(s=>s.value).join("");if(code.length!==6||!pendingOtp)return;
@@ -390,9 +426,14 @@ async function verifyOtp(){
  if(!isValid){try{const snap=await db.collection("otp_requests").doc(pendingOtp.email).get();if(snap.exists&&snap.data().otp===code&&snap.data().expiresAt>Date.now())isValid=true;}catch(_){}}
  if(isValid){
   pendingOtp.verified=true;
-  $("sbOtpCard").classList.remove("is-err");$("sbOtpCard").classList.add("is-verified");
-  $("sbOtpIcon").textContent="✓";$("sbOtpTitle").textContent="You're verified";$("sbOtpSub").textContent="Account verified. Click below to continue.";
-  v15Slots.forEach(s=>s.disabled=true);$("sbOtpBtnBox").hidden=true;$("changeRegistrationEmailBtn").hidden=true;
+  $("sbOtpCard").classList.remove("is-err");
+  $("sbOtpCard").classList.add("is-verified");
+  $("authCard").classList.add("is-verified");
+  $("authSubmit").classList.remove("hidden");
+  $("sbOtpIcon").textContent="✓";$("sbOtpTitle").textContent="You're verified";
+  $("sbOtpSub").textContent="Account verified. Click below to continue.";
+  v15Slots.forEach(s=>s.disabled=true);
+  $("sbOtpBtnBox").hidden=true;$("changeRegistrationEmailBtn").hidden=true;
   $("authSubmit").textContent="Continue →";$("authNotice").classList.remove("show");
  }else{
   $("sbOtpCard").classList.add("is-err");$("sbOtpBar").textContent="Verify code";
@@ -407,6 +448,7 @@ $("authForm").onsubmit=async e=>{
  try{
   if(mode==="signup"){
    if(!pendingOtp||!pendingOtp.verified)throw new Error("पहले OTP Verify करें।");
+   if(pw!==$("confirmPassword").value)throw new Error("दोनों पासवर्ड एक जैसे होने चाहिए।");
    const b=$("authSubmit");b.disabled=true;b.textContent="खाता बन रहा है…";
    const cred=await auth.createUserWithEmailAndPassword(em,pw);
    try{await db.collection("users").doc(cred.user.uid).set({name:pendingOtp.name,phone:pendingOtp.phone,email:em,role:"customer",approved:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});}catch(_){}
