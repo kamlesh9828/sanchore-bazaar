@@ -24,7 +24,7 @@ section{padding:22px 0}.section-head{display:flex;justify-content:space-between;
 .benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.benefit{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}.benefit strong{display:block;color:var(--green);margin-bottom:4px}
 footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}.footgrid a{display:block;color:#d4e3d8;margin:7px 0;font-size:13px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;backdrop-filter:blur(8px)}.modal.show{display:flex}.panel{background:#fff;border-radius:20px;width:min(460px,100%);padding:24px;box-shadow:0 24px 70px #0004;position:relative;max-height:92vh;overflow:auto}
-.close{position:absolute;right:14px;top:14px;border:0;background:#f0f4f0;border-radius:50%;width:32px;height:32px;font-size:18px;z-index:25}.field{margin:11px 0}.field label{display:block;font-size:11.5px;font-weight:750;margin-bottom:4px}.field input{width:100%;border:1px solid #d9e3dc;border-radius:10px;padding:11px;outline:0}.full{width:100%;margin-top:8px}.switch{font-size:12.5px;text-align:center;margin-top:12px}.notice{background:#edf7ef;color:#235d3c;border-radius:10px;padding:10px;font-size:12.5px;margin:10px 0;display:none}.notice.show{display:block}.notice.is-error{background:#fef2f2;color:#dc2626;border:1px solid #fecaca;font-weight:600}.hidden{display:none!important}
+.close{position:absolute;right:14px;top:14px;border:0;background:#f0f4f0;border-radius:50%;width:32px;height:32px;font-size:18px;z-index:25}.field{margin:11px 0}.field label{display:block;font-size:11.5px;font-weight:750;margin-bottom:4px}.field input{width:100%;border:1px solid #d9e3dc;border-radius:10px;padding:11px;outline:0}.full{width:100%;margin-top:8px}.switch{font-size:12.5px;text-align:center;margin-top:12px}.notice{background:#edf7ef;color:#235d3c;border-radius:10px;padding:10px;font-size:12.5px;margin:10px 0;display:none}.notice.show{display:block}.notice.is-error{background:#fef2f2;color:#dc2626;border:1px solid #fecaca;font-weight:600}.notice.is-warn{background:#fffbeb;color:#b45309;border:1px solid #fde68a;font-weight:600}.hidden{display:none!important}
 .drawer{position:fixed;right:0;top:0;height:100%;width:min(400px,100%);background:#fff;z-index:60;box-shadow:-15px 0 40px #0002;padding:20px;transform:translateX(105%);transition:.25s;overflow:auto}.drawer.show{transform:translateX(0)}.cart-row{display:flex;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
 
 @media(max-width:850px){.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.head{gap:10px}.head-actions .softbtn span{display:none}.hero-box{grid-template-columns:1fr .5fr;padding:26px}.hero-art{font-size:78px}}
@@ -80,7 +80,7 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 .sb-card .btn.full{width:100%;margin-top:8px;padding:12px;border:0;border-radius:24px;background:linear-gradient(100deg,var(--lamp),var(--lamp2));color:#111;font-size:14px;font-weight:800;box-shadow:0 8px 24px var(--glow)}
 .sb-card .btn.full:disabled{opacity:.65;cursor:not-allowed}
 
-/* OTP V15 Full-Card Exact Video Match (CRYSTAL CLEAR CENTERED DIGITS) */
+/* OTP V15 Full-Card Exact Video Match */
 #authModal .sb-card.is-otp-view{background:#fff!important;border:1.5px solid #e2e8f0!important;padding:26px 20px 22px!important;box-shadow:0 24px 65px rgba(0,0,0,.55)!important}
 #authModal .sb-card.is-otp-view :is(#authTitle,#authSub,.sb-tabs,#nameField,#phoneField,.sb-auth-inputs,#confirmField,.sb-remember,.google-login-aurora,#authSwitch,#forgotLine,#authSubmit){display:none!important}
 #authModal .sb-card.is-otp-view #otpInline{display:block!important}
@@ -91,21 +91,10 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 .sb-v15-sub{font-size:12px;color:#64748b;margin:0 0 14px}
 .sb-v15-slots{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0 10px}
 .sb-v15-slot{
-  width:100%!important;
-  height:52px!important;
-  padding:0!important;
-  margin:0!important;
-  line-height:50px!important;
-  border-radius:12px!important;
-  background:#fff!important;
-  border:1.5px solid #dce3ec!important;
-  color:#0f172a!important;
-  font-size:22px!important;
-  font-weight:800!important;
-  text-align:center!important;
-  outline:0!important;
-  box-shadow:0 4px 10px rgba(15,23,42,.06)!important;
-  transition:border-color .2s, box-shadow .2s, transform .2s!important;
+  width:100%!important;height:52px!important;padding:0!important;margin:0!important;line-height:50px!important;
+  border-radius:12px!important;background:#fff!important;border:1.5px solid #dce3ec!important;color:#0f172a!important;
+  font-size:22px!important;font-weight:800!important;text-align:center!important;outline:0!important;
+  box-shadow:0 4px 10px rgba(15,23,42,.06)!important;transition:border-color .2s, box-shadow .2s, transform .2s!important;
 }
 .sb-v15-slot:focus{border-color:#635bff!important;box-shadow:0 0 0 3px rgba(99,91,255,.24)!important}
 .sb-v15-btn-box{position:relative;width:100%;height:46px;margin-top:12px;border-radius:14px;overflow:hidden;background:#eceff8;box-shadow:0 6px 18px rgba(99,91,255,.14)}
@@ -118,6 +107,11 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 .is-err .sb-v15-slot{border-color:#fca5a5!important;background:#fef2f2!important;color:#dc2626!important}
 .is-verified .sb-v15-icon{background:#16a34a!important;border-color:#86efac!important;color:#fff!important}
 .is-verified .sb-v15-slot{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important;animation:sbPop .35s backwards}
+.sb-resend-btn{background:#eef1ff;border:1px solid #dbe2ff;color:#5b52f5;font-weight:700;padding:5px 12px;border-radius:8px;font-size:12px;transition:opacity .2s,transform .15s}
+.sb-resend-btn:active{transform:scale(.97)}
+.sb-resend-btn:disabled{opacity:.6;cursor:wait}
+.sb-v15-info{display:none;color:#15803d;background:#ecfdf5;border:1px solid #bbf7d0;border-radius:8px;padding:6px 10px;font-size:11.5px;font-weight:700;margin:8px 0 0}
+.sb-v15-info.show{display:block}
 @keyframes sbShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 @keyframes sbPop{0%{transform:scale(.75)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
 @media(max-width:760px){
@@ -179,7 +173,7 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
       <ellipse cx="160" cy="112" rx="47" ry="12" transform="rotate(-10 160 112)" class="sb-rim"/>
       <ellipse cx="160" cy="112" rx="16" ry="9" transform="rotate(-10 160 112)" class="sb-svg-bulb"/>
     </svg>
-    
+
     <!-- 360° FLEXIBLE BEADED CHAIN SYSTEM -->
     <div class="sb-cord-system" id="sbCordSystem">
       <svg class="sb-cord-canvas" viewBox="-50 0 100 180">
@@ -205,7 +199,7 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
     <div class="field hidden" id="nameField"><label>पूरा नाम</label><input id="fullName" placeholder="अपना नाम लिखें"></div>
     <div class="field hidden" id="phoneField"><label>मोबाइल नंबर</label><input id="mobile" inputmode="tel" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"></div>
     <div class="sb-auth-inputs">
-      <div class="field"><label>ईमेल पता</label><input id="email" type="email" required placeholder="आपका ईमेल पता"></div>
+      <div class="field"><label id="emailLabel">ईमेल पता</label><input id="email" type="email" required placeholder="आपका ईमेल पता"></div>
       <div class="field"><div style="display:flex;justify-content:space-between"><label>पासवर्ड</label><span id="forgotLine"><a href="#" id="forgotBtn" style="color:var(--lamp2);font-size:11px">भूल गए?</a></span></div><input id="password" type="password" required minlength="6" placeholder="कम से कम 6 अक्षर"></div>
     </div>
     <div class="field hidden" id="confirmField"><label>पासवर्ड दोबारा लिखें</label><input id="confirmPassword" type="password" minlength="6" placeholder="पासवर्ड फिर से लिखें"></div>
@@ -222,10 +216,15 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
           <input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot"><input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot"><input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot"><input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot"><input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot"><input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot">
         </div>
         <div class="sb-v15-err" id="sbOtpErr"><span>ⓘ</span><span>That code didn't match. Try again.</span></div>
+        <div class="sb-v15-info" id="sbOtpInfo"></div>
         <div class="sb-v15-btn-box" id="sbOtpBtnBox">
           <div class="sb-v15-btn-text">Verify code</div><div class="sb-v15-btn-bar" id="sbOtpBar">Verify code</div><button type="button" id="verifyOtpBtn">Verify</button>
         </div>
-        <div style="margin-top:12px;font-size:12px;color:#64748b"><span id="otpCountdown">Didn't get a code? ⟳ 0:60</span> <button type="button" id="resendOtp" style="background:0;border:0;color:#5b52f5;font-weight:700" hidden>⟳ Resend</button></div>
+        <div style="margin-top:12px;font-size:12px;color:#64748b;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap">
+          <span id="otpCountdown">Didn't get a code? ⟳ 1:00</span>
+          <button type="button" id="resendOtp" class="sb-resend-btn" hidden>⟳ Resend</button>
+        </div>
+        <div style="margin-top:6px;font-size:11px;color:#94a3b8">ईमेल न दिखे तो Spam / Promotions फ़ोल्डर भी जाँचें।</div>
         <button type="button" id="changeRegistrationEmailBtn" style="background:0;border:0;color:#64748b;font-size:12px;text-decoration:underline;margin-top:8px">← वापस जाएँ / जानकारी बदलें</button>
       </div>
     </div>
@@ -260,12 +259,77 @@ const products=[];let productsLoaded=false,cart=[],wishlist=[],mode="login",acti
 const $=id=>document.getElementById(id),money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
 
 function readStored(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(_){return[]}}
+function readStoredObj(k){try{const v=JSON.parse(localStorage.getItem(k)||"{}");return(v&&typeof v==="object"&&!Array.isArray(v))?v:{}}catch(_){return{}}}
 cart=readStored("sb_cart");wishlist=readStored("sb_wishlist");
 function save(){localStorage.setItem("sb_cart",JSON.stringify(cart));localStorage.setItem("sb_wishlist",JSON.stringify(wishlist));$("cartCount").textContent=cart.reduce((s,x)=>s+(x.qty||1),0);}
 function productEmoji(p){return p.productEmoji||{"फल":"🍎","सब्ज़ियाँ":"🥬","किराना":"🌾","दूध एवं डेयरी":"🥛","बेकरी":"🥐"}[p.category]||"🛍️"}
 function renderProducts(q=""){let list=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(`${p.name||""} ${p.category||""}`.toLowerCase().includes(q.toLowerCase())));$("resultCount").textContent=list.length+" सामान उपलब्ध";$("productGrid").innerHTML=list.map(p=>`<article class="product"><button class="wish" data-wish="${p.id}">${wishlist.includes(p.id)?"♥":"♡"}</button><div class="product-img">${productEmoji(p)}</div><div class="product-body"><div class="muted" style="font-size:11px">${p.category||"Local"}</div><h3>${p.name||"Product"}</h3><div class="price">${money(p.price)}</div><div class="product-actions"><button class="btn" data-add="${p.id}">कार्ट में डालें</button></div></div></article>`).join("")||'<p class="muted">कोई प्रोडक्ट नहीं मिला।</p>';}
 async function loadProducts(){try{const s=await db.collection("products").where("active","==",true).get();products.push(...s.docs.map(d=>({id:d.id,...d.data()})));renderProducts();productsLoaded=true;}catch(e){$("resultCount").textContent="प्रोडक्ट लोड नहीं हुए";}}
-function authNotice(t,isErr=true){const n=$("authNotice");n.textContent=t;n.classList.toggle("is-error",!!isErr);n.classList.add("show");}
+function authNotice(t,tone="error"){
+ const n=$("authNotice");
+ n.textContent=t;
+ n.classList.remove("is-error","is-warn");
+ if(tone===true||tone==="error")n.classList.add("is-error");
+ else if(tone==="warn")n.classList.add("is-warn");
+ n.classList.add("show");
+}
+
+/* PASSWORD RESET RATE LIMIT (SYNCED WITH SERVER + LOCAL CACHE FOR INSTANT WARNING) */
+const PW_RESET_MAX=5,PW_RESET_WINDOW_MS=60*60*1000;
+let resetStatusTimer=null;
+function normalizeResetIdentifier(raw){
+ const v=String(raw||"").trim();
+ if(v.includes("@"))return{type:"email",val:v.toLowerCase(),key:"e:"+v.toLowerCase()};
+ const d=v.replace(/\D/g,"");
+ if(/^\d{10}$/.test(d))return{type:"phone",val:d,key:"p:"+d};
+ return null;
+}
+function saveLocalResetState(key,used,blockedUntil){
+ if(!key)return;
+ const limits=readStoredObj("sb_pw_reset_limits");
+ limits[key]={count:used,firstAt:Date.now(),blockedUntil:Number(blockedUntil||0)};
+ localStorage.setItem("sb_pw_reset_limits",JSON.stringify(limits));
+}
+function getLocalResetState(key){
+ if(!key)return null;
+ const now=Date.now(),limits=readStoredObj("sb_pw_reset_limits"),item=limits[key];
+ if(!item)return null;
+ if(item.blockedUntil&&now>=item.blockedUntil){delete limits[key];localStorage.setItem("sb_pw_reset_limits",JSON.stringify(limits));return null;}
+ if(!item.blockedUntil&&item.firstAt&&now-item.firstAt>=PW_RESET_WINDOW_MS){delete limits[key];localStorage.setItem("sb_pw_reset_limits",JSON.stringify(limits));return null;}
+ const used=Number(item.count||0);
+ const blocked=Boolean(item.blockedUntil&&now<item.blockedUntil);
+ const waitMinutes=blocked?Math.max(1,Math.ceil((item.blockedUntil-now)/60000)):0;
+ return{used,remainingAttempts:Math.max(0,PW_RESET_MAX-used),blocked,blockedUntil:Number(item.blockedUntil||0),waitMinutes};
+}
+function renderResetWarningState(st){
+ if(mode!=="reset"||!st)return;
+ if(st.blocked){
+   authNotice(`🔒 5 बार प्रयास पूरे हो चुके हैं! यह ईमेल/मोबाइल अब 1 घंटे तक लॉक है (${st.waitMinutes||60} मिनट बाकी)।`,"error");
+ }else if(st.used>0){
+   const word=st.remainingAttempts===1?"attempt left":"attempts left";
+   authNotice(`⚠️ चेतावनी: ${st.remainingAttempts} ${word} (${st.remainingAttempts} प्रयास बाकी हैं)।`,"warn");
+ }else{
+   $("authNotice").classList.remove("show","is-error","is-warn");
+ }
+}
+async function checkServerResetStatusLive(){
+ if(mode!=="reset")return;
+ const parsed=normalizeResetIdentifier($("email").value);
+ if(!parsed){$("authNotice").classList.remove("show","is-error","is-warn");return;}
+ const local=getLocalResetState(parsed.key);
+ if(local)renderResetWarningState(local);
+ try{
+  const r=await fetch(WORKER_BASE+"/api/checkPasswordResetStatus",{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({identifier:parsed.val})
+  });
+  const d=await r.json().catch(()=>({}));
+  if(r.ok&&d.success&&mode==="reset"){
+    saveLocalResetState(parsed.key,Number(d.used||0),Number(d.blockedUntil||0));
+    renderResetWarningState(d);
+  }
+ }catch(_){}
+}
 
 /* WORKING REMEMBER ME (DEVICE-SPECIFIC ONLY) */
 const remInput=$("rememberMe");
@@ -274,14 +338,14 @@ if(remInput){
  remInput.addEventListener("change",()=>localStorage.setItem("sb_rem",remInput.checked?"1":"0"));
 }
 
-let pendingOtp=null,otpTimer=null,autoVerifyTimer=null,isCreatingAccount=false;
+let pendingOtp=null,otpTimer=null,autoVerifyTimer=null,isCreatingAccount=false,isResendingOtp=false;
 const v15Slots=Array.from(document.querySelectorAll(".sb-v15-slot"));
 function updateV15Progress(){const cnt=v15Slots.filter(s=>/^\d$/.test(s.value)).length;const pct=$("sbOtpCard").classList.contains("is-err")?0:Math.round(cnt/6*100);$("sbOtpBtnBox").style.setProperty("--otp-pct",pct+"%");}
 function sbFillSlots(val){const d=String(val||"").replace(/\D/g,"").slice(0,6);v15Slots.forEach((s,i)=>{s.value=d[i]||"";});updateV15Progress();}
 
 function resetOtpUi(){
  clearTimeout(autoVerifyTimer);clearInterval(otpTimer);
- pendingOtp=null;isCreatingAccount=false;
+ pendingOtp=null;isCreatingAccount=false;isResendingOtp=false;
  $("authCard").classList.remove("is-otp-view","is-verified","has-retry");
  $("otpInline").classList.add("hidden");
  $("sbOtpCard").hidden=true;
@@ -292,10 +356,14 @@ function resetOtpUi(){
  $("sbOtpBar").textContent="Verify code";
  const errSpan=$("sbOtpErr")?.querySelectorAll("span")[1];
  if(errSpan)errSpan.textContent="That code didn't match. Try again.";
+ $("sbOtpInfo").classList.remove("show");
+ $("sbOtpInfo").textContent="";
  $("sbOtpBtnBox").hidden=false;
  $("changeRegistrationEmailBtn").hidden=false;
- $("otpCountdown").textContent="Didn't get a code? ⟳ 0:60";
+ $("otpCountdown").textContent="Didn't get a code? ⟳ 1:00";
  $("resendOtp").hidden=true;
+ $("resendOtp").disabled=false;
+ $("resendOtp").textContent="⟳ Resend";
  v15Slots.forEach(s=>{s.value="";s.disabled=false;});
  updateV15Progress();
 }
@@ -305,12 +373,21 @@ function showAuth(m="login"){
  const isAlreadyOpen=$("authModal").classList.contains("show");
  mode=m;$("authModal").classList.add("show");
  if(!isAlreadyOpen)$("authModal").classList.remove("sb-lamp-on");
- $("authNotice").classList.remove("show","is-error");
+ $("authNotice").classList.remove("show","is-error","is-warn");
  $("authTitle").textContent=m==="signup"?"ग्राहक खाता बनाएँ":m==="reset"?"पासवर्ड रीसेट":"ग्राहक लॉगिन";
- $("authSub").textContent=m==="signup"?"पूरी जानकारी भरें और 'खाता बनाएँ' दबाएँ।":m==="reset"?"अपना ईमेल डालें, हम पासवर्ड रीसेट लिंक भेजेंगे।":"खरीदारी जारी रखने के लिए लॉगिन करें।";
+ $("authSub").textContent=m==="signup"?"पूरी जानकारी भरें और 'खाता बनाएँ' दबाएँ।":m==="reset"?"ईमेल या 10 अंकों का मोबाइल नंबर डालें (अधिकतम 5 बार)।":"खरीदारी जारी रखने के लिए लॉगिन करें।";
  ["nameField","phoneField","confirmField"].forEach(id=>$(id).classList.toggle("hidden",m!=="signup"));
 
  resetOtpUi();
+
+ const emailInp=$("email"),emailLbl=$("emailLabel");
+ if(m==="reset"){
+   emailInp.type="text";emailInp.placeholder="ईमेल पता या 10 अंकों का मोबाइल नंबर";
+   if(emailLbl)emailLbl.textContent="ईमेल या मोबाइल नंबर";
+ }else{
+   emailInp.type="email";emailInp.placeholder="आपका ईमेल पता";
+   if(emailLbl)emailLbl.textContent="ईमेल पता";
+ }
 
  const pwF=$("password")?.closest(".field"),rB=remInput?.closest("label");
  $("authSubmit").disabled=false;
@@ -335,6 +412,8 @@ function showAuth(m="login"){
    $("fullName").value="";$("mobile").value="";$("email").value="";$("password").value="";$("confirmPassword").value="";
  } else if(m==="login"&&remInput?.checked){
    const em=localStorage.getItem("sb_email");if(em)$("email").value=em;
+ } else if(m==="reset"){
+   checkServerResetStatusLive();
  }
 
  const sw=$("authSwitch");
@@ -354,6 +433,16 @@ function showAuth(m="login"){
 function closeAuth(){resetOtpUi();$("authModal").classList.remove("show","sb-lamp-on");}
 $("closeAuth").onclick=closeAuth;$("accountBtn").onclick=$("heroAccount").onclick=$("footerAccount").onclick=()=>auth.currentUser?showAccountProfile():showAuth("login");
 $("tabLoginBtn").onclick=()=>showAuth("login");$("tabSignupBtn").onclick=()=>showAuth("signup");$("forgotBtn").onclick=e=>{e.preventDefault();showAuth("reset")};
+$("email").addEventListener("input",()=>{
+ if(mode!=="reset")return;
+ clearTimeout(resetStatusTimer);
+ const parsed=normalizeResetIdentifier($("email").value);
+ if(parsed){
+   const local=getLocalResetState(parsed.key);
+   if(local)renderResetWarningState(local);
+ }else{$("authNotice").classList.remove("show","is-error","is-warn");}
+ resetStatusTimer=setTimeout(checkServerResetStatusLive,400);
+});
 
 /* OTP V15 SYSTEM (CONNECTED TO CLOUDFLARE WORKER) */
 v15Slots.forEach((s,i)=>{
@@ -369,19 +458,21 @@ v15Slots.forEach((s,i)=>{
  s.addEventListener("paste",e=>{e.preventDefault();$("sbOtpCard").classList.remove("is-err");const t=(e.clipboardData||window.clipboardData).getData("text");sbFillSlots(t);v15Slots[Math.min(5,t.replace(/\D/g,"").length)].focus();if(t.replace(/\D/g,"").length>=6)autoVerifyTimer=setTimeout(()=>verifyOtp(),200);});
 });
 
-async function sendOtpAndOpenBox(em,nm,ph,pw){
- const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),12000);
- const r=await fetch(WORKER_BASE+"/api/sendRegistrationOtp",{
-   method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({email:em}),signal:ctrl.signal
- });
- clearTimeout(t);
- const d=await r.json().catch(()=>({}));
- if(!r.ok||d.success===false){
-   throw new Error(d.error||("OTP भेजने में सर्वर एरर ("+r.status+")"));
+async function sendOtpAndOpenBox(em,nm,ph,pw,isResend=false){
+ const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),14000);
+ let r,d={};
+ try{
+  r=await fetch(WORKER_BASE+"/api/sendRegistrationOtp",{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({email:em}),signal:ctrl.signal
+  });
+  d=await r.json().catch(()=>({}));
+ }finally{clearTimeout(t);}
+ if(!r||!r.ok||d.success===false||d.ok===false||d.sent===false||d.emailSent===false||d.error){
+   throw new Error(d.error||d.message||("OTP भेजने में सर्वर एरर ("+(r?r.status:"Network")+")"));
  }
  $("authNotice").classList.remove("show");
- const waitSec=Number(d.resendAfter||60);
+ const waitSec=Math.max(10,Number(d.resendAfter||60));
  pendingOtp={email:em,name:nm,phone:ph,password:pw,verified:false,at:Date.now()+waitSec*1000};
  $("otpInline").classList.remove("hidden");
  $("authCard").classList.add("is-otp-view");
@@ -389,38 +480,56 @@ async function sendOtpAndOpenBox(em,nm,ph,pw){
  $("sbOtpCard").classList.remove("is-err","is-verified");
  $("sbOtpIcon").textContent="🔒";
  $("sbOtpTitle").textContent="Verify it's you";
- $("sbOtpSub").textContent="Enter code sent to "+em.replace(/(.{2})(.*)(@.*)/,"$1***$3");
+ $("sbOtpSub").textContent="Code sent to "+em.replace(/(.{2})(.*)(@.*)/,"$1***$3");
  $("sbOtpBtnBox").hidden=false;
  $("changeRegistrationEmailBtn").hidden=false;
+ if(isResend){
+   $("sbOtpInfo").textContent="✓ नया OTP ईमेल पर भेज दिया गया है! (Inbox / Spam जाँचें)";
+   $("sbOtpInfo").classList.add("show");
+ }else{
+   $("sbOtpInfo").classList.remove("show");
+ }
  v15Slots.forEach(s=>{s.value="";s.disabled=false;});updateV15Progress();
  setTimeout(()=>v15Slots[0].focus(),60);startOtpTimer();
 }
 
 function startOtpTimer(){
  clearInterval(otpTimer);
- otpTimer=setInterval(()=>{
+ const tick=()=>{
   if(!pendingOtp||pendingOtp.verified){clearInterval(otpTimer);return;}
   const rem=Math.max(0,Math.ceil((pendingOtp.at-Date.now())/1000));
-  $("otpCountdown").textContent=rem>0?`Didn't get a code? ⟳ 0:${String(rem).padStart(2,"0")}`:"Didn't get a code?";
+  const mm=Math.floor(rem/60),ss=String(rem%60).padStart(2,"0");
+  $("otpCountdown").textContent=rem>0?`Didn't get a code? ⟳ ${mm}:${ss}`:"Didn't get a code?";
   $("resendOtp").hidden=rem>0;
- },1000);
+ };
+ tick();
+ otpTimer=setInterval(tick,1000);
 }
 $("resendOtp").onclick=async()=>{
- if(!pendingOtp||pendingOtp.verified)return;
- const rBtn=$("resendOtp");rBtn.disabled=true;
+ if(!pendingOtp||pendingOtp.verified||isResendingOtp)return;
+ isResendingOtp=true;
+ const rBtn=$("resendOtp");
+ rBtn.disabled=true;
+ rBtn.textContent="⟳ भेजा जा रहा है…";
+ $("sbOtpCard").classList.remove("is-err");
+ $("sbOtpInfo").classList.remove("show");
  try{
-  await sendOtpAndOpenBox(pendingOtp.email,pendingOtp.name,pendingOtp.phone,pendingOtp.password);
+  await sendOtpAndOpenBox(pendingOtp.email,pendingOtp.name,pendingOtp.phone,pendingOtp.password,true);
  }catch(err){
   $("sbOtpCard").classList.add("is-err");
   const errSpan=$("sbOtpErr").querySelectorAll("span")[1];
-  if(errSpan)errSpan.textContent=err.message||"OTP दोबारा नहीं भेजा जा सका।";
- }finally{rBtn.disabled=false;}
+  if(errSpan)errSpan.textContent=err.name==="AbortError"?"सर्वर धीमा है (Timeout), फिर प्रयास करें।":(err.message||"OTP दोबारा नहीं भेजा जा सका।");
+ }finally{
+  isResendingOtp=false;
+  rBtn.disabled=false;
+  rBtn.textContent="⟳ Resend";
+ }
 };
 $("changeRegistrationEmailBtn").onclick=()=>{
  resetOtpUi();
  $("authSubmit").disabled=false;
  $("authSubmit").textContent="खाता बनाएँ →";
- authNotice("जानकारी बदलें और फिर से 'खाता बनाएँ' दबाएँ।",false);
+ authNotice("जानकारी बदलें और फिर से 'खाता बनाएँ' दबाएँ।","info");
  $("email").focus();
 };
 
@@ -472,6 +581,7 @@ async function verifyOtp(){
    pendingOtp.verified=true;
    clearInterval(otpTimer);
    $("sbOtpCard").classList.remove("is-err");
+   $("sbOtpInfo").classList.remove("show");
    $("sbOtpCard").classList.add("is-verified");
    $("authCard").classList.add("is-verified");
    $("sbOtpIcon").textContent="✓";
@@ -498,11 +608,12 @@ $("verifyOtpBtn").onclick=verifyOtp;
 
 $("authForm").onsubmit=async e=>{
  e.preventDefault();
- const em=$("email").value.trim().toLowerCase(),pw=$("password").value;
- if(remInput?.checked)localStorage.setItem("sb_email",em);else localStorage.removeItem("sb_email");
+ const rawId=$("email").value.trim(),em=rawId.toLowerCase(),pw=$("password").value;
+ if(mode!=="reset"){
+   if(remInput?.checked)localStorage.setItem("sb_email",em);else localStorage.removeItem("sb_email");
+ }
  try{
   if(mode==="signup"){
-   // Agar OTP verify ho chuka hai aur retry button dabaya gaya hai
    if(pendingOtp&&pendingOtp.verified){
      await createAccountAfterOtp();
      return;
@@ -511,33 +622,30 @@ $("authForm").onsubmit=async e=>{
    const ph=$("mobile").value.trim().replace(/\D/g,"");
    const cpw=$("confirmPassword").value;
 
-   if(nm.length<2){authNotice("कृपया अपना पूरा नाम लिखें।");return;}
-   if(!/^\d{10}$/.test(ph)){authNotice("कृपया सही 10 अंकों का मोबाइल नंबर भरें।");return;}
-   if(!em||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){authNotice("कृपया सही ईमेल पता भरें।");return;}
-   if(pw.length<6){authNotice("पासवर्ड कम से कम 6 अक्षर का होना चाहिए।");return;}
-   if(pw!==cpw){authNotice("दोनों पासवर्ड एक जैसे होने चाहिए।");return;}
+   if(nm.length<2){authNotice("कृपया अपना पूरा नाम लिखें।","error");return;}
+   if(!/^\d{10}$/.test(ph)){authNotice("कृपया सही 10 अंकों का मोबाइल नंबर भरें।","error");return;}
+   if(!em||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){authNotice("कृपया सही ईमेल पता भरें।","error");return;}
+   if(pw.length<6){authNotice("पासवर्ड कम से कम 6 अक्षर का होना चाहिए।","error");return;}
+   if(pw!==cpw){authNotice("दोनों पासवर्ड एक जैसे होने चाहिए।","error");return;}
 
    const b=$("authSubmit");b.disabled=true;b.textContent="जाँच हो रही है…";
    try{
-     // 1) Check mobile no & email already used or not
      const chk=await fetch(WORKER_BASE+"/api/checkRegistrationPhone",{
        method:"POST",headers:{"Content-Type":"application/json"},
        body:JSON.stringify({phone:ph,email:em})
      });
      const chkData=await chk.json().catch(()=>({}));
-     if(!chk.ok||chkData.success===false||chkData.exists||chkData.alreadyUsed||chkData.phoneUsed||chkData.emailUsed){
-       authNotice(chkData.error||"यह मोबाइल नंबर या ईमेल पहले से उपयोग में है (Already Used)।");
+     if(!chk.ok||chkData.success===false||chkData.available===false||chkData.phoneTaken||chkData.emailTaken){
+       authNotice(chkData.error||"यह मोबाइल नंबर या ईमेल पहले से उपयोग में है (Already Used)।","error");
        return;
      }
-
-     // 2) Sab sahi hone par email par OTP bhejo aur OTP Verify box kholo
      b.textContent="OTP भेजा जा रहा है…";
-     await sendOtpAndOpenBox(em,nm,ph,pw);
+     await sendOtpAndOpenBox(em,nm,ph,pw,false);
    }catch(err){
      const msg=err.name==="AbortError"
        ?"सर्वर ने समय पर जवाब नहीं दिया (Timeout)।"
        :(err.message||"सर्वर से कनेक्शन नहीं हो सका।");
-     authNotice(msg);
+     authNotice(msg,"error");
    }finally{
      if(!pendingOtp){
        b.disabled=false;
@@ -545,16 +653,38 @@ $("authForm").onsubmit=async e=>{
      }
    }
   }else if(mode==="reset"){
+   const parsed=normalizeResetIdentifier(rawId);
+   if(!parsed){authNotice("कृपया सही ईमेल पता या 10 अंकों का मोबाइल नंबर भरें।","error");return;}
    const b=$("authSubmit");b.disabled=true;b.textContent="लिंक भेजा जा रहा है…";
-   await auth.sendPasswordResetEmail(em);
-   authNotice("रीसेट लिंक ईमेल पर भेज दिया गया है।",false);
-   b.disabled=false;b.textContent="लिंक भेजें →";
+   try{
+     const r=await fetch(WORKER_BASE+"/api/requestPasswordReset",{
+       method:"POST",headers:{"Content-Type":"application/json"},
+       body:JSON.stringify({identifier:parsed.val})
+     });
+     const d=await r.json().catch(()=>({}));
+     if(typeof d.used==="number"){
+       saveLocalResetState(parsed.key,Number(d.used),Number(d.blockedUntil||0));
+     }
+     if(!r.ok||d.success===false){
+       authNotice(d.error||"रीसेट लिंक नहीं भेजा जा सका।","error");
+       return;
+     }
+     if(d.blocked){
+       authNotice(d.message||"रीसेट लिंक भेज दिया गया है। 🔒 5 बार प्रयास पूरे! अब यह ईमेल/मोबाइल 1 घंटे तक लॉक है।","error");
+     }else{
+       authNotice(d.message||`रीसेट लिंक ईमेल पर भेज दिया गया है। ⚠️ ${d.remainingAttempts} attempts left.`,"warn");
+     }
+   }catch(resetErr){
+     authNotice(resetErr.message||"सर्वर से कनेक्शन नहीं हो सका।","error");
+   }finally{
+     b.disabled=false;b.textContent="लिंक भेजें →";
+   }
   }else{
    const b=$("authSubmit");b.disabled=true;b.textContent="लॉगिन हो रहा है…";
    await auth.signInWithEmailAndPassword(em,pw);closeAuth();location.reload();
   }
  }catch(err){
-  authNotice(err.message||"कुछ गड़बड़ हुई। दोबारा प्रयास करें।");
+  authNotice(err.message||"कुछ गड़बड़ हुई। दोबारा प्रयास करें।","error");
   if($("authSubmit")){
     $("authSubmit").disabled=false;
     $("authSubmit").textContent=mode==="signup"?"खाता बनाएँ →":mode==="reset"?"लिंक भेजें →":"लॉगिन करें →";
@@ -585,7 +715,7 @@ $("googleLogin").onclick=async()=>{
     }
    };
   }else{closeAuth();location.reload();}
- }catch(e){authNotice(e.message);}
+ }catch(e){authNotice(e.message,"error");}
 };
 
 /* 360° FLEXIBLE BEADED CORD & REAL GYROSCOPE PHYSICS */
@@ -709,7 +839,7 @@ $("checkoutForm").onsubmit=async e=>{
    items:cart,status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
   alert("ऑर्डर सफल रहा!");cart=[];save();location.reload();
- }catch(err){authNotice(err.message);}
+ }catch(err){authNotice(err.message,"error");}
 };
 
 save();loadProducts();
