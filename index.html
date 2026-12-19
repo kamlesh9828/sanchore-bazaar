@@ -94,6 +94,7 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
   width:100%!important;height:52px!important;padding:0!important;margin:0!important;line-height:50px!important;
   border-radius:12px!important;background:#fff!important;border:1.5px solid #dce3ec!important;color:#0f172a!important;
   font-size:22px!important;font-weight:800!important;text-align:center!important;outline:0!important;
+  font-variant-numeric:tabular-nums!important;letter-spacing:0!important;
   box-shadow:0 4px 10px rgba(15,23,42,.06)!important;transition:border-color .2s, box-shadow .2s, transform .2s!important;
 }
 .sb-v15-slot:focus{border-color:#635bff!important;box-shadow:0 0 0 3px rgba(99,91,255,.24)!important}
@@ -205,7 +206,7 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
     <div class="field hidden" id="confirmField"><label>पासवर्ड दोबारा लिखें</label><input id="confirmPassword" type="password" minlength="6" placeholder="पासवर्ड फिर से लिखें"></div>
     <label class="sb-remember"><input id="rememberMe" type="checkbox" checked> <span>मुझे याद रखें (Remember me)</span></label>
 
-    <!-- OTP CONTAINER (KHOLNE PAR HIDDEN; CHECK AUR OTP SEND KE BAAD HI KHULTA HAI) -->
+    <!-- OTP CONTAINER -->
     <div id="otpInline" class="hidden">
       <input id="registrationOtp" type="hidden">
       <div class="sb-v15-wrap" id="sbOtpCard" hidden>
@@ -213,7 +214,7 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
         <div class="sb-v15-title" id="sbOtpTitle">Verify it's you</div>
         <div class="sb-v15-sub" id="sbOtpSub">Enter the 6-digit code we sent</div>
         <div class="sb-v15-slots">
-          <input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot"><input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot"><input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot"><input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot"><input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot"><input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot">
+          <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" class="sb-v15-slot"><input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot"><input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot"><input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot"><input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot"><input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot">
         </div>
         <div class="sb-v15-err" id="sbOtpErr"><span>ⓘ</span><span>That code didn't match. Try again.</span></div>
         <div class="sb-v15-info" id="sbOtpInfo"></div>
@@ -274,7 +275,7 @@ function authNotice(t,tone="error"){
  n.classList.add("show");
 }
 
-/* PASSWORD RESET RATE LIMIT (SYNCED WITH SERVER + LOCAL CACHE FOR INSTANT WARNING) */
+/* PASSWORD RESET RATE LIMIT */
 const PW_RESET_MAX=5,PW_RESET_WINDOW_MS=60*60*1000;
 let resetStatusTimer=null;
 function normalizeResetIdentifier(raw){
@@ -331,7 +332,7 @@ async function checkServerResetStatusLive(){
  }catch(_){}
 }
 
-/* WORKING REMEMBER ME (DEVICE-SPECIFIC ONLY) */
+/* REMEMBER ME */
 const remInput=$("rememberMe");
 if(remInput){
  if(localStorage.getItem("sb_rem")==="0")remInput.checked=false;
@@ -342,6 +343,35 @@ let pendingOtp=null,otpTimer=null,autoVerifyTimer=null,isCreatingAccount=false,i
 const v15Slots=Array.from(document.querySelectorAll(".sb-v15-slot"));
 function updateV15Progress(){const cnt=v15Slots.filter(s=>/^\d$/.test(s.value)).length;const pct=$("sbOtpCard").classList.contains("is-err")?0:Math.round(cnt/6*100);$("sbOtpBtnBox").style.setProperty("--otp-pct",pct+"%");}
 function sbFillSlots(val){const d=String(val||"").replace(/\D/g,"").slice(0,6);v15Slots.forEach((s,i)=>{s.value=d[i]||"";});updateV15Progress();}
+
+function showOtpErrorState(msg,forceAllowResend=false){
+ clearTimeout(autoVerifyTimer);
+ isCreatingAccount=false;
+ if(pendingOtp)pendingOtp.verified=false;
+ $("authCard").classList.remove("is-verified","has-retry");
+ $("authCard").classList.add("is-otp-view");
+ $("sbOtpCard").hidden=false;
+ $("sbOtpCard").classList.remove("is-verified");
+ $("sbOtpCard").classList.add("is-err");
+ $("sbOtpIcon").textContent="🔒";
+ $("sbOtpTitle").textContent="Verify it's you";
+ $("sbOtpSub").textContent=pendingOtp?.email
+   ?("Code sent to "+pendingOtp.email.replace(/(.{2})(.*)(@.*)/,"$1***$3"))
+   :"Enter the 6-digit code we sent";
+ const errSpan=$("sbOtpErr")?.querySelectorAll("span")[1];
+ if(errSpan)errSpan.textContent=msg||"That code didn't match. Try again.";
+ $("sbOtpInfo").classList.remove("show");
+ $("sbOtpBtnBox").hidden=false;
+ $("sbOtpBar").textContent="Verify code";
+ $("changeRegistrationEmailBtn").hidden=false;
+ if(forceAllowResend){
+   $("resendOtp").hidden=false;
+   $("resendOtp").disabled=false;
+ }
+ v15Slots.forEach(s=>{s.value="";s.disabled=false;});
+ updateV15Progress();
+ setTimeout(()=>{try{v15Slots[0].focus();}catch(_){}},60);
+}
 
 function resetOtpUi(){
  clearTimeout(autoVerifyTimer);clearInterval(otpTimer);
@@ -368,7 +398,6 @@ function resetOtpUi(){
  updateV15Progress();
 }
 
-/* AUTH MODAL CONTROLLER - BINA SEND OTP BUTTON KE SIGNUP FORM */
 function showAuth(m="login"){
  const isAlreadyOpen=$("authModal").classList.contains("show");
  mode=m;$("authModal").classList.add("show");
@@ -444,7 +473,7 @@ $("email").addEventListener("input",()=>{
  resetStatusTimer=setTimeout(checkServerResetStatusLive,400);
 });
 
-/* OTP V15 SYSTEM (CONNECTED TO CLOUDFLARE WORKER) */
+/* OTP V15 SYSTEM */
 v15Slots.forEach((s,i)=>{
  s.addEventListener("input",e=>{
   clearTimeout(autoVerifyTimer);$("sbOtpCard").classList.remove("is-err");
@@ -482,6 +511,7 @@ async function sendOtpAndOpenBox(em,nm,ph,pw,isResend=false){
  $("sbOtpTitle").textContent="Verify it's you";
  $("sbOtpSub").textContent="Code sent to "+em.replace(/(.{2})(.*)(@.*)/,"$1***$3");
  $("sbOtpBtnBox").hidden=false;
+ $("sbOtpBar").textContent="Verify code";
  $("changeRegistrationEmailBtn").hidden=false;
  if(isResend){
    $("sbOtpInfo").textContent="✓ नया OTP ईमेल पर भेज दिया गया है! (Inbox / Spam जाँचें)";
@@ -537,9 +567,10 @@ async function createAccountAfterOtp(){
  if(!pendingOtp||!pendingOtp.verified||isCreatingAccount)return;
  isCreatingAccount=true;
  const em=pendingOtp.email,pw=pendingOtp.password||$("password").value;
+ let cred=null;
  try{
-  const cred=await auth.createUserWithEmailAndPassword(em,pw);
-  const idToken=await cred.user.getIdToken();
+  cred=await auth.createUserWithEmailAndPassword(em,pw);
+  const idToken=await cred.user.getIdToken(true);
   const regRes=await fetch(WORKER_BASE+"/api/registerCustomerProfile",{
     method:"POST",
     headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},
@@ -554,17 +585,11 @@ async function createAccountAfterOtp(){
   $("sbOtpSub").textContent="Sanchore Bazaar में आपका स्वागत है।";
   setTimeout(()=>{closeAuth();location.reload();},500);
  }catch(err){
-  isCreatingAccount=false;
+  if(cred&&cred.user){try{await cred.user.delete();}catch(_){}}
   const msg=err?.code==="auth/email-already-in-use"
     ?"यह ईमेल पहले से रजिस्टर्ड है (Email already used)।"
-    :(err.message||"खाता बनाने में समस्या आई।");
-  $("sbOtpCard").classList.add("is-err");
-  const errSpan=$("sbOtpErr").querySelectorAll("span")[1];
-  if(errSpan)errSpan.textContent=msg;
-  $("authCard").classList.add("has-retry");
-  $("authSubmit").disabled=false;
-  $("authSubmit").textContent="दोबारा प्रयास करें →";
-  $("changeRegistrationEmailBtn").hidden=false;
+    :(err.message||"खाता बनाने में समस्या आई। नया OTP मँगवाकर फिर प्रयास करें।");
+  showOtpErrorState(msg,true);
  }
 }
 
@@ -593,15 +618,11 @@ async function verifyOtp(){
    $("authNotice").classList.remove("show");
    setTimeout(()=>createAccountAfterOtp(),450);
   }else{
-   $("sbOtpCard").classList.add("is-err");
-   const errSpan=$("sbOtpErr").querySelectorAll("span")[1];
-   if(errSpan)errSpan.textContent=d.error||"That code didn't match. Try again.";
-   $("sbOtpBar").textContent="Verify code";
-   v15Slots.forEach(s=>s.value="");updateV15Progress();v15Slots[0].focus();
+   const allowResend=r.status===404||r.status===410||r.status===429;
+   showOtpErrorState(d.error||"That code didn't match. Try again.",allowResend);
   }
  }catch(_){
-  $("sbOtpCard").classList.add("is-err");
-  $("sbOtpBar").textContent="Verify code";
+  showOtpErrorState("सर्वर से संपर्क नहीं हो सका। दोबारा प्रयास करें।",false);
  }
 }
 $("verifyOtpBtn").onclick=verifyOtp;
@@ -701,7 +722,7 @@ $("googleLogin").onclick=async()=>{
    $("googleProfileForm").onsubmit=async ev=>{
     ev.preventDefault();
     try{
-     const idToken=await res.user.getIdToken();
+     const idToken=await res.user.getIdToken(true);
      const r=await fetch(WORKER_BASE+"/api/registerCustomerProfile",{
        method:"POST",
        headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},
