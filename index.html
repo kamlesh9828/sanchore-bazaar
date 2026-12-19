@@ -274,14 +274,14 @@ if(remInput){
  remInput.addEventListener("change",()=>localStorage.setItem("sb_rem",remInput.checked?"1":"0"));
 }
 
-let pendingOtp=null,otpTimer=null,autoVerifyTimer=null,generatedOtp=null;
+let pendingOtp=null,otpTimer=null,autoVerifyTimer=null;
 const v15Slots=Array.from(document.querySelectorAll(".sb-v15-slot"));
 function updateV15Progress(){const cnt=v15Slots.filter(s=>/^\d$/.test(s.value)).length;const pct=$("sbOtpCard").classList.contains("is-err")?0:Math.round(cnt/6*100);$("sbOtpBtnBox").style.setProperty("--otp-pct",pct+"%");}
 function sbFillSlots(val){const d=String(val||"").replace(/\D/g,"").slice(0,6);v15Slots.forEach((s,i)=>{s.value=d[i]||"";});updateV15Progress();}
 
 function resetOtpUi(){
  clearTimeout(autoVerifyTimer);clearInterval(otpTimer);
- pendingOtp=null;generatedOtp=null;
+ pendingOtp=null;
  $("authCard").classList.remove("is-otp-view","is-verified");
  $("sendRegistrationOtpBtn").hidden=false;
  $("sbOtpCard").hidden=true;
@@ -290,6 +290,8 @@ function resetOtpUi(){
  $("sbOtpTitle").textContent="Verify it's you";
  $("sbOtpSub").textContent="Enter the 6-digit code we sent";
  $("sbOtpBar").textContent="Verify code";
+ const errSpan=$("sbOtpErr")?.querySelectorAll("span")[1];
+ if(errSpan)errSpan.textContent="That code didn't match. Try again.";
  $("sbOtpBtnBox").hidden=false;
  $("changeRegistrationEmailBtn").hidden=false;
  $("otpCountdown").textContent="Didn't get a code? ⟳ 0:60";
@@ -354,7 +356,7 @@ function closeAuth(){resetOtpUi();$("authModal").classList.remove("show","sb-lam
 $("closeAuth").onclick=closeAuth;$("accountBtn").onclick=$("heroAccount").onclick=$("footerAccount").onclick=()=>auth.currentUser?showAccountProfile():showAuth("login");
 $("tabLoginBtn").onclick=()=>showAuth("login");$("tabSignupBtn").onclick=()=>showAuth("signup");$("forgotBtn").onclick=e=>{e.preventDefault();showAuth("reset")};
 
-/* OTP V15 SYSTEM */
+/* OTP V15 SYSTEM (CONNECTED TO CLOUDFLARE WORKER) */
 v15Slots.forEach((s,i)=>{
  s.addEventListener("input",e=>{
   clearTimeout(autoVerifyTimer);$("sbOtpCard").classList.remove("is-err");
@@ -369,37 +371,51 @@ v15Slots.forEach((s,i)=>{
 });
 
 $("sendRegistrationOtpBtn").onclick=async()=>{
- const em=$("email").value.trim().toLowerCase(),nm=$("fullName").value.trim(),ph=$("mobile").value.trim(),pw=$("password").value,cpw=$("confirmPassword").value;
+ const em=$("email").value.trim().toLowerCase(),nm=$("fullName").value.trim(),ph=$("mobile").value.trim().replace(/\D/g,""),pw=$("password").value,cpw=$("confirmPassword").value;
  if(nm.length<2||!/^\d{10}$/.test(ph)){authNotice("कृपया पूरा नाम और 10 अंकों का फोन नंबर भरें।");return}
  if(!em||pw.length<6){authNotice("सही ईमेल और कम से कम 6 अक्षर का पासवर्ड भरें।");return}
  if(pw!==cpw){authNotice("दोनों पासवर्ड एक जैसे होने चाहिए।");return}
 
- const b=$("sendRegistrationOtpBtn");b.disabled=true;b.textContent="OTP भेजा जा रहा है…";
+ const b=$("sendRegistrationOtpBtn");b.disabled=true;b.textContent="जाँच हो रही है…";
  try{
-  generatedOtp=String(Math.floor(100000+Math.random()*900000));
-  let sentByWorker=false;
-  try{
-   const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),8000);
-   const r=await fetch(WORKER_BASE+"/api/sendRegistrationOtp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,otp:generatedOtp}),signal:ctrl.signal});
-   clearTimeout(t);const d=await r.json().catch(()=>({}));
-   if(r.ok&&d.success!==false)sentByWorker=true;
-  }catch(_){}
+  const chk=await fetch(WORKER_BASE+"/api/checkRegistrationPhone",{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({phone:ph,email:em})
+  });
+  const chkData=await chk.json().catch(()=>({}));
+  if(!chk.ok||chkData.success===false){
+    authNotice(chkData.error||"फोन नंबर या ईमेल पहले से उपयोग में है।");
+    return;
+  }
 
-  if(!sentByWorker){
-   generatedOtp=null;
-   authNotice("ईमेल पर OTP भेजने में समस्या आई। कृपया थोड़ी देर बाद दोबारा कोशिश करें।");
-   return;
+  b.textContent="OTP भेजा जा रहा है…";
+  const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),12000);
+  const r=await fetch(WORKER_BASE+"/api/sendRegistrationOtp",{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({email:em}),signal:ctrl.signal
+  });
+  clearTimeout(t);
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||d.success===false){
+    authNotice(d.error||("OTP भेजने में सर्वर एरर ("+r.status+")"));
+    return;
   }
 
   $("authNotice").classList.remove("show");
-  pendingOtp={email:em,name:nm,phone:ph,verified:false,at:Date.now()+60000};
+  const waitSec=Number(d.resendAfter||60);
+  pendingOtp={email:em,name:nm,phone:ph,verified:false,at:Date.now()+waitSec*1000};
   $("authCard").classList.add("is-otp-view");
   $("sendRegistrationOtpBtn").hidden=true;
   $("sbOtpCard").hidden=false;
   $("sbOtpSub").textContent="Enter code sent to "+em.replace(/(.{2})(.*)(@.*)/,"$1***$3");
   v15Slots.forEach(s=>{s.value="";s.disabled=false;});updateV15Progress();
   setTimeout(()=>v15Slots[0].focus(),60);startOtpTimer();
- }catch(err){authNotice("OTP प्रक्रिया में रुकावट: "+err.message);}finally{b.disabled=false;b.textContent="ईमेल पर OTP भेजें";}
+ }catch(err){
+  const msg=err.name==="AbortError"
+    ?"सर्वर ने समय पर जवाब नहीं दिया (Timeout)।"
+    :"सर्वर से कनेक्शन नहीं हो सका (वेबसाइट को sanchorebazaar.bg5.net / sanchorebazaar.eu.org / pages.dev पर ही खोलकर टेस्ट करें): "+err.message;
+  authNotice(msg);
+ }finally{b.disabled=false;b.textContent="ईमेल पर OTP भेजें";}
 };
 
 function startOtpTimer(){
@@ -422,22 +438,33 @@ $("changeRegistrationEmailBtn").onclick=()=>{
 async function verifyOtp(){
  const code=v15Slots.map(s=>s.value).join("");if(code.length!==6||!pendingOtp)return;
  $("sbOtpBar").textContent="Verifying...";
- let isValid=(code===generatedOtp);
- if(!isValid){try{const snap=await db.collection("otp_requests").doc(pendingOtp.email).get();if(snap.exists&&snap.data().otp===code&&snap.data().expiresAt>Date.now())isValid=true;}catch(_){}}
- if(isValid){
-  pendingOtp.verified=true;
-  $("sbOtpCard").classList.remove("is-err");
-  $("sbOtpCard").classList.add("is-verified");
-  $("authCard").classList.add("is-verified");
-  $("authSubmit").classList.remove("hidden");
-  $("sbOtpIcon").textContent="✓";$("sbOtpTitle").textContent="You're verified";
-  $("sbOtpSub").textContent="Account verified. Click below to continue.";
-  v15Slots.forEach(s=>s.disabled=true);
-  $("sbOtpBtnBox").hidden=true;$("changeRegistrationEmailBtn").hidden=true;
-  $("authSubmit").textContent="Continue →";$("authNotice").classList.remove("show");
- }else{
-  $("sbOtpCard").classList.add("is-err");$("sbOtpBar").textContent="Verify code";
-  v15Slots.forEach(s=>s.value="");updateV15Progress();v15Slots[0].focus();
+ try{
+  const r=await fetch(WORKER_BASE+"/api/verifyRegistrationOtp",{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({email:pendingOtp.email,otp:code})
+  });
+  const d=await r.json().catch(()=>({}));
+  if(r.ok&&d.verified===true){
+   pendingOtp.verified=true;
+   $("sbOtpCard").classList.remove("is-err");
+   $("sbOtpCard").classList.add("is-verified");
+   $("authCard").classList.add("is-verified");
+   $("authSubmit").classList.remove("hidden");
+   $("sbOtpIcon").textContent="✓";$("sbOtpTitle").textContent="You're verified";
+   $("sbOtpSub").textContent="Account verified. Click below to continue.";
+   v15Slots.forEach(s=>s.disabled=true);
+   $("sbOtpBtnBox").hidden=true;$("changeRegistrationEmailBtn").hidden=true;
+   $("authSubmit").textContent="Continue →";$("authNotice").classList.remove("show");
+  }else{
+   $("sbOtpCard").classList.add("is-err");
+   const errSpan=$("sbOtpErr").querySelectorAll("span")[1];
+   if(errSpan)errSpan.textContent=d.error||"That code didn't match. Try again.";
+   $("sbOtpBar").textContent="Verify code";
+   v15Slots.forEach(s=>s.value="");updateV15Progress();v15Slots[0].focus();
+  }
+ }catch(_){
+  $("sbOtpCard").classList.add("is-err");
+  $("sbOtpBar").textContent="Verify code";
  }
 }
 $("verifyOtpBtn").onclick=verifyOtp;
@@ -451,7 +478,17 @@ $("authForm").onsubmit=async e=>{
    if(pw!==$("confirmPassword").value)throw new Error("दोनों पासवर्ड एक जैसे होने चाहिए।");
    const b=$("authSubmit");b.disabled=true;b.textContent="खाता बन रहा है…";
    const cred=await auth.createUserWithEmailAndPassword(em,pw);
-   try{await db.collection("users").doc(cred.user.uid).set({name:pendingOtp.name,phone:pendingOtp.phone,email:em,role:"customer",approved:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});}catch(_){}
+   const idToken=await cred.user.getIdToken();
+   const regRes=await fetch(WORKER_BASE+"/api/registerCustomerProfile",{
+     method:"POST",
+     headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},
+     body:JSON.stringify({name:pendingOtp.name,phone:pendingOtp.phone,email:em})
+   });
+   const regData=await regRes.json().catch(()=>({}));
+   if(!regRes.ok||regData.success===false){
+     try{await cred.user.delete();}catch(_){}
+     throw new Error(regData.error||"प्रोफाइल सेव नहीं हो सकी।");
+   }
    closeAuth();location.reload();
   }else if(mode==="reset"){
    const b=$("authSubmit");b.disabled=true;b.textContent="लिंक भेजा जा रहा है…";
@@ -463,6 +500,7 @@ $("authForm").onsubmit=async e=>{
  }catch(err){authNotice(err.message||"कुछ गड़बड़ हुई। दोबारा प्रयास करें।");if($("authSubmit")){$("authSubmit").disabled=false;$("authSubmit").textContent=mode==="signup"?"Continue →":mode==="reset"?"लिंक भेजें →":"लॉगिन करें →";}}
 };
 
+$("cancelGoogleProfile").onclick=()=>$("googleProfileModal").classList.remove("show");
 $("googleLogin").onclick=async()=>{
  try{
   const p=new firebase.auth.GoogleAuthProvider(),res=await auth.signInWithPopup(p),snap=await db.collection("users").doc(res.user.uid).get();
@@ -470,8 +508,19 @@ $("googleLogin").onclick=async()=>{
    $("googleProfileModal").classList.add("show");$("googleProfileName").value=res.user.displayName||"";
    $("googleProfileForm").onsubmit=async ev=>{
     ev.preventDefault();
-    try{await db.collection("users").doc(res.user.uid).set({name:$("googleProfileName").value,phone:$("googleProfilePhone").value,email:res.user.email,role:"customer",approved:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});}catch(_){}
-    $("googleProfileModal").classList.remove("show");location.reload();
+    try{
+     const idToken=await res.user.getIdToken();
+     const r=await fetch(WORKER_BASE+"/api/registerCustomerProfile",{
+       method:"POST",
+       headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},
+       body:JSON.stringify({name:$("googleProfileName").value.trim(),phone:$("googleProfilePhone").value.trim(),email:res.user.email})
+     });
+     const d=await r.json().catch(()=>({}));
+     if(!r.ok||d.success===false)throw new Error(d.error||"प्रोफाइल सेव नहीं हो सकी।");
+     $("googleProfileModal").classList.remove("show");location.reload();
+    }catch(err){
+     const n=$("googleProfileNotice");n.textContent=err.message;n.classList.add("show");
+    }
    };
   }else{closeAuth();location.reload();}
  }catch(e){authNotice(e.message);}
