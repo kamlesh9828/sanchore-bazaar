@@ -311,8 +311,8 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 <!-- FULL CHECKOUT MODAL -->
 <div class="modal" id="checkoutModal"><div class="panel" style="width:min(540px,100%)"><button class="close" id="closeCheckout" type="button">×</button><h2 style="margin:0 0 6px;color:var(--green)">चेकआउट और बिल सारांश</h2>
 <div class="nav-pills">
-  <button type="button" class="softbtn" id="checkoutBackToCartBtn">← कार्ट बदलें (वापस)</button>
-  <button type="button" class="softbtn" id="checkoutGoHomeBtn">🏠 होम स्क्रीन (और जोड़ें)</button>
+  <button type="button" class="softbtn" id="checkoutBackToCartBtn">← वापस जाएँ</button>
+  <button type="button" class="softbtn" id="checkoutGoHomeBtn">🏠 होम स्क्रीन</button>
 </div>
 <div class="notice" id="checkoutNotice"></div>
 <form id="checkoutForm">
@@ -407,7 +407,7 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 <aside class="drawer" id="cartDrawer">
   <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;gap:8px">
     <h2 style="margin:0;font-size:20px">🛒 मेरा कार्ट</h2>
-    <button class="softbtn" id="closeCart" type="button" style="padding:7px 11px;font-size:13px">← होम / बंद करें</button>
+    <button class="softbtn" id="closeCart" type="button" style="padding:7px 12px;font-size:13px">← वापस</button>
   </div>
   <div id="cartItems" style="flex:1;overflow:auto"></div>
   <div id="cartFooter"></div>
@@ -415,14 +415,14 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 <aside class="drawer" id="wishlistDrawer">
   <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;gap:8px">
     <h2 style="margin:0;font-size:20px">♡ पसंद की सूची</h2>
-    <button class="softbtn" id="closeWishlist" type="button" style="padding:7px 11px;font-size:13px">← होम / बंद करें</button>
+    <button class="softbtn" id="closeWishlist" type="button" style="padding:7px 12px;font-size:13px">← वापस</button>
   </div>
   <div id="wishlistItems" style="flex:1;overflow:auto"></div>
 </aside>
 <aside class="drawer" id="ordersDrawer">
   <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;gap:8px">
     <h2 style="margin:0;font-size:20px">📦 मेरे ऑर्डर</h2>
-    <button class="softbtn" id="closeOrders" type="button" style="padding:7px 11px;font-size:13px">← होम / बंद करें</button>
+    <button class="softbtn" id="closeOrders" type="button" style="padding:7px 12px;font-size:13px">← वापस</button>
   </div>
   <div id="orderItems" style="flex:1;overflow:auto"></div>
 </aside>
@@ -476,31 +476,109 @@ function showNotice(id,text,tone="info"){
 }
 function hideNotice(id){const n=$(id);if(n)n.classList.remove("show","is-error","is-warn");}
 
-/* DRAWER & HOME NAVIGATION */
-function openDrawer(drawerId){
-  ["cartDrawer","wishlistDrawer","ordersDrawer"].forEach(id=>$(id).classList.toggle("show",id===drawerId));
-  $("drawerBackdrop").classList.add("show");
+/* MOBILE BACK BUTTON, SWIPE-BACK GESTURE & HISTORY STACK */
+let navStack=[],lastPopAt=0,emailChangeTimer=null;
+function statesEqual(a,b){
+  if(!a||!b||a.view!==b.view)return false;
+  if(a.view==="account")return a.screen===b.screen;
+  if(a.view==="auth")return a.mode===b.mode;
+  return true;
 }
-function closeAllDrawers(){
-  ["cartDrawer","wishlistDrawer","ordersDrawer"].forEach(id=>$(id).classList.remove("show"));
-  $("drawerBackdrop").classList.remove("show");
+function hideAllOverlays(){
+  ["cartDrawer","wishlistDrawer","ordersDrawer"].forEach(id=>$(id)?.classList.remove("show"));
+  $("drawerBackdrop")?.classList.remove("show");
+  ["accountModal","checkoutModal","paytmModal","billModal","refundModal"].forEach(id=>$(id)?.classList.remove("show"));
+  if($("authModal")?.classList.contains("show")){
+    if(typeof resetOtpUi==="function")resetOtpUi();
+    $("authModal").classList.remove("show","sb-lamp-on");
+  }
+  clearInterval(emailChangeTimer);
 }
-function goHomeToProducts(){
-  closeAllDrawers();
-  $("checkoutModal").classList.remove("show");
+function applyNavState(active){
+  hideAllOverlays();
+  if(!active)return;
+  if(active.view==="cart"){
+    $("cartDrawer").classList.add("show");$("drawerBackdrop").classList.add("show");renderCart();
+  }else if(active.view==="wishlist"){
+    $("wishlistDrawer").classList.add("show");$("drawerBackdrop").classList.add("show");renderWishlist();
+  }else if(active.view==="orders"){
+    $("ordersDrawer").classList.add("show");$("drawerBackdrop").classList.add("show");
+    if(typeof loadAndRenderOrders==="function")loadAndRenderOrders();
+  }else if(active.view==="checkout"){
+    if(typeof prepareCheckoutView==="function")prepareCheckoutView();
+  }else if(active.view==="paytm"){
+    $("paytmModalAmt").textContent=money(active.session?.amount||0);
+    hideNotice("paytmModalNotice");
+    $("paytmModal").classList.add("show");
+  }else if(active.view==="bill"){
+    if(typeof renderDigitalBillView==="function")renderDigitalBillView(active.bill);
+  }else if(active.view==="refund"){
+    $("refundOrderId").value=active.orderId||"";
+    $("refundReasonText").value="";hideNotice("refundNotice");
+    $("refundModal").classList.add("show");
+  }else if(active.view==="account"){
+    if(typeof renderAccountModalView==="function")renderAccountModalView(active.screen||"menu",active.focusField||"");
+  }else if(active.view==="auth"){
+    if(typeof renderAuthModalView==="function")renderAuthModalView(active.mode||"login");
+  }
+}
+function pushNav(state){
+  const top=navStack[navStack.length-1];
+  if(statesEqual(top,state)){navStack[navStack.length-1]=state;applyNavState(state);return;}
+  navStack.push(state);
+  try{history.pushState({sbNavDepth:navStack.length,sbState:state},"");}catch(_){}
+  applyNavState(state);
+}
+function goBackNav(){
+  if(navStack.length>0){history.back();}
+  else{applyNavState(null);}
+}
+function goHomeDirect(){
+  if(navStack.length>0){
+    const steps=navStack.length;
+    navStack=[];
+    applyNavState(null);
+    try{history.go(-steps);}catch(_){}
+  }else{
+    applyNavState(null);
+  }
   const el=$("products");
   if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
 }
-window.closeAllDrawers=closeAllDrawers;
-window.goHomeToProducts=goHomeToProducts;
-$("drawerBackdrop").onclick=closeAllDrawers;
-document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){
-    closeAllDrawers();
-    ["accountModal","checkoutModal","paytmModal","billModal","refundModal"].forEach(id=>$(id).classList.remove("show"));
-    if($("authModal").classList.contains("show"))closeAuth();
+window.pushNav=pushNav;window.goBackNav=goBackNav;window.goHomeDirect=goHomeDirect;
+
+window.addEventListener("popstate",e=>{
+  lastPopAt=Date.now();
+  const targetDepth=Number(e.state?.sbNavDepth||0);
+  if(navStack.length>targetDepth){
+    while(navStack.length>targetDepth)navStack.pop();
+    applyNavState(navStack[navStack.length-1]||null);
+  }else if(navStack.length<targetDepth&&e.state?.sbState){
+    navStack.push(e.state.sbState);
+    applyNavState(navStack[navStack.length-1]);
   }
 });
+
+(function(){
+  let sx=0,sy=0,st=0,tracking=false;
+  document.addEventListener("touchstart",e=>{
+    if(navStack.length===0||e.touches.length!==1){tracking=false;return;}
+    if(e.target.closest("#sbCordTarget,input,textarea,select")){tracking=false;return;}
+    const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();
+    tracking=sx<=44;
+  },{passive:true});
+  document.addEventListener("touchend",e=>{
+    if(!tracking||e.changedTouches.length!==1)return;
+    tracking=false;
+    if(Date.now()-lastPopAt<450)return;
+    const t=e.changedTouches[0];
+    const dx=t.clientX-sx,dy=t.clientY-sy;
+    if(dx>=70&&Math.abs(dy)<=55&&(Date.now()-st)<650)goBackNav();
+  },{passive:true});
+})();
+
+$("drawerBackdrop").onclick=goBackNav;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&navStack.length>0)goBackNav();});
 
 /* LOAD PUBLIC FEES, SHOPS, PRODUCTS */
 async function loadPublicConfig(){
@@ -697,7 +775,7 @@ function renderCart(){
     $("cartItems").innerHTML=`<div style="text-align:center;padding:36px 10px" class="muted">
       <div style="font-size:44px">🛒</div>
       <p>आपका कार्ट अभी खाली है।</p>
-      <button type="button" class="btn" onclick="goHomeToProducts()">🛍️ सामान देखें और जोड़ें (Home)</button>
+      <button type="button" class="btn" onclick="goBackNav()">← वापस जाएँ</button>
     </div>`;
     $("cartFooter").innerHTML="";return;
   }
@@ -727,34 +805,38 @@ function renderCart(){
   $("cartFooter").innerHTML=`<div class="bill-box">${renderBillBoxHtml(b)}</div>
     ${b.invalidItems.length?`<div class="notice is-error show">स्टॉक से बाहर आइटम: ${esc(b.invalidItems.join(", "))}</div>`:""}
     <button class="btn full" type="button" onclick="openCheckoutModal()">चेकआउट पर जाएँ (${money(b.grandTotal)}) →</button>
-    <button class="softbtn full" type="button" onclick="goHomeToProducts()">← और सामान जोड़ें / होम स्क्रीन पर जाएँ</button>`;
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+      <button class="softbtn" type="button" onclick="goBackNav()">← वापस</button>
+      <button class="softbtn" type="button" onclick="goHomeDirect()">🏠 होम / और जोड़ें</button>
+    </div>`;
 }
 
 function renderWishlist(){
   if(!wishlist.length){
     $("wishlistItems").innerHTML=`<div style="text-align:center;padding:30px 10px" class="muted">
       <p>पसंद की सूची खाली है।</p>
-      <button type="button" class="btn" onclick="goHomeToProducts()">🛍️ सामान देखें (Home)</button>
+      <button type="button" class="btn" onclick="goBackNav()">← वापस जाएँ</button>
     </div>`;return;
   }
   $("wishlistItems").innerHTML=wishlist.map(id=>{
     const p=products.find(x=>x.id===id);
     if(!p)return "";
-    return `<div class="cart-row"><div style="font-size:28px">${productEmoji(p)}</div><div style="flex:1"><b>${esc(p.name)}</b><div class="muted">${money(p.price)}</div></div><button class="btn" style="padding:7px 10px;font-size:12px" onclick="changeCartQty('${esc(p.id)}',1);openDrawer('cartDrawer')">कार्ट में डालें</button><button class="softbtn" style="padding:7px 9px" data-wish="${esc(p.id)}">✕</button></div>`;
+    return `<div class="cart-row"><div style="font-size:28px">${productEmoji(p)}</div><div style="flex:1"><b>${esc(p.name)}</b><div class="muted">${money(p.price)}</div></div><button class="btn" style="padding:7px 10px;font-size:12px" onclick="changeCartQty('${esc(p.id)}',1);pushNav({view:'cart'})">कार्ट में डालें</button><button class="softbtn" style="padding:7px 9px" data-wish="${esc(p.id)}">✕</button></div>`;
   }).join("")||'<p class="muted">कोई आइटम नहीं मिला।</p>';
 }
 
 document.addEventListener("click",e=>{
   const add=e.target.closest("[data-add]"),w=e.target.closest("[data-wish]");
-  if(add){changeCartQty(add.dataset.add,1);openDrawer("cartDrawer");}
+  if(add){changeCartQty(add.dataset.add,1);pushNav({view:"cart"});}
   if(w){const id=w.dataset.wish;const i=wishlist.indexOf(id);if(i>-1)wishlist.splice(i,1);else wishlist.push(id);save();renderProducts($("searchInput").value||"");renderWishlist();}
 });
-$("cartBtn").onclick=()=>{openDrawer("cartDrawer");renderCart();};
-$("closeCart").onclick=closeAllDrawers;
-$("wishlistBtn").onclick=()=>{openDrawer("wishlistDrawer");renderWishlist();};
-$("closeWishlist").onclick=closeAllDrawers;
-$("closeOrders").onclick=closeAllDrawers;
-$("ordersTopBtn").onclick=$("footerOrders").onclick=e=>{e?.preventDefault();if(!auth.currentUser){showAuth("login");return;}openOrdersDrawer();};
+$("cartBtn").onclick=()=>pushNav({view:"cart"});
+$("closeCart").onclick=goBackNav;
+$("wishlistBtn").onclick=()=>pushNav({view:"wishlist"});
+$("closeWishlist").onclick=goBackNav;
+$("closeOrders").onclick=goBackNav;
+$(
+"ordersTopBtn").onclick=$("footerOrders").onclick=e=>{e?.preventDefault();if(!auth.currentUser){showAuth("login");return;}openOrdersDrawer();};
 /* GPS HELPER: REVERSE GEOCODE + TRACE ADMIN DELIVERY AREA */
 async function traceGpsAndArea(lat,lon,typedPin="",opts={}){
   const user=auth.currentUser;
@@ -884,13 +966,14 @@ async function loadUserProfileData(user){
   renderHeaderAvatar();
 }
 
-let emailChangeTimer=null;
-async function showAccountProfile(startScreen="menu",focusField=""){
+async function renderAccountModalView(screen="menu",focusField=""){
   const user=auth.currentUser;
-  if(!user){showAuth("login");return;}
+  if(!user){pushNav({view:"auth",mode:"login"});return;}
   $("accountModal").classList.add("show");
-  $("accountProfileContent").innerHTML='<div style="padding:28px;text-align:center" class="muted">प्रोफ़ाइल लोड हो रही है…</div>';
-  await loadUserProfileData(user);
+  if(!currentUserProfile){
+    $("accountProfileContent").innerHTML='<div style="padding:28px;text-align:center" class="muted">प्रोफ़ाइल लोड हो रही है…</div>';
+    await loadUserProfileData(user);
+  }
 
   const p=currentUserProfile||{};
   const defAddr=p.defaultAddress||{};
@@ -910,360 +993,367 @@ async function showAccountProfile(startScreen="menu",focusField=""){
       <span class="z-top-avatar">${avatarSrc?`<img src="${esc(avatarSrc)}" alt="">`:'👤'}</span>
     </div>`;
 
-  const renderScreen=screen=>{
-    clearInterval(emailChangeTimer);
-    if(screen==="menu"){
-      $("accountProfileContent").innerHTML=`
-        ${renderTopBar("zMenuCloseBtn")}
-        <div class="z-scroll">
-          <div class="z-user-card">
-            <div class="z-avatar-lg">${avatarSrc?`<img src="${esc(avatarSrc)}" alt="">`:'👤'}</div>
-            <div class="z-user-meta" style="flex:1;min-width:0">
-              <b>${esc(displayName)}</b>
-              <small>${esc(displayEmail)}</small>
-              <button type="button" class="z-link-red" id="zOpenViewBtn">प्रोफ़ाइल देखें (View profile) ▸</button>
-            </div>
-          </div>
+  clearInterval(emailChangeTimer);
 
-          <div class="z-sec-label">Activity · मेरी जानकारी</div>
-          <div class="z-menu-group">
-            <button type="button" class="z-menu-item" id="zMenuEditBtn">
-              <span class="z-menu-left"><span class="z-menu-icon">✏️</span><span>प्रोफ़ाइल एडिट करें (नाम, मोबाइल, फ़ोटो)</span></span>
-              <span class="z-menu-right">${!displayPhone?'<span class="z-badge-val" style="background:#fef2f2;color:#dc2626">मोबाइल जोड़ें</span>':""}›</span>
-            </button>
-            <button type="button" class="z-menu-item" id="zMenuWalletBtn">
-              <span class="z-menu-left"><span class="z-menu-icon">🎁</span><span>रिवॉर्ड वॉलेट</span></span>
-              <span class="z-menu-right"><span class="z-badge-val">${pts} pts · ${money(pts/100)}</span>›</span>
-            </button>
-          </div>
-
-          <div class="z-sec-label">Online Ordering · खरीदारी</div>
-          <div class="z-menu-group">
-            <button type="button" class="z-menu-item" id="zMenuOrdersBtn">
-              <span class="z-menu-left"><span class="z-menu-icon">📦</span><span>मेरे ऑर्डर (Order History)</span></span>
-              <span class="z-menu-right">›</span>
-            </button>
-            <button type="button" class="z-menu-item" id="zMenuAddrBtn">
-              <span class="z-menu-left"><span class="z-menu-icon">📍</span><span>मेरा पता (My Addresses)</span></span>
-              <span class="z-menu-right">›</span>
-            </button>
-            <button type="button" class="z-menu-item" id="zMenuWishBtn">
-              <span class="z-menu-left"><span class="z-menu-icon">♡</span><span>पसंद की सूची (Wishlist)</span></span>
-              <span class="z-menu-right"><span class="z-badge-val">${wishlist.length}</span>›</span>
-            </button>
-          </div>
-
-          <div class="z-sec-label">Support & Settings · सहायता</div>
-          <div class="z-menu-group">
-            <a class="z-menu-item" href="tel:+919828834349">
-              <span class="z-menu-left"><span class="z-menu-icon">📞</span><span>ग्राहक सहायता (+91 98288 34349)</span></span>
-              <span class="z-menu-right">›</span>
-            </a>
-            <a class="z-menu-item" href="/privacy">
-              <span class="z-menu-left"><span class="z-menu-icon">🔒</span><span>Privacy & Security</span></span>
-              <span class="z-menu-right">›</span>
-            </a>
-          </div>
-
-          <button type="button" class="z-logout-btn" id="zLogoutBtn">🚪 लॉगआउट करें (Log out)</button>
-        </div>`;
-
-      $("zMenuCloseBtn").onclick=()=>$("accountModal").classList.remove("show");
-      $("zOpenViewBtn").onclick=()=>renderScreen("view");
-      $("zMenuEditBtn").onclick=()=>renderScreen("edit");
-      $("zMenuWalletBtn").onclick=()=>alert(`आपका रिवॉर्ड वॉलेट बैलेंस: ${pts} पॉइंट्स (${money(pts/100)}) है। चेकआउट में 25% तक छूट के लिए इस्तेमाल करें!`);
-      $("zMenuOrdersBtn").onclick=()=>{$("accountModal").classList.remove("show");openOrdersDrawer();};
-      $("zMenuAddrBtn").onclick=()=>{renderScreen("edit");setTimeout(()=>{$("profAddr")?.scrollIntoView({behavior:"smooth",block:"center"});$("profAddr")?.focus();},120);};
-      $("zMenuWishBtn").onclick=()=>{$("accountModal").classList.remove("show");openDrawer("wishlistDrawer");renderWishlist();};
-      $("zLogoutBtn").onclick=async()=>{await auth.signOut();$("accountModal").classList.remove("show");location.reload();};
-      return;
-    }
-
-    if(screen==="view"){
-      $("accountProfileContent").innerHTML=`
-        ${renderTopBar("zViewBackBtn")}
-        <div class="z-scroll" style="background:#fff">
-          <div class="z-cover-box">
-            ${coverSrc?`<img src="${esc(coverSrc)}" alt="Cover">`:""}
-            <div class="z-cover-overlay"></div>
-          </div>
-          <div class="z-profile-center">
-            <div class="z-avatar-overlap">${avatarSrc?`<img src="${esc(avatarSrc)}" alt="">`:'👤'}</div>
-            <h2 style="margin:4px 0 2px;font-size:22px;color:#111827">${esc(displayName)}</h2>
-            ${cityVal?`<div style="font-size:13px;color:#6b7280">📍 ${esc(cityVal)}</div>`:""}
-            ${bioVal?`<p style="font-size:13px;color:#374151;margin:6px auto 4px;max-width:340px">${esc(bioVal)}</p>`:""}
-            <div style="font-size:12.5px;color:#6b7280;margin-top:4px">
-              ${displayPhone?`📞 ${esc(displayPhone)}`:'<span style="color:#dc2626">मोबाइल नंबर जोड़ा नहीं गया</span>'} · ✉️ ${esc(displayEmail)}
-            </div>
-            <div class="z-stats-row">
-              <div class="z-stat"><b>${customerOrders.length||"—"}</b><span>ऑर्डर</span></div>
-              <div class="z-stat"><b>${pts}</b><span>रिवॉर्ड pts</span></div>
-              <div class="z-stat"><b>${wishlist.length}</b><span>पसंद</span></div>
-            </div>
-            <button type="button" class="z-edit-pill" id="zGoEditBtn">✏️ Edit profile (प्रोफ़ाइल बदलें)</button>
-          </div>
-          <div style="padding:16px">
-            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;font-size:13px">
-              <b>🏠 डिफ़ॉल्ट डिलीवरी पता:</b>
-              <div class="muted" style="margin-top:4px">${esc(defAddr.address||"अभी पता सेव नहीं है")}${defAddr.pinCode?` - ${esc(defAddr.pinCode)}`:""}</div>
-            </div>
-            <button type="button" class="softbtn full" id="zViewOrdersBtn" style="margin-top:12px">📦 मेरे ऑर्डर देखें</button>
-          </div>
-        </div>`;
-      $("zViewBackBtn").onclick=()=>renderScreen("menu");
-      $("zGoEditBtn").onclick=()=>renderScreen("edit");
-      $("zViewOrdersBtn").onclick=()=>{$("accountModal").classList.remove("show");openOrdersDrawer();};
-      return;
-    }
-
-    /* SCREEN 3: EDIT PROFILE (ZOMATO STYLE) */
-    let pendingAvatar=avatarSrc;
-    let pendingCover=coverSrc;
-
+  if(screen==="menu"){
     $("accountProfileContent").innerHTML=`
-      <div class="z-edit-head">
-        <h3>Edit profile</h3>
-        <button type="button" class="z-back" id="zEditCloseBtn" title="बंद करें">✕</button>
-      </div>
-      <div class="z-scroll" style="background:#fff">
-        <div class="z-cover-box" id="zEditCoverPreview">
-          ${pendingCover?`<img src="${esc(pendingCover)}" alt="Cover">`:""}
-          <div class="z-cover-overlay"></div>
-          <input type="file" id="zCoverInput" accept="image/*" class="hidden">
-          <button type="button" class="z-cam-btn z-cam-cover" id="zPickCoverBtn" title="कवर फ़ोटो बदलें">📷</button>
-        </div>
-        <div class="z-edit-avatar-wrap">
-          <div class="z-edit-avatar-circle" id="zEditAvatarPreview">${pendingAvatar?`<img src="${esc(pendingAvatar)}" alt="">`:'👤'}</div>
-          <input type="file" id="zAvatarInput" accept="image/*" class="hidden">
-          <button type="button" class="z-cam-btn z-cam-avatar" id="zPickAvatarBtn" title="प्रोफ़ाइल फ़ोटो बदलें">📷</button>
-        </div>
-        <div class="z-photo-rm-row">
-          <button type="button" class="softbtn ${pendingAvatar?"":"hidden"}" id="zRmAvatarBtn" style="padding:4px 9px;font-size:11.5px;color:#dc2626">प्रोफ़ाइल फ़ोटो हटाएँ</button>
-          <button type="button" class="softbtn ${pendingCover?"":"hidden"}" id="zRmCoverBtn" style="padding:4px 9px;font-size:11.5px;color:#dc2626">कवर फ़ोटो हटाएँ</button>
+      ${renderTopBar("zMenuCloseBtn")}
+      <div class="z-scroll">
+        <div class="z-user-card">
+          <div class="z-avatar-lg">${avatarSrc?`<img src="${esc(avatarSrc)}" alt="">`:'👤'}</div>
+          <div class="z-user-meta" style="flex:1;min-width:0">
+            <b>${esc(displayName)}</b>
+            <small>${esc(displayEmail)}</small>
+            <button type="button" class="z-link-red" id="zOpenViewBtn">प्रोफ़ाइल देखें (View profile) ▸</button>
+          </div>
         </div>
 
-        <div class="z-form-wrap">
-          <div id="profileNotice" class="notice"></div>
-          <form id="profileUpdateForm">
-            <div class="z-field">
-              <label>Full Name *</label>
-              <input id="profName" required minlength="2" placeholder="अपना पूरा नाम लिखें" value="${esc(p.name||user.displayName||"")}">
-            </div>
-            <div class="z-field">
-              <label>Phone number *</label>
-              <input id="profPhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर लिखें" value="${esc(displayPhone)}">
-            </div>
-            <div class="z-hint">नाम और 10 अंकों का मोबाइल नंबर अनिवार्य है; इसके बिना प्रोफ़ाइल सेव नहीं होगी।</div>
-
-            <div class="z-field">
-              <label>Email address</label>
-              <div class="z-field-row">
-                <input id="profEmailReadonly" type="email" readonly value="${esc(displayEmail)}" style="color:#6b7280">
-                <button type="button" class="z-change-btn" id="toggleEmailChangeBtn">Change</button>
-              </div>
-            </div>
-
-            <div id="emailChangeBox" class="email-change-box hidden">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-                <b style="font-size:13px;color:var(--green)">✉️ नया ईमेल सत्यापित करें</b>
-                <button type="button" id="closeEmailChangeBtn" style="border:0;background:0;font-size:15px">✕</button>
-              </div>
-              <div class="notice" id="emailChangeNotice"></div>
-              <div style="display:flex;gap:8px;margin-top:6px">
-                <input id="newEmailInput" type="email" placeholder="नया ईमेल डालें" style="flex:1;border:1px solid #d1d5db;border-radius:8px;padding:8px 10px">
-                <button type="button" class="btn" id="sendEmailOtpBtn" style="padding:8px 12px;font-size:12.5px">OTP भेजें</button>
-              </div>
-              <div id="emailOtpVerifyStep" class="hidden" style="margin-top:8px">
-                <div style="display:flex;gap:8px">
-                  <input id="emailChangeOtpInput" inputmode="numeric" maxlength="6" placeholder="6 अंकों का OTP" style="flex:1;border:1px solid #d1d5db;border-radius:8px;padding:8px 10px">
-                  <button type="button" class="btn" id="verifyEmailChangeBtn" style="padding:8px 12px;font-size:12.5px">सत्यापित करें</button>
-                </div>
-                <div id="emailOtpTimerMsg" class="muted" style="font-size:11.5px;margin-top:4px"></div>
-              </div>
-            </div>
-
-            <div class="two-col">
-              <div class="z-field"><label>City / शहर</label><input id="profCity" placeholder="जैसे: सांचोर" value="${esc(cityVal)}"></div>
-              <div class="z-field"><label>PIN Code</label><input id="profPin" inputmode="numeric" maxlength="6" placeholder="6 अंक (जैसे 343041)" value="${esc(defAddr.pinCode||"")}"></div>
-            </div>
-
-            <div class="z-field">
-              <label>Description / अपने बारे में</label>
-              <input id="profBio" maxlength="150" placeholder="अपने बारे में कुछ लिखें…" value="${esc(bioVal)}">
-            </div>
-            <div class="z-hint" id="bioRemainHint">${150-bioVal.length} characters remaining</div>
-
-            <div class="z-field">
-              <label>Delivery Address</label>
-              <textarea id="profAddr" rows="2" placeholder="मकान नं., गली, मोहल्ला/गाँव">${esc(defAddr.address||"")}</textarea>
-            </div>
-            <button type="button" class="softbtn" id="profGpsBtn" style="padding:7px 12px;font-size:12.5px;margin-bottom:6px">📍 वर्तमान GPS पता भरें</button>
-
-            <div class="two-col">
-              <div class="z-field"><label>Alternate Phone (ऐच्छिक)</label><input id="profAltPhone" inputmode="numeric" maxlength="10" placeholder="वैकल्पिक मोबाइल" value="${esc(p.alternatePhone||"")}"></div>
-              <div class="z-field"><label>Gender (ऐच्छिक)</label>
-                <select id="profGender">
-                  <option value="" ${!p.gender?"selected":""}>चुनें</option>
-                  <option value="male" ${p.gender==="male"?"selected":""}>पुरुष</option>
-                  <option value="female" ${p.gender==="female"?"selected":""}>महिला</option>
-                  <option value="other" ${p.gender==="other"?"selected":""}>अन्य</option>
-                </select>
-              </div>
-            </div>
-            <div class="z-field"><label>Date of Birth (ऐच्छिक)</label><input id="profDob" type="date" value="${esc(p.dob||"")}"></div>
-
-            <div class="z-btn-pair">
-              <button type="button" class="z-btn-cancel" id="zEditCancelBtn">Cancel</button>
-              <button type="submit" class="z-btn-update" id="profSaveBtn">Update</button>
-            </div>
-          </form>
+        <div class="z-sec-label">Activity · मेरी जानकारी</div>
+        <div class="z-menu-group">
+          <button type="button" class="z-menu-item" id="zMenuEditBtn">
+            <span class="z-menu-left"><span class="z-menu-icon">✏️</span><span>प्रोफ़ाइल एडिट करें (नाम, मोबाइल, फ़ोटो)</span></span>
+            <span class="z-menu-right">${!displayPhone?'<span class="z-badge-val" style="background:#fef2f2;color:#dc2626">मोबाइल जोड़ें</span>':""}›</span>
+          </button>
+          <button type="button" class="z-menu-item" id="zMenuWalletBtn">
+            <span class="z-menu-left"><span class="z-menu-icon">🎁</span><span>रिवॉर्ड वॉलेट</span></span>
+            <span class="z-menu-right"><span class="z-badge-val">${pts} pts · ${money(pts/100)}</span>›</span>
+          </button>
         </div>
+
+        <div class="z-sec-label">Online Ordering · खरीदारी</div>
+        <div class="z-menu-group">
+          <button type="button" class="z-menu-item" id="zMenuOrdersBtn">
+            <span class="z-menu-left"><span class="z-menu-icon">📦</span><span>मेरे ऑर्डर (Order History)</span></span>
+            <span class="z-menu-right">›</span>
+          </button>
+          <button type="button" class="z-menu-item" id="zMenuAddrBtn">
+            <span class="z-menu-left"><span class="z-menu-icon">📍</span><span>मेरा पता (My Addresses)</span></span>
+            <span class="z-menu-right">›</span>
+          </button>
+          <button type="button" class="z-menu-item" id="zMenuWishBtn">
+            <span class="z-menu-left"><span class="z-menu-icon">♡</span><span>पसंद की सूची (Wishlist)</span></span>
+            <span class="z-menu-right"><span class="z-badge-val">${wishlist.length}</span>›</span>
+          </button>
+        </div>
+
+        <div class="z-sec-label">Support & Settings · सहायता</div>
+        <div class="z-menu-group">
+          <a class="z-menu-item" href="tel:+919828834349">
+            <span class="z-menu-left"><span class="z-menu-icon">📞</span><span>ग्राहक सहायता (+91 98288 34349)</span></span>
+            <span class="z-menu-right">›</span>
+          </a>
+          <a class="z-menu-item" href="/privacy">
+            <span class="z-menu-left"><span class="z-menu-icon">🔒</span><span>Privacy & Security</span></span>
+            <span class="z-menu-right">›</span>
+          </a>
+        </div>
+
+        <button type="button" class="z-logout-btn" id="zLogoutBtn">🚪 लॉगआउट करें (Log out)</button>
       </div>`;
 
-    $("zEditCloseBtn").onclick=$("zEditCancelBtn").onclick=()=>renderScreen("view");
-    $("profBio").oninput=()=>{const rem=Math.max(0,150-$("profBio").value.length);$("bioRemainHint").textContent=`${rem} characters remaining`;};
+    $("zMenuCloseBtn").onclick=goBackNav;
+    $("zOpenViewBtn").onclick=()=>pushNav({view:"account",screen:"view"});
+    $("zMenuEditBtn").onclick=()=>pushNav({view:"account",screen:"edit"});
+    $("zMenuWalletBtn").onclick=()=>alert(`आपका रिवॉर्ड वॉलेट बैलेंस: ${pts} पॉइंट्स (${money(pts/100)}) है। चेकआउट में 25% तक छूट के लिए इस्तेमाल करें!`);
+    $("zMenuOrdersBtn").onclick=()=>openOrdersDrawer();
+    $("zMenuAddrBtn").onclick=()=>pushNav({view:"account",screen:"edit",focusField:"addr"});
+    $("zMenuWishBtn").onclick=()=>pushNav({view:"wishlist"});
+    $("zLogoutBtn").onclick=async()=>{await auth.signOut();goHomeDirect();location.reload();};
+    return;
+  }
 
-    $("zPickAvatarBtn").onclick=()=>$("zAvatarInput").click();
-    $("zAvatarInput").onchange=async ev=>{
-      const file=ev.target.files?.[0];if(!file)return;
-      try{
-        pendingAvatar=await compressImageToDataUrl(file,220,220,0.78);
-        $("zEditAvatarPreview").innerHTML=`<img src="${esc(pendingAvatar)}" alt="">`;
-        $("zRmAvatarBtn").classList.remove("hidden");
-        showNotice("profileNotice","📷 नई प्रोफ़ाइल फ़ोटो चुनी गई है! सेव करने के लिए नीचे 'Update' दबाएँ।","warn");
-      }catch(err){showNotice("profileNotice",err.message,"error");}
-      ev.target.value="";
-    };
-    $("zRmAvatarBtn").onclick=()=>{
-      pendingAvatar="";$("zEditAvatarPreview").textContent="👤";$("zRmAvatarBtn").classList.add("hidden");
-      showNotice("profileNotice","प्रोफ़ाइल फ़ोटो हटाई गई। पक्का करने के लिए 'Update' दबाएँ।","warn");
-    };
+  if(screen==="view"){
+    $("accountProfileContent").innerHTML=`
+      ${renderTopBar("zViewBackBtn")}
+      <div class="z-scroll" style="background:#fff">
+        <div class="z-cover-box">
+          ${coverSrc?`<img src="${esc(coverSrc)}" alt="Cover">`:""}
+          <div class="z-cover-overlay"></div>
+        </div>
+        <div class="z-profile-center">
+          <div class="z-avatar-overlap">${avatarSrc?`<img src="${esc(avatarSrc)}" alt="">`:'👤'}</div>
+          <h2 style="margin:4px 0 2px;font-size:22px;color:#111827">${esc(displayName)}</h2>
+          ${cityVal?`<div style="font-size:13px;color:#6b7280">📍 ${esc(cityVal)}</div>`:""}
+          ${bioVal?`<p style="font-size:13px;color:#374151;margin:6px auto 4px;max-width:340px">${esc(bioVal)}</p>`:""}
+          <div style="font-size:12.5px;color:#6b7280;margin-top:4px">
+            ${displayPhone?`📞 ${esc(displayPhone)}`:'<span style="color:#dc2626">मोबाइल नंबर जोड़ा नहीं गया</span>'} · ✉️ ${esc(displayEmail)}
+          </div>
+          <div class="z-stats-row">
+            <div class="z-stat"><b>${customerOrders.length||"—"}</b><span>ऑर्डर</span></div>
+            <div class="z-stat"><b>${pts}</b><span>रिवॉर्ड pts</span></div>
+            <div class="z-stat"><b>${wishlist.length}</b><span>पसंद</span></div>
+          </div>
+          <button type="button" class="z-edit-pill" id="zGoEditBtn">✏️ Edit profile (प्रोफ़ाइल बदलें)</button>
+        </div>
+        <div style="padding:16px">
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;font-size:13px">
+            <b>🏠 डिफ़ॉल्ट डिलीवरी पता:</b>
+            <div class="muted" style="margin-top:4px">${esc(defAddr.address||"अभी पता सेव नहीं है")}${defAddr.pinCode?` - ${esc(defAddr.pinCode)}`:""}</div>
+          </div>
+          <button type="button" class="softbtn full" id="zViewOrdersBtn" style="margin-top:12px">📦 मेरे ऑर्डर देखें</button>
+        </div>
+      </div>`;
+    $("zViewBackBtn").onclick=goBackNav;
+    $("zGoEditBtn").onclick=()=>pushNav({view:"account",screen:"edit"});
+    $("zViewOrdersBtn").onclick=()=>openOrdersDrawer();
+    return;
+  }
 
-    $("zPickCoverBtn").onclick=()=>$("zCoverInput").click();
-    $("zCoverInput").onchange=async ev=>{
-      const file=ev.target.files?.[0];if(!file)return;
-      try{
-        pendingCover=await compressImageToDataUrl(file,480,200,0.75);
-        $("zEditCoverPreview").innerHTML=`<img src="${esc(pendingCover)}" alt="Cover"><div class="z-cover-overlay"></div><input type="file" id="zCoverInput" accept="image/*" class="hidden"><button type="button" class="z-cam-btn z-cam-cover" id="zPickCoverBtn" title="कवर फ़ोटो बदलें">📷</button>`;
-        $("zPickCoverBtn").onclick=()=>$("zCoverInput").click();
-        $("zRmCoverBtn").classList.remove("hidden");
-        showNotice("profileNotice","🖼️ नया कवर बैनर चुना गया है! सेव करने के लिए 'Update' दबाएँ।","warn");
-      }catch(err){showNotice("profileNotice",err.message,"error");}
-    };
-    $("zRmCoverBtn").onclick=()=>{
-      pendingCover="";
-      const img=$("zEditCoverPreview").querySelector("img");if(img)img.remove();
-      $("zRmCoverBtn").classList.add("hidden");
-      showNotice("profileNotice","कवर फ़ोटो हटाई गई। पक्का करने के लिए 'Update' दबाएँ।","warn");
-    };
+  /* SCREEN 3: EDIT PROFILE (ZOMATO STYLE) */
+  let pendingAvatar=avatarSrc;
+  let pendingCover=coverSrc;
 
-    $("toggleEmailChangeBtn").onclick=()=>$("emailChangeBox").classList.toggle("hidden");
-    $("closeEmailChangeBtn").onclick=()=>{$("emailChangeBox").classList.add("hidden");clearInterval(emailChangeTimer);};
-    $("sendEmailOtpBtn").onclick=async()=>{
-      const newEmail=$("newEmailInput").value.trim().toLowerCase();
-      if(!newEmail||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)){showNotice("emailChangeNotice","सही नया ईमेल पता भरें।","error");return;}
-      const btn=$("sendEmailOtpBtn");btn.disabled=true;btn.textContent="भेजा जा रहा है…";hideNotice("emailChangeNotice");
-      try{
-        const idToken=await user.getIdToken(true);
-        const r=await fetch(WORKER_BASE+"/api/customer/sendEmailChangeOtp",{
-          method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},
-          body:JSON.stringify({newEmail})
-        });
-        const d=await r.json().catch(()=>({}));
-        if(!r.ok||!d.success)throw new Error(d.error||"OTP नहीं भेजा जा सका।");
-        $("emailOtpVerifyStep").classList.remove("hidden");
-        showNotice("emailChangeNotice","✓ "+d.message+" (Inbox व Spam जाँचें)","info");
-        let sec=Math.max(10,Number(d.resendAfter||60));clearInterval(emailChangeTimer);
-        const tick=()=>{
-          $("emailOtpTimerMsg").textContent=sec>0?`दोबारा OTP भेजने में ${sec} सेकंड बाकी…`:"यदि OTP नहीं मिला तो ऊपर 'OTP भेजें' फिर दबाएँ।";
-          if(sec<=0){clearInterval(emailChangeTimer);btn.disabled=false;btn.textContent="फिर भेजें";}
-          sec--;
-        };
-        tick();emailChangeTimer=setInterval(tick,1000);
-      }catch(err){showNotice("emailChangeNotice",err.message,"error");btn.disabled=false;btn.textContent="OTP भेजें";}
-    };
+  $("accountProfileContent").innerHTML=`
+    <div class="z-edit-head">
+      <div style="display:flex;align-items:center;gap:8px">
+        <button type="button" class="z-back" id="zEditBackArrow" title="वापस जाएँ">←</button>
+        <h3>Edit profile</h3>
+      </div>
+      <button type="button" class="z-back" id="zEditCloseBtn" title="बंद करें">✕</button>
+    </div>
+    <div class="z-scroll" style="background:#fff">
+      <div class="z-cover-box" id="zEditCoverPreview">
+        ${pendingCover?`<img src="${esc(pendingCover)}" alt="Cover">`:""}
+        <div class="z-cover-overlay"></div>
+        <input type="file" id="zCoverInput" accept="image/*" class="hidden">
+        <button type="button" class="z-cam-btn z-cam-cover" id="zPickCoverBtn" title="कवर फ़ोटो बदलें">📷</button>
+      </div>
+      <div class="z-edit-avatar-wrap">
+        <div class="z-edit-avatar-circle" id="zEditAvatarPreview">${pendingAvatar?`<img src="${esc(pendingAvatar)}" alt="">`:'👤'}</div>
+        <input type="file" id="zAvatarInput" accept="image/*" class="hidden">
+        <button type="button" class="z-cam-btn z-cam-avatar" id="zPickAvatarBtn" title="प्रोफ़ाइल फ़ोटो बदलें">📷</button>
+      </div>
+      <div class="z-photo-rm-row">
+        <button type="button" class="softbtn ${pendingAvatar?"":"hidden"}" id="zRmAvatarBtn" style="padding:4px 9px;font-size:11.5px;color:#dc2626">प्रोफ़ाइल फ़ोटो हटाएँ</button>
+        <button type="button" class="softbtn ${pendingCover?"":"hidden"}" id="zRmCoverBtn" style="padding:4px 9px;font-size:11.5px;color:#dc2626">कवर फ़ोटो हटाएँ</button>
+      </div>
 
-    $("verifyEmailChangeBtn").onclick=async()=>{
-      const newEmail=$("newEmailInput").value.trim().toLowerCase();
-      const otp=$("emailChangeOtpInput").value.trim().replace(/\D/g,"");
-      if(!/^\d{6}$/.test(otp)){showNotice("emailChangeNotice","6 अंकों का सही OTP भरें।","error");return;}
-      const btn=$("verifyEmailChangeBtn");btn.disabled=true;btn.textContent="जाँच हो रही है…";
-      try{
-        const idToken=await user.getIdToken(true);
-        const r=await fetch(WORKER_BASE+"/api/customer/verifyAndChangeEmail",{
-          method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},
-          body:JSON.stringify({newEmail,otp})
-        });
-        const d=await r.json().catch(()=>({}));
-        if(!r.ok||!d.success)throw new Error(d.error||"ईमेल सत्यापित नहीं हो सका।");
-        clearInterval(emailChangeTimer);
-        $("profEmailReadonly").value=d.email;
-        $("emailChangeBox").classList.add("hidden");
-        try{
-          await user.reload();await user.getIdToken(true);
-          await loadUserProfileData(user);
-          showNotice("profileNotice","✓ "+d.message,"info");
-        }catch(_){
-          alert("✓ आपका ईमेल बदल गया है! सुरक्षा के लिए कृपया नए ईमेल ("+d.email+") से दोबारा लॉगिन करें।");
-          await auth.signOut();$("accountModal").classList.remove("show");showAuth("login");$("email").value=d.email;
-        }
-      }catch(err){showNotice("emailChangeNotice",err.message,"error");}
-      finally{btn.disabled=false;btn.textContent="सत्यापित करें";}
-    };
+      <div class="z-form-wrap">
+        <div id="profileNotice" class="notice"></div>
+        <form id="profileUpdateForm">
+          <div class="z-field">
+            <label>Full Name *</label>
+            <input id="profName" required minlength="2" placeholder="अपना पूरा नाम लिखें" value="${esc(p.name||user.displayName||"")}">
+          </div>
+          <div class="z-field">
+            <label>Phone number *</label>
+            <input id="profPhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर लिखें" value="${esc(displayPhone)}">
+          </div>
+          <div class="z-hint">नाम और 10 अंकों का मोबाइल नंबर अनिवार्य है; इसके बिना प्रोफ़ाइल सेव नहीं होगी।</div>
 
-    let profCoords={latitude:defAddr.latitude??null,longitude:defAddr.longitude??null};
-    $("profGpsBtn").onclick=async()=>{
-      const gb=$("profGpsBtn");gb.disabled=true;gb.textContent="📍 लोकेशन ली जा रही है…";
-      try{
-        const g=await requestDeviceGps();
-        profCoords={latitude:g.latitude,longitude:g.longitude};
-        await traceGpsAndArea(g.latitude,g.longitude,$("profPin").value.trim(),{target:"profile"});
-      }catch(err){showNotice("profileNotice",err.message,"error");}
-      finally{gb.disabled=false;gb.textContent="📍 वर्तमान GPS पता भरें";}
-    };
+          <div class="z-field">
+            <label>Email address</label>
+            <div class="z-field-row">
+              <input id="profEmailReadonly" type="email" readonly value="${esc(displayEmail)}" style="color:#6b7280">
+              <button type="button" class="z-change-btn" id="toggleEmailChangeBtn">Change</button>
+            </div>
+          </div>
 
-    $("profileUpdateForm").onsubmit=async ev=>{
-      ev.preventDefault();
-      const name=$("profName").value.trim();
-      const phone=$("profPhone").value.trim().replace(/\D/g,"");
-      if(name.length<2||!/^\d{10}$/.test(phone)){
-        showNotice("profileNotice","नाम (कम से कम 2 अक्षर) और 10 अंकों का मोबाइल नंबर अनिवार्य है; इसके बिना प्रोफ़ाइल सेव नहीं होगी।","error");
-        return;
-      }
-      const btn=$("profSaveBtn");btn.disabled=true;btn.textContent="Updating…";
-      try{
-        const idToken=await user.getIdToken(true);
-        const alternatePhone=$("profAltPhone").value.trim().replace(/\D/g,"");
-        const gender=$("profGender").value;
-        const dob=$("profDob").value;
-        const address=$("profAddr").value.trim();
-        const pinCode=$("profPin").value.trim().replace(/\D/g,"");
-        const city=$("profCity").value.trim();
-        const bio=$("profBio").value.trim().slice(0,150);
-        const r=await fetch(WORKER_BASE+"/api/updateCustomerProfile",{
-          method:"POST",
-          headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},
-          body:JSON.stringify({
-            name,phone,alternatePhone,gender,dob,
-            photoUrl:pendingAvatar,
-            defaultAddress:{address,pinCode,city,bio,coverPhotoUrl:pendingCover,latitude:profCoords.latitude,longitude:profCoords.longitude}
-          })
-        });
-        const d=await r.json().catch(()=>({}));
-        if(!r.ok||d.success===false)throw new Error(d.error||"प्रोफ़ाइल अपडेट नहीं हुई।");
-        await user.updateProfile({displayName:name}).catch(()=>{});
-        await showAccountProfile("view");
-      }catch(err){
-        showNotice("profileNotice",err.message,"error");
-      }finally{
-        btn.disabled=false;btn.textContent="Update";
-      }
-    };
+          <div id="emailChangeBox" class="email-change-box hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <b style="font-size:13px;color:var(--green)">✉️ नया ईमेल सत्यापित करें</b>
+              <button type="button" id="closeEmailChangeBtn" style="border:0;background:0;font-size:15px">✕</button>
+            </div>
+            <div class="notice" id="emailChangeNotice"></div>
+            <div style="display:flex;gap:8px;margin-top:6px">
+              <input id="newEmailInput" type="email" placeholder="नया ईमेल डालें" style="flex:1;border:1px solid #d1d5db;border-radius:8px;padding:8px 10px">
+              <button type="button" class="btn" id="sendEmailOtpBtn" style="padding:8px 12px;font-size:12.5px">OTP भेजें</button>
+            </div>
+            <div id="emailOtpVerifyStep" class="hidden" style="margin-top:8px">
+              <div style="display:flex;gap:8px">
+                <input id="emailChangeOtpInput" inputmode="numeric" maxlength="6" placeholder="6 अंकों का OTP" style="flex:1;border:1px solid #d1d5db;border-radius:8px;padding:8px 10px">
+                <button type="button" class="btn" id="verifyEmailChangeBtn" style="padding:8px 12px;font-size:12.5px">सत्यापित करें</button>
+              </div>
+              <div id="emailOtpTimerMsg" class="muted" style="font-size:11.5px;margin-top:4px"></div>
+            </div>
+          </div>
 
-    if(focusField==="phone")setTimeout(()=>$("profPhone")?.focus(),120);
+          <div class="two-col">
+            <div class="z-field"><label>City / शहर</label><input id="profCity" placeholder="जैसे: सांचोर" value="${esc(cityVal)}"></div>
+            <div class="z-field"><label>PIN Code</label><input id="profPin" inputmode="numeric" maxlength="6" placeholder="6 अंक (जैसे 343041)" value="${esc(defAddr.pinCode||"")}"></div>
+          </div>
+
+          <div class="z-field">
+            <label>Description / अपने बारे में</label>
+            <input id="profBio" maxlength="150" placeholder="अपने बारे में कुछ लिखें…" value="${esc(bioVal)}">
+          </div>
+          <div class="z-hint" id="bioRemainHint">${150-bioVal.length} characters remaining</div>
+
+          <div class="z-field">
+            <label>Delivery Address</label>
+            <textarea id="profAddr" rows="2" placeholder="मकान नं., गली, मोहल्ला/गाँव">${esc(defAddr.address||"")}</textarea>
+          </div>
+          <button type="button" class="softbtn" id="profGpsBtn" style="padding:7px 12px;font-size:12.5px;margin-bottom:6px">📍 वर्तमान GPS पता भरें</button>
+
+          <div class="two-col">
+            <div class="z-field"><label>Alternate Phone (ऐच्छिक)</label><input id="profAltPhone" inputmode="numeric" maxlength="10" placeholder="वैकल्पिक मोबाइल" value="${esc(p.alternatePhone||"")}"></div>
+            <div class="z-field"><label>Gender (ऐच्छिक)</label>
+              <select id="profGender">
+                <option value="" ${!p.gender?"selected":""}>चुनें</option>
+                <option value="male" ${p.gender==="male"?"selected":""}>पुरुष</option>
+                <option value="female" ${p.gender==="female"?"selected":""}>महिला</option>
+                <option value="other" ${p.gender==="other"?"selected":""}>अन्य</option>
+              </select>
+            </div>
+          </div>
+          <div class="z-field"><label>Date of Birth (ऐच्छिक)</label><input id="profDob" type="date" value="${esc(p.dob||"")}"></div>
+
+          <div class="z-btn-pair">
+            <button type="button" class="z-btn-cancel" id="zEditCancelBtn">Cancel</button>
+            <button type="submit" class="z-btn-update" id="profSaveBtn">Update</button>
+          </div>
+        </form>
+      </div>
+    </div>`;
+
+  $("zEditBackArrow").onclick=$("zEditCloseBtn").onclick=$("zEditCancelBtn").onclick=goBackNav;
+  $("profBio").oninput=()=>{const rem=Math.max(0,150-$("profBio").value.length);$("bioRemainHint").textContent=`${rem} characters remaining`;};
+
+  $("zPickAvatarBtn").onclick=()=>$("zAvatarInput").click();
+  $("zAvatarInput").onchange=async ev=>{
+    const file=ev.target.files?.[0];if(!file)return;
+    try{
+      pendingAvatar=await compressImageToDataUrl(file,220,220,0.78);
+      $("zEditAvatarPreview").innerHTML=`<img src="${esc(pendingAvatar)}" alt="">`;
+      $("zRmAvatarBtn").classList.remove("hidden");
+      showNotice("profileNotice","📷 नई प्रोफ़ाइल फ़ोटो चुनी गई है! सेव करने के लिए नीचे 'Update' दबाएँ।","warn");
+    }catch(err){showNotice("profileNotice",err.message,"error");}
+    ev.target.value="";
+  };
+  $("zRmAvatarBtn").onclick=()=>{
+    pendingAvatar="";$("zEditAvatarPreview").textContent="👤";$("zRmAvatarBtn").classList.add("hidden");
+    showNotice("profileNotice","प्रोफ़ाइल फ़ोटो हटाई गई। पक्का करने के लिए 'Update' दबाएँ।","warn");
   };
 
-  renderScreen(startScreen);
+  $("zPickCoverBtn").onclick=()=>$("zCoverInput").click();
+  $("zCoverInput").onchange=async ev=>{
+    const file=ev.target.files?.[0];if(!file)return;
+    try{
+      pendingCover=await compressImageToDataUrl(file,480,200,0.75);
+      $("zEditCoverPreview").innerHTML=`<img src="${esc(pendingCover)}" alt="Cover"><div class="z-cover-overlay"></div><input type="file" id="zCoverInput" accept="image/*" class="hidden"><button type="button" class="z-cam-btn z-cam-cover" id="zPickCoverBtn" title="कवर फ़ोटो बदलें">📷</button>`;
+      $("zPickCoverBtn").onclick=()=>$("zCoverInput").click();
+      $("zRmCoverBtn").classList.remove("hidden");
+      showNotice("profileNotice","🖼️ नया कवर बैनर चुना गया है! सेव करने के लिए 'Update' दबाएँ।","warn");
+    }catch(err){showNotice("profileNotice",err.message,"error");}
+  };
+  $("zRmCoverBtn").onclick=()=>{
+    pendingCover="";
+    const img=$("zEditCoverPreview").querySelector("img");if(img)img.remove();
+    $("zRmCoverBtn").classList.add("hidden");
+    showNotice("profileNotice","कवर फ़ोटो हटाई गई। पक्का करने के लिए 'Update' दबाएँ।","warn");
+  };
+
+  $("toggleEmailChangeBtn").onclick=()=>$("emailChangeBox").classList.toggle("hidden");
+  $("closeEmailChangeBtn").onclick=()=>{$("emailChangeBox").classList.add("hidden");clearInterval(emailChangeTimer);};
+  $("sendEmailOtpBtn").onclick=async()=>{
+    const newEmail=$("newEmailInput").value.trim().toLowerCase();
+    if(!newEmail||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)){showNotice("emailChangeNotice","सही नया ईमेल पता भरें।","error");return;}
+    const btn=$("sendEmailOtpBtn");btn.disabled=true;btn.textContent="भेजा जा रहा है…";hideNotice("emailChangeNotice");
+    try{
+      const idToken=await user.getIdToken(true);
+      const r=await fetch(WORKER_BASE+"/api/customer/sendEmailChangeOtp",{
+        method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},
+        body:JSON.stringify({newEmail})
+      });
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok||!d.success)throw new Error(d.error||"OTP नहीं भेजा जा सका।");
+      $("emailOtpVerifyStep").classList.remove("hidden");
+      showNotice("emailChangeNotice","✓ "+d.message+" (Inbox व Spam जाँचें)","info");
+      let sec=Math.max(10,Number(d.resendAfter||60));clearInterval(emailChangeTimer);
+      const tick=()=>{
+        $("emailOtpTimerMsg").textContent=sec>0?`दोबारा OTP भेजने में ${sec} सेकंड बाकी…`:"यदि OTP नहीं मिला तो ऊपर 'OTP भेजें' फिर दबाएँ।";
+        if(sec<=0){clearInterval(emailChangeTimer);btn.disabled=false;btn.textContent="फिर भेजें";}
+        sec--;
+      };
+      tick();emailChangeTimer=setInterval(tick,1000);
+    }catch(err){showNotice("emailChangeNotice",err.message,"error");btn.disabled=false;btn.textContent="OTP भेजें";}
+  };
+
+  $("verifyEmailChangeBtn").onclick=async()=>{
+    const newEmail=$("newEmailInput").value.trim().toLowerCase();
+    const otp=$("emailChangeOtpInput").value.trim().replace(/\D/g,"");
+    if(!/^\d{6}$/.test(otp)){showNotice("emailChangeNotice","6 अंकों का सही OTP भरें।","error");return;}
+    const btn=$("verifyEmailChangeBtn");btn.disabled=true;btn.textContent="जाँच हो रही है…";
+    try{
+      const idToken=await user.getIdToken(true);
+      const r=await fetch(WORKER_BASE+"/api/customer/verifyAndChangeEmail",{
+        method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},
+        body:JSON.stringify({newEmail,otp})
+      });
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok||!d.success)throw new Error(d.error||"ईमेल सत्यापित नहीं हो सका।");
+      clearInterval(emailChangeTimer);
+      $("profEmailReadonly").value=d.email;
+      $("emailChangeBox").classList.add("hidden");
+      try{
+        await user.reload();await user.getIdToken(true);
+        await loadUserProfileData(user);
+        showNotice("profileNotice","✓ "+d.message,"info");
+      }catch(_){
+        alert("✓ आपका ईमेल बदल गया है! सुरक्षा के लिए कृपया नए ईमेल ("+d.email+") से दोबारा लॉगिन करें।");
+        await auth.signOut();goHomeDirect();showAuth("login");$("email").value=d.email;
+      }
+    }catch(err){showNotice("emailChangeNotice",err.message,"error");}
+    finally{btn.disabled=false;btn.textContent="सत्यापित करें";}
+  };
+
+  let profCoords={latitude:defAddr.latitude??null,longitude:defAddr.longitude??null};
+  $("profGpsBtn").onclick=async()=>{
+    const gb=$("profGpsBtn");gb.disabled=true;gb.textContent="📍 लोकेशन ली जा रही है…";
+    try{
+      const g=await requestDeviceGps();
+      profCoords={latitude:g.latitude,longitude:g.longitude};
+      await traceGpsAndArea(g.latitude,g.longitude,$("profPin").value.trim(),{target:"profile"});
+    }catch(err){showNotice("profileNotice",err.message,"error");}
+    finally{gb.disabled=false;gb.textContent="📍 वर्तमान GPS पता भरें";}
+  };
+
+  $("profileUpdateForm").onsubmit=async ev=>{
+    ev.preventDefault();
+    const name=$("profName").value.trim();
+    const phone=$("profPhone").value.trim().replace(/\D/g,"");
+    if(name.length<2||!/^\d{10}$/.test(phone)){
+      showNotice("profileNotice","नाम (कम से कम 2 अक्षर) और 10 अंकों का मोबाइल नंबर अनिवार्य है; इसके बिना प्रोफ़ाइल सेव नहीं होगी।","error");
+      return;
+    }
+    const btn=$("profSaveBtn");btn.disabled=true;btn.textContent="Updating…";
+    try{
+      const idToken=await user.getIdToken(true);
+      const alternatePhone=$("profAltPhone").value.trim().replace(/\D/g,"");
+      const gender=$("profGender").value;
+      const dob=$("profDob").value;
+      const address=$("profAddr").value.trim();
+      const pinCode=$("profPin").value.trim().replace(/\D/g,"");
+      const city=$("profCity").value.trim();
+      const bio=$("profBio").value.trim().slice(0,150);
+      const r=await fetch(WORKER_BASE+"/api/updateCustomerProfile",{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},
+        body:JSON.stringify({
+          name,phone,alternatePhone,gender,dob,
+          photoUrl:pendingAvatar,
+          defaultAddress:{address,pinCode,city,bio,coverPhotoUrl:pendingCover,latitude:profCoords.latitude,longitude:profCoords.longitude}
+        })
+      });
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok||d.success===false)throw new Error(d.error||"प्रोफ़ाइल अपडेट नहीं हुई।");
+      await user.updateProfile({displayName:name}).catch(()=>{});
+      await loadUserProfileData(user);
+      goBackNav();
+    }catch(err){
+      showNotice("profileNotice",err.message,"error");
+    }finally{
+      btn.disabled=false;btn.textContent="Update";
+    }
+  };
+
+  if(focusField==="addr")setTimeout(()=>{$("profAddr")?.scrollIntoView({behavior:"smooth",block:"center"});$("profAddr")?.focus();},120);
+  else if(focusField==="phone")setTimeout(()=>$("profPhone")?.focus(),120);
+}
+
+function showAccountProfile(startScreen="menu",focusField=""){
+  if(!auth.currentUser){showAuth("login");return;}
+  pushNav({view:"account",screen:startScreen,focusField});
 }
 window.showAccountProfile=showAccountProfile;
 
@@ -1285,10 +1375,9 @@ function renderCheckoutSummary(){
   $("placeOrderBtn").textContent=b.grandTotal<=0?"रिवॉर्ड पॉइंट से ऑर्डर करें →":(paytmRadio.checked?`ऑनलाइन भुगतान करें (${money(b.grandTotal)}) →`:`COD ऑर्डर कन्फर्म करें (${money(b.grandTotal)}) →`);
 }
 
-function openCheckoutModal(){
-  if(!auth.currentUser){closeAllDrawers();showAuth("login");return;}
-  if(!cart.length){alert("कार्ट खाली है।");return;}
-  closeAllDrawers();
+function prepareCheckoutView(){
+  if(!auth.currentUser){showAuth("login");return;}
+  if(!cart.length){goHomeDirect();return;}
   hideNotice("checkoutNotice");
   const p=currentUserProfile||{};
   const def=p.defaultAddress||{};
@@ -1312,10 +1401,16 @@ function openCheckoutModal(){
   $("checkoutModal").classList.add("show");
   renderCheckoutSummary();
 }
+
+function openCheckoutModal(){
+  if(!auth.currentUser){showAuth("login");return;}
+  if(!cart.length){alert("कार्ट खाली है।");return;}
+  pushNav({view:"checkout"});
+}
 window.openCheckoutModal=openCheckoutModal;
-$("closeCheckout").onclick=()=>$("checkoutModal").classList.remove("show");
-$("checkoutBackToCartBtn").onclick=()=>{$("checkoutModal").classList.remove("show");openDrawer("cartDrawer");renderCart();};
-$("checkoutGoHomeBtn").onclick=goHomeToProducts;
+$("closeCheckout").onclick=goBackNav;
+$("checkoutBackToCartBtn").onclick=goBackNav;
+$("checkoutGoHomeBtn").onclick=goHomeDirect;
 $("checkoutUseWallet").onchange=renderCheckoutSummary;
 document.querySelectorAll('input[name="payMethod"]').forEach(r=>r.onchange=renderCheckoutSummary);
 
@@ -1448,30 +1543,26 @@ $("checkoutForm").onsubmit=async e=>{
       if(!initRes.ok||!initData.checkoutUrl)throw new Error(initData.error||"Paytm भुगतान शुरू नहीं हो सका।");
 
       lastPaytmSession={sessionId:data.paymentSessionId,checkoutUrl:initData.checkoutUrl,amount:initData.amount,bill:draftBill};
-      $("checkoutModal").classList.remove("show");
       openPaytmWaitModal(lastPaytmSession);
     }else{
       cart=[];appliedCoupon=null;save();
       renderProducts($("searchInput").value||"");renderCart();
       await loadUserProfileData(user);
-      $("checkoutModal").classList.remove("show");
       showDigitalBill(draftBill);
     }
   }catch(err){
     showNotice("checkoutNotice",err.message,"error");
   }finally{
-    btn.disabled=false;renderCheckoutSummary();
+    btn.disabled=false;if($("checkoutModal").classList.contains("show"))renderCheckoutSummary();
   }
 };
 
 function openPaytmWaitModal(sess){
-  $("paytmModalAmt").textContent=money(sess.amount);
-  hideNotice("paytmModalNotice");
-  $("paytmModal").classList.add("show");
+  pushNav({view:"paytm",session:sess});
   window.open(sess.checkoutUrl,"sb_paytm","width=500,height=700");
 }
 $("reopenPaytmBtn").onclick=()=>{if(lastPaytmSession?.checkoutUrl)window.open(lastPaytmSession.checkoutUrl,"sb_paytm","width=500,height=700");};
-$("closePaytmModal").onclick=()=>$("paytmModal").classList.remove("show");
+$("closePaytmModal").onclick=goBackNav;
 
 async function verifyPaytmNow(){
   if(!lastPaytmSession||!auth.currentUser)return;
@@ -1490,7 +1581,6 @@ async function verifyPaytmNow(){
       cart=[];appliedCoupon=null;save();
       renderProducts($("searchInput").value||"");renderCart();
       await loadUserProfileData(auth.currentUser);
-      $("paytmModal").classList.remove("show");
       showDigitalBill(finalBill);
     }else if(["TXN_FAILURE","CANCELLED","CANCELED","EXPIRED","NO_RECORD"].includes(String(d.status||"").toUpperCase())){
       showNotice("paytmModalNotice","भुगतान विफल या रद्द हो गया ("+d.status+")। आपका स्टॉक वापस कर दिया गया है, आप दोबारा ऑर्डर कर सकते हैं।","error");
@@ -1508,7 +1598,8 @@ window.addEventListener("message",e=>{
   if(e.data&&e.data.source==="sanchore-paytm"&&lastPaytmSession){verifyPaytmNow();}
 });
 
-function showDigitalBill(bill){
+function renderDigitalBillView(bill){
+  if(!bill)return;
   const dt=bill.createdAt?new Date(bill.createdAt).toLocaleString("hi-IN"):new Date().toLocaleString("hi-IN");
   const ids=(bill.orderIds||[bill.orderId]).filter(Boolean).map(x=>String(x).slice(0,12)).join(", ");
   const itemsHtml=(bill.items||[]).map(it=>`<tr><td><b>${esc(it.name)}</b><br><small class="muted">${it.quantity} ${esc(it.unit||"")}</small></td><td>${money(it.price)} × ${it.quantity}</td><td><b>${money(it.total??(it.price*it.quantity))}</b></td></tr>`).join("");
@@ -1542,16 +1633,15 @@ function showDigitalBill(bill){
   </div>`;
   $("billModal").classList.add("show");
 }
+function showDigitalBill(bill){pushNav({view:"bill",bill});}
 window.showDigitalBill=showDigitalBill;
-$("closeBillModal").onclick=()=>$("billModal").classList.remove("show");
-$("billViewOrdersBtn").onclick=()=>{$("billModal").classList.remove("show");openOrdersDrawer();};
+$("closeBillModal").onclick=goBackNav;
+$("billViewOrdersBtn").onclick=()=>openOrdersDrawer();
 
 const STATUS_LABELS={pending_payment:"भुगतान लंबित",placed:"ऑर्डर प्राप्त",accepted:"दुकान ने स्वीकार किया",preparing:"पैक हो रहा है",ready:"डिलीवरी के लिए तैयार",assigned:"राइडर असाइन",picked_up:"रास्ते में है",delivered:"डिलीवर हो गया",rejected:"अस्वीकृत",cancelled:"रद्द",payment_failed:"भुगतान विफल"};
 
-async function openOrdersDrawer(){
-  const user=auth.currentUser;
-  if(!user){showAuth("login");return;}
-  openDrawer("ordersDrawer");
+async function loadAndRenderOrders(){
+  const user=auth.currentUser;if(!user)return;
   $("orderItems").innerHTML='<p class="muted">आपके ऑर्डर लोड हो रहे हैं…</p>';
   try{
     const snap=await db.collection("orders").where("customerId","==",user.uid).get();
@@ -1562,7 +1652,7 @@ async function openOrdersDrawer(){
       return (tb||0)-(ta||0);
     });
     if(!customerOrders.length){
-      $("orderItems").innerHTML='<p class="muted" style="text-align:center;padding:30px 0">आपने अभी तक कोई ऑर्डर नहीं किया है।</p>';return;
+      $("orderItems").innerHTML='<div style="text-align:center;padding:30px 0" class="muted"><p>आपने अभी तक कोई ऑर्डर नहीं किया है।</p><button type="button" class="btn" onclick="goBackNav()">← वापस जाएँ</button></div>';return;
     }
     $("orderItems").innerHTML=customerOrders.map((o,idx)=>{
       const st=String(o.status||"placed");
@@ -1586,6 +1676,11 @@ async function openOrdersDrawer(){
   }catch(err){
     $("orderItems").innerHTML=`<div class="notice is-error show">${esc(err.message||"ऑर्डर लोड नहीं हो सके।")}</div>`;
   }
+}
+
+function openOrdersDrawer(){
+  if(!auth.currentUser){showAuth("login");return;}
+  pushNav({view:"orders"});
 }
 window.openOrdersDrawer=openOrdersDrawer;
 
@@ -1613,13 +1708,8 @@ window.viewOrderBill=idx=>{
   });
 };
 
-window.openRefundModal=orderId=>{
-  $("refundOrderId").value=orderId;
-  $("refundReasonText").value="";
-  hideNotice("refundNotice");
-  $("refundModal").classList.add("show");
-};
-$("closeRefundModal").onclick=()=>$("refundModal").classList.remove("show");
+window.openRefundModal=orderId=>pushNav({view:"refund",orderId});
+$("closeRefundModal").onclick=goBackNav;
 $("refundForm").onsubmit=async e=>{
   e.preventDefault();if(!auth.currentUser)return;
   const btn=$("refundSubmitBtn");btn.disabled=true;btn.textContent="भेजा जा रहा है…";
@@ -1637,9 +1727,8 @@ $("refundForm").onsubmit=async e=>{
     });
     const d=await r.json().catch(()=>({}));
     if(!r.ok||!d.success)throw new Error(d.error||"रिफंड अनुरोध नहीं भेजा जा सका।");
-    $("refundModal").classList.remove("show");
     alert("✓ रिफंड अनुरोध भेज दिया गया है!");
-    openOrdersDrawer();
+    goBackNav();
   }catch(err){showNotice("refundNotice",err.message,"error");}
   finally{btn.disabled=false;btn.textContent="रिफंड अनुरोध भेजें";}
 };
@@ -1725,7 +1814,7 @@ function resetOtpUi(){
   v15Slots.forEach(s=>{s.value="";s.disabled=false;});updateV15Progress();
 }
 
-function showAuth(m="login"){
+function renderAuthModalView(m="login"){
   const isAlreadyOpen=$("authModal").classList.contains("show");
   mode=m;$("authModal").classList.add("show");
   if(!isAlreadyOpen)$("authModal").classList.remove("sb-lamp-on");
@@ -1749,15 +1838,19 @@ function showAuth(m="login"){
   else if(m==="reset")checkServerResetStatusLive();
   const sw=$("authSwitch");
   if(sw){
-    if(m==="signup"){sw.innerHTML='पहले से खाता है? <a href="#" id="showLoginLink" style="color:var(--lamp2);font-weight:700">लॉगिन करें</a>';$("showLoginLink").onclick=e=>{e.preventDefault();showAuth("login");};}
-    else if(m==="reset"){sw.innerHTML='याद आ गया? <a href="#" id="showLoginLink" style="color:var(--lamp2);font-weight:700">वापस लॉगिन करें</a>';$("showLoginLink").onclick=e=>{e.preventDefault();showAuth("login");};}
-    else{sw.innerHTML='नए ग्राहक हैं? <a href="#" id="showSignupLink" style="color:var(--lamp2);font-weight:700">खाता बनाएँ</a>';$("showSignupLink").onclick=e=>{e.preventDefault();showAuth("signup");};}
+    if(m==="signup"){sw.innerHTML='पहले से खाता है? <a href="#" id="showLoginLink" style="color:var(--lamp2);font-weight:700">लॉगिन करें</a>';$("showLoginLink").onclick=e=>{e.preventDefault();renderAuthModalView("login");};}
+    else if(m==="reset"){sw.innerHTML='याद आ गया? <a href="#" id="showLoginLink" style="color:var(--lamp2);font-weight:700">वापस लॉगिन करें</a>';$("showLoginLink").onclick=e=>{e.preventDefault();renderAuthModalView("login");};}
+    else{sw.innerHTML='नए ग्राहक हैं? <a href="#" id="showSignupLink" style="color:var(--lamp2);font-weight:700">खाता बनाएँ</a>';$("showSignupLink").onclick=e=>{e.preventDefault();renderAuthModalView("signup");};}
   }
 }
-function closeAuth(){resetOtpUi();$("authModal").classList.remove("show","sb-lamp-on");}
+
+function showAuth(m="login"){pushNav({view:"auth",mode:m});}
+function closeAuth(){goBackNav();}
 $("closeAuth").onclick=closeAuth;
 $("accountBtn").onclick=$("heroAccount").onclick=$("footerAccount").onclick=e=>{e?.preventDefault();auth.currentUser?showAccountProfile("menu"):showAuth("login");};
-$("tabLoginBtn").onclick=()=>showAuth("login");$("tabSignupBtn").onclick=()=>showAuth("signup");$("forgotBtn").onclick=e=>{e.preventDefault();showAuth("reset")};
+$("tabLoginBtn").onclick=()=>renderAuthModalView("login");
+$("tabSignupBtn").onclick=()=>renderAuthModalView("signup");
+$("forgotBtn").onclick=e=>{e.preventDefault();renderAuthModalView("reset");};
 $("email").addEventListener("input",()=>{
   if(mode!=="reset")return;clearTimeout(resetStatusTimer);
   const parsed=normalizeResetIdentifier($("email").value);
@@ -1836,7 +1929,7 @@ async function createAccountAfterOtp(){
     if(!regRes.ok||regData.success===false){try{await cred.user.delete();}catch(_){}throw new Error(regData.error||"प्रोफाइल सेव नहीं हो सकी।");}
     await loadUserProfileData(cred.user);
     $("sbOtpTitle").textContent="खाता बन गया!";$("sbOtpSub").textContent="Sanchore Bazaar में आपका स्वागत है।";
-    setTimeout(()=>{closeAuth();location.reload();},500);
+    setTimeout(()=>{goHomeDirect();location.reload();},500);
   }catch(err){
     if(cred&&cred.user){try{await cred.user.delete();}catch(_){}}
     const msg=err?.code==="auth/email-already-in-use"?"यह ईमेल पहले से रजिस्टर्ड है (Email already used)।":(err.message||"खाता बनाने में समस्या आई। नया OTP मँगवाकर फिर प्रयास करें।");
@@ -1901,7 +1994,7 @@ $("authForm").onsubmit=async e=>{
       finally{b.disabled=false;b.textContent="लिंक भेजें →";}
     }else{
       const b=$("authSubmit");b.disabled=true;b.textContent="लॉगिन हो रहा है…";
-      await auth.signInWithEmailAndPassword(em,pw);closeAuth();location.reload();
+      await auth.signInWithEmailAndPassword(em,pw);goHomeDirect();location.reload();
     }
   }catch(err){
     authNotice(err.message||"कुछ गड़बड़ हुई। दोबारा प्रयास करें।","error");
@@ -1928,7 +2021,7 @@ $("googleLogin").onclick=async()=>{
       if(!regRes.ok||regData.success===false)throw new Error(regData.error||"Google खाता सेव नहीं हो सका।");
     }
     await loadUserProfileData(res.user);
-    closeAuth();location.reload();
+    goHomeDirect();location.reload();
   }catch(e){authNotice(e.message||"Google लॉगिन पूरा नहीं हो सका।","error");}
 };
 
