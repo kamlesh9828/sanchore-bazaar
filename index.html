@@ -15,7 +15,8 @@
 :root{--green:#124b35;--green2:#1b704c;--mint:#e9f5ed;--orange:#f4a928;--ink:#17251d;--muted:#68776e;--line:#e4ebe6;--bg:#f7f9f7;--shadow:0 12px 34px rgba(20,55,35,.09)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,sans-serif}button,input,select,textarea{font:inherit}button,a{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}
 .topline{background:#0d3928;color:#e9f5ed;font-size:12px;padding:7px 0}.topline .wrap{display:flex;justify-content:space-between;gap:12px}
-header{background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}.head{height:76px;display:flex;align-items:center;gap:22px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--green);font-size:21px;white-space:nowrap}.logo{width:42px;height:42px;border-radius:13px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:23px}.search{flex:1;display:flex;background:#f4f7f4;border:1px solid var(--line);border-radius:12px;padding:4px 7px 4px 14px;gap:8px}.search input{border:0;outline:0;background:transparent;width:100%}.search button,.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--green);color:#fff;font-weight:750}.btn:disabled{opacity:.55;cursor:not-allowed}.head-actions{display:flex;align-items:center;gap:9px}.softbtn{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:10px;padding:9px 12px;font-weight:700}
+header{background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}.head{height:76px;display:flex;align-items:center;gap:22px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--green);font-size:21px;white-space:nowrap}.logo{width:42px;height:42px;border-radius:13px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:23px}.search{flex:1;display:flex;background:#f4f7f4;border:1px solid var(--line);border-radius:12px;padding:4px 7px 4px 14px;gap:8px}.search input{border:0;outline:0;background:transparent;width:100%}.search button,.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--green);color:#fff;font-weight:750}.btn:disabled{opacity:.55;cursor:not-allowed}.head-actions{display:flex;align-items:center;gap:9px}.softbtn{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:10px;padding:9px 12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.head-avatar{width:22px;height:22px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle}
 .hero{padding:34px 0 20px}.hero-box{background:linear-gradient(115deg,#e5f3e9,#fff3d9);border-radius:24px;padding:36px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center}.hero h1{font-size:clamp(28px,4vw,48px);line-height:1.1;margin:15px 0 12px;color:#123d2d}.hero-cta{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.outline{background:#fff;color:var(--green);border:1px solid #cbded0}
 section{padding:22px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:15px}.section-head h2{font-size:23px;margin:0;color:#183b2b}.muted{color:var(--muted)}
 .categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:12px}.cat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px 8px;text-align:center;transition:.2s}.cat:hover,.product:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.cat.is-active{border-color:var(--green2);background:var(--mint)}.cat .emoji{font-size:28px;display:block;margin-bottom:4px}.cat b{font-size:12.5px}
@@ -26,8 +27,11 @@ section{padding:22px 0}.section-head{display:flex;justify-content:space-between;
 .benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.benefit{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}.benefit strong{display:block;color:var(--green);margin-bottom:4px}
 footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}.footgrid a{display:block;color:#d4e3d8;margin:7px 0;font-size:13px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;backdrop-filter:blur(8px)}.modal.show{display:flex}.panel{background:#fff;border-radius:20px;width:min(480px,100%);padding:24px;box-shadow:0 24px 70px #0004;position:relative;max-height:92vh;overflow:auto}
-.close{position:absolute;right:14px;top:14px;border:0;background:#f0f4f0;border-radius:50%;width:32px;height:32px;font-size:18px;z-index:25}.field{margin:10px 0}.field label{display:block;font-size:11.5px;font-weight:750;margin-bottom:4px}.field input,.field select,.field textarea{width:100%;border:1px solid #d9e3dc;border-radius:10px;padding:10px 11px;outline:0}.full{width:100%;margin-top:8px}.switch{font-size:12.5px;text-align:center;margin-top:12px}.notice{background:#edf7ef;color:#235d3c;border-radius:10px;padding:10px;font-size:12.5px;margin:10px 0;display:none}.notice.show{display:block}.notice.is-error{background:#fef2f2;color:#dc2626;border:1px solid #fecaca;font-weight:600}.notice.is-warn{background:#fffbeb;color:#b45309;border:1px solid #fde68a;font-weight:600}.hidden{display:none!important}
+.close{position:absolute;right:14px;top:14px;border:0;background:#f0f4f0;border-radius:50%;width:32px;height:32px;font-size:18px;z-index:25}.field{margin:10px 0}.field label{display:block;font-size:11.5px;font-weight:750;margin-bottom:4px}.field input,.field select,.field textarea{width:100%;border:1px solid #d9e3dc;border-radius:10px;padding:10px 11px;outline:0}.full{width:100%;margin-top:8px}.switch{font-size:12.5px;text-align:center;margin-top:12px}.notice{background:#edf7ef;color:#235d3c;border-radius:10px;padding:10px;font-size:12.5px;margin:10px 0;display:none;white-space:pre-line}.notice.show{display:block}.notice.is-error{background:#fef2f2;color:#dc2626;border:1px solid #fecaca;font-weight:600}.notice.is-warn{background:#fffbeb;color:#b45309;border:1px solid #fde68a;font-weight:600}.hidden{display:none!important}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;display:none;backdrop-filter:blur(2px)}.drawer-backdrop.show{display:block}
 .drawer{position:fixed;right:0;top:0;height:100%;width:min(430px,100%);background:#fff;z-index:60;box-shadow:-15px 0 40px #0002;padding:20px;transform:translateX(105%);transition:.25s;overflow:auto;display:flex;flex-direction:column}.drawer.show{transform:translateX(0)}.cart-row{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.nav-pills{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.nav-pills button{flex:1;min-width:140px;font-size:12.5px;padding:8px 10px}
 
 .bill-box{background:#f8fbf9;border:1px solid #dbe7de;border-radius:14px;padding:14px;margin:12px 0}.bill-row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;padding:4px 0;color:#2d4035}.bill-row.discount{color:#15803d;font-weight:700}.bill-row.total{border-top:1.5px dashed #b9cec0;margin-top:8px;padding-top:10px;font-size:17px;font-weight:900;color:var(--green)}
 .coupon-row{display:flex;gap:8px;margin-top:6px}.coupon-row input{flex:1;text-transform:uppercase}.gps-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.pill-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:700;background:#e9f5ed;color:var(--green)}
@@ -36,11 +40,12 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 .invoice-box{border:1.5px solid #d5e2d8;border-radius:14px;padding:18px;background:#fff}.invoice-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}.invoice-table th,.invoice-table td{padding:7px 4px;border-bottom:1px solid #edf2ee;text-align:left}.invoice-table th:last-child,.invoice-table td:last-child{text-align:right}
 .pay-opt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:7px 0;cursor:pointer}.pay-opt.is-selected{border-color:var(--green);background:#f1f9f4}.pay-opt input{width:auto;margin:0}
 
-@media(max-width:850px){.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.head{gap:10px}.head-actions .softbtn span{display:none}.hero-box{grid-template-columns:1fr .5fr;padding:26px}.hero-art{font-size:78px}}
+@media(max-width:850px){.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.head{gap:10px}.head-actions .softbtn span:not(.head-avatar-wrap){display:none}.hero-box{grid-template-columns:1fr .5fr;padding:26px}.hero-art{font-size:78px}}
 @media(max-width:600px){.categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cat{padding:12px 7px}.topline .wrap span:last-child{display:none}.head{height:auto;min-height:68px;flex-wrap:wrap;padding:10px 0}.brand{font-size:18px}.logo{width:36px;height:36px}.search{order:3;flex-basis:100%;height:42px}.head-actions{margin-left:auto}.head-actions .softbtn{padding:8px}.hero{padding-top:18px}.hero-box{grid-template-columns:1fr;padding:24px;min-height:0}.hero-art{display:none}.hero h1{font-size:32px}.products{gap:10px}.product-img{height:125px;font-size:52px}.product-body{padding:10px}.product-actions{flex-direction:column}.benefits{grid-template-columns:1fr}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}}
 @media print{body>*:not(#billModal){display:none!important}#billModal{position:static;background:#fff;padding:0;display:block!important}#billModal .panel{box-shadow:none;width:100%;max-height:none;padding:0}#billModal .no-print{display:none!important}}
 
-.account-panel{width:min(580px,100%)}.account-profile-head{display:flex;align-items:center;gap:13px;background:#eff7f1;border-radius:14px;padding:14px;margin:12px 0}.account-avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#d9ecdf;font-size:27px}.account-section{border-top:1px solid var(--line);padding:14px 0}.account-section h3{margin:0 0 10px;font-size:15px;color:var(--green)}.account-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.account-actions button{width:100%}
+.account-panel{width:min(580px,100%)}.account-profile-head{display:flex;align-items:center;gap:14px;background:#eff7f1;border-radius:14px;padding:14px;margin:12px 0;flex-wrap:wrap}.account-avatar{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#d9ecdf;font-size:30px;overflow:hidden;border:2px solid #b5d8c0;flex-shrink:0}.account-avatar img{width:100%;height:100%;object-fit:cover;display:block}.account-section{border-top:1px solid var(--line);padding:14px 0}.account-section h3{margin:0 0 10px;font-size:15px;color:var(--green)}.account-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.account-actions button{width:100%}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.two-col{grid-template-columns:1fr}}
+.email-change-box{background:#f8fbf9;border:1.5px solid #cde2d3;border-radius:12px;padding:12px;margin-top:8px}
 .wallet-card{background:linear-gradient(120deg,#124b35,#1b704c);color:#fff;border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin:10px 0}
 .google-login-aurora{width:100%;min-height:42px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#f2f5f8;font-size:13px;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;font-weight:800}
 
@@ -130,7 +135,7 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 <a class="brand" href="#"><span class="logo">🛍️</span><span>SANCHORE BAZAAR</span></a>
 <form class="search" id="searchForm"><input id="searchInput" placeholder="सामान खोजें…"><button type="submit">खोजें</button></form>
 <div class="head-actions">
-  <button class="softbtn" id="accountBtn">👤 <span id="accountBtnLabel">खाता</span></button>
+  <button class="softbtn" id="accountBtn"><span class="head-avatar-wrap" id="accountAvatarSmall">👤</span> <span id="accountBtnLabel">खाता</span></button>
   <button class="softbtn" id="ordersTopBtn" title="मेरे ऑर्डर">📦 <span>ऑर्डर</span></button>
   <button class="softbtn" id="wishlistBtn">♡ <span>पसंद</span></button>
   <button class="softbtn" id="cartBtn">🛒 <span>कार्ट</span> (<b id="cartCount">0</b>)</button>
@@ -243,13 +248,18 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 </div>
 
 <!-- CUSTOMER ACCOUNT / PROFILE MODAL -->
-<div class="modal" id="accountModal"><div class="panel account-panel"><button class="close" id="closeAccount" type="button">×</button><h2>मेरा ग्राहक खाता</h2><div id="accountProfileContent"><div class="muted">प्रोफ़ाइल लोड हो रही है…</div></div></div></div>
+<div class="modal" id="accountModal"><div class="panel account-panel"><button class="close" id="closeAccount" type="button">×</button><h2 style="margin:0 0 6px;color:var(--green)">मेरा ग्राहक खाता</h2><div id="accountProfileContent"><div class="muted">प्रोफ़ाइल लोड हो रही है…</div></div></div></div>
 
 <!-- GOOGLE PROFILE COMPLETION MODAL -->
 <div class="modal" id="googleProfileModal"><div class="panel"><h2>ग्राहक प्रोफ़ाइल पूरी करें</h2><p class="muted">अपना नाम और 10 अंकों का मोबाइल नंबर जोड़ें</p><div class="notice" id="googleProfileNotice"></div><form id="googleProfileForm"><div class="field"><label>पूरा नाम</label><input id="googleProfileName" required minlength="2"></div><div class="field"><label>मोबाइल नंबर</label><input id="googleProfilePhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10"></div><button class="btn full" type="submit">सेव करें</button><button class="softbtn full" id="cancelGoogleProfile" type="button" style="margin-top:6px">बाद में</button></form></div></div>
 
 <!-- FULL CHECKOUT MODAL -->
-<div class="modal" id="checkoutModal"><div class="panel" style="width:min(540px,100%)"><button class="close" id="closeCheckout" type="button">×</button><h2 style="margin:0 0 6px;color:var(--green)">चेकआउट और बिल सारांश</h2><div class="notice" id="checkoutNotice"></div>
+<div class="modal" id="checkoutModal"><div class="panel" style="width:min(540px,100%)"><button class="close" id="closeCheckout" type="button">×</button><h2 style="margin:0 0 6px;color:var(--green)">चेकआउट और बिल सारांश</h2>
+<div class="nav-pills">
+  <button type="button" class="softbtn" id="checkoutBackToCartBtn">← कार्ट बदलें (वापस)</button>
+  <button type="button" class="softbtn" id="checkoutGoHomeBtn">🏠 होम स्क्रीन (और जोड़ें)</button>
+</div>
+<div class="notice" id="checkoutNotice"></div>
 <form id="checkoutForm">
   <div class="gps-row">
     <button type="button" class="btn" id="getGpsBtn" style="padding:9px 13px;font-size:13px">📍 वर्तमान GPS लोकेशन व पता लें</button>
@@ -337,10 +347,30 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
   </form>
 </div></div>
 
-<!-- DRAWERS -->
-<aside class="drawer" id="cartDrawer"><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px"><h2 style="margin:0">🛒 मेरा कार्ट</h2><button class="softbtn" id="closeCart">बंद करें</button></div><div id="cartItems" style="flex:1;overflow:auto"></div><div id="cartFooter"></div></aside>
-<aside class="drawer" id="wishlistDrawer"><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px"><h2 style="margin:0">♡ पसंद की सूची</h2><button class="softbtn" id="closeWishlist">बंद करें</button></div><div id="wishlistItems" style="flex:1;overflow:auto"></div></aside>
-<aside class="drawer" id="ordersDrawer"><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px"><h2 style="margin:0">📦 मेरे ऑर्डर</h2><button class="softbtn" id="closeOrders">बंद करें</button></div><div id="orderItems" style="flex:1;overflow:auto"></div></aside>
+<!-- DRAWER BACKDROP & DRAWERS -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="cartDrawer">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;gap:8px">
+    <h2 style="margin:0;font-size:20px">🛒 मेरा कार्ट</h2>
+    <button class="softbtn" id="closeCart" type="button" style="padding:7px 11px;font-size:13px">← होम / बंद करें</button>
+  </div>
+  <div id="cartItems" style="flex:1;overflow:auto"></div>
+  <div id="cartFooter"></div>
+</aside>
+<aside class="drawer" id="wishlistDrawer">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;gap:8px">
+    <h2 style="margin:0;font-size:20px">♡ पसंद की सूची</h2>
+    <button class="softbtn" id="closeWishlist" type="button" style="padding:7px 11px;font-size:13px">← होम / बंद करें</button>
+  </div>
+  <div id="wishlistItems" style="flex:1;overflow:auto"></div>
+</aside>
+<aside class="drawer" id="ordersDrawer">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;gap:8px">
+    <h2 style="margin:0;font-size:20px">📦 मेरे ऑर्डर</h2>
+    <button class="softbtn" id="closeOrders" type="button" style="padding:7px 11px;font-size:13px">← होम / बंद करें</button>
+  </div>
+  <div id="orderItems" style="flex:1;overflow:auto"></div>
+</aside>
 
 <script src="./firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -364,6 +394,12 @@ const $=id=>document.getElementById(id);
 const roundMoney=v=>Math.round((Number(v||0)+Number.EPSILON)*100)/100;
 const money=n=>"₹"+roundMoney(n).toLocaleString("en-IN",{minimumFractionDigits:Number.isInteger(roundMoney(n))?0:2,maximumFractionDigits:2});
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function safePhotoSrc(url){
+  const v=String(url||"").trim();
+  if(/^https:\/\/.+/i.test(v))return v;
+  if(/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(v))return v;
+  return "";
+}
 
 function readStored(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(_){return[]}}
 function readStoredObj(k){try{const v=JSON.parse(localStorage.getItem(k)||"{}");return(v&&typeof v==="object"&&!Array.isArray(v))?v:{}}catch(_){return{}}}
@@ -384,6 +420,32 @@ function showNotice(id,text,tone="info"){
   n.classList.add("show");
 }
 function hideNotice(id){const n=$(id);if(n)n.classList.remove("show","is-error","is-warn");}
+
+/* DRAWER & HOME NAVIGATION */
+function openDrawer(drawerId){
+  ["cartDrawer","wishlistDrawer","ordersDrawer"].forEach(id=>$(id).classList.toggle("show",id===drawerId));
+  $("drawerBackdrop").classList.add("show");
+}
+function closeAllDrawers(){
+  ["cartDrawer","wishlistDrawer","ordersDrawer"].forEach(id=>$(id).classList.remove("show"));
+  $("drawerBackdrop").classList.remove("show");
+}
+function goHomeToProducts(){
+  closeAllDrawers();
+  $("checkoutModal").classList.remove("show");
+  const el=$("products");
+  if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+}
+window.closeAllDrawers=closeAllDrawers;
+window.goHomeToProducts=goHomeToProducts;
+$("drawerBackdrop").onclick=closeAllDrawers;
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    closeAllDrawers();
+    ["accountModal","checkoutModal","paytmModal","billModal","refundModal","googleProfileModal"].forEach(id=>$(id).classList.remove("show"));
+    if($("authModal").classList.contains("show"))closeAuth();
+  }
+});
 
 /* LOAD PUBLIC FEES, SHOPS, PRODUCTS */
 async function loadPublicConfig(){
@@ -453,6 +515,7 @@ function changeCartQty(pid,delta){
 }
 window.changeCartQty=changeCartQty;
 window.removeFromCart=id=>{cart=cart.filter(x=>x.id!==id);appliedCoupon=null;save();renderProducts($("searchInput").value||"");renderCart();if($("checkoutModal").classList.contains("show"))renderCheckoutSummary();};
+window.clearCart=()=>{if(!cart.length)return;if(confirm("क्या आप पूरा कार्ट खाली करना चाहते हैं?")){cart=[];appliedCoupon=null;save();renderProducts($("searchInput").value||"");renderCart();}};
 
 function renderProducts(q=""){
   const list=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(`${p.name||""} ${p.category||""}`.toLowerCase().includes(q.toLowerCase())));
@@ -576,10 +639,18 @@ function renderBillBoxHtml(b){
 /* CART & WISHLIST DRAWERS */
 function renderCart(){
   if(!cart.length){
-    $("cartItems").innerHTML='<div style="text-align:center;padding:36px 10px" class="muted"><div style="font-size:44px">🛒</div><p>आपका कार्ट अभी खाली है।</p></div>';
+    $("cartItems").innerHTML=`<div style="text-align:center;padding:36px 10px" class="muted">
+      <div style="font-size:44px">🛒</div>
+      <p>आपका कार्ट अभी खाली है।</p>
+      <button type="button" class="btn" onclick="goHomeToProducts()">🛍️ सामान देखें और जोड़ें (Home)</button>
+    </div>`;
     $("cartFooter").innerHTML="";return;
   }
-  $("cartItems").innerHTML=cart.map(c=>{
+  const topClear=`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0 4px;font-size:12px">
+    <span class="muted">${cart.length} प्रकार के सामान</span>
+    <button type="button" onclick="clearCart()" style="border:0;background:0;color:#dc2626;font-weight:700;padding:2px 4px">🗑️ कार्ट खाली करें</button>
+  </div>`;
+  $("cartItems").innerHTML=topClear+cart.map(c=>{
     const p=products.find(x=>x.id===c.id);
     if(!p)return `<div class="cart-row"><div>🛍️</div><div style="flex:1"><b>अनुपलब्ध आइटम</b></div><button class="softbtn" onclick="removeFromCart('${esc(c.id)}')">✕</button></div>`;
     const shop=shopMap[p.shopId];
@@ -600,30 +671,34 @@ function renderCart(){
   const b=computeBillBreakdown(false);
   $("cartFooter").innerHTML=`<div class="bill-box">${renderBillBoxHtml(b)}</div>
     ${b.invalidItems.length?`<div class="notice is-error show">स्टॉक से बाहर आइटम: ${esc(b.invalidItems.join(", "))}</div>`:""}
-    <button class="btn full" type="button" onclick="openCheckoutModal()">चेकआउट पर जाएँ (${money(b.grandTotal)}) →</button>`;
+    <button class="btn full" type="button" onclick="openCheckoutModal()">चेकआउट पर जाएँ (${money(b.grandTotal)}) →</button>
+    <button class="softbtn full" type="button" onclick="goHomeToProducts()">← और सामान जोड़ें / होम स्क्रीन पर जाएँ</button>`;
 }
 
 function renderWishlist(){
   if(!wishlist.length){
-    $("wishlistItems").innerHTML='<p class="muted" style="padding:20px 0;text-align:center">पसंद की सूची खाली है।</p>';return;
+    $("wishlistItems").innerHTML=`<div style="text-align:center;padding:30px 10px" class="muted">
+      <p>पसंद की सूची खाली है।</p>
+      <button type="button" class="btn" onclick="goHomeToProducts()">🛍️ सामान देखें (Home)</button>
+    </div>`;return;
   }
   $("wishlistItems").innerHTML=wishlist.map(id=>{
     const p=products.find(x=>x.id===id);
     if(!p)return "";
-    return `<div class="cart-row"><div style="font-size:28px">${productEmoji(p)}</div><div style="flex:1"><b>${esc(p.name)}</b><div class="muted">${money(p.price)}</div></div><button class="btn" style="padding:7px 10px;font-size:12px" onclick="changeCartQty('${esc(p.id)}',1);$('wishlistDrawer').classList.remove('show');$('cartDrawer').classList.add('show')">कार्ट में डालें</button><button class="softbtn" style="padding:7px 9px" data-wish="${esc(p.id)}">✕</button></div>`;
+    return `<div class="cart-row"><div style="font-size:28px">${productEmoji(p)}</div><div style="flex:1"><b>${esc(p.name)}</b><div class="muted">${money(p.price)}</div></div><button class="btn" style="padding:7px 10px;font-size:12px" onclick="changeCartQty('${esc(p.id)}',1);openDrawer('cartDrawer')">कार्ट में डालें</button><button class="softbtn" style="padding:7px 9px" data-wish="${esc(p.id)}">✕</button></div>`;
   }).join("")||'<p class="muted">कोई आइटम नहीं मिला।</p>';
 }
 
 document.addEventListener("click",e=>{
   const add=e.target.closest("[data-add]"),w=e.target.closest("[data-wish]");
-  if(add){changeCartQty(add.dataset.add,1);$("cartDrawer").classList.add("show");}
+  if(add){changeCartQty(add.dataset.add,1);openDrawer("cartDrawer");}
   if(w){const id=w.dataset.wish;const i=wishlist.indexOf(id);if(i>-1)wishlist.splice(i,1);else wishlist.push(id);save();renderProducts($("searchInput").value||"");renderWishlist();}
 });
-$("cartBtn").onclick=()=>{$("cartDrawer").classList.add("show");renderCart();};
-$("closeCart").onclick=()=>$("cartDrawer").classList.remove("show");
-$("wishlistBtn").onclick=()=>{$("wishlistDrawer").classList.add("show");renderWishlist();};
-$("closeWishlist").onclick=()=>$("wishlistDrawer").classList.remove("show");
-$("closeOrders").onclick=()=>$("ordersDrawer").classList.remove("show");
+$("cartBtn").onclick=()=>{openDrawer("cartDrawer");renderCart();};
+$("closeCart").onclick=closeAllDrawers;
+$("wishlistBtn").onclick=()=>{openDrawer("wishlistDrawer");renderWishlist();};
+$("closeWishlist").onclick=closeAllDrawers;
+$("closeOrders").onclick=closeAllDrawers;
 $("ordersTopBtn").onclick=$("footerOrders").onclick=e=>{e?.preventDefault();if(!auth.currentUser){showAuth("login");return;}openOrdersDrawer();};
 
 /* GPS HELPER: REVERSE GEOCODE + TRACE ADMIN DELIVERY AREA */
@@ -690,9 +765,40 @@ function requestDeviceGps(){
   });
 }
 
-/* PROFILE MODAL (COMPLETE SETUP) */
+/* IMAGE COMPRESSION FOR PROFILE PHOTO */
+function compressImageToDataUrl(file,maxDim=256,quality=0.78){
+  return new Promise((resolve,reject)=>{
+    if(!file||!file.type.startsWith("image/"))return reject(new Error("कृपया सही फ़ोटो फ़ाइल (JPG/PNG) चुनें।"));
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error("फ़ोटो पढ़ी नहीं जा सकी।"));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>reject(new Error("फ़ोटो लोड नहीं हो सकी।"));
+      img.onload=()=>{
+        const canvas=document.createElement("canvas");
+        const size=Math.min(img.width,img.height);
+        const sx=(img.width-size)/2,sy=(img.height-size)/2;
+        const out=Math.min(maxDim,size);
+        canvas.width=out;canvas.height=out;
+        const ctx=canvas.getContext("2d");
+        ctx.drawImage(img,sx,sy,size,size,0,0,out,out);
+        resolve(canvas.toDataURL("image/jpeg",quality));
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/* PROFILE MODAL (PHOTO + VERIFIED EMAIL CHANGE + DETAILS) */
+function renderHeaderAvatar(){
+  const wrap=$("accountAvatarSmall");if(!wrap)return;
+  const src=safePhotoSrc(currentUserProfile?.photoUrl);
+  wrap.innerHTML=src?`<img class="head-avatar" src="${esc(src)}" alt="Profile">`:"👤";
+}
+
 async function loadUserProfileData(user){
-  if(!user){currentUserProfile=null;$("accountBtnLabel").textContent="खाता";return;}
+  if(!user){currentUserProfile=null;$("accountBtnLabel").textContent="खाता";renderHeaderAvatar();return;}
   try{
     const snap=await db.collection("users").doc(user.uid).get();
     if(snap.exists){
@@ -706,8 +812,10 @@ async function loadUserProfileData(user){
   }catch(_){
     currentUserProfile={name:user.displayName||"",email:user.email||"",phone:"",pointsBalance:0};
   }
+  renderHeaderAvatar();
 }
 
+let emailChangeTimer=null;
 async function showAccountProfile(){
   const user=auth.currentUser;
   if(!user){showAuth("login");return;}
@@ -718,19 +826,55 @@ async function showAccountProfile(){
   const pts=Math.max(0,Math.floor(Number(p.pointsBalance||0)));
   const defAddr=p.defaultAddress||{};
   const codAllowed=globalCodEnabled&&p.codEnabled!==false&&p.codDisabled!==true;
+  let pendingPhotoUrl=safePhotoSrc(p.photoUrl);
+
+  const renderAvatarBox=url=>{
+    const clean=safePhotoSrc(url);
+    return clean?`<img src="${esc(clean)}" alt="Profile">`:`👤`;
+  };
 
   $("accountProfileContent").innerHTML=`
     <div class="account-profile-head">
-      <div class="account-avatar">👤</div>
-      <div style="flex:1;min-width:0">
+      <div class="account-avatar" id="profAvatarPreview">${renderAvatarBox(pendingPhotoUrl)}</div>
+      <div style="flex:1;min-width:180px">
         <b style="font-size:17px;display:block">${esc(p.name||user.displayName||"ग्राहक")}</b>
-        <div class="muted" style="font-size:12.5px">${esc(p.email||user.email||"")}</div>
-        <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap">
+        <div class="muted" style="font-size:12.5px" id="profCurrentEmailText">${esc(p.email||user.email||"")} <span class="pill-tag" style="padding:1px 7px;font-size:10.5px">✓ सत्यापित</span></div>
+        <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">
+          <input type="file" id="profPhotoInput" accept="image/*" class="hidden">
+          <button type="button" class="softbtn" id="choosePhotoBtn" style="padding:5px 10px;font-size:11.5px">📷 फ़ोटो बदलें</button>
+          <button type="button" class="softbtn ${pendingPhotoUrl?"":"hidden"}" id="removePhotoBtn" style="padding:5px 10px;font-size:11.5px;color:#dc2626">🗑️ हटाएँ</button>
+          <button type="button" class="softbtn" id="toggleEmailChangeBtn" style="padding:5px 10px;font-size:11.5px">✉️ ईमेल बदलें</button>
+        </div>
+        <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">
           <span class="pill-tag">📞 ${esc(p.phone||"मोबाइल जोड़ें")}</span>
           <span class="pill-tag" style="${codAllowed?"":"background:#fef2f2;color:#dc2626"}">${codAllowed?"💵 COD सक्रिय":"💳 केवल ऑनलाइन पेमेंट"}</span>
         </div>
       </div>
     </div>
+
+    <div id="emailChangeBox" class="email-change-box hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <b style="font-size:13.5px;color:var(--green)">✉️ ईमेल बदलें (OTP सत्यापन के साथ)</b>
+        <button type="button" id="closeEmailChangeBtn" style="border:0;background:0;font-size:16px;color:var(--muted)">✕</button>
+      </div>
+      <div class="notice" id="emailChangeNotice"></div>
+      <div class="field" style="margin:6px 0"><label>नया ईमेल पता</label>
+        <div style="display:flex;gap:8px">
+          <input id="newEmailInput" type="email" placeholder="example@gmail.com">
+          <button type="button" class="btn" id="sendEmailOtpBtn" style="white-space:nowrap;padding:9px 12px;font-size:12.5px">📩 OTP भेजें</button>
+        </div>
+      </div>
+      <div id="emailOtpVerifyStep" class="hidden" style="margin-top:8px">
+        <div class="field" style="margin:6px 0"><label>नए ईमेल पर आया 6 अंकों का OTP</label>
+          <div style="display:flex;gap:8px">
+            <input id="emailChangeOtpInput" inputmode="numeric" maxlength="6" placeholder="6 अंकों का OTP">
+            <button type="button" class="btn" id="verifyEmailChangeBtn" style="white-space:nowrap;padding:9px 12px;font-size:12.5px">✓ सत्यापित करें</button>
+          </div>
+        </div>
+        <div id="emailOtpTimerMsg" class="muted" style="font-size:11.5px"></div>
+      </div>
+    </div>
+
     <div class="wallet-card">
       <div><small style="opacity:.85">Sanchore Bazaar रिवॉर्ड वॉलेट</small><div style="font-size:22px;font-weight:900">${pts} पॉइंट्स</div></div>
       <div style="text-align:right"><small style="opacity:.85">कीमत</small><div style="font-size:18px;font-weight:800">${money(pts/100)}</div></div>
@@ -738,12 +882,26 @@ async function showAccountProfile(){
     <div id="profileNotice" class="notice"></div>
     <div class="account-section">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
-        <h3 style="margin:0">प्रोफ़ाइल और डिफ़ॉल्ट डिलीवरी पता</h3>
+        <h3 style="margin:0">व्यक्तिगत जानकारी व डिलीवरी पता</h3>
         <button type="button" class="softbtn" id="profGpsBtn" style="padding:6px 10px;font-size:12px">📍 GPS पता भरें</button>
       </div>
       <form id="profileUpdateForm">
         <div class="field"><label>पूरा नाम</label><input id="profName" required minlength="2" value="${esc(p.name||user.displayName||"")}"></div>
-        <div class="field"><label>मोबाइल नंबर (10 अंक)</label><input id="profPhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" value="${esc(p.phone||"")}"></div>
+        <div class="two-col">
+          <div class="field"><label>मोबाइल नंबर (10 अंक)</label><input id="profPhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" value="${esc(p.phone||"")}"></div>
+          <div class="field"><label>वैकल्पिक मोबाइल (ऐच्छिक)</label><input id="profAltPhone" inputmode="numeric" maxlength="10" placeholder="10 अंकों का दूसरा नंबर" value="${esc(p.alternatePhone||"")}"></div>
+        </div>
+        <div class="two-col">
+          <div class="field"><label>लिंग (Gender)</label>
+            <select id="profGender">
+              <option value="" ${!p.gender?"selected":""}>चुनें (ऐच्छिक)</option>
+              <option value="male" ${p.gender==="male"?"selected":""}>पुरुष (Male)</option>
+              <option value="female" ${p.gender==="female"?"selected":""}>महिला (Female)</option>
+              <option value="other" ${p.gender==="other"?"selected":""}>अन्य (Other)</option>
+            </select>
+          </div>
+          <div class="field"><label>जन्मतिथि (ऐच्छिक)</label><input id="profDob" type="date" value="${esc(p.dob||"")}"></div>
+        </div>
         <div class="field"><label>डिफ़ॉल्ट डिलीवरी पता</label><textarea id="profAddr" rows="2" placeholder="मकान नं., गली, मोहल्ला/गाँव">${esc(defAddr.address||"")}</textarea></div>
         <div class="field"><label>पिन कोड</label><input id="profPin" inputmode="numeric" maxlength="6" placeholder="6 अंकों का पिन कोड" value="${esc(defAddr.pinCode||"")}"></div>
         <button class="btn full" type="submit" id="profSaveBtn">प्रोफ़ाइल अपडेट करें</button>
@@ -751,10 +909,99 @@ async function showAccountProfile(){
     </div>
     <div class="account-actions">
       <button class="softbtn" type="button" onclick="$('accountModal').classList.remove('show');openOrdersDrawer()">📦 मेरे ऑर्डर</button>
-      <button class="softbtn" type="button" onclick="$('accountModal').classList.remove('show');$('wishlistDrawer').classList.add('show');renderWishlist()">♡ पसंद की सूची</button>
+      <button class="softbtn" type="button" onclick="$('accountModal').classList.remove('show');openDrawer('wishlistDrawer');renderWishlist()">♡ पसंद की सूची</button>
       <button class="softbtn" type="button" style="grid-column:1/-1;color:#dc2626;border-color:#fecaca" id="logoutBtn">🚪 लॉगआउट करें</button>
     </div>`;
 
+  /* Photo Picker Handlers */
+  $("choosePhotoBtn").onclick=()=>$("profPhotoInput").click();
+  $("profPhotoInput").onchange=async ev=>{
+    const file=ev.target.files?.[0];if(!file)return;
+    try{
+      pendingPhotoUrl=await compressImageToDataUrl(file,256,0.78);
+      $("profAvatarPreview").innerHTML=renderAvatarBox(pendingPhotoUrl);
+      $("removePhotoBtn").classList.remove("hidden");
+      showNotice("profileNotice","📷 नई फ़ोटो तैयार है! सेव करने के लिए नीचे 'प्रोफ़ाइल अपडेट करें' बटन दबाएँ।","warn");
+    }catch(err){showNotice("profileNotice",err.message,"error");}
+    ev.target.value="";
+  };
+  $("removePhotoBtn").onclick=()=>{
+    pendingPhotoUrl="";
+    $("profAvatarPreview").innerHTML=renderAvatarBox("");
+    $("removePhotoBtn").classList.add("hidden");
+    showNotice("profileNotice","फ़ोटो हटाई गई। पक्का करने के लिए 'प्रोफ़ाइल अपडेट करें' दबाएँ।","warn");
+  };
+
+  /* Email Change Handlers */
+  $("toggleEmailChangeBtn").onclick=()=>$("emailChangeBox").classList.toggle("hidden");
+  $("closeEmailChangeBtn").onclick=()=>{$("emailChangeBox").classList.add("hidden");clearInterval(emailChangeTimer);};
+  $("sendEmailOtpBtn").onclick=async()=>{
+    const newEmail=$("newEmailInput").value.trim().toLowerCase();
+    if(!newEmail||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)){
+      showNotice("emailChangeNotice","सही नया ईमेल पता भरें।","error");return;
+    }
+    const btn=$("sendEmailOtpBtn");btn.disabled=true;btn.textContent="भेजा जा रहा है…";
+    hideNotice("emailChangeNotice");
+    try{
+      const idToken=await user.getIdToken(true);
+      const r=await fetch(WORKER_BASE+"/api/customer/sendEmailChangeOtp",{
+        method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},
+        body:JSON.stringify({newEmail})
+      });
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok||!d.success)throw new Error(d.error||"OTP नहीं भेजा जा सका।");
+      $("emailOtpVerifyStep").classList.remove("hidden");
+      showNotice("emailChangeNotice","✓ "+d.message+" (Inbox व Spam जाँचें)","info");
+      let sec=Math.max(10,Number(d.resendAfter||60));
+      clearInterval(emailChangeTimer);
+      const tick=()=>{
+        $("emailOtpTimerMsg").textContent=sec>0?`दोबारा OTP भेजने में ${sec} सेकंड बाकी…`:"यदि OTP नहीं मिला तो ऊपर 'OTP भेजें' फिर दबाएँ।";
+        if(sec<=0){clearInterval(emailChangeTimer);btn.disabled=false;btn.textContent="📩 फिर भेजें";}
+        sec--;
+      };
+      tick();emailChangeTimer=setInterval(tick,1000);
+    }catch(err){
+      showNotice("emailChangeNotice",err.message,"error");
+      btn.disabled=false;btn.textContent="📩 OTP भेजें";
+    }
+  };
+
+  $("verifyEmailChangeBtn").onclick=async()=>{
+    const newEmail=$("newEmailInput").value.trim().toLowerCase();
+    const otp=$("emailChangeOtpInput").value.trim().replace(/\D/g,"");
+    if(!/^\d{6}$/.test(otp)){showNotice("emailChangeNotice","6 अंकों का सही OTP भरें।","error");return;}
+    const btn=$("verifyEmailChangeBtn");btn.disabled=true;btn.textContent="जाँच हो रही है…";
+    try{
+      const idToken=await user.getIdToken(true);
+      const r=await fetch(WORKER_BASE+"/api/customer/verifyAndChangeEmail",{
+        method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},
+        body:JSON.stringify({newEmail,otp})
+      });
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok||!d.success)throw new Error(d.error||"ईमेल सत्यापित नहीं हो सका।");
+      clearInterval(emailChangeTimer);
+      $("profCurrentEmailText").innerHTML=`${esc(d.email)} <span class="pill-tag" style="padding:1px 7px;font-size:10.5px">✓ सत्यापित</span>`;
+      $("emailChangeBox").classList.add("hidden");
+      try{
+        await user.reload();
+        await user.getIdToken(true);
+        await loadUserProfileData(user);
+        showNotice("profileNotice","✓ "+d.message,"info");
+      }catch(_){
+        alert("✓ आपका ईमेल सफलतापूर्वक बदल दिया गया है! सुरक्षा के लिए कृपया नए ईमेल ("+d.email+") से दोबारा लॉगिन करें।");
+        await auth.signOut();
+        $("accountModal").classList.remove("show");
+        showAuth("login");
+        $("email").value=d.email;
+      }
+    }catch(err){
+      showNotice("emailChangeNotice",err.message,"error");
+    }finally{
+      btn.disabled=false;btn.textContent="✓ सत्यापित करें";
+    }
+  };
+
+  /* Profile GPS + Save Form */
   let profCoords={latitude:defAddr.latitude??null,longitude:defAddr.longitude??null};
   $("profGpsBtn").onclick=async()=>{
     const gb=$("profGpsBtn");gb.disabled=true;gb.textContent="📍 लोकेशन ली जा रही है…";
@@ -773,17 +1020,24 @@ async function showAccountProfile(){
       const idToken=await user.getIdToken(true);
       const name=$("profName").value.trim();
       const phone=$("profPhone").value.trim().replace(/\D/g,"");
+      const alternatePhone=$("profAltPhone").value.trim().replace(/\D/g,"");
+      const gender=$("profGender").value;
+      const dob=$("profDob").value;
       const address=$("profAddr").value.trim();
       const pinCode=$("profPin").value.trim().replace(/\D/g,"");
       const r=await fetch(WORKER_BASE+"/api/updateCustomerProfile",{
         method:"POST",
         headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},
-        body:JSON.stringify({name,phone,defaultAddress:{address,pinCode,latitude:profCoords.latitude,longitude:profCoords.longitude}})
+        body:JSON.stringify({
+          name,phone,alternatePhone,gender,dob,
+          photoUrl:pendingPhotoUrl,
+          defaultAddress:{address,pinCode,latitude:profCoords.latitude,longitude:profCoords.longitude}
+        })
       });
       const d=await r.json().catch(()=>({}));
       if(!r.ok||d.success===false)throw new Error(d.error||"प्रोफ़ाइल अपडेट नहीं हुई।");
       await loadUserProfileData(user);
-      showNotice("profileNotice","✓ आपकी प्रोफ़ाइल और पता सफलतापूर्वक सेव हो गया!","info");
+      showNotice("profileNotice","✓ आपकी प्रोफ़ाइल, फ़ोटो और पता सफलतापूर्वक सेव हो गया!","info");
     }catch(err){
       showNotice("profileNotice",err.message,"error");
     }finally{
@@ -793,7 +1047,7 @@ async function showAccountProfile(){
   $("logoutBtn").onclick=async()=>{await auth.signOut();$("accountModal").classList.remove("show");location.reload();};
 }
 window.showAccountProfile=showAccountProfile;
-$("closeAccount").onclick=()=>$("accountModal").classList.remove("show");
+$("closeAccount").onclick=()=>{$("accountModal").classList.remove("show");clearInterval(emailChangeTimer);};
 
 /* CHECKOUT FLOW */
 function renderCheckoutSummary(){
@@ -814,9 +1068,9 @@ function renderCheckoutSummary(){
 }
 
 function openCheckoutModal(){
-  if(!auth.currentUser){$("cartDrawer").classList.remove("show");showAuth("login");return;}
+  if(!auth.currentUser){closeAllDrawers();showAuth("login");return;}
   if(!cart.length){alert("कार्ट खाली है।");return;}
-  $("cartDrawer").classList.remove("show");
+  closeAllDrawers();
   hideNotice("checkoutNotice");
   const p=currentUserProfile||{};
   const def=p.defaultAddress||{};
@@ -842,6 +1096,8 @@ function openCheckoutModal(){
 }
 window.openCheckoutModal=openCheckoutModal;
 $("closeCheckout").onclick=()=>$("checkoutModal").classList.remove("show");
+$("checkoutBackToCartBtn").onclick=()=>{$("checkoutModal").classList.remove("show");openDrawer("cartDrawer");renderCart();};
+$("checkoutGoHomeBtn").onclick=goHomeToProducts;
 $("checkoutUseWallet").onchange=renderCheckoutSummary;
 document.querySelectorAll('input[name="payMethod"]').forEach(r=>r.onchange=renderCheckoutSummary);
 
@@ -1087,7 +1343,7 @@ const STATUS_LABELS={pending_payment:"भुगतान लंबित",placed
 async function openOrdersDrawer(){
   const user=auth.currentUser;
   if(!user){showAuth("login");return;}
-  $("ordersDrawer").classList.add("show");
+  openDrawer("ordersDrawer");
   $("orderItems").innerHTML='<p class="muted">आपके ऑर्डर लोड हो रहे हैं…</p>';
   try{
     const snap=await db.collection("orders").where("customerId","==",user.uid).get();
@@ -1282,7 +1538,7 @@ function showAuth(m="login"){
   if($("forgotLine"))$("forgotLine").style.display=(m==="login")?"inline-block":"none";
   $("tabLoginBtn").classList.toggle("is-active",m!=="signup"&&m!=="reset");$("tabSignupBtn").classList.toggle("is-active",m==="signup");
   if(m==="signup"){$("fullName").value="";$("mobile").value="";$("email").value="";$("password").value="";$("confirmPassword").value="";}
-  else if(m==="login"&&remInput?.checked){const em=localStorage.getItem("sb_email");if(em)$("email").value=em;}
+  else if(m==="login"&&remInput?.checked){const em=localStorage.getItem("sb_email");if(em&&!$("email").value)$("email").value=em;}
   else if(m==="reset")checkServerResetStatusLive();
   const sw=$("authSwitch");
   if(sw){
