@@ -31,6 +31,7 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 
 .bill-box{background:#f8fbf9;border:1px solid #dbe7de;border-radius:14px;padding:14px;margin:12px 0}.bill-row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;padding:4px 0;color:#2d4035}.bill-row.discount{color:#15803d;font-weight:700}.bill-row.total{border-top:1.5px dashed #b9cec0;margin-top:8px;padding-top:10px;font-size:17px;font-weight:900;color:var(--green)}
 .coupon-row{display:flex;gap:8px;margin-top:6px}.coupon-row input{flex:1;text-transform:uppercase}.gps-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.pill-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:700;background:#e9f5ed;color:var(--green)}
+.gps-card{border:1.5px solid #cde2d3;background:#f4fbf6;border-radius:12px;padding:11px 13px;margin:8px 0;font-size:12.5px}.gps-card.is-bad{border-color:#fecaca;background:#fef2f2;color:#991b1b}.gps-card.is-ok{border-color:#86efac;background:#f0fdf4;color:#14532d}
 .order-card{border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.03)}.order-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.status-badge{padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800;background:#e9f5ed;color:var(--green)}.status-badge.warn{background:#fffbeb;color:#b45309}.status-badge.err{background:#fef2f2;color:#dc2626}
 .invoice-box{border:1.5px solid #d5e2d8;border-radius:14px;padding:18px;background:#fff}.invoice-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}.invoice-table th,.invoice-table td{padding:7px 4px;border-bottom:1px solid #edf2ee;text-align:left}.invoice-table th:last-child,.invoice-table td:last-child{text-align:right}
 .pay-opt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:7px 0;cursor:pointer}.pay-opt.is-selected{border-color:var(--green);background:#f1f9f4}.pay-opt input{width:auto;margin:0}
@@ -250,16 +251,18 @@ footer{margin-top:34px;background:#102f22;color:#e8f3eb;padding:34px 0 20px}.foo
 <!-- FULL CHECKOUT MODAL -->
 <div class="modal" id="checkoutModal"><div class="panel" style="width:min(540px,100%)"><button class="close" id="closeCheckout" type="button">×</button><h2 style="margin:0 0 6px;color:var(--green)">चेकआउट और बिल सारांश</h2><div class="notice" id="checkoutNotice"></div>
 <form id="checkoutForm">
+  <div class="gps-row">
+    <button type="button" class="btn" id="getGpsBtn" style="padding:9px 13px;font-size:13px">📍 वर्तमान GPS लोकेशन व पता लें</button>
+    <button type="button" class="softbtn" id="checkAreaBtn" style="padding:9px 12px;font-size:13px">🔍 क्षेत्र जाँचें</button>
+  </div>
+  <div id="gpsTraceBox" class="gps-card hidden"></div>
+
   <div class="field"><label>पूरा नाम</label><input id="checkoutName" required minlength="2" placeholder="ग्राहक का नाम"></div>
   <div class="field"><label>मोबाइल नंबर (10 अंक)</label><input id="checkoutPhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"></div>
   <div class="field"><label>पूरा डिलीवरी पता (मकान नं., गली, मोहल्ला/गाँव)</label><textarea id="checkoutAddress" rows="2" required minlength="8" placeholder="जैसे: वार्ड नं 5, स्टेशन रोड, सांचौर"></textarea></div>
   <div class="field"><label>पिन कोड (6 अंक)</label><input id="checkoutPin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="जैसे: 343041"></div>
+  <div id="gpsStatusText" class="muted" style="font-size:12px;margin-bottom:6px"></div>
 
-  <div class="gps-row">
-    <button type="button" class="softbtn" id="getGpsBtn">📍 वर्तमान GPS लोकेशन लें</button>
-    <button type="button" class="softbtn" id="checkAreaBtn">🔍 क्षेत्र जाँचें</button>
-    <span id="gpsStatusText" class="muted" style="font-size:12px"></span>
-  </div>
   <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;margin:6px 0;cursor:pointer"><input type="checkbox" id="saveDefaultAddress" checked style="width:auto"> <span>यह पता मेरी प्रोफ़ाइल में डिफ़ॉल्ट पते के रूप में सेव करें</span></label>
 
   <div class="field">
@@ -355,7 +358,7 @@ let productsLoaded=false,cart=[],wishlist=[],mode="login",activeCategory="All";
 let currentUserProfile=null,customerOrders=[],appliedCoupon=null,lastPaytmSession=null;
 let feeConfig={deliveryPayout:30,customerDeliveryCharge:0,platformFee:0,packingFee:0,gstPercent:0,deliveryPayer:"company"};
 let globalCodEnabled=true,serviceablePins=[];
-let checkoutCoords={latitude:null,longitude:null};
+let checkoutCoords={latitude:null,longitude:null},lastGpsAutoAddr="";
 
 const $=id=>document.getElementById(id);
 const roundMoney=v=>Math.round((Number(v||0)+Number.EPSILON)*100)/100;
@@ -623,6 +626,70 @@ $("closeWishlist").onclick=()=>$("wishlistDrawer").classList.remove("show");
 $("closeOrders").onclick=()=>$("ordersDrawer").classList.remove("show");
 $("ordersTopBtn").onclick=$("footerOrders").onclick=e=>{e?.preventDefault();if(!auth.currentUser){showAuth("login");return;}openOrdersDrawer();};
 
+/* GPS HELPER: REVERSE GEOCODE + TRACE ADMIN DELIVERY AREA */
+async function traceGpsAndArea(lat,lon,typedPin="",opts={}){
+  const user=auth.currentUser;
+  if(!user)throw new Error("कृपया पहले लॉगिन करें।");
+  const idToken=await user.getIdToken(true);
+  const r=await fetch(WORKER_BASE+"/api/checkServiceArea",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},
+    body:JSON.stringify({latitude:lat,longitude:lon,pinCode:typedPin})
+  });
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error||"डिलीवरी क्षेत्र की जाँच नहीं हो सकी।");
+
+  if(opts.target==="profile"){
+    if(d.detectedAddress&&$("profAddr"))$("profAddr").value=d.detectedAddress;
+    if(d.detectedPinCode&&$("profPin"))$("profPin").value=d.detectedPinCode;
+    const msg=(d.detectedAddress?`📍 पता: ${d.detectedAddress}\n`:"")+(d.message||"");
+    showNotice("profileNotice",msg,d.serviceable?"info":"warn");
+    return d;
+  }
+
+  const box=$("gpsTraceBox");
+  box.classList.remove("hidden","is-ok","is-bad");
+  box.classList.add(d.serviceable?"is-ok":"is-bad");
+
+  const addrVal=$("checkoutAddress").value.trim();
+  if(d.detectedAddress&&(!addrVal||addrVal===lastGpsAutoAddr)){
+    $("checkoutAddress").value=d.detectedAddress;
+    lastGpsAutoAddr=d.detectedAddress;
+  }
+  if(d.detectedPinCode&&(!$("checkoutPin").value.trim()||d.matchedArea?.pinCode)){
+    $("checkoutPin").value=d.detectedPinCode;
+  }
+
+  const hasCoords=Number.isFinite(lat)&&Number.isFinite(lon);
+  const mapLink=hasCoords?`<a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">🗺️ मैप पर देखें</a>`:"";
+  const areaLabel=d.matchedArea?`${esc(d.matchedArea.name||"")} ${d.matchedArea.pinCode?`(${esc(d.matchedArea.pinCode)})`:""}`:(d.nearestArea?`नजदीकी: ${esc(d.nearestArea.name||d.nearestArea.pinCode||"")}`:"");
+  const useBtn=(d.detectedAddress&&$("checkoutAddress").value.trim()!==d.detectedAddress)
+    ?` <button type="button" class="softbtn" style="padding:3px 8px;font-size:11px;margin-left:6px" onclick="$('checkoutAddress').value=${JSON.stringify(d.detectedAddress)};lastGpsAutoAddr=${JSON.stringify(d.detectedAddress)};">यह पता भरें</button>`:"";
+
+  box.innerHTML=`
+    <div style="font-weight:800;margin-bottom:4px">${esc(d.message||(d.serviceable?"✓ डिलीवरी उपलब्ध है":"✕ डिलीवरी उपलब्ध नहीं है"))}</div>
+    ${d.detectedAddress?`<div><b>📍 GPS पता:</b> ${esc(d.detectedAddress)}${useBtn}</div>`:""}
+    <div style="margin-top:4px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11.5px;opacity:.9">
+      <span>${areaLabel?`<b>क्षेत्र:</b> ${areaLabel}`:""}${d.detectedPinCode?` · <b>PIN:</b> ${esc(d.detectedPinCode)}`:""}</span>
+      <span>${hasCoords?`${lat}, ${lon} · `:""}${mapLink}</span>
+    </div>`;
+
+  if(d.serviceable)hideNotice("checkoutNotice");
+  else showNotice("checkoutNotice",d.message||"इस पते पर अभी डिलीवरी उपलब्ध नहीं है।","error");
+  return d;
+}
+
+function requestDeviceGps(){
+  return new Promise((resolve,reject)=>{
+    if(!navigator.geolocation)return reject(new Error("आपके ब्राउज़र/डिवाइस में GPS उपलब्ध नहीं है।"));
+    navigator.geolocation.getCurrentPosition(
+      pos=>resolve({latitude:Number(pos.coords.latitude.toFixed(6)),longitude:Number(pos.coords.longitude.toFixed(6)),accuracy:Math.round(pos.coords.accuracy||0)}),
+      err=>reject(new Error(err.code===1?"कृपया ब्राउज़र में लोकेशन (GPS) अनुमति दें।":(err.message||"GPS लोकेशन नहीं मिल सकी।"))),
+      {enableHighAccuracy:true,timeout:15000,maximumAge:0}
+    );
+  });
+}
+
 /* PROFILE MODAL (COMPLETE SETUP) */
 async function loadUserProfileData(user){
   if(!user){currentUserProfile=null;$("accountBtnLabel").textContent="खाता";return;}
@@ -670,7 +737,10 @@ async function showAccountProfile(){
     </div>
     <div id="profileNotice" class="notice"></div>
     <div class="account-section">
-      <h3>प्रोफ़ाइल और डिफ़ॉल्ट डिलीवरी पता</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+        <h3 style="margin:0">प्रोफ़ाइल और डिफ़ॉल्ट डिलीवरी पता</h3>
+        <button type="button" class="softbtn" id="profGpsBtn" style="padding:6px 10px;font-size:12px">📍 GPS पता भरें</button>
+      </div>
       <form id="profileUpdateForm">
         <div class="field"><label>पूरा नाम</label><input id="profName" required minlength="2" value="${esc(p.name||user.displayName||"")}"></div>
         <div class="field"><label>मोबाइल नंबर (10 अंक)</label><input id="profPhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" value="${esc(p.phone||"")}"></div>
@@ -685,6 +755,17 @@ async function showAccountProfile(){
       <button class="softbtn" type="button" style="grid-column:1/-1;color:#dc2626;border-color:#fecaca" id="logoutBtn">🚪 लॉगआउट करें</button>
     </div>`;
 
+  let profCoords={latitude:defAddr.latitude??null,longitude:defAddr.longitude??null};
+  $("profGpsBtn").onclick=async()=>{
+    const gb=$("profGpsBtn");gb.disabled=true;gb.textContent="📍 लोकेशन ली जा रही है…";
+    try{
+      const g=await requestDeviceGps();
+      profCoords={latitude:g.latitude,longitude:g.longitude};
+      await traceGpsAndArea(g.latitude,g.longitude,$("profPin").value.trim(),{target:"profile"});
+    }catch(err){showNotice("profileNotice",err.message,"error");}
+    finally{gb.disabled=false;gb.textContent="📍 GPS पता भरें";}
+  };
+
   $("profileUpdateForm").onsubmit=async ev=>{
     ev.preventDefault();
     const btn=$("profSaveBtn");btn.disabled=true;btn.textContent="सेव हो रहा है…";
@@ -697,7 +778,7 @@ async function showAccountProfile(){
       const r=await fetch(WORKER_BASE+"/api/updateCustomerProfile",{
         method:"POST",
         headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},
-        body:JSON.stringify({name,phone,defaultAddress:{address,pinCode}})
+        body:JSON.stringify({name,phone,defaultAddress:{address,pinCode,latitude:profCoords.latitude,longitude:profCoords.longitude}})
       });
       const d=await r.json().catch(()=>({}));
       if(!r.ok||d.success===false)throw new Error(d.error||"प्रोफ़ाइल अपडेट नहीं हुई।");
@@ -753,8 +834,8 @@ function openCheckoutModal(){
     $("walletOptionBox").classList.add("hidden");
     $("checkoutUseWallet").checked=false;
   }
-  if(serviceablePins.length&&!$("checkoutPin").value){
-    $("gpsStatusText").textContent="उपलब्ध पिन कोड: "+serviceablePins.map(x=>x.pinCode).slice(0,4).join(", ");
+  if(serviceablePins.length){
+    $("gpsStatusText").textContent="सेवा उपलब्ध PIN कोड: "+serviceablePins.map(x=>x.pinCode).join(", ");
   }
   $("checkoutModal").classList.add("show");
   renderCheckoutSummary();
@@ -764,31 +845,33 @@ $("closeCheckout").onclick=()=>$("checkoutModal").classList.remove("show");
 $("checkoutUseWallet").onchange=renderCheckoutSummary;
 document.querySelectorAll('input[name="payMethod"]').forEach(r=>r.onchange=renderCheckoutSummary);
 
-$("getGpsBtn").onclick=()=>{
-  if(!navigator.geolocation){showNotice("checkoutNotice","आपके ब्राउज़र में GPS उपलब्ध नहीं है।","warn");return;}
-  $("gpsStatusText").textContent="लोकेशन ली जा रही है…";
-  navigator.geolocation.getCurrentPosition(pos=>{
-    checkoutCoords={latitude:Number(pos.coords.latitude.toFixed(6)),longitude:Number(pos.coords.longitude.toFixed(6))};
-    $("gpsStatusText").textContent=`✓ GPS प्राप्त (${checkoutCoords.latitude}, ${checkoutCoords.longitude})`;
-  },err=>{
-    $("gpsStatusText").textContent="GPS अनुमति नहीं मिली";
-    showNotice("checkoutNotice","GPS लोकेशन नहीं मिल सकी: "+(err.message||""),"warn");
-  },{enableHighAccuracy:true,timeout:10000});
+$("getGpsBtn").onclick=async()=>{
+  const btn=$("getGpsBtn");
+  btn.disabled=true;btn.textContent="📍 GPS व पता खोजा जा रहा है…";
+  $("gpsStatusText").textContent="सैटेलाइट से सटीक लोकेशन ली जा रही है…";
+  hideNotice("checkoutNotice");
+  try{
+    const g=await requestDeviceGps();
+    checkoutCoords={latitude:g.latitude,longitude:g.longitude};
+    $("gpsStatusText").textContent=`✓ GPS मिला (${g.latitude}, ${g.longitude}, ±${g.accuracy}m) — क्षेत्र ट्रेस हो रहा है…`;
+    await traceGpsAndArea(g.latitude,g.longitude,$("checkoutPin").value.trim(),{target:"checkout"});
+    $("gpsStatusText").textContent=`✓ GPS लोकेशन सत्यापित (${g.latitude}, ${g.longitude})`;
+  }catch(err){
+    $("gpsStatusText").textContent="GPS लोकेशन नहीं मिल सकी";
+    showNotice("checkoutNotice",err.message,"error");
+  }finally{
+    btn.disabled=false;btn.textContent="📍 वर्तमान GPS लोकेशन व पता लें";
+  }
 };
 
 $("checkAreaBtn").onclick=async()=>{
   if(!auth.currentUser)return;
-  const pin=$("checkoutPin").value.trim().replace(/\D/g,"");
+  const btn=$("checkAreaBtn");btn.disabled=true;btn.textContent="जाँच हो रही है…";
   try{
-    const idToken=await auth.currentUser.getIdToken(true);
-    const r=await fetch(WORKER_BASE+"/api/checkServiceArea",{
-      method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},
-      body:JSON.stringify({pinCode:pin,latitude:checkoutCoords.latitude,longitude:checkoutCoords.longitude})
-    });
-    const d=await r.json().catch(()=>({}));
-    if(d.serviceable)showNotice("checkoutNotice","✓ बधाई हो! आपके क्षेत्र में होम डिलीवरी उपलब्ध है।","info");
-    else showNotice("checkoutNotice",d.message||"इस पते पर अभी डिलीवरी उपलब्ध नहीं है।","error");
+    const pin=$("checkoutPin").value.trim().replace(/\D/g,"");
+    await traceGpsAndArea(checkoutCoords.latitude,checkoutCoords.longitude,pin,{target:"checkout"});
   }catch(err){showNotice("checkoutNotice",err.message,"error");}
+  finally{btn.disabled=false;btn.textContent="🔍 क्षेत्र जाँचें";}
 };
 
 $("applyCouponBtn").onclick=async()=>{
