@@ -1675,7 +1675,7 @@ const auth=firebase.auth(),db=firebase.firestore();
 const products=[];
 const shopMap={};
 let productsLoaded=false,cart=[],wishlist=[],mode="login",activeCategory="All";
-let currentUserProfile=null,customerOrders=[],appliedCoupon=null,lastPaytmSession=null;
+let currentUserProfile=null,customerOrders=[],appliedCoupon=null,lastPaytmSession=null,lastCustomerSyncErr="";
 let feeConfig={deliveryPayout:30,customerDeliveryCharge:0,platformFee:0,packingFee:0,gstPercent:0,deliveryPayer:"company"};
 let globalCodEnabled=true,serviceablePins=[];
 let checkoutCoords={latitude:null,longitude:null},lastGpsAutoAddr="";
@@ -1717,7 +1717,7 @@ function hideNotice(id){
   if(n)n.classList.remove("show","is-error","is-warn");
 }
 
-/* FAST WORKER CALL (NO TOKEN STALL; AUTO-RETRY ON 401) */
+/* FAST WORKER CALL (AUTO-RETRY ON 401) */
 async function apiPost(path,body={}){
   const user=auth.currentUser;
   if(!user)throw new Error(L("कृपया पहले लॉगिन करें।","Please log in first."));
@@ -2507,7 +2507,7 @@ function compressImageToDataUrl(file,targetW=220,targetH=220,quality=0.78){
   });
 }
 
-/* INSTANT PROFILE SYNC + AUTO-CREATE CUSTOMER ROLE IF MISSING */
+/* INSTANT PROFILE SYNC + TOKEN CLAIM REFRESH */
 function renderHeaderAvatar(){
   const wrap=$("accountAvatarSmall");if(!wrap)return;
   const src=safePhotoSrc(currentUserProfile?.photoUrl||auth.currentUser?.photoURL);
@@ -2524,6 +2524,7 @@ function getInstantProfile(user){
 
 async function ensureCustomerProfile(user,extra={}){
   if(!user)return null;
+  lastCustomerSyncErr="";
   const name=String(extra.name||currentUserProfile?.name||user.displayName||L("ग्राहक","Customer")).trim();
   const phone=String(extra.phone||currentUserProfile?.phone||"").replace(/\D/g,"");
   const email=String(extra.email||user.email||"").trim().toLowerCase();
@@ -2531,13 +2532,19 @@ async function ensureCustomerProfile(user,extra={}){
   try{
     const {r,d}=await apiPost("/api/registerCustomerProfile",{email,name:name.length>=2?name:"ग्राहक",phone});
     if(r.ok&&d.success){
+      try{await user.getIdToken(true);}catch(_){}
       const {r:gr,d:gd}=await apiPost("/api/getCustomerProfile",{});
       if(gr.ok&&gd.success&&gd.profile){
         currentUserProfile=gd.profile;
         writeStored("sb_prof_"+user.uid,currentUserProfile);
       }
+    }else{
+      lastCustomerSyncErr=String(d?.error||`HTTP ${r.status}`);
+      if(r.status===409||/already/i.test(lastCustomerSyncErr)){
+        try{await user.getIdToken(true);}catch(_){}
+      }
     }
-  }catch(_){}
+  }catch(err){lastCustomerSyncErr=err?.message||"sync_error";}
   return currentUserProfile;
 }
 
@@ -2567,6 +2574,8 @@ async function loadUserProfileData(user){
         await ensureCustomerProfile(user);
         return;
       }
+    }else if(r.status===403){
+      await ensureCustomerProfile(user);
     }
   }catch(_){}
   try{
@@ -2746,144 +2755,69 @@ function showAccountProfile(startScreen="menu",focusField=""){
 }
 window.showAccountProfile=showAccountProfile;
 /* CHECKOUT, INSTANT OPENING, WORKER-SYNCED ORDER, PAYTM & REFUND */
-function renderCheckoutSummary(){
-  const b=computeBillBreakdown($("checkoutUseWallet").checked);
-  $("checkoutBillSummary").innerHTML=renderBillBoxHtml(b);
-  const availPts=Math.max(0,Math.floor(Number(currentUserProfile?.pointsBalance||0)));
-  const maxWalletUse=computeBillBreakdown(true).walletDiscount;
-  if(availPts>0&&maxWalletUse>0){
-    $("walletOptionBox").classList.remove("hidden");
-    $("walletAvailLabel").textContent=L(`उपलब्ध: ${availPts} pts (${money(availPts/100)}) — 25% तक छूट`,`Available: ${availPts} pts (${money(availPts/100)}) — up to 25% off`);
-    $("walletPreviewAmt").textContent="−"+money(maxWalletUse);
-  }else{
-    $("walletOptionBox").classList.add("hidden");
-    $("checkoutUseWallet").checked=false;
-  }
+function openCheckoutModal(){
+  if(!auth.currentUser){showAuth("login");return;}
+  if(!cart.length){alert(t("cartEmpty"));return;}
+  pushNav({view:"checkout"});
 }
+window.openCheckoutModal=openCheckoutModal;
+$("checkoutBackToCartBtn").onclick=goBackNav;
+$("checkoutGoHomeBtn").onclick=goHomeDirect;
+$("closeCheckout").onclick=goBackNav;
 
 function prepareCheckoutView(){
-  const user=auth.currentUser;
-  if(!user)return;
-  const p=getInstantProfile(user)||{};
-  if(!p.role)loadUserProfileData(user);
-  const defAddr=p.defaultAddress||{};
-  $("checkoutName").value=p.name||user.displayName||"";
+  const p=getInstantProfile(auth.currentUser)||{};
+  const def=p.defaultAddress||{};
+  $("checkoutName").value=p.name||auth.currentUser?.displayName||"";
   $("checkoutPhone").value=p.phone||"";
-  $("checkoutAddress").value=defAddr.address||"";
-  if($("checkoutCity"))$("checkoutCity").value=defAddr.city||"";
-  $("checkoutPin").value=defAddr.pinCode||"";
-  checkoutCoords={latitude:defAddr.latitude??null,longitude:defAddr.longitude??null};
+  $("checkoutAddress").value=def.address||"";
+  if($("checkoutCity"))$("checkoutCity").value=def.city||"";
+  $("checkoutPin").value=def.pinCode||"";
+  checkoutCoords={latitude:def.latitude??null,longitude:def.longitude??null};
   lastGpsAutoAddr="";
+  $("gpsStatusText").textContent=checkoutCoords.latitude?L("✓ सेव की हुई लोकेशन उपलब्ध है","✓ Saved GPS location available"):"";
   $("gpsTraceBox").classList.add("hidden");
-  $("gpsTraceBox").innerHTML="";
+  $("couponStatusMsg").textContent="";
   $("checkoutCoupon").value=appliedCoupon?.code||"";
-  $("couponStatusMsg").textContent=appliedCoupon?`✓ ${appliedCoupon.code} ${L("लागू है","applied")}`:"";
-  const pinList=serviceablePins.map(x=>typeof x==="string"?x:String(x?.pinCode||"")).filter(Boolean);
-  $("gpsStatusText").textContent=pinList.length
-    ?L("सक्रिय पिन कोड: ","Active PIN codes: ")+pinList.join(", ")
-    :L("6 अंकों का पिन कोड लिखते ही नीचे उपलब्धता दिखेगी।","Availability appears below once you enter a 6-digit PIN code.");
-
-  const codAllowed=globalCodEnabled&&p.codEnabled!==false&&p.codDisabled!==true;
+  hideNotice("checkoutNotice");
+  const codAllowed=globalCodEnabled&&p.codEnabled!==false;
   const codRadio=document.querySelector('input[name="payMethod"][value="cod"]');
   const paytmRadio=document.querySelector('input[name="payMethod"][value="paytm"]');
   codRadio.disabled=!codAllowed;
-  $("payOptCod").style.opacity=codAllowed?"1":"0.5";
-  $("codDesc").textContent=codAllowed?t("codDesc"):t("codDisabled");
   if(!codAllowed){
     paytmRadio.checked=true;
-    $("payOptCod").classList.remove("is-selected");
-    $("payOptPaytm").classList.add("is-selected");
+    $("codDesc").textContent=t("codDisabled");
   }else{
-    codRadio.checked=true;
-    $("payOptCod").classList.add("is-selected");
-    $("payOptPaytm").classList.remove("is-selected");
+    $("codDesc").textContent=t("codDesc");
   }
-  hideNotice("checkoutNotice");
+  syncPayOptStyles();
   renderCheckoutSummary();
   $("checkoutModal").classList.add("show");
 }
 
-function openCheckoutModal(){
-  const b=computeBillBreakdown(false);
-  if(!cart.length||b.invalidItems.length){pushNav({view:"cart"});return;}
-  if(!auth.currentUser){
-    showAuth("login");
-    showNotice("authNotice",L("ऑर्डर करने के लिए कृपया लॉगिन या खाता बनाएँ।","Please log in or sign up to place order."),"warn");
-    return;
-  }
-  pushNav({view:"checkout"});
+function syncPayOptStyles(){
+  const val=document.querySelector('input[name="payMethod"]:checked')?.value||"cod";
+  $("payOptCod").classList.toggle("is-selected",val==="cod");
+  $("payOptPaytm").classList.toggle("is-selected",val==="paytm");
+  $("placeOrderBtn").textContent=val==="paytm"?L("ऑर्डर बनाएँ व Paytm से भुगतान करें →","Create Order & Pay via Paytm →"):L("ऑर्डर कन्फर्म करें (COD) →","Confirm Order (COD) →");
 }
-window.openCheckoutModal=openCheckoutModal;
-$("closeCheckout").onclick=goBackNav;
-$("checkoutBackToCartBtn").onclick=goBackNav;
-$("checkoutGoHomeBtn").onclick=goHomeDirect;
-$("checkoutUseWallet").onchange=renderCheckoutSummary;
+document.querySelectorAll('input[name="payMethod"]').forEach(r=>r.onchange=syncPayOptStyles);
+$("checkoutUseWallet").onchange=()=>renderCheckoutSummary();
 
-document.querySelectorAll('input[name="payMethod"]').forEach(r=>{
-  r.onchange=()=>{
-    $("payOptCod").classList.toggle("is-selected",r.value==="cod"&&r.checked);
-    $("payOptPaytm").classList.toggle("is-selected",r.value==="paytm"&&r.checked);
-  };
-});
-
-$("getGpsBtn").onclick=async()=>{
-  const btn=$("getGpsBtn");
-  btn.disabled=true;btn.textContent=L("📍 लोकेशन ली जा रही है…","📍 Fetching GPS…");
-  hideNotice("checkoutNotice");
-  try{
-    const g=await requestDeviceGps();
-    checkoutCoords={latitude:g.latitude,longitude:g.longitude};
-    await traceGpsAndArea(g.latitude,g.longitude,"",{fromGps:true});
-  }catch(err){
-    showNotice("checkoutNotice",err.message,"error");
-  }finally{
-    btn.disabled=false;btn.textContent=t("getGpsBtn");
-  }
-};
-
-let pinCheckTimer=null;
-async function checkManualPinBelow(pin){
-  const clean=String(pin||"").replace(/\D/g,"");
-  if(!/^\d{6}$/.test(clean))return;
-  try{
-    await traceGpsAndArea(null,null,clean,{fromGps:false});
-  }catch(err){
-    const box=$("gpsTraceBox");
-    box.classList.remove("hidden","is-ok");
-    box.classList.add("is-bad");
-    box.textContent=err.message;
-  }
-}
-
-$("checkoutPin").addEventListener("input",()=>{
-  const v=$("checkoutPin").value.replace(/\D/g,"").slice(0,6);
-  if($("checkoutPin").value!==v)$("checkoutPin").value=v;
-  clearTimeout(pinCheckTimer);
-  if(v.length===6){
-    pinCheckTimer=setTimeout(()=>checkManualPinBelow(v),180);
+function renderCheckoutSummary(){
+  const pts=Math.max(0,Math.floor(Number(currentUserProfile?.pointsBalance||0)));
+  if(pts>0){
+    $("walletOptionBox").classList.remove("hidden");
+    $("walletAvailLabel").textContent=L(`उपलब्ध: ${pts} pts (${money(pts/100)}) · अधिकतम 25% छूट`,`Available: ${pts} pts (${money(pts/100)}) · Max 25% off`);
   }else{
-    $("gpsTraceBox").classList.add("hidden");
+    $("walletOptionBox").classList.add("hidden");
+    $("checkoutUseWallet").checked=false;
   }
-});
-
-$("checkAreaBtn").onclick=async()=>{
-  const pin=$("checkoutPin").value.trim().replace(/\D/g,"");
-  if(!/^\d{6}$/.test(pin)&&checkoutCoords.latitude==null){
-    showNotice("checkoutNotice",L("कृपया 6 अंकों का पिन कोड लिखें या GPS लोकेशन लें।","Please enter a 6-digit PIN code or use GPS."),"error");
-    $("checkoutPin").focus();
-    return;
-  }
-  const btn=$("checkAreaBtn");
-  btn.disabled=true;btn.textContent="…";
-  try{
-    if(/^\d{6}$/.test(pin))await traceGpsAndArea(null,null,pin,{fromGps:false});
-    else await traceGpsAndArea(checkoutCoords.latitude,checkoutCoords.longitude,"",{fromGps:true});
-  }catch(err){
-    showNotice("checkoutNotice",err.message,"error");
-  }finally{
-    btn.disabled=false;btn.textContent=t("checkAreaBtn");
-  }
-};
+  const b=computeBillBreakdown($("checkoutUseWallet").checked);
+  if(pts>0)$("walletPreviewAmt").textContent=b.walletDiscount>0?`− ${money(b.walletDiscount)}`:"";
+  $("checkoutBillSummary").innerHTML=renderBillBoxHtml(b);
+  return b;
+}
 
 $("applyCouponBtn").onclick=async()=>{
   const code=$("checkoutCoupon").value.trim().toUpperCase();
@@ -2891,573 +2825,519 @@ $("applyCouponBtn").onclick=async()=>{
   const b=computeBillBreakdown(false),btn=$("applyCouponBtn");
   btn.disabled=true;btn.textContent="…";
   try{
-    const {r,d}=await apiPost("/api/validateCoupon",{couponCode:code,subtotal:b.subtotalAll});
-    if(!r.ok||!d.success)throw new Error(d.error||L("कूपन मान्य नहीं है।","Invalid coupon."));
-    appliedCoupon={code:d.couponCode||code,discount:Number(d.discount||0)};
-    $("couponStatusMsg").innerHTML=`<span style="color:#15803d;font-weight:700">✓ ${esc(appliedCoupon.code)} ${L("लागू! बचत:","applied! Savings:")} ${money(appliedCoupon.discount)}</span>`;
+    const {r,d}=await apiPost("/api/validateCoupon",{code,orderTotal:b.subtotalAll});
+    if(!r.ok||!d.valid)throw new Error(d.error||L("यह कूपन कोड मान्य नहीं है।","Invalid coupon code."));
+    appliedCoupon={code:d.code||code,discount:Number(d.discount||0)};
+    $("couponStatusMsg").innerHTML=`<span style="color:#15803d;font-weight:700">✓ ${L("कूपन लागू हुआ:","Coupon applied:")} −${money(appliedCoupon.discount)}</span>`;
     renderCheckoutSummary();
   }catch(err){
     appliedCoupon=null;
     $("couponStatusMsg").innerHTML=`<span style="color:#dc2626">${esc(err.message)}</span>`;
     renderCheckoutSummary();
-  }finally{
-    btn.disabled=false;btn.textContent=t("applyBtn");
-  }
+  }finally{btn.disabled=false;btn.textContent=t("applyBtn");}
 };
 
-function friendlyOrderError(msg){
-  const m=String(msg||"");
-  if(/required permission|permission required/i.test(m)){
-    return L("आपका खाता Customer के रूप में सत्यापित नहीं है। कृपया लॉगआउट करके Customer खाते से लॉगिन करें।","Customer account permission required. Please log in with a Customer account.");
+$("getGpsBtn").onclick=async()=>{
+  const btn=$("getGpsBtn");btn.disabled=true;btn.textContent=L("📍 GPS लोकेशन ली जा रही है…","📍 Getting GPS location…");
+  try{
+    const g=await requestDeviceGps();
+    $("gpsStatusText").textContent=L(`✓ लोकेशन मिली: ${g.latitude}, ${g.longitude}`,"✓ Location fetched");
+    await traceGpsAndArea(g.latitude,g.longitude,$("checkoutPin").value.trim(),{target:"checkout",fromGps:true});
+  }catch(err){
+    $("gpsStatusText").textContent="⚠️ "+err.message;
+  }finally{btn.disabled=false;btn.textContent=t("getGpsBtn");}
+};
+
+$("checkAreaBtn").onclick=async()=>{
+  const pin=$("checkoutPin").value.trim().replace(/\D/g,""),btn=$("checkAreaBtn");
+  btn.disabled=true;btn.textContent="…";
+  try{
+    if(!Number.isFinite(checkoutCoords.latitude)&&!/^\d{6}$/.test(pin))throw new Error(L("कृपया 6 अंकों का पिन कोड लिखें या GPS लें।","Enter 6-digit PIN or fetch GPS."));
+    await traceGpsAndArea(checkoutCoords.latitude,checkoutCoords.longitude,pin,{target:"checkout",fromGps:false});
+  }catch(err){showNotice("checkoutNotice",err.message,"error");}
+  finally{btn.disabled=false;btn.textContent=t("checkAreaBtn");}
+};
+
+function friendlyOrderError(rawMsg){
+  const msg=String(rawMsg||"");
+  if(/required permission/i.test(msg)){
+    const extra=lastCustomerSyncErr?` [${lastCustomerSyncErr}]`:"";
+    const r=(currentUserProfile?.role||"").trim();
+    return L(
+      `आपका खाता Customer के रूप में सत्यापित नहीं है${r?` (वर्तमान रोल: ${r})`:""}${extra}। कृपया लॉगआउट करके Customer खाते से लॉगिन करें।`,
+      `Your account is not verified as Customer${r?` (role: ${r})`:""}${extra}. Please log out and sign in with a Customer account.`
+    );
   }
-  return m||L("ऑर्डर पूरा नहीं हो सका।","Could not place order.");
+  if(/invalid or expired authentication token/i.test(msg))return L("आपका लॉगिन सत्र समाप्त हो गया है। कृपया फिर से लॉगिन करें।","Session expired. Please log in again.");
+  return msg||L("ऑर्डर बन नहीं सका।","Could not place order.");
 }
 
 $("checkoutForm").onsubmit=async e=>{
   e.preventDefault();
-  hideNotice("checkoutNotice");
-  const user=auth.currentUser;
-  if(!user){showAuth("login");return;}
-  const name=$("checkoutName").value.trim();
-  const phone=$("checkoutPhone").value.trim().replace(/\D/g,"");
-  const rawAddress=$("checkoutAddress").value.trim();
-  const city=($("checkoutCity")?.value||"").trim();
-  const pinCode=$("checkoutPin").value.trim().replace(/\D/g,"");
-  const address=city&&!rawAddress.toLowerCase().includes(city.toLowerCase())?`${rawAddress}, ${city}`:rawAddress;
-
-  if(name.length<2||!/^\d{10}$/.test(phone)||rawAddress.length<8||!/^\d{6}$/.test(pinCode)){
-    showNotice("checkoutNotice",L("कृपया सही नाम, 10 अंकों का मोबाइल, पूरा पता और 6 अंकों का पिन कोड भरें।","Please fill valid name, 10-digit mobile, full address and 6-digit PIN code."),"error");
-    return;
+  const user=auth.currentUser;if(!user){showAuth("login");return;}
+  const b=renderCheckoutSummary();
+  if(!b.groups.length||b.invalidItems.length){showNotice("checkoutNotice",L("कृपया कार्ट की जाँच करें, कुछ सामान उपलब्ध नहीं है।","Please check cart, some items are unavailable."),"error");return;}
+  const name=$("checkoutName").value.trim(),phone=$("checkoutPhone").value.trim().replace(/\D/g,"");
+  const address=$("checkoutAddress").value.trim(),city=$("checkoutCity")?.value.trim()||"",pinCode=$("checkoutPin").value.trim().replace(/\D/g,"");
+  if(name.length<2||!/^\d{10}$/.test(phone)||address.length<8||!/^\d{6}$/.test(pinCode)){
+    showNotice("checkoutNotice",L("कृपया सही नाम, 10 अंकों का मोबाइल, पूरा पता व 6 अंकों का पिन कोड भरें।","Please fill valid name, 10-digit mobile, full address & 6-digit PIN."),"error");return;
   }
-  const b=computeBillBreakdown($("checkoutUseWallet").checked);
-  if(!b.groups.length){
-    showNotice("checkoutNotice",L("आपके कार्ट में कोई उपलब्ध सामान नहीं है।","No available items in your cart."),"error");
-    return;
-  }
-
   const paymentMethod=document.querySelector('input[name="payMethod"]:checked')?.value||"cod";
-  const useWallet=$("checkoutUseWallet").checked;
-  const saveDef=$("saveDefaultAddress").checked;
-  const btn=$("placeOrderBtn");
-  btn.disabled=true;btn.textContent=L("ऑर्डर हो रहा है…","Placing order…");
+  const btn=$("placeOrderBtn");btn.disabled=true;btn.textContent=L("ऑर्डर सुरक्षित किया जा रहा है…","Placing order…");hideNotice("checkoutNotice");
 
   try{
-    if(!currentUserProfile||!currentUserProfile.role){
-      await ensureCustomerProfile(user,{name,phone});
-    }
-    if(currentUserProfile?.role&&currentUserProfile.role!=="customer"){
-      throw new Error(L(`यह खाता '${currentUserProfile.role}' का है; ऑर्डर केवल Customer खाते से होता है।`,`This is a '${currentUserProfile.role}' account; please use a Customer account to order.`));
+    if(!currentUserProfile||!currentUserProfile.role)await ensureCustomerProfile(user,{name,phone});
+
+    if($("saveDefaultAddress").checked){
+      const defAddr={address,pinCode,city:city||currentUserProfile?.defaultAddress?.city||"",bio:currentUserProfile?.defaultAddress?.bio||"",coverPhotoUrl:currentUserProfile?.defaultAddress?.coverPhotoUrl||"",latitude:checkoutCoords.latitude,longitude:checkoutCoords.longitude};
+      apiPost("/api/updateCustomerProfile",{name,phone,defaultAddress:defAddr}).then(({r})=>{
+        if(r.ok&&currentUserProfile){currentUserProfile={...currentUserProfile,name,phone,defaultAddress:defAddr};writeStored("sb_prof_"+user.uid,currentUserProfile);}
+      }).catch(()=>{});
     }
 
-    if(saveDef){
-      const def={address:rawAddress,city,pinCode,latitude:checkoutCoords.latitude,longitude:checkoutCoords.longitude};
-      apiPost("/api/updateCustomerProfile",{name,phone,defaultAddress:def}).catch(()=>{});
-      currentUserProfile={...(currentUserProfile||{}),name,phone,defaultAddress:{...(currentUserProfile?.defaultAddress||{}),...def}};
-      writeStored("sb_prof_"+user.uid,currentUserProfile);
-      renderHeaderAvatar();
-    }
-
+    const fullAddr=city&&!address.toLowerCase().includes(city.toLowerCase())?`${address}, ${city}`:address;
     const payload={
-      address,customerName:name,customerPhone:phone,pinCode,
+      customerName:name,customerPhone:phone,deliveryAddress:fullAddr,pinCode,
       latitude:checkoutCoords.latitude,longitude:checkoutCoords.longitude,
-      paymentMethod,
-      couponCode:appliedCoupon?.code||"",
-      useWalletPoints:useWallet,
-      groups:b.groups.map(g=>({shopId:g.shopId,items:g.items.map(it=>({productId:it.productId,quantity:it.quantity}))}))
+      paymentMethod,couponCode:appliedCoupon?.code||"",useWallet:$("checkoutUseWallet").checked,
+      items:b.groups.flatMap(g=>g.items.map(it=>({productId:it.productId,quantity:it.quantity})))
     };
 
     let {r,d}=await apiPost("/api/createOrder",payload);
-    if(r.status===403&&/required permission/i.test(String(d?.error||""))){
+    if(r.status===403&&/required permission|customer|role|token/i.test(String(d?.error||""))){
+      try{await user.getIdToken(true);}catch(_){}
       await ensureCustomerProfile(user,{name,phone});
+      try{await user.getIdToken(true);}catch(_){}
       ({r,d}=await apiPost("/api/createOrder",payload));
     }
-    if(!r.ok||!d.success)throw new Error(friendlyOrderError(d.error));
+    if(!r.ok||!d.success)throw new Error(friendlyOrderError(d.error||"Order failed"));
 
-    if(d.paymentMethod==="paytm"&&d.paymentSessionId){
-      await openPaytmCheckout(d);
+    const orderIds=d.orderIds||[d.orderId];
+    const billSnapshot={
+      orderIds,customerName:name,customerPhone:phone,deliveryAddress:fullAddr,pinCode,paymentMethod,
+      paymentStatus:paymentMethod==="cod"?"pending":"paid",
+      items:b.groups.flatMap(g=>g.items),
+      subtotal:b.subtotalAll,deliveryFee:b.deliveryTotal,packingFee:b.packingTotal,platformFee:b.platformTotal,
+      gstAmount:b.gstTotal,couponDiscount:b.couponDiscount,walletDiscount:b.walletDiscount,
+      grandTotal:d.grandTotal??b.grandTotal,createdAt:new Date().toLocaleString(lang==="en"?"en-IN":"hi-IN")
+    };
+
+    if(paymentMethod==="paytm"){
+      const {r:pr,d:pd}=await apiPost("/api/initiatePaytmPayment",{orderIds,amount:billSnapshot.grandTotal});
+      if(!pr.ok||!pd.success)throw new Error(pd.error||L("Paytm भुगतान शुरू नहीं हो सका।","Could not start Paytm payment."));
+      lastPaytmSession={...pd,orderIds,amount:billSnapshot.grandTotal,billSnapshot};
+      openPaytmPaymentPage(lastPaytmSession);
+      pushNav({view:"paytm",session:lastPaytmSession});
     }else{
       cart=[];appliedCoupon=null;save();
-      loadProducts();loadUserProfileData(user);
-      showDigitalBill({
-        orderIds:d.orderIds||[d.orderId],
-        customerName:name,customerPhone:phone,deliveryAddress:address,pinCode,
-        paymentMethod:d.paymentMethod||paymentMethod,
-        totalAmount:d.customerTotal,
-        items:b.groups.flatMap(g=>g.items),
-        breakdown:{
-          groups:b.groups,subtotalAll:Number(d.subtotal??b.subtotalAll),
-          deliveryTotal:Number(d.deliveryTotal??b.deliveryTotal),
-          packingTotal:Number(d.packingTotal??b.packingTotal),
-          platformTotal:Number(d.platformTotal??b.platformTotal),
-          gstPct:Number(d.gstPct??b.gstPct),gstTotal:Number(d.gstTotal??b.gstTotal),
-          couponDiscount:Number(d.couponDiscount??b.couponDiscount),
-          walletPointsRedeemed:Number(d.walletPointsRedeemed??b.walletPointsRedeemed),
-          walletDiscount:Number(d.walletDiscount??b.walletDiscount),
-          grandTotal:Number(d.customerTotal??b.grandTotal)
-        }
-      });
+      renderProducts($("searchInput").value||"");
+      loadUserProfileData(user);loadProducts();
+      pushNav({view:"bill",bill:billSnapshot});
     }
-  }catch(err){
-    showNotice("checkoutNotice",friendlyOrderError(err.message),"error");
-  }finally{
-    btn.disabled=false;btn.textContent=L("ऑर्डर कन्फर्म करें →","Confirm Order →");
-  }
+  }catch(err){showNotice("checkoutNotice",err.message,"error");}
+  finally{btn.disabled=false;syncPayOptStyles();}
 };
 
-/* PAYTM CHECKOUT & VERIFICATION (MATCHES WORKER /api/paytm/initiate + /api/paytm/verify) */
-async function verifyPaytmNow(session,btn){
-  const user=auth.currentUser;if(!user||!session)return;
-  if(btn){btn.disabled=true;btn.textContent=L("पुष्टि हो रही है…","Confirming…");}
-  hideNotice("paytmModalNotice");
-  try{
-    const {r,d}=await apiPost("/api/paytm/verify",{orderId:session.paytmOrderId});
-    if(!r.ok||!d.success)throw new Error(d.error||L("भुगतान की पुष्टि नहीं हो सकी।","Payment confirmation failed."));
-    if(!d.paid){
-      const st=String(d.status||"PENDING");
-      throw new Error(L(`भुगतान अभी पूरा नहीं हुआ (स्थिति: ${st})। भुगतान पूरा करके फिर दबाएँ।`,`Payment not completed yet (Status: ${st}). Complete payment and tap again.`));
-    }
-    cart=[];appliedCoupon=null;save();
-    loadProducts();loadUserProfileData(user);
-    showDigitalBill({
-      orderIds:session.orderIds,
-      customerName:$("checkoutName").value.trim(),
-      customerPhone:$("checkoutPhone").value.trim(),
-      deliveryAddress:$("checkoutAddress").value.trim(),
-      pinCode:$("checkoutPin").value.trim(),
-      paymentMethod:"paytm",
-      totalAmount:session.amount,
-      items:[],breakdown:null,
-      statusNote:L("✓ Paytm भुगतान सफल व सत्यापित!","✓ Paytm payment verified!")
-    });
-  }catch(err){
-    showNotice("paytmModalNotice",err.message,"error");
-  }finally{
-    if(btn){btn.disabled=false;btn.textContent=t("verifyPayBtn");}
-  }
+function openPaytmPaymentPage(s){
+  const form=document.createElement("form");
+  form.method="POST";
+  form.action=`${s.paytmHost}/theia/api/v1/showPaymentPage?mid=${encodeURIComponent(s.mid)}&orderId=${encodeURIComponent(s.paytmOrderId)}`;
+  form.target="_blank";
+  [["mid",s.mid],["orderId",s.paytmOrderId],["txnToken",s.txnToken]].forEach(([k,v])=>{
+    const inp=document.createElement("input");inp.type="hidden";inp.name=k;inp.value=v;form.appendChild(inp);
+  });
+  document.body.appendChild(form);form.submit();form.remove();
 }
-
-async function openPaytmCheckout(orderResp){
-  const {r,d}=await apiPost("/api/paytm/initiate",{sessionId:orderResp.paymentSessionId});
-  if(!r.ok||!d.success||!d.checkoutUrl){
-    throw new Error(d.error||L("Paytm भुगतान शुरू नहीं हो सका।","Could not start Paytm payment."));
-  }
-  const session={
-    paymentSessionId:orderResp.paymentSessionId,
-    paytmOrderId:d.orderId||orderResp.paymentSessionId,
-    orderIds:orderResp.orderIds||[],
-    amount:Number(d.amount||orderResp.customerTotal||0),
-    paymentUrl:d.checkoutUrl
-  };
-  lastPaytmSession=session;
-  pushNav({view:"paytm",session});
-  const pop=window.open(session.paymentUrl,"_blank");
-  if(!pop){
-    showNotice("paytmModalNotice",L("ब्राउज़र ने Paytm विंडो ब्लॉक कर दी — नीचे 'Paytm भुगतान पेज फिर खोलें' दबाएँ।","Popup blocked — tap 'Reopen Paytm Payment Page' below."),"warn");
-  }
-  $("reopenPaytmBtn").onclick=()=>window.open(session.paymentUrl,"_blank");
-  $("verifyPaytmBtn").onclick=()=>verifyPaytmNow(session,$("verifyPaytmBtn"));
-}
+$("reopenPaytmBtn").onclick=()=>{if(lastPaytmSession)openPaytmPaymentPage(lastPaytmSession);};
 $("closePaytmModal").onclick=goBackNav;
 
-window.addEventListener("message",e=>{
-  if(e.data?.source==="sanchore-paytm"&&e.data?.value==="VERIFY"&&lastPaytmSession&&$("paytmModal").classList.contains("show")){
-    verifyPaytmNow(lastPaytmSession,$("verifyPaytmBtn"));
-  }
-});
+$("verifyPaytmBtn").onclick=async()=>{
+  if(!lastPaytmSession)return;
+  const btn=$("verifyPaytmBtn");btn.disabled=true;btn.textContent=L("जाँच हो रही है…","Verifying…");hideNotice("paytmModalNotice");
+  try{
+    const {r,d}=await apiPost("/api/verifyPaytmPayment",{orderIds:lastPaytmSession.orderIds,paytmOrderId:lastPaytmSession.paytmOrderId});
+    if(!r.ok||!d.success||d.status!=="TXN_SUCCESS")throw new Error(d.message||d.error||L("भुगतान अभी पूरा नहीं हुआ है।","Payment is not completed yet."));
+    cart=[];appliedCoupon=null;save();
+    renderProducts($("searchInput").value||"");
+    loadUserProfileData(auth.currentUser);loadProducts();
+    const paidBill={...lastPaytmSession.billSnapshot,paymentStatus:"paid",txnId:d.txnId||""};
+    pushNav({view:"bill",bill:paidBill});
+  }catch(err){showNotice("paytmModalNotice",err.message,"error");}
+  finally{btn.disabled=false;btn.textContent=t("verifyPayBtn");}
+};
 
-/* DIGITAL BILL / INVOICE */
 function renderDigitalBillView(bill){
-  if(!bill)return;
   lastRenderedBill=bill;
-  const rows=(bill.items&&bill.items.length)?bill.items.map(it=>`<tr><td>${esc(it.name)} × ${it.quantity}</td><td>${money(it.price)}</td><td>${money(it.total||(it.price*it.quantity))}</td></tr>`).join(""):"";
-  const bd=bill.breakdown;
+  const rows=(bill.items||[]).map(it=>`<tr><td>${esc(it.name)} × ${it.quantity}</td><td>${money(it.price)}</td><td>${money(it.total||(it.price*it.quantity))}</td></tr>`).join("");
   $("billContent").innerHTML=`<div class="invoice-box">
-    <div style="display:flex;justify-content:space-between;align-items:start;border-bottom:2px solid var(--green);padding-bottom:10px;margin-bottom:10px">
-      <div><b style="font-size:18px;color:var(--green)">🛍️ SANCHORE BAZAAR</b><div class="muted" style="font-size:11.5px">Sanchore, Rajasthan · +91 98288 34349</div></div>
-      <div style="text-align:right"><span class="status-badge">INVOICE</span><div class="muted" style="font-size:11px;margin-top:3px">${new Date().toLocaleString("en-IN")}</div></div>
+    <div style="display:flex;justify-content:space-between;align-items:start;border-bottom:1.5px solid #e2ece5;padding-bottom:10px;margin-bottom:10px">
+      <div><h2 style="margin:0;color:var(--green)">🛍️ SANCHORE BAZAAR</h2><div class="muted" style="font-size:12px">Sanchore, Rajasthan · +91 98288 34349</div></div>
+      <span class="status-badge">${bill.paymentStatus==="paid"?"✓ PAID":"COD"}</span>
     </div>
-    ${bill.statusNote?`<div class="notice show">${esc(bill.statusNote)}</div>`:""}
     <div style="font-size:12.5px;margin-bottom:8px">
-      <div><b>${t("billOrderId")}:</b> ${esc((bill.orderIds||[]).join(", "))}</div>
+      <div><b>${t("billOrderId")}:</b> ${esc((bill.orderIds||[bill.id]).join(", "))}</div>
       <div><b>${t("billCustomer")}:</b> ${esc(bill.customerName)} (${esc(bill.customerPhone)})</div>
-      <div><b>${t("billAddr")}:</b> ${esc(bill.deliveryAddress)} - ${esc(bill.pinCode||"")}</div>
-      <div><b>${t("billPayMode")}:</b> ${esc(String(bill.paymentMethod||"").toUpperCase())}</div>
+      <div><b>${t("billAddr")}:</b> ${esc(bill.deliveryAddress)} - ${esc(bill.pinCode)}</div>
+      <div><b>${t("billPayMode")}:</b> ${esc(String(bill.paymentMethod||"cod").toUpperCase())}${bill.txnId?` · Txn: ${esc(bill.txnId)}`:""}</div>
     </div>
-    ${rows?`<table class="invoice-table"><thead><tr><th>${t("billColItem")}</th><th>${t("billColRate")}</th><th>${t("billColAmt")}</th></tr></thead><tbody>${rows}</tbody></table>`:""}
-    ${bd?`<div class="bill-box" style="margin:8px 0 0">${renderBillBoxHtml(bd)}</div>`
-      :`<div class="bill-row total" style="border-top:1.5px dashed #b9cec0;padding-top:10px;margin-top:10px"><span>${t("billTotalLbl")}</span><span>${money(bill.totalAmount)}</span></div>`}
+    <table class="invoice-table"><thead><tr><th>${t("billColItem")}</th><th>${t("billColRate")}</th><th>${t("billColAmt")}</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="bill-row"><span>${t("itemSubtotal")}</span><span>${money(bill.subtotal)}</span></div>
+    <div class="bill-row"><span>${t("delCharge")}</span><span>${bill.deliveryFee>0?money(bill.deliveryFee):t("free")}</span></div>
+    <div class="bill-row"><span>${t("packFee")}</span><span>${money(bill.packingFee)}</span></div>
+    <div class="bill-row"><span>${t("platFee")}</span><span>${money(bill.platformFee)}</span></div>
+    <div class="bill-row"><span>GST</span><span>${money(bill.gstAmount)}</span></div>
+    ${Number(bill.couponDiscount||0)>0?`<div class="bill-row discount"><span>${t("couponDisc")}</span><span>− ${money(bill.couponDiscount)}</span></div>`:""}
+    ${Number(bill.walletDiscount||0)>0?`<div class="bill-row discount"><span>${t("walletDisc")}</span><span>− ${money(bill.walletDiscount)}</span></div>`:""}
+    <div class="bill-row total"><span>${t("billTotalLbl")}</span><span>${money(bill.grandTotal)}</span></div>
   </div>`;
   $("billModal").classList.add("show");
 }
-function showDigitalBill(bill){pushNav({view:"bill",bill});}
-$("closeBillModal").onclick=goHomeDirect;
+$("closeBillModal").onclick=goBackNav;
 $("billViewOrdersBtn").onclick=()=>openOrdersDrawer();
 
-/* INSTANT ORDERS DRAWER (DIRECT FIRESTORE + ZERO LOADING TEXT) */
+/* ORDERS DRAWER (INSTANT CACHE + BACKGROUND REFRESH) & FULL-ORDER REFUND */
+function openOrdersDrawer(){pushNav({view:"orders"});}
+
+async function loadAndRenderOrders(){
+  const user=auth.currentUser;if(!user)return;
+  const cached=readStored("sb_orders_"+user.uid,null);
+  if(Array.isArray(cached)&&cached.length){
+    customerOrders=cached;
+    renderOrdersList();
+  }else{
+    $("orderItems").innerHTML=`<p class="muted" style="padding:20px;text-align:center">${L("ऑर्डर लोड हो रहे हैं…","Loading orders…")}</p>`;
+  }
+  try{
+    let list=[];
+    try{
+      const {r,d}=await apiPost("/api/getCustomerOrders",{});
+      if(r.ok&&d.success&&Array.isArray(d.orders))list=d.orders;
+    }catch(_){}
+    if(!list.length){
+      const snap=await db.collection("orders").where("customerId","==",user.uid).get();
+      list=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    }
+    customerOrders=list;
+    writeStored("sb_orders_"+user.uid,list.map(o=>({...o,createdAt:o.createdAt?.seconds?{seconds:o.createdAt.seconds}:o.createdAt})));
+    renderOrdersList();
+  }catch(err){
+    if(!customerOrders.length)$("orderItems").innerHTML=`<p class="muted" style="padding:20px">${esc(err.message)}</p>`;
+  }
+}
+
 function renderOrdersList(){
-  const box=$("orderItems");
-  if(!customerOrders.length){box.innerHTML=`<p class="muted" style="padding:20px 0">${t("noOrders")}</p>`;return;}
-  box.innerHTML=customerOrders.map(o=>{
-    const items=(o.items||[]).map(it=>`${esc(it.name)} × ${it.quantity}`).join(", ");
-    const st=o.status||"placed",cls=st==="cancelled"||st==="rejected"||st==="payment_failed"?"err":(st==="placed"||st==="pending_payment"?"warn":"");
-    const canRefund=st==="delivered"&&o.paymentStatus==="paid"&&!o.refundRequestPending&&(!o.refundStatus||o.refundStatus==="none");
+  if(!customerOrders.length){
+    $("orderItems").innerHTML=`<div style="text-align:center;padding:30px 10px" class="muted"><p>${t("noOrders")}</p><button type="button" class="btn" onclick="goBackNav()">${t("backBtn")}</button></div>`;
+    return;
+  }
+  const statusMap={
+    pending:L("लंबित (Pending)","Pending"),
+    accepted:L("स्वीकृत (Accepted)","Accepted"),
+    packed:L("पैक किया गया","Packed"),
+    out_for_delivery:L("डिलीवरी के लिए निकला","Out for Delivery"),
+    delivered:L("डिलीवर हो गया ✓","Delivered ✓"),
+    cancelled:L("रद्द किया गया","Cancelled")
+  };
+  $("orderItems").innerHTML=customerOrders.map(o=>{
+    const st=o.status||"pending";
+    const badgeCls=st==="delivered"?"":(st==="cancelled"?"err":"warn");
+    const itemsTxt=(o.items||[]).map(i=>`${esc(i.name)} × ${i.quantity}`).join(", ");
+    const canRefund=st==="delivered"&&(!o.refundStatus||o.refundStatus==="none");
     return `<div class="order-card">
-      <div class="order-head"><b>#${esc((o.id||"").slice(0,10))}</b><span class="status-badge ${cls}">${esc(st.toUpperCase())}</span></div>
-      <div class="muted" style="font-size:12px">${esc(o.shopName||"")} · ${esc(String(o.paymentMethod||"").toUpperCase())} (${esc(o.paymentStatus||"pending")})</div>
-      <div style="font-size:13px;margin:6px 0">${items}</div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:6px;flex-wrap:wrap">
-        <b style="color:var(--green)">${money(o.totalAmount)}</b>
-        <div style="display:flex;gap:6px">
-          <button type="button" class="softbtn" style="padding:6px 9px;font-size:12px" onclick="viewOrderBill('${esc(o.id)}')">${t("viewBillBtn")}</button>
-          ${canRefund?`<button type="button" class="softbtn" style="padding:6px 9px;font-size:12px;color:#b45309" onclick="openRefundModal('${esc(o.id)}')">${t("refundBtn")}</button>`:""}
-        </div>
+      <div class="order-head"><b>#${esc(o.id.slice(-8).toUpperCase())}</b><span class="status-badge ${badgeCls}">${esc(statusMap[st]||st)}</span></div>
+      <div class="muted" style="font-size:12px;margin-bottom:6px">${itemsTxt}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:13.5px;margin-bottom:8px"><span>${esc(String(o.paymentMethod||"cod").toUpperCase())}</span><b>${money(o.customerTotal)}</b></div>
+      ${o.refundStatus&&o.refundStatus!=="none"?`<div class="muted" style="font-size:12px;color:#b45309;margin-bottom:6px">${t("refundPending")}: ${esc(o.refundStatus)}</div>`:""}
+      <div style="display:flex;gap:8px">
+        <button class="softbtn" style="flex:1;padding:7px 10px;font-size:12.5px" onclick="viewOrderBill('${esc(o.id)}')">${t("viewBillBtn")}</button>
+        ${canRefund?`<button class="softbtn" style="flex:1;padding:7px 10px;font-size:12.5px;color:#dc2626" onclick="openRefundModal('${esc(o.id)}')">${t("refundBtn")}</button>`:""}
       </div>
-      ${(o.refundRequestPending||(o.refundStatus&&o.refundStatus!=="none"))?`<div class="muted" style="font-size:11.5px;margin-top:5px">${t("refundPending")} (${esc(o.refundStatus||"pending")})</div>`:""}
     </div>`;
   }).join("");
 }
 
-async function loadAndRenderOrders(){
-  const user=auth.currentUser;if(!user)return;
-  if(!customerOrders.length){
-    const cached=readStored("sb_orders_"+user.uid,[]);
-    if(Array.isArray(cached)&&cached.length)customerOrders=cached;
-  }
-  renderOrdersList();
-  try{
-    const snap=await db.collection("orders").where("customerId","==",user.uid).get();
-    const list=snap.docs.map(doc=>{
-      const d=doc.data()||{};
-      const ts=d.createdAt?.toMillis?d.createdAt.toMillis():Date.parse(d.createdAt||0)||0;
-      return{
-        id:doc.id,ts,
-        shopId:d.shopId||"",shopName:shopMap[d.shopId]?.name||"",
-        customerName:d.customerName||"",customerPhone:d.customerPhone||"",
-        deliveryAddress:d.address||"",pinCode:d.pinCode||"",
-        paymentMethod:d.paymentMethod||"cod",paymentStatus:d.paymentStatus||"pending",
-        status:d.status||"placed",items:Array.isArray(d.items)?d.items:[],
-        subtotal:Number(d.subtotal||0),
-        deliveryFee:Number(d.customerDeliveryTotal??d.deliveryChargeSnapshot??0),
-        packingFee:Number(d.packingFeeSnapshot||0),
-        platformFee:Number(d.platformFeeSnapshot||0),
-        gstAmount:Number(d.gstAmountSnapshot||0),
-        couponDiscount:Number(d.couponDiscount||0),
-        walletPointsRedeemed:Number(d.walletPointsRedeemed||0),
-        walletDiscount:Number(d.walletDiscount||0),
-        totalAmount:Number(d.customerTotal??d.subtotal??0),
-        refundRequestPending:d.refundRequestPending===true,
-        refundStatus:d.refundStatus||(d.refundRequestPending?"pending":"none")
-      };
-    }).sort((a,b)=>b.ts-a.ts);
-    customerOrders=list;
-    writeStored("sb_orders_"+user.uid,list);
-    if($("ordersDrawer").classList.contains("show"))renderOrdersList();
-  }catch(err){
-    if(!customerOrders.length)$("orderItems").innerHTML=`<div class="notice is-error show">${esc(err.message)}</div>`;
-  }
-}
-
-function openOrdersDrawer(){pushNav({view:"orders"});}
-window.openOrdersDrawer=openOrdersDrawer;
-
 window.viewOrderBill=oid=>{
   const o=customerOrders.find(x=>x.id===oid);if(!o)return;
-  showDigitalBill({
-    orderIds:[o.id],customerName:o.customerName,customerPhone:o.customerPhone,
-    deliveryAddress:o.deliveryAddress,pinCode:o.pinCode||"",paymentMethod:o.paymentMethod,
-    totalAmount:o.totalAmount,items:o.items||[],
-    breakdown:{groups:[o],subtotalAll:Number(o.subtotal||0),deliveryTotal:Number(o.deliveryFee||0),packingTotal:Number(o.packingFee||0),platformTotal:Number(o.platformFee||0),gstPct:0,gstTotal:Number(o.gstAmount||0),couponDiscount:Number(o.couponDiscount||0),walletPointsRedeemed:Number(o.walletPointsRedeemed||0),walletDiscount:Number(o.walletDiscount||0),grandTotal:Number(o.totalAmount||0)}
-  });
+  pushNav({view:"bill",bill:{
+    orderIds:[o.id],customerName:o.customerName,customerPhone:o.customerPhone,deliveryAddress:o.deliveryAddress,
+    pinCode:o.pinCode,paymentMethod:o.paymentMethod,paymentStatus:o.paymentStatus,txnId:o.paymentTransactionId||"",
+    items:o.items||[],subtotal:o.subtotal,deliveryFee:o.deliveryFee,packingFee:o.packingFee,platformFee:o.platformFee,
+    gstAmount:o.gstAmount,couponDiscount:o.couponDiscount,walletDiscount:o.walletDiscount,grandTotal:o.customerTotal
+  }});
 };
-
-window.openRefundModal=oid=>{pushNav({view:"refund",orderId:oid});};
+window.openRefundModal=oid=>pushNav({view:"refund",orderId:oid});
 $("closeRefundModal").onclick=goBackNav;
+
 $("refundForm").onsubmit=async e=>{
-  e.preventDefault();if(!auth.currentUser)return;
-  const btn=$("refundSubmitBtn");btn.disabled=true;btn.textContent=L("भेजा जा रहा है…","Submitting…");
+  e.preventDefault();
+  const oid=$("refundOrderId").value,btn=$("refundSubmitBtn");
+  btn.disabled=true;btn.textContent=L("अनुरोध भेजा जा रहा है…","Submitting request…");hideNotice("refundNotice");
   try{
-    const {r,d}=await apiPost("/api/requestRefund",{
-      orderId:$("refundOrderId").value,reasonType:$("refundReasonType").value,
-      packageOpened:$("refundOpened").checked,reason:$("refundReasonText").value.trim()
+    const {r,d}=await apiPost("/api/createRefundRequest",{
+      orderId:oid,reasonType:$("refundReasonType").value,
+      reasonText:$("refundReasonText").value.trim(),opened:$("refundOpened").checked
     });
-    if(!r.ok||!d.success)throw new Error(d.error||L("रिफंड अनुरोध असफल रहा।","Refund request failed."));
-    goBackNav();alert(L("✓ रिफंड अनुरोध भेज दिया गया है!","✓ Refund request submitted!"));openOrdersDrawer();
+    if(!r.ok||!d.success)throw new Error(d.error||L("रिफंड अनुरोध भेजा नहीं जा सका।","Could not submit refund request."));
+    goBackNav();loadAndRenderOrders();
   }catch(err){showNotice("refundNotice",err.message,"error");}
   finally{btn.disabled=false;btn.textContent=t("refSubmitBtn");}
 };
 
-/* AUTH, DESK LAMP PHYSICS WITH SOUND (STARTS OFF), OTP FLOW & SESSION */
-let pendingOtp=null,otpTimer=null,otpSecondsLeft=0,sbLampKeepOn=false;
-const sbOtpSlots=()=>[...document.querySelectorAll(".sb-v15-slot")];
-const sbOtpCode=()=>sbOtpSlots().map(s=>s.value).join("");
-
-function sbSyncOtp(){
-  const len=sbOtpCode().length,pct=Math.round((len/6)*100);
-  const box=$("sbOtpBtnBox");if(box)box.style.setProperty("--otp-pct",pct+"%");
-  $("sbOtpCard")?.classList.remove("is-err");
-  $("registrationOtp").value=sbOtpCode();
-}
-function sbResetV15(){
-  const c=$("sbOtpCard");if(c){c.classList.remove("is-err","is-verified");c.hidden=true;}
-  $("authCard")?.classList.remove("is-otp-view","is-verified","has-retry");
-  $("sbOtpInfo")?.classList.remove("show");
-  $("sbOtpIcon").textContent="🔒";$("sbOtpTitle").textContent=t("otpTitle");$("sbOtpSub").textContent=t("otpSub");
-  sbOtpSlots().forEach(s=>{s.value="";s.disabled=false;});sbSyncOtp();
-}
-sbOtpSlots().forEach((slot,i,all)=>{
-  slot.addEventListener("input",()=>{
-    slot.value=slot.value.replace(/\D/g,"").slice(-1);sbSyncOtp();
-    if(slot.value&&i<5)all[i+1].focus();
-    if(sbOtpCode().length===6&&pendingOtp)verifyRegistrationOtpNow();
+/* 3D LAMP WITH SOUND + V15 OTP & CUSTOMER AUTH */
+(function initSbDeskLamp(){
+  const m=$("authModal"),ct=$("sbCordTarget"),bp=$("sbBeadPath"),kg=$("sbKnobGroup");
+  if(!m||!ct||!bp||!kg)return;
+  const tones=["gold","blue","pink","green","white"];let ti=0,dragging=false,sx=0,sy=0,dx=0,dy=0,vx=0,vy=0,raf=null,moved=false;
+  let audioCtx=null;
+  function playLampTone(kind){
+    try{
+      const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      if(!audioCtx)audioCtx=new AC();
+      if(audioCtx.state==="suspended")audioCtx.resume();
+      const now=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+      osc.connect(gain);gain.connect(audioCtx.destination);
+      if(kind==="pull"){
+        osc.type="triangle";
+        const on=!m.classList.contains("sb-lamp-on");
+        osc.frequency.setValueAtTime(on?320:520,now);
+        osc.frequency.exponentialRampToValueAtTime(on?780:210,now+0.09);
+        gain.gain.setValueAtTime(0.16,now);gain.gain.exponentialRampToValueAtTime(0.001,now+0.12);
+        osc.start(now);osc.stop(now+0.13);
+      }else if(kind==="tap"){
+        osc.type="sine";
+        osc.frequency.setValueAtTime(860,now);
+        osc.frequency.exponentialRampToValueAtTime(1180,now+0.06);
+        gain.gain.setValueAtTime(0.1,now);gain.gain.exponentialRampToValueAtTime(0.001,now+0.08);
+        osc.start(now);osc.stop(now+0.09);
+      }else if(kind==="snap"){
+        osc.type="sine";
+        osc.frequency.setValueAtTime(180,now);
+        osc.frequency.exponentialRampToValueAtTime(95,now+0.05);
+        gain.gain.setValueAtTime(0.045,now);gain.gain.exponentialRampToValueAtTime(0.001,now+0.06);
+        osc.start(now);osc.stop(now+0.065);
+      }
+    }catch(_){}
+  }
+  const draw=(x,y)=>{
+    const kx=x,ky=76+y,cx=kx*0.42,cy=ky*0.5;
+    bp.setAttribute("d",`M 0 0 Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${kx.toFixed(1)} ${ky.toFixed(1)}`);
+    kg.setAttribute("transform",`translate(${kx.toFixed(1)}, ${ky.toFixed(1)}) rotate(${(-kx*0.45).toFixed(1)})`);
+    ct.style.transform=`translate(${kx}px, ${y}px)`;
+  };
+  const spring=()=>{
+    if(dragging)return;
+    vx=(vx+(-dx)*0.16)*0.76;vy=(vy+(-dy)*0.16)*0.76;dx+=vx;dy+=vy;draw(dx,dy);
+    if(Math.abs(dx)>0.2||Math.abs(dy)>0.2||Math.abs(vx)>0.2||Math.abs(vy)>0.2)raf=requestAnimationFrame(spring);
+    else{dx=0;dy=0;draw(0,0);raf=null;}
+  };
+  ct.addEventListener("pointerdown",e=>{
+    e.preventDefault();dragging=true;moved=false;if(raf){cancelAnimationFrame(raf);raf=null;}
+    sx=e.clientX;sy=e.clientY;ct.setPointerCapture?.(e.pointerId);
   });
-  slot.addEventListener("keydown",e=>{if(e.key==="Backspace"&&!slot.value&&i>0){all[i-1].focus();all[i-1].value="";sbSyncOtp();}});
+  ct.addEventListener("pointermove",e=>{
+    if(!dragging)return;
+    let nx=e.clientX-sx,ny=e.clientY-sy,dist=Math.hypot(nx,ny);
+    if(dist>7)moved=true;if(dist>86){const k=86/dist;nx*=k;ny*=k;}
+    dx=nx;dy=Math.max(-28,ny);draw(dx,dy);
+  });
+  const end=()=>{
+    if(!dragging)return;dragging=false;
+    const dist=Math.hypot(dx,dy);
+    if(!moved&&dist<10){playLampTone("tap");ti=(ti+1)%tones.length;m.dataset.tone=tones[ti];}
+    else if(dist>=34){playLampTone("pull");m.classList.toggle("sb-lamp-on");if(m.classList.contains("sb-lamp-on"))setTimeout(()=>$("email")?.focus(),280);}
+    else if(dist>=12)playLampTone("snap");
+    raf=requestAnimationFrame(spring);
+  };
+  ct.addEventListener("pointerup",end);ct.addEventListener("pointercancel",end);
+})();
+
+let pendingOtp=null,otpTimer=null,otpRetryReady=false;
+const v15Card=$("sbOtpCard"),v15Slots=Array.from(document.querySelectorAll(".sb-v15-slot")),v15Bar=$("sbOtpBar"),v15Hidden=$("registrationOtp"),v15Info=$("sbOtpInfo");
+const showV15Info=msg=>{if(!v15Info)return;v15Info.textContent=msg;v15Info.classList.toggle("show",!!msg);};
+function syncV15Code(){
+  const code=v15Slots.map(s=>s.value).join("");
+  v15Hidden.value=code;
+  v15Bar.style.setProperty("--otp-pct",(code.length/6*100)+"%");
+  v15Card.classList.remove("is-err");
+  if(code.length===6&&pendingOtp&&!v15Card.classList.contains("is-verified"))setTimeout(()=>verifyOtpBtnHandler(),110);
+}
+v15Slots.forEach((slot,i)=>{
+  slot.addEventListener("input",e=>{
+    const v=e.target.value.replace(/\D/g,"");slot.value=v?v[0]:"";
+    if(slot.value&&i<5)v15Slots[i+1].focus();
+    syncV15Code();
+  });
+  slot.addEventListener("keydown",e=>{if(e.key==="Backspace"&&!slot.value&&i>0){v15Slots[i-1].focus();v15Slots[i-1].value="";syncV15Code();}});
   slot.addEventListener("paste",e=>{
     e.preventDefault();
-    const d=(e.clipboardData.getData("text")||"").replace(/\D/g,"").slice(0,6);
-    d.split("").forEach((c,j)=>{if(all[j])all[j].value=c;});sbSyncOtp();
-    if(all[Math.min(d.length,5)])all[Math.min(d.length,5)].focus();
-    if(d.length===6&&pendingOtp)verifyRegistrationOtpNow();
+    const digits=(e.clipboardData||window.clipboardData).getData("text").replace(/\D/g,"").slice(0,6);
+    if(!digits)return;
+    digits.split("").forEach((d,idx)=>{if(v15Slots[idx])v15Slots[idx].value=d;});
+    v15Slots[Math.min(digits.length,5)].focus();syncV15Code();
   });
 });
 
-function setLampOn(on){$("authModal").classList.toggle("sb-lamp-on",!!on);}
-(function initSbDeskLamp(){
-  const target=$("sbCordTarget"),bead=$("sbBeadPath"),knob=$("sbKnobGroup");
-  if(!target||!bead||!knob)return;
-  const tones=["gold","blue","pink","green","white"];
-  let toneIdx=0,drag=false,sx=0,sy=0,moved=false,tx=0,ty=76,vx=0,vy=0,raf=0;
-
-  let lampAudioCtx=null;
-  function getLampAudio(){
-    const AC=window.AudioContext||window.webkitAudioContext;
-    if(!AC)return null;
-    if(!lampAudioCtx)lampAudioCtx=new AC();
-    if(lampAudioCtx.state==="suspended")lampAudioCtx.resume().catch(()=>{});
-    return lampAudioCtx;
-  }
-  function playLampSwitchSound(isOn){
-    try{
-      const ctx=getLampAudio();if(!ctx)return;
-      const now=ctx.currentTime;
-      const o1=ctx.createOscillator(),g1=ctx.createGain();
-      o1.type="triangle";
-      o1.frequency.setValueAtTime(isOn?520:420,now);
-      o1.frequency.exponentialRampToValueAtTime(isOn?980:220,now+0.045);
-      g1.gain.setValueAtTime(0.22,now);
-      g1.gain.exponentialRampToValueAtTime(0.001,now+0.06);
-      o1.connect(g1);g1.connect(ctx.destination);
-      o1.start(now);o1.stop(now+0.065);
-
-      const o2=ctx.createOscillator(),g2=ctx.createGain();
-      o2.type="sine";
-      o2.frequency.setValueAtTime(isOn?660:320,now+0.03);
-      o2.frequency.exponentialRampToValueAtTime(isOn?880:180,now+0.11);
-      g2.gain.setValueAtTime(0.12,now+0.03);
-      g2.gain.exponentialRampToValueAtTime(0.001,now+0.12);
-      o2.connect(g2);g2.connect(ctx.destination);
-      o2.start(now+0.03);o2.stop(now+0.13);
-    }catch(_){}
-  }
-  function playLampTapSound(idx){
-    try{
-      const ctx=getLampAudio();if(!ctx)return;
-      const now=ctx.currentTime;
-      const freqs=[587,659,740,784,880];
-      const f=freqs[idx%freqs.length];
-      const o=ctx.createOscillator(),g=ctx.createGain();
-      o.type="sine";
-      o.frequency.setValueAtTime(f,now);
-      o.frequency.exponentialRampToValueAtTime(f*1.18,now+0.08);
-      g.gain.setValueAtTime(0.16,now);
-      g.gain.exponentialRampToValueAtTime(0.001,now+0.11);
-      o.connect(g);g.connect(ctx.destination);
-      o.start(now);o.stop(now+0.12);
-    }catch(_){}
-  }
-
-  function step(){
-    const fx=-0.22*tx,fy=0.22*(76-ty);vx=(vx+fx)*0.78;vy=(vy+fy)*0.78;tx+=vx;ty+=vy;
-    bead.setAttribute("d",`M 0 0 Q ${(tx*0.35).toFixed(1)} ${(ty*0.55).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`);
-    knob.setAttribute("transform",`translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) rotate(${(-tx*0.45).toFixed(1)})`);
-    if(!drag&&Math.abs(tx)<0.2&&Math.abs(ty-76)<0.2&&Math.abs(vx)<0.1&&Math.abs(vy)<0.1){
-      tx=0;ty=76;bead.setAttribute("d","M 0 0 L 0 76");knob.setAttribute("transform","translate(0, 76)");raf=0;return;
-    }
-    raf=requestAnimationFrame(step);
-  }
-  function kick(){if(!raf)raf=requestAnimationFrame(step);}
-  target.addEventListener("pointerdown",e=>{
-    e.preventDefault();getLampAudio();
-    drag=true;moved=false;sx=e.clientX;sy=e.clientY;
-    target.setPointerCapture(e.pointerId);
-    if(raf){cancelAnimationFrame(raf);raf=0;}
-  });
-  window.addEventListener("pointermove",e=>{
-    if(!drag)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.hypot(dx,dy)>8)moved=true;
-    tx=Math.max(-68,Math.min(68,dx*0.8));ty=Math.max(42,Math.min(160,76+dy*0.8));
-    bead.setAttribute("d",`M 0 0 Q ${(tx*0.35).toFixed(1)} ${(ty*0.55).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`);
-    knob.setAttribute("transform",`translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) rotate(${(-tx*0.45).toFixed(1)})`);
-  });
-  window.addEventListener("pointerup",()=>{
-    if(!drag)return;drag=false;
-    if(moved&&Math.hypot(tx,ty-76)>22){
-      const nextOn=!$("authModal").classList.contains("sb-lamp-on");
-      setLampOn(nextOn);
-      playLampSwitchSound(nextOn);
-    }else if(!moved){
-      toneIdx=(toneIdx+1)%tones.length;
-      $("authModal").setAttribute("data-tone",tones[toneIdx]);
-      playLampTapSound(toneIdx);
-    }
-    kick();
-  });
-})();
-
-function updateOtpCountdown(){
-  const m=Math.floor(otpSecondsLeft/60),s=String(otpSecondsLeft%60).padStart(2,"0");
-  $("otpCountdown").textContent=otpSecondsLeft>0?`Didn't get a code? ⟳ ${m}:${s}`:"Didn't get a code?";
-  $("resendOtp").hidden=otpSecondsLeft>0;
-}
 function startOtpTimer(sec=60){
-  clearInterval(otpTimer);otpSecondsLeft=Math.max(0,Number(sec||60));updateOtpCountdown();
-  otpTimer=setInterval(()=>{if(otpSecondsLeft<=0){clearInterval(otpTimer);updateOtpCountdown();return;}otpSecondsLeft--;updateOtpCountdown();},1000);
+  clearInterval(otpTimer);let r=Math.max(1,Number(sec)||60);
+  const resendBtn=$("resendOtp"),cd=$("otpCountdown");
+  resendBtn.disabled=false;
+  const tick=()=>{
+    const mm=Math.floor(r/60),ss=String(r%60).padStart(2,"0");
+    if(r>0){cd.textContent=L(`कोड नहीं मिला? ${mm}:${ss} में फिर भेजें`,`Didn't get a code? Resend in ${mm}:${ss}`);resendBtn.hidden=true;r--;}
+    else{clearInterval(otpTimer);cd.textContent=L("कोड नहीं मिला?","Didn't get a code?");resendBtn.hidden=false;}
+  };
+  tick();otpTimer=setInterval(tick,1000);
 }
+
 function resetOtpUi(){
-  clearInterval(otpTimer);pendingOtp=null;$("otpInline").classList.add("hidden");
-  $("nameField").classList.toggle("hidden",mode==="login");
-  $("phoneField").classList.toggle("hidden",mode==="login");
-  $("confirmField").classList.toggle("hidden",mode==="login");
-  $("authSubmit").textContent=mode==="login"?L("लॉगिन करें →","Login →"):L("ईमेल सत्यापन OTP भेजें →","Send Email OTP →");
-  sbResetV15();
+  clearInterval(otpTimer);pendingOtp=null;otpRetryReady=false;
+  v15Card.hidden=true;v15Card.classList.remove("is-err","is-verified");
+  $("otpInline").classList.add("hidden");$("authCard").classList.remove("is-otp-view","is-verified","has-retry");
+  v15Slots.forEach(s=>{s.value="";s.disabled=false;});v15Hidden.value="";v15Bar.style.setProperty("--otp-pct","0%");
+  $("sbOtpIcon").textContent="🔒";$("sbOtpTitle").textContent=t("otpTitle");showV15Info("");
+  const resendBtn=$("resendOtp");if(resendBtn){resendBtn.hidden=true;resendBtn.disabled=false;}
 }
+
+async function sendRegistrationOtp(payload){
+  const r=await fetch(WORKER_BASE+"/api/sendRegistrationOtp",{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({email:payload.email,name:payload.name,role:"customer",channel:"email"})
+  });
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error||L("OTP नहीं भेजा जा सका।","Could not send OTP."));
+  return d;
+}
+
 function renderAuthModalView(nextMode="login"){
-  mode=nextMode;$("authModal").classList.add("show");
-  setLampOn(sbLampKeepOn);
-  sbLampKeepOn=false;
-  resetOtpUi();
-  $("tabLoginBtn").classList.toggle("is-active",mode==="login");$("tabSignupBtn").classList.toggle("is-active",mode==="signup");
-  $("authTitle").textContent=mode==="login"?L("ग्राहक लॉगिन","Customer Login"):L("नया खाता बनाएँ","Create Account");
-  $("authSub").textContent=mode==="login"?L("खरीदारी जारी रखने के लिए लॉगिन करें।","Log in to continue shopping."):L("ऑर्डर करने के लिए नया ग्राहक खाता बनाएँ।","Create a customer account to place orders.");
-  $("forgotLine").style.display=mode==="login"?"inline":"none";
-  $("authSwitch").innerHTML=mode==="login"
-    ?`${L("नए ग्राहक हैं?","New customer?")} <a href="#" onclick="showAuth('signup');return false" style="color:var(--lamp2)">${L("खाता बनाएँ","Sign Up")}</a>`
-    :`${L("पहले से खाता है?","Already have an account?")} <a href="#" onclick="showAuth('login');return false" style="color:var(--lamp2)">${L("लॉगिन करें","Log in")}</a>`;
-  hideNotice("authNotice");
+  mode=nextMode;resetOtpUi();hideNotice("authNotice");
+  const s=mode==="signup",f=mode==="forgot";
+  $("authTitle").textContent=s?L("ग्राहक खाता बनाएँ","Create Customer Account"):f?L("पासवर्ड रीसेट","Reset Password"):L("ग्राहक लॉगिन","Customer Login");
+  $("authSub").textContent=s?L("अपना ईमेल सत्यापित करके नया खाता बनाएँ।","Verify your email to create your account."):f?L("रीसेट लिंक के लिए ईमेल लिखें।","Enter email for reset link."):L("खरीदारी जारी रखने के लिए लॉगिन करें।","Sign in to continue shopping.");
+  $("tabLoginBtn").classList.toggle("is-active",!s);$("tabSignupBtn").classList.toggle("is-active",s);
+  $("nameField").classList.toggle("hidden",!s);$("phoneField").classList.toggle("hidden",!s);$("confirmField").classList.toggle("hidden",!s);
+  $("forgotLine").classList.toggle("hidden",s||f);$("password").parentElement.classList.toggle("hidden",f);$("password").required=!f;
+  $("authSubmit").textContent=s?L("OTP भेजें और जारी रखें →","Send OTP & Continue →"):f?L("रीसेट लिंक भेजें →","Send Reset Link →"):L("लॉगिन करें →","Sign In →");
+  $("authSwitch").innerHTML=s?L(`पहले से खाता है? <a href="#" onclick="setMode('login');return false" style="color:var(--lamp2)">लॉगिन करें</a>`,`Already have an account? <a href="#" onclick="setMode('login');return false" style="color:var(--lamp2)">Login</a>`):L(`नया खाता चाहिए? <a href="#" onclick="setMode('signup');return false" style="color:var(--lamp2)">यहाँ बनाएँ</a>`,`New here? <a href="#" onclick="setMode('signup');return false" style="color:var(--lamp2)">Sign up</a>`);
+  $("authModal").classList.add("show","sb-lamp-on");
 }
-function showAuth(nextMode="login"){
-  sbLampKeepOn=$("authModal").classList.contains("show")&&$("authModal").classList.contains("sb-lamp-on");
-  if(sbLampKeepOn){renderAuthModalView(nextMode);return;}
-  pushNav({view:"auth",mode:nextMode});
-}
-window.showAuth=showAuth;$("tabLoginBtn").onclick=()=>showAuth("login");$("tabSignupBtn").onclick=()=>showAuth("signup");
-$("closeAuth").onclick=goBackNav;$("changeRegistrationEmailBtn").onclick=resetOtpUi;
+function showAuth(nextMode="login"){pushNav({view:"auth",mode:nextMode});}
+window.setMode=m=>{renderAuthModalView(m);};
+$("tabLoginBtn").onclick=()=>setMode("login");$("tabSignupBtn").onclick=()=>setMode("signup");$("forgotBtn").onclick=e=>{e.preventDefault();setMode("forgot");};
+$("closeAuth").onclick=goBackNav;
 
-async function completeVerifiedRegistration(){
+async function completeVerifiedRegistration(otpValue){
   if(!pendingOtp)return;
-  const btn=$("authSubmit");btn.disabled=true;btn.textContent=L("खाता बनाया जा रहा है…","Creating account…");
-  try{
-    await auth.setPersistence($("rememberMe").checked?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);
-    let cred;
-    try{
-      cred=await auth.createUserWithEmailAndPassword(pendingOtp.email,pendingOtp.password);
-    }catch(authErr){
-      if(authErr?.code==="auth/email-already-in-use"){
-        cred=await auth.signInWithEmailAndPassword(pendingOtp.email,pendingOtp.password);
-      }else throw authErr;
-    }
-    await cred.user.updateProfile({displayName:pendingOtp.name}).catch(()=>{});
-    const idToken=await cred.user.getIdToken(true);
-    const r=await fetch(WORKER_BASE+"/api/registerCustomerProfile",{
-      method:"POST",
-      headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},
-      body:JSON.stringify({email:pendingOtp.email,name:pendingOtp.name,phone:pendingOtp.phone})
-    });
-    const d=await r.json().catch(()=>({}));
-    if(!r.ok||!d.success)throw new Error(d.error||L("खाता प्रोफ़ाइल बन नहीं सकी।","Could not create customer profile."));
-    await loadUserProfileData(cred.user);
-    goBackNav();
-  }catch(err){$("authCard").classList.add("has-retry");$("sbOtpInfo").textContent=err.message;$("sbOtpInfo").classList.add("show");}
-  finally{btn.disabled=false;btn.textContent=L("खाता बनाना पूरा करें →","Complete Signup →");}
+  const r=await fetch(WORKER_BASE+"/api/verifyRegistrationOtp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:pendingOtp.email,otp:otpValue})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error||L("गलत OTP कोड।","Incorrect OTP code."));
+
+  let cred;
+  try{cred=await auth.createUserWithEmailAndPassword(pendingOtp.email,pendingOtp.password);}
+  catch(err){if(err.code==="auth/email-already-in-use")cred=await auth.signInWithEmailAndPassword(pendingOtp.email,pendingOtp.password);else throw err;}
+
+  const user=cred.user;
+  await user.updateProfile({displayName:pendingOtp.name}).catch(()=>{});
+  const tk=await user.getIdToken(true);
+  const regR=await fetch(WORKER_BASE+"/api/registerCustomerProfile",{
+    method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+tk},
+    body:JSON.stringify({email:pendingOtp.email,name:pendingOtp.name,phone:pendingOtp.phone})
+  });
+  const regD=await regR.json().catch(()=>({}));
+  if(!regR.ok||!regD.success)throw new Error(regD.error||L("ग्राहक प्रोफ़ाइल सुरक्षित नहीं हुई।","Could not register customer profile."));
+  try{await user.getIdToken(true);}catch(_){}
+  await loadUserProfileData(user);
+  goHomeDirect();
 }
 
-async function verifyRegistrationOtpNow(){
+async function verifyOtpBtnHandler(){
   if(!pendingOtp)return;
-  const otp=sbOtpCode();if(otp.length!==6){$("sbOtpCard").classList.add("is-err");return;}
+  const otp=v15Slots.map(s=>s.value).join("").replace(/\D/g,"");
+  if(!/^\d{6}$/.test(otp)){v15Card.classList.add("is-err");return;}
+  v15Slots.forEach(s=>s.disabled=true);
   try{
-    const r=await fetch(WORKER_BASE+"/api/verifyRegistrationOtp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:pendingOtp.email,otp})});
-    const d=await r.json().catch(()=>({}));
-    if(!r.ok||!d.success)throw new Error(d.error||L("गलत OTP","Invalid OTP"));
-    $("sbOtpCard").classList.add("is-verified");$("authCard").classList.add("is-verified");$("sbOtpIcon").textContent="✓";
-    sbOtpSlots().forEach(s=>s.disabled=true);setTimeout(completeVerifiedRegistration,350);
-  }catch(err){$("sbOtpCard").classList.add("is-err");$("sbOtpErr").lastElementChild.textContent=err.message;}
+    await completeVerifiedRegistration(otp);
+    v15Card.classList.add("is-verified");$("authCard").classList.add("is-verified");$("sbOtpIcon").textContent="✓";
+  }catch(err){
+    v15Slots.forEach(s=>s.disabled=false);v15Card.classList.add("is-err");
+    $("sbOtpErr").lastElementChild.textContent=err.message;
+  }
 }
+$("verifyOtpBtn").onclick=verifyOtpBtnHandler;
 
-$("verifyOtpBtn").onclick=verifyRegistrationOtpNow;
 $("resendOtp").onclick=async()=>{
-  if(!pendingOtp)return;$("resendOtp").disabled=true;
+  if(!pendingOtp)return;
+  const btn=$("resendOtp");btn.disabled=true;btn.textContent=L("भेजा जा रहा है…","Sending…");showV15Info("");
   try{
-    const r=await fetch(WORKER_BASE+"/api/sendRegistrationOtp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:pendingOtp.email})});
-    const d=await r.json().catch(()=>({}));
-    if(!r.ok||!d.success)throw new Error(d.error||L("OTP नहीं भेजा जा सका।","Could not send OTP."));
-    $("sbOtpInfo").textContent=L("✓ नया OTP भेजा गया!","✓ New OTP sent!");$("sbOtpInfo").classList.add("show");startOtpTimer(d.resendAfter||60);
-  }catch(err){showNotice("authNotice",err.message,"error");}
-  finally{$("resendOtp").disabled=false;}
+    const d=await sendRegistrationOtp(pendingOtp);
+    v15Slots.forEach(s=>{s.value="";s.disabled=false;});
+    v15Hidden.value="";v15Bar.style.setProperty("--otp-pct","0%");
+    v15Card.classList.remove("is-err");
+    startOtpTimer(d.resendAfter||60);
+    showV15Info("✓ "+(d.message||L("नया 6-अंकीय OTP भेजा गया है।","A new 6-digit OTP has been sent.")));
+    setTimeout(()=>v15Slots[0]?.focus(),60);
+  }catch(err){
+    v15Card.classList.add("is-err");
+    $("sbOtpErr").lastElementChild.textContent=err.message;
+    btn.disabled=false;
+  }finally{
+    btn.textContent=L("⟳ फिर भेजें","⟳ Resend");
+  }
 };
 
+$("changeRegistrationEmailBtn").onclick=()=>{resetOtpUi();$("authSubmit").disabled=false;};
+
 $("authForm").onsubmit=async e=>{
-  e.preventDefault();
-  if(pendingOtp){verifyRegistrationOtpNow();return;}
-  hideNotice("authNotice");
-  const email=$("email").value.trim().toLowerCase(),pw=$("password").value;
-  if(mode==="login"){
-    const btn=$("authSubmit");btn.disabled=true;btn.textContent=L("लॉगिन हो रहा है…","Logging in…");
-    try{
-      await auth.setPersistence($("rememberMe").checked?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);
-      const cred=await auth.signInWithEmailAndPassword(email,pw);
-      loadUserProfileData(cred.user);goBackNav();
-    }catch(err){showNotice("authNotice",err.message,"error");}
-    finally{btn.disabled=false;btn.textContent=L("लॉगिन करें →","Login →");}
-  }else{
+  e.preventDefault();hideNotice("authNotice");
+  const email=$("email").value.trim().toLowerCase(),password=$("password").value;
+  try{
+    await auth.setPersistence($("rememberMe").checked?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);
+    if(mode==="forgot"){await auth.sendPasswordResetEmail(email);showNotice("authNotice",L("रीसेट लिंक आपके ईमेल पर भेज दिया गया है।","Reset link sent to your email."));return;}
+    if(mode==="login"){
+      const btn=$("authSubmit");btn.disabled=true;btn.textContent=L("लॉगिन हो रहा है…","Signing in…");
+      try{const cred=await auth.signInWithEmailAndPassword(email,password);await loadUserProfileData(cred.user);goHomeDirect();}
+      finally{btn.disabled=false;btn.textContent=L("लॉगिन करें →","Sign In →");}
+      return;
+    }
     const name=$("fullName").value.trim(),phone=$("mobile").value.trim().replace(/\D/g,"");
-    if(name.length<2||!/^\d{10}$/.test(phone)){showNotice("authNotice",L("पूरा नाम व 10 अंकों का मोबाइल लिखें।","Enter full name & 10-digit mobile."),"error");return;}
-    if(pw!==$("confirmPassword").value){showNotice("authNotice",L("दोनों पासवर्ड एक जैसे होने चाहिए।","Passwords do not match."),"error");return;}
+    if(name.length<2||!/^\d{10}$/.test(phone)){showNotice("authNotice",L("नाम व 10 अंकों का मोबाइल नंबर लिखें।","Enter valid name & 10-digit mobile."),"error");return;}
+    if(password.length<6||password!==$("confirmPassword").value){showNotice("authNotice",L("दोनों पासवर्ड समान होने चाहिए (कम से कम 6 अक्षर)।","Both passwords must match (min 6 chars)."),"error");return;}
     const btn=$("authSubmit");btn.disabled=true;btn.textContent=L("OTP भेजा जा रहा है…","Sending OTP…");
     try{
-      const chk=await fetch(WORKER_BASE+"/api/checkRegistrationPhone",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone,email})});
-      const chkData=await chk.json().catch(()=>({}));
-      if(!chk.ok||!chkData.available)throw new Error(chkData.error||L("यह मोबाइल या ईमेल पहले से उपयोग में है।","Mobile or email already used."));
-      const r=await fetch(WORKER_BASE+"/api/sendRegistrationOtp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email})});
-      const d=await r.json().catch(()=>({}));
-      if(!r.ok||!d.success)throw new Error(d.error||L("OTP नहीं भेजा जा सका।","Could not send OTP."));
-      pendingOtp={email,password:pw,name,phone};
-      $("otpInline").classList.remove("hidden");$("sbOtpCard").hidden=false;$("authCard").classList.add("is-otp-view");
-      $("sbOtpSub").textContent=L(`${email} पर भेजा गया 6-अंकों का कोड भरें`,`Enter the 6-digit code sent to ${email}`);
-      startOtpTimer(d.resendAfter||60);setTimeout(()=>sbOtpSlots()[0]?.focus(),100);
-    }catch(err){showNotice("authNotice",err.message,"error");}
-    finally{btn.disabled=false;btn.textContent=L("ईमेल सत्यापन OTP भेजें →","Send Email OTP →");}
-  }
+      pendingOtp={name,phone,email,password};
+      const d=await sendRegistrationOtp(pendingOtp);
+      $("authCard").classList.add("is-otp-view");$("otpInline").classList.remove("hidden");v15Card.hidden=false;
+      $("sbOtpSub").textContent=L(`${email} पर 6-अंकीय कोड भेजा गया है`,`Enter the 6-digit code sent to ${email}`);
+      startOtpTimer(d.resendAfter||60);
+      setTimeout(()=>v15Slots[0]?.focus(),120);
+    }finally{btn.disabled=false;btn.textContent=L("OTP भेजें और जारी रखें →","Send OTP & Continue →");}
+  }catch(err){showNotice("authNotice",err.message,"error");}
 };
 
 $("googleLogin").onclick=async()=>{
   try{
     const cred=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
-    loadUserProfileData(cred.user);goBackNav();
+    await loadUserProfileData(cred.user);goHomeDirect();
   }catch(err){showNotice("authNotice",err.message,"error");}
 };
-$("forgotBtn").onclick=async e=>{
-  e.preventDefault();const email=$("email").value.trim().toLowerCase();
-  if(!email){showNotice("authNotice",L("पहले ईमेल लिखें।","Please enter your email first."),"error");return;}
-  try{await auth.sendPasswordResetEmail(email);showNotice("authNotice",L("✓ पासवर्ड रीसेट लिंक आपके ईमेल पर भेजा गया है!","✓ Password reset link sent!"),"info");}
-  catch(err){showNotice("authNotice",err.message,"error");}
+
+$("accountBtn").onclick=$("heroAccount").onclick=$("footerAccount").onclick=e=>{
+  e?.preventDefault();if(auth.currentUser)showAccountProfile("menu");else showAuth("signup");
 };
-$("accountBtn").onclick=$("footerAccount").onclick=$("heroAccount").onclick=e=>{
-  e?.preventDefault();if(auth.currentUser)showAccountProfile("menu");else showAuth("login");
-};
+
 auth.onAuthStateChanged(user=>{
-  if(user)loadUserProfileData(user);
-  else{currentUserProfile=null;customerOrders=[];$("accountBtnLabel").textContent=t("accNav");renderHeaderAvatar();}
+  if(user){loadUserProfileData(user);}
+  else{
+    currentUserProfile=null;customerOrders=[];
+    $("accountBtnLabel").textContent=t("accNav");
+    renderHeaderAvatar();
+  }
 });
 
-hydrateCachedData();applyLang();loadPublicConfig();loadProducts();save();
+hydrateCachedData();
+applyLang();
+loadPublicConfig();
+loadProducts();
+save();
 </script>
 </body>
 </html>
