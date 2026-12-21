@@ -584,7 +584,6 @@ footer{
 }
 .pay-opt.is-selected{border-color:var(--green);background:#f1f9f4}
 .pay-opt input{width:auto;margin:0}
-
 /* ZOMATO-STYLE PROFILE MENU + VIEW PROFILE + EDIT PROFILE */
 #accountModal{padding:0;background:rgba(15,23,42,.62)}
 #accountModal .z-shell{
@@ -1397,7 +1396,6 @@ footer{
     <div style="border-top:1px solid rgba(255,255,255,.1);margin-top:20px;padding-top:10px;text-align:center;font-size:12px;color:#aeb">© 2026 Sanchore Bazaar. All rights reserved.</div>
   </div>
 </footer>
-
 <!-- AUTH MODAL WITH 3D DESK LAMP & V15 OTP -->
 <div class="modal" id="authModal" data-tone="gold">
   <div class="panel lamp-panel">
@@ -2088,6 +2086,7 @@ const I18N={
   }
 };
 const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.hi[k]||k;
+const L=(hi,en)=>lang==="en"?en:hi;
 
 function applyLang(){
   document.documentElement.lang=lang==="en"?"en-IN":"hi-IN";
@@ -2268,7 +2267,6 @@ async function loadProducts(){
     $("resultCount").textContent=t("loadErr");
   }
 }
-  const L=(hi,en)=>lang==="en"?en:hi;
 
 function getCartQty(pid){
   return Number(cart.find(x=>x.id===pid)?.qty||0);
@@ -2604,12 +2602,10 @@ async function traceGpsAndArea(lat,lon,typedPin="",opts={}){
   const areaLabel=d.matchedArea
     ?`${esc(d.matchedArea.name||"")} ${d.matchedArea.pinCode?`(${esc(d.matchedArea.pinCode)})`:""}`
     :(d.nearestArea?`${L("नजदीकी","Nearest")}: ${esc(d.nearestArea.name||d.nearestArea.pinCode||"")}`:(detectedCity?esc(detectedCity):""));
-  const useBtn=(fullCheckoutAddr&&$("checkoutAddress").value.trim()!==fullCheckoutAddr)
-    ?` <button type="button" class="softbtn" style="padding:3px 8px;font-size:11px;margin-left:6px" onclick="$('checkoutAddress').value=${JSON.stringify(fullCheckoutAddr)};lastGpsAutoAddr=${JSON.stringify(fullCheckoutAddr)};">${L("यह पता भरें","Use this address")}</button>`:"";
 
   box.innerHTML=`
     <div style="font-weight:800;margin-bottom:4px">${esc(d.message||(d.serviceable?L("✓ डिलीवरी उपलब्ध है","✓ Delivery available"):L("✕ डिलीवरी उपलब्ध नहीं है","✕ Delivery not available")))}</div>
-    ${fullCheckoutAddr?`<div><b>📍 ${L("GPS पता","GPS Address")}:</b> ${esc(fullCheckoutAddr)}${useBtn}</div>`:""}
+    ${fullCheckoutAddr?`<div><b>📍 ${L("GPS पता","GPS Address")}:</b> ${esc(fullCheckoutAddr)}</div>`:""}
     <div style="margin-top:4px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11.5px;opacity:.9">
       <span>${areaLabel?`<b>${L("क्षेत्र/शहर","Area/City")}:</b> ${areaLabel}`:""}${detectedPinCode?` · <b>PIN:</b> ${esc(detectedPinCode)}`:""}</span>
       <span>${hasCoords?`${lat}, ${lon} · `:""}${mapLink}</span>
@@ -2851,7 +2847,7 @@ async function renderAccountModalView(screen="menu",focusField=""){
     </div>
     <div class="z-scroll" style="background:#fff">
       <div class="z-cover-box" id="zEditCoverPreview">
-        ${pendingCover?`<img src="${esc(pendingCover)}" alt="Cover">`:""}
+        <img id="zEditCoverImg" src="${pendingCover?esc(pendingCover):""}" alt="Cover" class="${pendingCover?"":"hidden"}">
         <div class="z-cover-overlay"></div>
         <input type="file" id="zCoverInput" accept="image/*" class="hidden">
         <button type="button" class="z-cam-btn z-cam-cover" id="zPickCoverBtn" title="Cover Photo">📷</button>
@@ -2973,15 +2969,17 @@ async function renderAccountModalView(screen="menu",focusField=""){
     const file=ev.target.files?.[0];if(!file)return;
     try{
       pendingCover=await compressImageToDataUrl(file,480,200,0.75);
-      $("zEditCoverPreview").innerHTML=`<img src="${esc(pendingCover)}" alt="Cover"><div class="z-cover-overlay"></div><input type="file" id="zCoverInput" accept="image/*" class="hidden"><button type="button" class="z-cam-btn z-cam-cover" id="zPickCoverBtn" title="Cover Photo">📷</button>`;
-      $("zPickCoverBtn").onclick=()=>$("zCoverInput").click();
+      const covImg=$("zEditCoverImg");
+      if(covImg){covImg.src=pendingCover;covImg.classList.remove("hidden");}
       $("zRmCoverBtn").classList.remove("hidden");
       showNotice("profileNotice",L("🖼️ नया कवर बैनर चुना गया है! सेव करने के लिए 'अपडेट करें' दबाएँ।","🖼️ New cover banner selected! Tap 'Update' to save."),"warn");
     }catch(err){showNotice("profileNotice",err.message,"error");}
+    ev.target.value="";
   };
   $("zRmCoverBtn").onclick=()=>{
     pendingCover="";
-    const img=$("zEditCoverPreview").querySelector("img");if(img)img.remove();
+    const covImg=$("zEditCoverImg");
+    if(covImg){covImg.src="";covImg.classList.add("hidden");}
     $("zRmCoverBtn").classList.add("hidden");
     showNotice("profileNotice",L("कवर फ़ोटो हटाई गई। पक्का करने के लिए 'अपडेट करें' दबाएँ।","Cover photo removed. Tap 'Update' to confirm."),"warn");
   };
@@ -3392,7 +3390,13 @@ $("checkoutForm").onsubmit=async e=>{
 
 function openPaytmWaitModal(sess){
   pushNav({view:"paytm",session:sess});
-  window.open(sess.checkoutUrl,"sb_paytm","width=500,height=700");
+  const win=window.open(sess.checkoutUrl,"sb_paytm","width=500,height=700");
+  if(!win){
+    showNotice("paytmModalNotice",L(
+      "पॉप-अप ब्लॉक हो गया है। कृपया नीचे 'Paytm भुगतान पेज फिर खोलें' बटन दबाएँ।",
+      "Popup was blocked. Please tap 'Reopen Paytm Payment Page' below."
+    ),"warn");
+  }
 }
 $("reopenPaytmBtn").onclick=()=>{
   if(lastPaytmSession?.checkoutUrl)window.open(lastPaytmSession.checkoutUrl,"sb_paytm","width=500,height=700");
@@ -3955,6 +3959,7 @@ $("authForm").onsubmit=async e=>{
   try{
     if(mode==="signup"){
       if(pendingOtp&&pendingOtp.verified){await createAccountAfterOtp();return;}
+      if(pendingOtp&&!pendingOtp.verified){await verifyOtp();return;}
       const nm=$("fullName").value.trim(),ph=$("mobile").value.trim().replace(/\D/g,""),cpw=$("confirmPassword").value;
       if(nm.length<2){authNotice(L("नाम अनिवार्य है! कृपया अपना पूरा नाम लिखें।","Full name is required!"),"error");return;}
       if(!/^\d{10}$/.test(ph)){authNotice(L("मोबाइल नंबर अनिवार्य है! कृपया सही 10 अंकों का नंबर भरें।","Valid 10-digit mobile number is required!"),"error");return;}
