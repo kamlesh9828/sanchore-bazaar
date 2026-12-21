@@ -3111,7 +3111,7 @@ $("refundForm").onsubmit=async e=>{
   finally{btn.disabled=false;btn.textContent=t("refSubmitBtn");}
 };
 
-/* 3D LAMP WITH SOUND + V15 OTP + SHOW PASSWORD + REMEMBER ME */
+/* 3D LAMP WITH SOUND (STARTS OFF) + V15 OTP + SHOW PASSWORD + REMEMBER ME */
 (function initSbDeskLamp(){
   const m=$("authModal"),ct=$("sbCordTarget"),bp=$("sbBeadPath"),kg=$("sbKnobGroup");
   if(!m||!ct||!bp||!kg)return;
@@ -3272,7 +3272,7 @@ function renderAuthModalView(nextMode="login"){
   $("rememberMe").checked=remChecked;
   const savedMail=localStorage.getItem("sb_remember_email")||"";
   if(remChecked&&savedMail&&!$("email").value)$("email").value=savedMail;
-  $("authModal").classList.add("show","sb-lamp-on");
+  $("authModal").classList.add("show");
 }
 function showAuth(nextMode="login"){pushNav({view:"auth",mode:nextMode});}
 window.setMode=m=>{renderAuthModalView(m);};
