@@ -1156,6 +1156,25 @@ footer{
   font-size:13px;
 }
 .sb-card .field input:focus{border-color:var(--lamp);box-shadow:0 0 0 3px var(--glow)}
+.sb-pw-wrap{position:relative;display:flex;align-items:center}
+.sb-pw-wrap input{padding-right:42px!important}
+.sb-pw-toggle{
+  position:absolute;
+  right:6px;
+  top:50%;
+  transform:translateY(-50%);
+  width:32px;
+  height:32px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:#aeb7c0;
+  display:grid;
+  place-items:center;
+  font-size:16px;
+  padding:0;
+}
+.sb-pw-toggle:hover{background:rgba(255,255,255,.12);color:#fff}
 .sb-remember{display:flex;align-items:center;gap:8px;margin:8px 0 4px;font-size:12px;color:#aeb7c0;cursor:pointer}
 .sb-remember input{accent-color:var(--lamp)}
 .sb-card .btn.full{
@@ -1450,17 +1469,26 @@ footer{
             <button type="button" class="sb-tab" id="tabSignupBtn" data-i18n="signupTab">खाता बनाएँ</button>
           </div>
           <div class="notice" id="authNotice"></div>
-          <form id="authForm" autocomplete="off">
-            <div class="field hidden" id="nameField"><label data-i18n="fullNameReq">पूरा नाम *</label><input id="fullName" data-i18n-ph="fullNamePh" placeholder="अपना पूरा नाम लिखें"></div>
-            <div class="field hidden" id="phoneField"><label data-i18n="mobileReq">मोबाइल नंबर *</label><input id="mobile" inputmode="tel" maxlength="10" data-i18n-ph="mobilePh" placeholder="10 अंकों का मोबाइल नंबर"></div>
+          <form id="authForm" autocomplete="on">
+            <div class="field hidden" id="nameField"><label data-i18n="fullNameReq">पूरा नाम *</label><input id="fullName" name="name" autocomplete="name" data-i18n-ph="fullNamePh" placeholder="अपना पूरा नाम लिखें"></div>
+            <div class="field hidden" id="phoneField"><label data-i18n="mobileReq">मोबाइल नंबर *</label><input id="mobile" name="tel" autocomplete="tel" inputmode="tel" maxlength="10" data-i18n-ph="mobilePh" placeholder="10 अंकों का मोबाइल नंबर"></div>
             <div class="sb-auth-inputs">
-              <div class="field"><label id="emailLabel">ईमेल पता</label><input id="email" type="email" required placeholder="आपका ईमेल पता"></div>
+              <div class="field"><label id="emailLabel">ईमेल पता</label><input id="email" name="email" type="email" autocomplete="username" required placeholder="आपका ईमेल पता"></div>
               <div class="field">
                 <div style="display:flex;justify-content:space-between"><label data-i18n="passwordLbl">पासवर्ड</label><span id="forgotLine"><a href="#" id="forgotBtn" style="color:var(--lamp2);font-size:11px" data-i18n="forgotLink">भूल गए?</a></span></div>
-                <input id="password" type="password" required minlength="6" data-i18n-ph="passwordPh" placeholder="कम से कम 6 अक्षर">
+                <div class="sb-pw-wrap">
+                  <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" data-i18n-ph="passwordPh" placeholder="कम से कम 6 अक्षर">
+                  <button type="button" class="sb-pw-toggle" data-pw="password" title="Show/Hide password" aria-label="Show password">👁️</button>
+                </div>
               </div>
             </div>
-            <div class="field hidden" id="confirmField"><label data-i18n="confirmPwLbl">पासवर्ड दोबारा लिखें</label><input id="confirmPassword" type="password" minlength="6" data-i18n-ph="confirmPwPh" placeholder="पासवर्ड फिर से लिखें"></div>
+            <div class="field hidden" id="confirmField">
+              <label data-i18n="confirmPwLbl">पासवर्ड दोबारा लिखें</label>
+              <div class="sb-pw-wrap">
+                <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="6" data-i18n-ph="confirmPwPh" placeholder="पासवर्ड फिर से लिखें">
+                <button type="button" class="sb-pw-toggle" data-pw="confirmPassword" title="Show/Hide password" aria-label="Show password">👁️</button>
+              </div>
+            </div>
             <label class="sb-remember"><input id="rememberMe" type="checkbox" checked> <span data-i18n="rememberMe">मुझे याद रखें (Remember me)</span></label>
 
             <div id="otpInline" class="hidden">
@@ -3083,7 +3111,7 @@ $("refundForm").onsubmit=async e=>{
   finally{btn.disabled=false;btn.textContent=t("refSubmitBtn");}
 };
 
-/* 3D LAMP WITH SOUND + V15 OTP & CUSTOMER AUTH */
+/* 3D LAMP WITH SOUND + V15 OTP + SHOW PASSWORD + REMEMBER ME */
 (function initSbDeskLamp(){
   const m=$("authModal"),ct=$("sbCordTarget"),bp=$("sbBeadPath"),kg=$("sbKnobGroup");
   if(!m||!ct||!bp||!kg)return;
@@ -3151,6 +3179,25 @@ $("refundForm").onsubmit=async e=>{
   ct.addEventListener("pointerup",end);ct.addEventListener("pointercancel",end);
 })();
 
+document.querySelectorAll(".sb-pw-toggle").forEach(btn=>{
+  btn.onclick=()=>{
+    const inp=$(btn.dataset.pw);if(!inp)return;
+    const show=inp.type==="password";
+    inp.type=show?"text":"password";
+    btn.textContent=show?"🙈":"👁️";
+    btn.setAttribute("aria-label",show?"Hide password":"Show password");
+  };
+});
+
+function resetPasswordVisibility(){
+  document.querySelectorAll(".sb-pw-toggle").forEach(btn=>{
+    const inp=$(btn.dataset.pw);
+    if(inp)inp.type="password";
+    btn.textContent="👁️";
+    btn.setAttribute("aria-label","Show password");
+  });
+}
+
 let pendingOtp=null,otpTimer=null,otpRetryReady=false;
 const v15Card=$("sbOtpCard"),v15Slots=Array.from(document.querySelectorAll(".sb-v15-slot")),v15Bar=$("sbOtpBar"),v15Hidden=$("registrationOtp"),v15Info=$("sbOtpInfo");
 const showV15Info=msg=>{if(!v15Info)return;v15Info.textContent=msg;v15Info.classList.toggle("show",!!msg);};
@@ -3209,15 +3256,22 @@ async function sendRegistrationOtp(payload){
 }
 
 function renderAuthModalView(nextMode="login"){
-  mode=nextMode;resetOtpUi();hideNotice("authNotice");
+  mode=nextMode;resetOtpUi();resetPasswordVisibility();hideNotice("authNotice");
   const s=mode==="signup",f=mode==="forgot";
   $("authTitle").textContent=s?L("ग्राहक खाता बनाएँ","Create Customer Account"):f?L("पासवर्ड रीसेट","Reset Password"):L("ग्राहक लॉगिन","Customer Login");
   $("authSub").textContent=s?L("अपना ईमेल सत्यापित करके नया खाता बनाएँ।","Verify your email to create your account."):f?L("रीसेट लिंक के लिए ईमेल लिखें।","Enter email for reset link."):L("खरीदारी जारी रखने के लिए लॉगिन करें।","Sign in to continue shopping.");
   $("tabLoginBtn").classList.toggle("is-active",!s);$("tabSignupBtn").classList.toggle("is-active",s);
   $("nameField").classList.toggle("hidden",!s);$("phoneField").classList.toggle("hidden",!s);$("confirmField").classList.toggle("hidden",!s);
-  $("forgotLine").classList.toggle("hidden",s||f);$("password").parentElement.classList.toggle("hidden",f);$("password").required=!f;
+  $("forgotLine").classList.toggle("hidden",s||f);
+  $("password").closest(".field").classList.toggle("hidden",f);
+  $("password").required=!f;
+  $("password").autocomplete=s?"new-password":"current-password";
   $("authSubmit").textContent=s?L("OTP भेजें और जारी रखें →","Send OTP & Continue →"):f?L("रीसेट लिंक भेजें →","Send Reset Link →"):L("लॉगिन करें →","Sign In →");
   $("authSwitch").innerHTML=s?L(`पहले से खाता है? <a href="#" onclick="setMode('login');return false" style="color:var(--lamp2)">लॉगिन करें</a>`,`Already have an account? <a href="#" onclick="setMode('login');return false" style="color:var(--lamp2)">Login</a>`):L(`नया खाता चाहिए? <a href="#" onclick="setMode('signup');return false" style="color:var(--lamp2)">यहाँ बनाएँ</a>`,`New here? <a href="#" onclick="setMode('signup');return false" style="color:var(--lamp2)">Sign up</a>`);
+  const remChecked=localStorage.getItem("sb_remember_me")!=="0";
+  $("rememberMe").checked=remChecked;
+  const savedMail=localStorage.getItem("sb_remember_email")||"";
+  if(remChecked&&savedMail&&!$("email").value)$("email").value=savedMail;
   $("authModal").classList.add("show","sb-lamp-on");
 }
 function showAuth(nextMode="login"){pushNav({view:"auth",mode:nextMode});}
@@ -3245,6 +3299,8 @@ async function completeVerifiedRegistration(otpValue){
   const regD=await regR.json().catch(()=>({}));
   if(!regR.ok||!regD.success)throw new Error(regD.error||L("ग्राहक प्रोफ़ाइल सुरक्षित नहीं हुई।","Could not register customer profile."));
   try{await user.getIdToken(true);}catch(_){}
+  if($("rememberMe").checked){localStorage.setItem("sb_remember_me","1");localStorage.setItem("sb_remember_email",pendingOtp.email);}
+  else{localStorage.setItem("sb_remember_me","0");localStorage.removeItem("sb_remember_email");}
   await loadUserProfileData(user);
   goHomeDirect();
 }
@@ -3288,9 +3344,12 @@ $("changeRegistrationEmailBtn").onclick=()=>{resetOtpUi();$("authSubmit").disabl
 
 $("authForm").onsubmit=async e=>{
   e.preventDefault();hideNotice("authNotice");
-  const email=$("email").value.trim().toLowerCase(),password=$("password").value;
+  const email=$("email").value.trim().toLowerCase(),password=$("password").value,rem=$("rememberMe").checked;
   try{
-    await auth.setPersistence($("rememberMe").checked?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);
+    localStorage.setItem("sb_remember_me",rem?"1":"0");
+    if(rem)localStorage.setItem("sb_remember_email",email);
+    else localStorage.removeItem("sb_remember_email");
+    await auth.setPersistence(rem?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);
     if(mode==="forgot"){await auth.sendPasswordResetEmail(email);showNotice("authNotice",L("रीसेट लिंक आपके ईमेल पर भेज दिया गया है।","Reset link sent to your email."));return;}
     if(mode==="login"){
       const btn=$("authSubmit");btn.disabled=true;btn.textContent=L("लॉगिन हो रहा है…","Signing in…");
@@ -3315,7 +3374,11 @@ $("authForm").onsubmit=async e=>{
 
 $("googleLogin").onclick=async()=>{
   try{
+    const rem=$("rememberMe").checked;
+    localStorage.setItem("sb_remember_me",rem?"1":"0");
+    await auth.setPersistence(rem?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);
     const cred=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+    if(rem&&cred.user?.email)localStorage.setItem("sb_remember_email",cred.user.email);
     await loadUserProfileData(cred.user);goHomeDirect();
   }catch(err){showNotice("authNotice",err.message,"error");}
 };
