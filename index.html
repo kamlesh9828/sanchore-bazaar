@@ -1677,7 +1677,7 @@ const auth=firebase.auth(),db=firebase.firestore();
 const products=[];
 const shopMap={};
 let productsLoaded=false,cart=[],wishlist=[],mode="login",activeCategory="All";
-let currentUserProfile=null,customerOrders=[],appliedCoupon=null,lastPaytmSession=null;
+let currentUserProfile=null,customerOrders=[],ordersLoadedForUid="",appliedCoupon=null,lastPaytmSession=null;
 let feeConfig={deliveryPayout:30,customerDeliveryCharge:0,platformFee:0,packingFee:0,gstPercent:0,deliveryPayer:"company"};
 let globalCodEnabled=true,serviceablePins=[];
 let checkoutCoords={latitude:null,longitude:null},lastGpsAutoAddr="";
@@ -1694,6 +1694,9 @@ function safePhotoSrc(url){
   return "";
 }
 function readStored(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(_){return[]}}
+function readObj(k,def=null){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v??def;}catch(_){return def;}}
+function writeCache(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}}
+
 cart=readStored("sb_cart");
 wishlist=readStored("sb_wishlist");
 
@@ -1734,10 +1737,7 @@ async function apiPost(path,body={}){
   };
   let res=await call(token);
   if(res.r.status===401||res.r.status===403||/permission|token|auth/i.test(String(res.d?.error||""))){
-    try{
-      token=await user.getIdToken(true);
-      res=await call(token);
-    }catch(_){}
+    try{token=await user.getIdToken(true);res=await call(token);}catch(_){}
   }
   return res;
 }
@@ -1770,10 +1770,10 @@ const I18N={
     catHome:"घरेलू सामान",
     catDrinks:"पेय पदार्थ",
     availHeading:"उपलब्ध सामान",
-    loadingItems:"सामान लोड हो रहा है…",
+    loadingItems:"",
     itemsAvail:"सामान उपलब्ध",
     noProducts:"कोई प्रोडक्ट नहीं मिला।",
-    loadErr:"प्रोडक्ट लोड नहीं हुए",
+    loadErr:"प्रोडक्ट उपलब्ध नहीं हो सके",
     inStock:"उपलब्ध",
     outOfStock:"Out of Stock",
     stockEnded:"स्टॉक समाप्त",
@@ -1854,8 +1854,8 @@ const I18N={
     refDetailLbl:"विस्तार से लिखें",
     refDetailPh:"कृपया समस्या विस्तार से लिखें…",
     refSubmitBtn:"रिफंड अनुरोध भेजें",
-    loadingProfile:"प्रोफ़ाइल लोड हो रही है…",
-    loadingOrders:"आपके ऑर्डर लोड हो रहे हैं…",
+    loadingProfile:"",
+    loadingOrders:"",
     noOrders:"आपने अभी तक कोई ऑर्डर नहीं किया है।",
     viewBillBtn:"🧾 बिल देखें",
     refundBtn:"↩️ रिफंड",
@@ -1955,7 +1955,7 @@ const I18N={
     catHome:"Household",
     catDrinks:"Beverages",
     availHeading:"Available Products",
-    loadingItems:"Loading products…",
+    loadingItems:"",
     itemsAvail:"items available",
     noProducts:"No products found.",
     loadErr:"Could not load products",
@@ -2039,8 +2039,8 @@ const I18N={
     refDetailLbl:"Describe in detail",
     refDetailPh:"Please write details about the issue…",
     refSubmitBtn:"Submit Refund Request",
-    loadingProfile:"Loading profile…",
-    loadingOrders:"Loading your orders…",
+    loadingProfile:"",
+    loadingOrders:"",
     noOrders:"You haven't placed any orders yet.",
     viewBillBtn:"🧾 View Bill",
     refundBtn:"↩️ Refund",
@@ -2214,7 +2214,23 @@ window.addEventListener("popstate",e=>{
 $("drawerBackdrop").onclick=goBackNav;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&navStack.length>0)goBackNav();});
 
-/* LOAD PUBLIC FEES, SHOPS, PRODUCTS */
+/* INSTANT CACHE HYDRATION + BACKGROUND SYNC FOR FEES, SHOPS, PRODUCTS */
+function hydrateStaticCache(){
+  const cfg=readObj("sb_cfg_cache");
+  if(cfg){
+    if(cfg.fees)feeConfig={...feeConfig,...cfg.fees};
+    if(typeof cfg.codEnabled==="boolean")globalCodEnabled=cfg.codEnabled;
+    if(Array.isArray(cfg.serviceablePins))serviceablePins=cfg.serviceablePins;
+  }
+  const cShops=readObj("sb_shops_cache");
+  if(cShops&&typeof cShops==="object")Object.assign(shopMap,cShops);
+  const cProds=readObj("sb_prods_cache");
+  if(Array.isArray(cProds)&&cProds.length){
+    products.length=0;products.push(...cProds);productsLoaded=true;
+    renderProducts($("searchInput").value||"");renderCart();renderWishlist();
+  }
+}
+
 async function loadPublicConfig(){
   try{
     const r=await fetch(WORKER_BASE+"/api/publicConfig");
@@ -2223,6 +2239,7 @@ async function loadPublicConfig(){
       if(d.fees)feeConfig={...feeConfig,...d.fees};
       globalCodEnabled=d.codEnabled!==false;
       serviceablePins=Array.isArray(d.serviceablePins)?d.serviceablePins:[];
+      writeCache("sb_cfg_cache",{fees:feeConfig,codEnabled:globalCodEnabled,serviceablePins});
       return;
     }
   }catch(_){}
@@ -2230,22 +2247,31 @@ async function loadPublicConfig(){
     const [fSnap,pSnap]=await Promise.all([db.collection("settings").doc("fees").get(),db.collection("settings").doc("payment").get()]);
     if(fSnap.exists)feeConfig={...feeConfig,...fSnap.data()};
     if(pSnap.exists)globalCodEnabled=pSnap.data().codEnabled!==false;
+    writeCache("sb_cfg_cache",{fees:feeConfig,codEnabled:globalCodEnabled,serviceablePins});
   }catch(_){}
 }
 
 async function loadProducts(){
   try{
-    try{
-      const sSnap=await db.collection("shops").where("approved","==",true).where("active","==",true).get();
-      sSnap.docs.forEach(d=>{shopMap[d.id]={id:d.id,...d.data()};});
-    }catch(_){}
-    const snap=await db.collection("products").where("active","==",true).get();
-    products.length=0;
-    products.push(...snap.docs.map(d=>({id:d.id,...d.data()})));
-    productsLoaded=true;
-    renderProducts($("searchInput").value||"");
-    renderCart();renderWishlist();
-  }catch(e){$("resultCount").textContent=t("loadErr");}
+    const [sRes,pRes]=await Promise.allSettled([
+      db.collection("shops").where("approved","==",true).where("active","==",true).get(),
+      db.collection("products").where("active","==",true).get()
+    ]);
+    if(sRes.status==="fulfilled"){
+      sRes.value.docs.forEach(d=>{shopMap[d.id]={id:d.id,...d.data()};});
+      writeCache("sb_shops_cache",shopMap);
+    }
+    if(pRes.status==="fulfilled"){
+      products.length=0;
+      products.push(...pRes.value.docs.map(d=>({id:d.id,...d.data()})));
+      productsLoaded=true;
+      writeCache("sb_prods_cache",products);
+      renderProducts($("searchInput").value||"");
+      renderCart();renderWishlist();
+    }else if(!productsLoaded){
+      $("resultCount").textContent=t("loadErr");
+    }
+  }catch(e){if(!productsLoaded)$("resultCount").textContent=t("loadErr");}
 }
 
 function getCartQty(pid){return Number(cart.find(x=>x.id===pid)?.qty||0);}
@@ -2445,8 +2471,7 @@ async function traceGpsAndArea(lat,lon,typedPin="",opts={}){
   if(hasCoords){
     const fullCheckoutAddr=detectedAddress+(detectedCity&&!detectedAddress.toLowerCase().includes(detectedCity.toLowerCase())?`, ${detectedCity}`:"");
     if(fullCheckoutAddr){$("checkoutAddress").value=fullCheckoutAddr;lastGpsAutoAddr=fullCheckoutAddr;}
-    if(detectedCity&&$("checkoutCity")&&!$("checkoutCity").value.trim())$("checkoutCity").value=detectedCity;
-    if(detectedCity&&$("checkoutCity")&&opts.fromGps)$("checkoutCity").value=detectedCity;
+    if(detectedCity&&$("checkoutCity")&&(opts.fromGps||!$("checkoutCity").value.trim()))$("checkoutCity").value=detectedCity;
     if(detectedPinCode&&$("checkoutPin")&&(opts.fromGps||!$("checkoutPin").value.trim()))$("checkoutPin").value=detectedPinCode;
     checkoutCoords={latitude:lat,longitude:lon};
   }else if(detectedCity&&$("checkoutCity")&&!$("checkoutCity").value.trim()){
@@ -2485,7 +2510,7 @@ function compressImageToDataUrl(file,targetW=220,targetH=220,quality=0.78){
     reader.onerror=()=>reject(new Error(L("फ़ोटो पढ़ी नहीं जा सकी।","Could not read image.")));
     reader.onload=()=>{
       const img=new Image();
-      img.onerror=()=>reject(new Error(L("फ़ोटो लोड नहीं हो हो सकी।","Could not load image.")));
+      img.onerror=()=>reject(new Error(L("फ़ोटो लोड नहीं हो सकी।","Could not load image.")));
       img.onload=()=>{
         const canvas=document.createElement("canvas");canvas.width=targetW;canvas.height=targetH;
         const ctx=canvas.getContext("2d"),sr=img.width/img.height,dr=targetW/targetH;
@@ -2500,42 +2525,54 @@ function compressImageToDataUrl(file,targetW=220,targetH=220,quality=0.78){
   });
 }
 
-/* PROFILE DATA & ZOMATO-STYLE MENU / VIEW / EDIT */
+/* INSTANT PROFILE CACHE + SILENT BACKGROUND SYNC */
 function renderHeaderAvatar(){
   const wrap=$("accountAvatarSmall");if(!wrap)return;
   const src=safePhotoSrc(currentUserProfile?.photoUrl);
   wrap.innerHTML=src?`<img class="head-avatar" src="${esc(src)}" alt="Profile">`:"👤";
 }
 
+function applyCachedProfile(user){
+  if(!user)return null;
+  if(!currentUserProfile){
+    const cached=readObj("sb_prof_"+user.uid);
+    currentUserProfile=cached||{name:user.displayName||"",email:user.email||"",phone:"",photoUrl:user.photoURL||"",pointsBalance:0};
+  }
+  const first=String(currentUserProfile.name||user.displayName||t("profNav")).trim().split(/\s+/)[0];
+  $("accountBtnLabel").textContent=first||t("profNav");
+  renderHeaderAvatar();
+  return currentUserProfile;
+}
+
 async function loadUserProfileData(user){
   if(!user){currentUserProfile=null;$("accountBtnLabel").textContent=t("accNav");renderHeaderAvatar();return;}
+  applyCachedProfile(user);
   try{
     const {r,d}=await apiPost("/api/getCustomerProfile",{});
     if(r.ok&&d.success&&d.profile){
       currentUserProfile=d.profile;
-      const first=String(currentUserProfile.name||user.displayName||t("accNav")).trim().split(/\s+/)[0];
-      $("accountBtnLabel").textContent=first||t("accNav");renderHeaderAvatar();return;
+      writeCache("sb_prof_"+user.uid,currentUserProfile);
+      applyCachedProfile(user);
+      return;
     }
   }catch(_){}
   try{
     const snap=await db.collection("users").doc(user.uid).get();
     if(snap.exists){
       currentUserProfile=snap.data();
-      $("accountBtnLabel").textContent=String(currentUserProfile.name||user.displayName||t("accNav")).trim().split(/\s+/)[0]||t("accNav");
-    }else{
-      currentUserProfile={name:user.displayName||"",email:user.email||"",phone:"",photoUrl:user.photoURL||"",pointsBalance:0};
-      $("accountBtnLabel").textContent=t("profNav");
+      writeCache("sb_prof_"+user.uid,currentUserProfile);
+      applyCachedProfile(user);
     }
-  }catch(_){currentUserProfile={name:user.displayName||"",email:user.email||"",phone:"",photoUrl:user.photoURL||"",pointsBalance:0};}
-  renderHeaderAvatar();
+  }catch(_){}
 }
 
-async function renderAccountModalView(screen="menu",focusField=""){
+function renderAccountModalView(screen="menu",focusField=""){
   const user=auth.currentUser;
   if(!user){pushNav({view:"auth",mode:"login"});return;}
-  currentAccountScreen=screen;$("accountModal").classList.add("show");
-  if(!currentUserProfile){$("accountProfileContent").innerHTML=`<div style="padding:28px;text-align:center" class="muted">${t("loadingProfile")}</div>`;await loadUserProfileData(user);}
-  const p=currentUserProfile||{},defAddr=p.defaultAddress||{},pts=Math.max(0,Math.floor(Number(p.pointsBalance||0)));
+  currentAccountScreen=screen;
+  $("accountModal").classList.add("show");
+  const p=applyCachedProfile(user)||{};
+  const defAddr=p.defaultAddress||{},pts=Math.max(0,Math.floor(Number(p.pointsBalance||0)));
   const displayName=String(p.name||user.displayName||L("ग्राहक","Customer")).trim()||L("ग्राहक","Customer");
   const displayEmail=String(p.email||user.email||"").trim(),displayPhone=String(p.phone||"").trim();
   const avatarSrc=safePhotoSrc(p.photoUrl),coverSrc=safePhotoSrc(defAddr.coverPhotoUrl||p.coverPhotoUrl);
@@ -2567,15 +2604,17 @@ async function renderAccountModalView(screen="menu",focusField=""){
     $("zMenuAddrBtn").onclick=()=>pushNav({view:"account",screen:"edit",focusField:"addr"});
     $("zMenuWishBtn").onclick=()=>pushNav({view:"wishlist"});
     $("zLogoutBtn").onclick=async()=>{await auth.signOut();goHomeDirect();location.reload();};
+    loadUserProfileData(user).then(()=>{if($("accountModal").classList.contains("show")&&currentAccountScreen==="menu")renderAccountModalView("menu");}).catch(()=>{});
     return;
   }
 
   if(screen==="view"){
     $("accountProfileContent").innerHTML=`${renderTopBar("zViewBackBtn")}<div class="z-scroll" style="background:#fff">
       <div class="z-cover-box">${coverSrc?`<img src="${esc(coverSrc)}" alt="Cover">`:""}<div class="z-cover-overlay"></div></div>
-      <div class="z-profile-center"><div class="z-avatar-overlap">${avatarSrc?`<img src="${esc(avatarSrc)}" alt="">`:'👤'}</div><h2 style="margin:4px 0 2px;font-size:22px;color:#111827">${esc(displayName)}</h2>${cityVal?`<div style="font-size:13px;color:#6b7280">📍 ${esc(cityVal)}</div>`:""}${bioVal?`<p style="font-size:13px;color:#374151;margin:6px auto 4px;max-width:340px">${esc(bioVal)}</p>`:""}<div style="font-size:12.5px;color:#6b7280;margin-top:4px">${displayPhone?`📞 ${esc(displayPhone)}`:`<span style="color:#dc2626">${t("noPhoneAdded")}</span>`} · ✉️ ${esc(displayEmail)}</div><div class="z-stats-row"><div class="z-stat"><b>${customerOrders.length||"—"}</b><span>${t("ordersStat")}</span></div><div class="z-stat"><b>${pts}</b><span>${t("rewardsStat")}</span></div><div class="z-stat"><b>${wishlist.length}</b><span>${t("wishStat")}</span></div></div><button type="button" class="z-edit-pill" id="zGoEditBtn">${t("editProfBtn")}</button></div>
+      <div class="z-profile-center"><div class="z-avatar-overlap">${avatarSrc?`<img src="${esc(avatarSrc)}" alt="">`:'👤'}</div><h2 style="margin:4px 0 2px;font-size:22px;color:#111827">${esc(displayName)}</h2>${cityVal?`<div style="font-size:13px;color:#6b7280">📍 ${esc(cityVal)}</div>`:""}${bioVal?`<p style="font-size:13px;color:#374151;margin:6px auto 4px;max-width:340px">${esc(bioVal)}</p>`:""}<div style="font-size:12.5px;color:#6b7280;margin-top:4px">${displayPhone?`📞 ${esc(displayPhone)}`:`<span style="color:#dc2626">${t("noPhoneAdded")}</span>`} · ✉️ ${esc(displayEmail)}</div><div class="z-stats-row"><div class="z-stat"><b>${customerOrders.length||0}</b><span>${t("ordersStat")}</span></div><div class="z-stat"><b>${pts}</b><span>${t("rewardsStat")}</span></div><div class="z-stat"><b>${wishlist.length}</b><span>${t("wishStat")}</span></div></div><button type="button" class="z-edit-pill" id="zGoEditBtn">${t("editProfBtn")}</button></div>
       <div style="padding:16px"><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;font-size:13px"><b>${t("defAddrLbl")}</b><div class="muted" style="margin-top:4px">${esc(defAddr.address||t("noAddrSaved"))}${defAddr.city?`, ${esc(defAddr.city)}`:""}${defAddr.pinCode?` - ${esc(defAddr.pinCode)}`:""}</div></div><button type="button" class="softbtn full" id="zViewOrdersBtn" style="margin-top:12px">${t("viewOrdersBtn")}</button></div></div>`;
     $("zViewBackBtn").onclick=goBackNav;$("zGoEditBtn").onclick=()=>pushNav({view:"account",screen:"edit"});$("zViewOrdersBtn").onclick=()=>openOrdersDrawer();
+    loadUserProfileData(user).then(()=>{if($("accountModal").classList.contains("show")&&currentAccountScreen==="view")renderAccountModalView("view");}).catch(()=>{});
     return;
   }
 
@@ -2630,7 +2669,7 @@ async function renderAccountModalView(screen="menu",focusField=""){
   $("sendEmailOtpBtn").onclick=async()=>{
     const newEmail=$("newEmailInput").value.trim().toLowerCase();
     if(!newEmail||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)){showNotice("emailChangeNotice",L("सही नया ईमेल पता भरें।","Enter a valid new email."),"error");return;}
-    const btn=$("sendEmailOtpBtn");btn.disabled=true;btn.textContent=L("भेजा जा रहा है…","Sending…");hideNotice("emailChangeNotice");
+    const btn=$("sendEmailOtpBtn");btn.disabled=true;btn.textContent="…";hideNotice("emailChangeNotice");
     try{
       const {r,d}=await apiPost("/api/customer/sendEmailChangeOtp",{newEmail});
       if(!r.ok||!d.success)throw new Error(d.error||L("OTP नहीं भेजा जा सका।","Could not send OTP."));
@@ -2657,7 +2696,7 @@ async function renderAccountModalView(screen="menu",focusField=""){
 
   let profCoords={latitude:defAddr.latitude??null,longitude:defAddr.longitude??null};
   $("profGpsBtn").onclick=async()=>{
-    const gb=$("profGpsBtn");gb.disabled=true;gb.textContent=L("📍 लोकेशन ली जा रही है…","📍 Fetching GPS…");
+    const gb=$("profGpsBtn");gb.disabled=true;gb.textContent=L("📍 पता भरा जा रहा है…","📍 Filling GPS…");
     try{const g=await requestDeviceGps();profCoords={latitude:g.latitude,longitude:g.longitude};await traceGpsAndArea(g.latitude,g.longitude,$("profPin").value.trim(),{target:"profile",fromGps:true});}
     catch(err){showNotice("profileNotice",err.message,"error");}
     finally{gb.disabled=false;gb.textContent=t("gpsFillProfile");}
@@ -2669,14 +2708,17 @@ async function renderAccountModalView(screen="menu",focusField=""){
     if(name.length<2||!/^\d{10}$/.test(phone)){showNotice("profileNotice",L("नाम व 10 अंकों का मोबाइल अनिवार्य है।","Name & 10-digit mobile required."),"error");return;}
     const btn=$("profSaveBtn");btn.disabled=true;btn.textContent=L("सेव हो रहा है…","Saving…");
     try{
-      const {r,d}=await apiPost("/api/updateCustomerProfile",{
+      const payload={
         name,phone,alternatePhone:$("profAltPhone").value.trim().replace(/\D/g,""),
         gender:$("profGender").value,dob:$("profDob").value,photoUrl:pendingAvatar,
         defaultAddress:{address:$("profAddr").value.trim(),pinCode:$("profPin").value.trim().replace(/\D/g,""),city:$("profCity").value.trim(),bio:$("profBio").value.trim().slice(0,150),coverPhotoUrl:pendingCover,latitude:profCoords.latitude,longitude:profCoords.longitude}
-      });
+      };
+      const {r,d}=await apiPost("/api/updateCustomerProfile",payload);
       if(!r.ok||d.success===false)throw new Error(d.error||L("प्रोफ़ाइल अपडेट नहीं हुई।","Could not update profile."));
+      currentUserProfile={...(currentUserProfile||{}),...payload};
+      writeCache("sb_prof_"+user.uid,currentUserProfile);
       user.updateProfile({displayName:name}).catch(()=>{});
-      await loadUserProfileData(user);goBackNav();
+      applyCachedProfile(user);goBackNav();
     }catch(err){showNotice("profileNotice",err.message,"error");}
     finally{btn.disabled=false;btn.textContent=t("updateBtn");}
   };
@@ -2689,7 +2731,7 @@ function showAccountProfile(startScreen="menu",focusField=""){
   pushNav({view:"account",screen:startScreen,focusField});
 }
 window.showAccountProfile=showAccountProfile;
-/* CHECKOUT, INSTANT PIN CHECK, FAST ORDER & PAYTM/INVOICE */
+/* CHECKOUT, INSTANT OPEN, INSTANT PIN CHECK, FAST ORDER & PAYTM/INVOICE */
 function renderCheckoutSummary(){
   const b=computeBillBreakdown($("checkoutUseWallet").checked);
   $("checkoutBillSummary").innerHTML=renderBillBoxHtml(b);
@@ -2705,11 +2747,10 @@ function renderCheckoutSummary(){
   }
 }
 
-async function prepareCheckoutView(){
+function prepareCheckoutView(){
   const user=auth.currentUser;
   if(!user)return;
-  if(!currentUserProfile)await loadUserProfileData(user);
-  const p=currentUserProfile||{};
+  const p=applyCachedProfile(user)||{};
   const defAddr=p.defaultAddress||{};
   $("checkoutName").value=p.name||user.displayName||"";
   $("checkoutPhone").value=p.phone||"";
@@ -2744,6 +2785,17 @@ async function prepareCheckoutView(){
   hideNotice("checkoutNotice");
   renderCheckoutSummary();
   $("checkoutModal").classList.add("show");
+
+  loadUserProfileData(user).then(()=>{
+    if(!$("checkoutModal").classList.contains("show"))return;
+    const fp=currentUserProfile||{},fa=fp.defaultAddress||{};
+    if(!$("checkoutName").value.trim()&&fp.name)$("checkoutName").value=fp.name;
+    if(!$("checkoutPhone").value.trim()&&fp.phone)$("checkoutPhone").value=fp.phone;
+    if(!$("checkoutAddress").value.trim()&&fa.address)$("checkoutAddress").value=fa.address;
+    if($("checkoutCity")&&!$("checkoutCity").value.trim()&&fa.city)$("checkoutCity").value=fa.city;
+    if(!$("checkoutPin").value.trim()&&fa.pinCode)$("checkoutPin").value=fa.pinCode;
+    renderCheckoutSummary();
+  }).catch(()=>{});
 }
 
 function openCheckoutModal(){
@@ -2771,7 +2823,7 @@ document.querySelectorAll('input[name="payMethod"]').forEach(r=>{
 
 $("getGpsBtn").onclick=async()=>{
   const btn=$("getGpsBtn");
-  btn.disabled=true;btn.textContent=L("📍 लोकेशन ली जा रही है…","📍 Fetching GPS…");
+  btn.disabled=true;btn.textContent=L("📍 पता भरा जा रहा है…","📍 Filling GPS…");
   hideNotice("checkoutNotice");
   try{
     const g=await requestDeviceGps();
@@ -2891,6 +2943,7 @@ $("checkoutForm").onsubmit=async e=>{
         defaultAddress:{address:rawAddress,city,pinCode,latitude:checkoutCoords.latitude,longitude:checkoutCoords.longitude}
       }).catch(()=>{});
       currentUserProfile={...(currentUserProfile||{}),name,phone,defaultAddress:{...(currentUserProfile?.defaultAddress||{}),address:rawAddress,city,pinCode,latitude:checkoutCoords.latitude,longitude:checkoutCoords.longitude}};
+      writeCache("sb_prof_"+user.uid,currentUserProfile);
       renderHeaderAvatar();
     }
 
@@ -2909,7 +2962,7 @@ $("checkoutForm").onsubmit=async e=>{
       openPaytmCheckout(d);
     }else{
       cart=[];appliedCoupon=null;save();
-      loadProducts();loadUserProfileData(user);
+      loadProducts();loadUserProfileData(user);preloadCustomerOrders(user);
       showDigitalBill({
         orderIds:d.orderIds||[d.primaryOrderId],
         customerName:name,customerPhone:phone,deliveryAddress:address,pinCode,
@@ -2952,7 +3005,7 @@ function openPaytmCheckout(orderResp){
       const {r,d}=await apiPost("/api/verifyPaytmPayment",{paymentSessionId:session.paymentSessionId,paytmOrderId:session.paytmOrderId});
       if(!r.ok||!d.success)throw new Error(d.error||L("भुगतान की पुष्टि नहीं हो सकी।","Payment confirmation failed."));
       cart=[];appliedCoupon=null;save();
-      loadProducts();loadUserProfileData(user);
+      loadProducts();loadUserProfileData(user);preloadCustomerOrders(user);
       showDigitalBill({
         orderIds:d.orderIds||session.orderIds,
         customerName:$("checkoutName").value.trim(),
@@ -3001,7 +3054,7 @@ function showDigitalBill(bill){pushNav({view:"bill",bill});}
 $("closeBillModal").onclick=goHomeDirect;
 $("billViewOrdersBtn").onclick=()=>openOrdersDrawer();
 
-/* CUSTOMER ORDERS & REFUND */
+/* INSTANT CUSTOMER ORDERS & REFUND */
 function renderOrdersList(){
   const box=$("orderItems");
   if(!customerOrders.length){box.innerHTML=`<p class="muted" style="padding:20px 0">${t("noOrders")}</p>`;return;}
@@ -3025,16 +3078,43 @@ function renderOrdersList(){
   }).join("");
 }
 
-async function loadAndRenderOrders(){
-  if(!auth.currentUser)return;
-  const box=$("orderItems");
-  box.innerHTML=`<p class="muted">${t("loadingOrders")}</p>`;
+async function preloadCustomerOrders(user){
+  if(!user)return;
+  if(ordersLoadedForUid!==user.uid){
+    const cached=readObj("sb_orders_"+user.uid);
+    if(Array.isArray(cached)){customerOrders=cached;ordersLoadedForUid=user.uid;}
+  }
   try{
     const {r,d}=await apiPost("/api/getCustomerOrders",{});
-    if(!r.ok||!d.success)throw new Error(d.error||L("ऑर्डर लोड नहीं हो सके।","Could not load orders."));
-    customerOrders=d.orders||[];
-    renderOrdersList();
-  }catch(err){box.innerHTML=`<div class="notice is-error show">${esc(err.message)}</div>`;}
+    if(r.ok&&d.success){
+      customerOrders=d.orders||[];
+      ordersLoadedForUid=user.uid;
+      writeCache("sb_orders_"+user.uid,customerOrders);
+      if($("ordersDrawer").classList.contains("show"))renderOrdersList();
+    }
+  }catch(_){}
+}
+
+function loadAndRenderOrders(){
+  const user=auth.currentUser;if(!user)return;
+  if(ordersLoadedForUid!==user.uid){
+    const cached=readObj("sb_orders_"+user.uid);
+    customerOrders=Array.isArray(cached)?cached:[];
+    ordersLoadedForUid=user.uid;
+  }
+  renderOrdersList();
+  apiPost("/api/getCustomerOrders",{}).then(({r,d})=>{
+    if(r.ok&&d.success){
+      customerOrders=d.orders||[];
+      ordersLoadedForUid=user.uid;
+      writeCache("sb_orders_"+user.uid,customerOrders);
+      if($("ordersDrawer").classList.contains("show"))renderOrdersList();
+    }
+  }).catch(err=>{
+    if(!customerOrders.length&&$("ordersDrawer").classList.contains("show")){
+      $("orderItems").innerHTML=`<div class="notice is-error show">${esc(err.message)}</div>`;
+    }
+  });
 }
 
 function openOrdersDrawer(){pushNav({view:"orders"});}
@@ -3061,6 +3141,7 @@ $("refundForm").onsubmit=async e=>{
       isOpened:$("refundOpened").checked,reason:$("refundReasonText").value.trim()
     });
     if(!r.ok||!d.success)throw new Error(d.error||L("रिफंड अनुरोध असफल रहा।","Refund request failed."));
+    preloadCustomerOrders(auth.currentUser);
     goBackNav();alert("✓ "+d.message);openOrdersDrawer();
   }catch(err){showNotice("refundNotice",err.message,"error");}
   finally{btn.disabled=false;btn.textContent=t("refSubmitBtn");}
@@ -3215,7 +3296,7 @@ $("authForm").onsubmit=async e=>{
     try{
       await auth.setPersistence($("rememberMe").checked?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);
       const cred=await auth.signInWithEmailAndPassword(email,pw);
-      await loadUserProfileData(cred.user);goBackNav();
+      loadUserProfileData(cred.user);preloadCustomerOrders(cred.user);goBackNav();
     }catch(err){showNotice("authNotice",err.message,"error");}
     finally{btn.disabled=false;btn.textContent=L("लॉगिन करें →","Login →");}
   }else{
@@ -3237,7 +3318,7 @@ $("authForm").onsubmit=async e=>{
 };
 
 $("googleLogin").onclick=async()=>{
-  try{const cred=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());await loadUserProfileData(cred.user);goBackNav();}
+  try{const cred=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());loadUserProfileData(cred.user);preloadCustomerOrders(cred.user);goBackNav();}
   catch(err){showNotice("authNotice",err.message,"error");}
 };
 $("forgotBtn").onclick=async e=>{
@@ -3249,12 +3330,18 @@ $("forgotBtn").onclick=async e=>{
 $("accountBtn").onclick=$("footerAccount").onclick=$("heroAccount").onclick=e=>{
   e?.preventDefault();if(auth.currentUser)showAccountProfile("menu");else showAuth("login");
 };
-auth.onAuthStateChanged(async user=>{
-  if(user)await loadUserProfileData(user);
-  else{currentUserProfile=null;$("accountBtnLabel").textContent=t("accNav");renderHeaderAvatar();}
+auth.onAuthStateChanged(user=>{
+  if(user){
+    applyCachedProfile(user);
+    loadUserProfileData(user);
+    preloadCustomerOrders(user);
+  }else{
+    currentUserProfile=null;customerOrders=[];ordersLoadedForUid="";
+    $("accountBtnLabel").textContent=t("accNav");renderHeaderAvatar();
+  }
 });
 
-applyLang();loadPublicConfig();loadProducts();save();
+hydrateStaticCache();applyLang();loadPublicConfig();loadProducts();save();
 </script>
 </body>
 </html>
