@@ -3186,7 +3186,7 @@ $("refundForm").onsubmit=async e=>{
   finally{btn.disabled=false;btn.textContent=t("refSubmitBtn");}
 };
 
-/* AUTH, DESK LAMP PHYSICS, OTP FLOW & SESSION */
+/* AUTH, DESK LAMP PHYSICS WITH SOUND, OTP FLOW & SESSION */
 let pendingOtp=null,otpTimer=null,otpSecondsLeft=0;
 const sbOtpSlots=()=>[...document.querySelectorAll(".sb-v15-slot")];
 const sbOtpCode=()=>sbOtpSlots().map(s=>s.value).join("");
@@ -3226,6 +3226,55 @@ function setLampOn(on){$("authModal").classList.toggle("sb-lamp-on",!!on);}
   if(!target||!bead||!knob)return;
   const tones=["gold","blue","pink","green","white"];
   let toneIdx=0,drag=false,sx=0,sy=0,moved=false,tx=0,ty=76,vx=0,vy=0,raf=0;
+
+  let lampAudioCtx=null;
+  function getLampAudio(){
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return null;
+    if(!lampAudioCtx)lampAudioCtx=new AC();
+    if(lampAudioCtx.state==="suspended")lampAudioCtx.resume().catch(()=>{});
+    return lampAudioCtx;
+  }
+  function playLampSwitchSound(isOn){
+    try{
+      const ctx=getLampAudio();if(!ctx)return;
+      const now=ctx.currentTime;
+      const o1=ctx.createOscillator(),g1=ctx.createGain();
+      o1.type="triangle";
+      o1.frequency.setValueAtTime(isOn?520:420,now);
+      o1.frequency.exponentialRampToValueAtTime(isOn?980:220,now+0.045);
+      g1.gain.setValueAtTime(0.22,now);
+      g1.gain.exponentialRampToValueAtTime(0.001,now+0.06);
+      o1.connect(g1);g1.connect(ctx.destination);
+      o1.start(now);o1.stop(now+0.065);
+
+      const o2=ctx.createOscillator(),g2=ctx.createGain();
+      o2.type="sine";
+      o2.frequency.setValueAtTime(isOn?660:320,now+0.03);
+      o2.frequency.exponentialRampToValueAtTime(isOn?880:180,now+0.11);
+      g2.gain.setValueAtTime(0.12,now+0.03);
+      g2.gain.exponentialRampToValueAtTime(0.001,now+0.12);
+      o2.connect(g2);g2.connect(ctx.destination);
+      o2.start(now+0.03);o2.stop(now+0.13);
+    }catch(_){}
+  }
+  function playLampTapSound(idx){
+    try{
+      const ctx=getLampAudio();if(!ctx)return;
+      const now=ctx.currentTime;
+      const freqs=[587,659,740,784,880];
+      const f=freqs[idx%freqs.length];
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.type="sine";
+      o.frequency.setValueAtTime(f,now);
+      o.frequency.exponentialRampToValueAtTime(f*1.18,now+0.08);
+      g.gain.setValueAtTime(0.16,now);
+      g.gain.exponentialRampToValueAtTime(0.001,now+0.11);
+      o.connect(g);g.connect(ctx.destination);
+      o.start(now);o.stop(now+0.12);
+    }catch(_){}
+  }
+
   function step(){
     const fx=-0.22*tx,fy=0.22*(76-ty);vx=(vx+fx)*0.78;vy=(vy+fy)*0.78;tx+=vx;ty+=vy;
     bead.setAttribute("d",`M 0 0 Q ${(tx*0.35).toFixed(1)} ${(ty*0.55).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`);
@@ -3236,7 +3285,12 @@ function setLampOn(on){$("authModal").classList.toggle("sb-lamp-on",!!on);}
     raf=requestAnimationFrame(step);
   }
   function kick(){if(!raf)raf=requestAnimationFrame(step);}
-  target.addEventListener("pointerdown",e=>{e.preventDefault();drag=true;moved=false;sx=e.clientX;sy=e.clientY;target.setPointerCapture(e.pointerId);if(raf){cancelAnimationFrame(raf);raf=0;}});
+  target.addEventListener("pointerdown",e=>{
+    e.preventDefault();getLampAudio();
+    drag=true;moved=false;sx=e.clientX;sy=e.clientY;
+    target.setPointerCapture(e.pointerId);
+    if(raf){cancelAnimationFrame(raf);raf=0;}
+  });
   window.addEventListener("pointermove",e=>{
     if(!drag)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.hypot(dx,dy)>8)moved=true;
     tx=Math.max(-68,Math.min(68,dx*0.8));ty=Math.max(42,Math.min(160,76+dy*0.8));
@@ -3245,8 +3299,15 @@ function setLampOn(on){$("authModal").classList.toggle("sb-lamp-on",!!on);}
   });
   window.addEventListener("pointerup",()=>{
     if(!drag)return;drag=false;
-    if(moved&&Math.hypot(tx,ty-76)>22)setLampOn(!$("authModal").classList.contains("sb-lamp-on"));
-    else if(!moved){toneIdx=(toneIdx+1)%tones.length;$("authModal").setAttribute("data-tone",tones[toneIdx]);}
+    if(moved&&Math.hypot(tx,ty-76)>22){
+      const nextOn=!$("authModal").classList.contains("sb-lamp-on");
+      setLampOn(nextOn);
+      playLampSwitchSound(nextOn);
+    }else if(!moved){
+      toneIdx=(toneIdx+1)%tones.length;
+      $("authModal").setAttribute("data-tone",tones[toneIdx]);
+      playLampTapSound(toneIdx);
+    }
     kick();
   });
 })();
