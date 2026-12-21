@@ -3186,8 +3186,8 @@ $("refundForm").onsubmit=async e=>{
   finally{btn.disabled=false;btn.textContent=t("refSubmitBtn");}
 };
 
-/* AUTH, DESK LAMP PHYSICS WITH SOUND, OTP FLOW & SESSION */
-let pendingOtp=null,otpTimer=null,otpSecondsLeft=0;
+/* AUTH, DESK LAMP PHYSICS WITH SOUND (STARTS OFF), OTP FLOW & SESSION */
+let pendingOtp=null,otpTimer=null,otpSecondsLeft=0,sbLampKeepOn=false;
 const sbOtpSlots=()=>[...document.querySelectorAll(".sb-v15-slot")];
 const sbOtpCode=()=>sbOtpSlots().map(s=>s.value).join("");
 
@@ -3330,7 +3330,10 @@ function resetOtpUi(){
   sbResetV15();
 }
 function renderAuthModalView(nextMode="login"){
-  mode=nextMode;$("authModal").classList.add("show");setLampOn(true);resetOtpUi();
+  mode=nextMode;$("authModal").classList.add("show");
+  setLampOn(sbLampKeepOn);
+  sbLampKeepOn=false;
+  resetOtpUi();
   $("tabLoginBtn").classList.toggle("is-active",mode==="login");$("tabSignupBtn").classList.toggle("is-active",mode==="signup");
   $("authTitle").textContent=mode==="login"?L("ग्राहक लॉगिन","Customer Login"):L("नया खाता बनाएँ","Create Account");
   $("authSub").textContent=mode==="login"?L("खरीदारी जारी रखने के लिए लॉगिन करें।","Log in to continue shopping."):L("ऑर्डर करने के लिए नया ग्राहक खाता बनाएँ।","Create a customer account to place orders.");
@@ -3340,7 +3343,11 @@ function renderAuthModalView(nextMode="login"){
     :`${L("पहले से खाता है?","Already have an account?")} <a href="#" onclick="showAuth('login');return false" style="color:var(--lamp2)">${L("लॉगिन करें","Log in")}</a>`;
   hideNotice("authNotice");
 }
-function showAuth(nextMode="login"){pushNav({view:"auth",mode:nextMode});}
+function showAuth(nextMode="login"){
+  sbLampKeepOn=$("authModal").classList.contains("show")&&$("authModal").classList.contains("sb-lamp-on");
+  if(sbLampKeepOn){renderAuthModalView(nextMode);return;}
+  pushNav({view:"auth",mode:nextMode});
+}
 window.showAuth=showAuth;$("tabLoginBtn").onclick=()=>showAuth("login");$("tabSignupBtn").onclick=()=>showAuth("signup");
 $("closeAuth").onclick=goBackNav;$("changeRegistrationEmailBtn").onclick=resetOtpUi;
 
