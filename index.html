@@ -1614,7 +1614,7 @@ footer{
   <div class="panel z-shell" id="accountProfileContent"></div>
 </div>
 
-<!-- FULL CHECKOUT MODAL -->
+<!-- FULL CHECKOUT MODAL (AUTO PIN/CITY/STATE, NO MANUAL BUTTON) -->
 <div class="modal" id="checkoutModal">
   <div class="panel" style="width:min(540px,100%)">
     <button class="close" id="closeCheckout" type="button">×</button>
@@ -1631,15 +1631,21 @@ footer{
 
       <div class="field"><label data-i18n="fullNameLbl">पूरा नाम</label><input id="checkoutName" required minlength="2" data-i18n-ph="custNamePh" placeholder="ग्राहक का नाम"></div>
       <div class="field"><label data-i18n="mobile10Lbl">मोबाइल नंबर (10 अंक)</label><input id="checkoutPhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" data-i18n-ph="mobilePh" placeholder="10 अंकों का मोबाइल नंबर"></div>
-      <div class="field"><label data-i18n="fullAddrLbl">पूरा डिलीवरी पता (मकान नं., गली, मोहल्ला/गाँव)</label><textarea id="checkoutAddress" rows="2" required minlength="8" data-i18n-ph="addrPh" placeholder="अपना पूरा डिलीवरी पता लिखें"></textarea></div>
-      <div class="field"><label data-i18n="cityLbl">शहर / गाँव</label><input id="checkoutCity" data-i18n-ph="cityPh" placeholder="शहर या गाँव का नाम"></div>
+      
+      <!-- PIN CODE (AUTO-CHECKS DELIVERY, CITY & STATE ON 6 DIGITS) -->
       <div class="field">
-        <label data-i18n="pin6Lbl">पिन कोड (6 अंक)</label>
-        <div class="pin-check-row">
-          <input id="checkoutPin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" data-i18n-ph="pinPh" placeholder="6 अंकों का पिन कोड">
-          <button type="button" class="softbtn" id="checkAreaBtn" data-i18n="checkAreaBtn">🔍 उपलब्धता देखें</button>
-        </div>
+        <label data-i18n="pin6Lbl">पिन कोड (6 अंक) — <i>डालते ही शहर/राज्य व डिलीवरी अपने-आप जाँचेगा</i></label>
+        <input id="checkoutPin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" data-i18n-ph="pinPh" placeholder="6 अंकों का पिन कोड डालें">
       </div>
+
+      <!-- AUTO FILLED CITY AND STATE -->
+      <div class="two-col">
+        <div class="field"><label>शहर / ज़िला (City / District)</label><input id="checkoutCity" placeholder="शहर / ज़िले का नाम"></div>
+        <div class="field"><label>राज्य (State)</label><input id="checkoutState" placeholder="राज्य का नाम"></div>
+      </div>
+
+      <div class="field"><label data-i18n="fullAddrLbl">पूरा डिलीवरी पता (मकान नं., गली, मोहल्ला/गाँव)</label><textarea id="checkoutAddress" rows="2" required minlength="8" data-i18n-ph="addrPh" placeholder="अपना पूरा डिलीवरी पता लिखें"></textarea></div>
+
       <div id="gpsStatusText" class="muted" style="font-size:12px;margin-bottom:4px"></div>
       <div id="gpsTraceBox" class="gps-card hidden"></div>
 
@@ -1860,10 +1866,45 @@ try{
 cart=readStored("sb_cart",[]);
 wishlist=readStored("sb_wishlist",[]);
 
+// नीचे फ्लोटिंग कार्ट बार (Bottom Floating Cart Bar)
+function updateFloatingCartBar(){
+  let bar=document.getElementById("sbFloatingCart");
+  const totalQty=cart.reduce((s,x)=>s+(Number(x.qty)||1),0);
+  if(totalQty<=0||navStack.length>0){
+    if(bar)bar.style.display="none";
+    return;
+  }
+  if(!bar){
+    bar=document.createElement("div");
+    bar.id="sbFloatingCart";
+    bar.style.cssText="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:min(460px,calc(100% - 24px));background:#124b35;color:#fff;border-radius:16px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 12px 36px rgba(0,0,0,0.35);z-index:40;cursor:pointer;";
+    bar.innerHTML=`
+      <div style="display:flex;align-items:center;gap:12px" onclick="pushNav({view:'cart'})">
+        <span style="font-size:24px">🛒</span>
+        <div>
+          <b id="sbFloatQty" style="font-size:14px"></b>
+          <div id="sbFloatTotal" style="font-size:12px;opacity:0.85"></div>
+        </div>
+      </div>
+      <button type="button" class="btn" style="background:#fff;color:#124b35;border-radius:10px;padding:9px 16px;font-weight:800;font-size:13.5px" onclick="pushNav({view:'cart'})">
+        कार्ट देखें →
+      </button>
+    `;
+    document.body.appendChild(bar);
+  }
+  bar.style.display="flex";
+  const b=computeBillBreakdown(false);
+  const qEl=document.getElementById("sbFloatQty");
+  const tEl=document.getElementById("sbFloatTotal");
+  if(qEl)qEl.textContent=`${totalQty} सामान कार्ट में`;
+  if(tEl)tEl.textContent=`कुल: ${money(b.grandTotal)}`;
+}
+
 function save(){
   writeStored("sb_cart",cart);
   writeStored("sb_wishlist",wishlist);
   $("cartCount").textContent=cart.reduce((s,x)=>s+(Number(x.qty)||1),0);
+  updateFloatingCartBar();
 }
 function productEmoji(p){
   return p.productEmoji||{"फल":"🍎","सब्ज़ियाँ":"🥬","किराना":"🌾","दूध एवं डेयरी":"🥛","बेकरी":"🥐"}[p.category]||"🛍️";
@@ -2051,7 +2092,7 @@ const I18N={
     bioLbl:"अपने बारे में (Description)",
     bioPh:"अपने बारे में कुछ लिखें…",
     addrEditLbl:"डिलीवरी पता",
-    gpsFillProfile:"📍 वर्तमान GPS पता, शहर व पिन भरें",
+    gpsFillProfile:"📍 Fill GPS Address, City & PIN",
     cancelBtn:"रद्द करें",
     updateBtn:"अपडेट करें",
     ordersStat:"ऑर्डर",
@@ -2059,32 +2100,32 @@ const I18N={
     wishStat:"पसंद",
     changeEmailBtn:"बदलें",
     secAct:"Activity · मेरी जानकारी",
-    secOrd:"Online Ordering · खरीदारी",
-    secSup:"Support & Settings · सहायता",
-    rmAvatarBtn:"प्रोफ़ाइल फ़ोटो हटाएँ",
-    rmCoverBtn:"कवर फ़ोटो हटाएँ",
-    verifyNewEmailTitle:"✉️ नया ईमेल सत्यापित करें",
-    newEmailPh:"नया ईमेल डालें",
-    sendOtpBtn:"OTP भेजें",
-    otpSentAgainBtn:"फिर भेजें",
-    otp6Ph:"6 अंकों का OTP",
-    verifyBtn:"सत्यापित करें",
-    altPhoneLbl:"वैकल्पिक मोबाइल (ऐच्छिक)",
-    altPhonePh:"वैकल्पिक मोबाइल",
-    genderLbl:"लिंग (ऐच्छिक)",
-    genderSel:"चुनें",
-    genderM:"पुरुष",
-    genderF:"महिला",
-    genderO:"अन्य",
-    dobLbl:"जन्म तिथि (ऐच्छिक)",
-    billOrderId:"ऑर्डर ID",
-    billCustomer:"ग्राहक",
-    billAddr:"पता",
-    billPayMode:"भुगतान मोड",
-    billColItem:"सामान",
-    billColRate:"दर",
-    billColAmt:"राशि",
-    billTotalLbl:"कुल बिल राशि (Total)"
+    secOrd:"Online Ordering",
+    secSup:"Support & Settings",
+    rmAvatarBtn:"Remove profile photo",
+    rmCoverBtn:"Remove cover photo",
+    verifyNewEmailTitle:"✉️ Verify New Email",
+    newEmailPh:"Enter new email",
+    sendOtpBtn:"Send OTP",
+    otpSentAgainBtn:"Resend",
+    otp6Ph:"6-digit OTP",
+    verifyBtn:"Verify",
+    altPhoneLbl:"Alternate Phone (Optional)",
+    altPhonePh:"Alternate phone",
+    genderLbl:"Gender (Optional)",
+    genderSel:"Select",
+    genderM:"Male",
+    genderF:"Female",
+    genderO:"Other",
+    dobLbl:"Date of Birth (Optional)",
+    billOrderId:"Order ID",
+    billCustomer:"Customer",
+    billAddr:"Address",
+    billPayMode:"Payment Mode",
+    billColItem:"Item",
+    billColRate:"Rate",
+    billColAmt:"Amount",
+    billTotalLbl:"Total Bill Amount"
   },
   en:{
     topWelcome:"Welcome to Sanchore Bazaar",
@@ -2315,10 +2356,16 @@ function hideAllOverlays(){
     $("authModal").classList.remove("show","sb-lamp-on");
   }
   clearInterval(emailChangeTimer);
+  updateFloatingCartBar();
 }
 function applyNavState(active){
   hideAllOverlays();
-  if(!active)return;
+  if(!active){
+    updateFloatingCartBar();
+    return;
+  }
+  const fb=document.getElementById("sbFloatingCart");if(fb)fb.style.display="none";
+
   if(active.view==="cart"){$("cartDrawer").classList.add("show");$("drawerBackdrop").classList.add("show");renderCart();}
   else if(active.view==="wishlist"){$("wishlistDrawer").classList.add("show");$("drawerBackdrop").classList.add("show");renderWishlist();}
   else if(active.view==="orders"){$("ordersDrawer").classList.add("show");$("drawerBackdrop").classList.add("show");if(typeof loadAndRenderOrders==="function")loadAndRenderOrders();}
@@ -2341,6 +2388,7 @@ function goHomeDirect(){
   if(navStack.length>0){const steps=navStack.length;navStack=[];applyNavState(null);try{history.go(-steps);}catch(_){}}
   else applyNavState(null);
   $("products")?.scrollIntoView({behavior:"smooth",block:"start"});
+  updateFloatingCartBar();
 }
 window.pushNav=pushNav;window.goBackNav=goBackNav;window.goHomeDirect=goHomeDirect;
 
@@ -2353,7 +2401,7 @@ window.addEventListener("popstate",e=>{
 (function(){
   let sx=0,sy=0,st=0,tracking=false;
   document.addEventListener("touchstart",e=>{
-    if(navStack.length===0||e.touches.length!==1||e.target.closest("#sbCordTarget,input,textarea,select")){tracking=false;return;}
+    if(navStack.length===0||e.touches.length!==1||e.target.closest("#sbCordTarget,input,textarea,select,#sbFloatingCart")){tracking=false;return;}
     sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();tracking=sx<=44;
   },{passive:true});
   document.addEventListener("touchend",e=>{
@@ -2387,7 +2435,7 @@ async function loadPublicConfig(){
   }catch(_){}
 }
 
-// "जय अम्बे" को सख्ती से हटाकर सिर्फ स्वीकृत 5 दुकानों के प्रोडक्ट्स लोड करें
+// "जय अम्बे" को हटाकर केवल 5 दुकानों के प्रोडक्ट्स लोड करें
 async function loadProducts(){
   try{
     const [sSnap,snap]=await Promise.all([
@@ -2395,7 +2443,6 @@ async function loadProducts(){
       db.collection("products").where("active","==",true).get().catch(()=>null)
     ]);
     
-    // फ़िल्टर: किसी भी "जय अम्बे" दुकान को लिस्ट न करें
     if(sSnap&&!sSnap.empty){
       sSnap.docs.forEach(d=>{
         const sd=d.data()||{};
@@ -2405,7 +2452,6 @@ async function loadProducts(){
       });
     }
 
-    // फ़िल्टर: किसी भी "जय अम्बे" प्रोडक्ट को न दिखाएँ, बाकी को 5 दुकानों के साथ मर्ज करें
     const firestoreProducts=[];
     if(snap&&!snap.empty){
       snap.docs.forEach(d=>{
@@ -2418,10 +2464,8 @@ async function loadProducts(){
     }
 
     products.length=0;
-    // 5 दुकानों के मुख्य प्रोडक्ट्स हमेशा उपलब्ध रहें
     products.push(...defaultProducts);
 
-    // अगर डेटाबेस में अन्य वैध प्रोडक्ट हैं तो जोड़ें
     firestoreProducts.forEach(fp=>{
       if(!products.some(p=>p.name.toLowerCase()===fp.name.toLowerCase())){
         products.push(fp);
@@ -2516,7 +2560,7 @@ $("shopsContainer").onclick=e=>{
   renderProducts($("searchInput").value||"");
 };
 
-/* BILL CALCULATION (GROUPS STRICTLY PER SHOP FOR SAFE ISOLATED ORDERS) */
+/* BILL CALCULATION */
 function computeBillBreakdown(useWallet=false){
   const grouped={},invalidItems=[];
   for(const c of cart){
@@ -2590,15 +2634,27 @@ function renderWishlist(){
   if(!wishlist.length){$("wishlistItems").innerHTML=`<div style="text-align:center;padding:30px 10px" class="muted"><p>${t("wishEmpty")}</p><button type="button" class="btn" onclick="goBackNav()">${t("backBtn")}</button></div>`;return;}
   $("wishlistItems").innerHTML=wishlist.map(id=>{
     const p=products.find(x=>x.id===id);if(!p)return "";
-    return `<div class="cart-row"><div style="font-size:28px">${productEmoji(p)}</div><div style="flex:1"><b>${esc(p.name)}</b><div class="muted">${money(p.price)}</div></div><button class="btn" style="padding:7px 10px;font-size:12px" onclick="changeCartQty('${esc(p.id)}',1);pushNav({view:'cart'})">${t("addToCart")}</button><button class="softbtn" style="padding:7px 9px" data-wish="${esc(p.id)}">✕</button></div>`;
+    return `<div class="cart-row"><div style="font-size:28px">${productEmoji(p)}</div><div style="flex:1"><b>${esc(p.name)}</b><div class="muted">${money(p.price)}</div></div><button class="btn" style="padding:7px 10px;font-size:12px" onclick="changeCartQty('${esc(p.id)}',1)">${t("addToCart")}</button><button class="softbtn" style="padding:7px 9px" data-wish="${esc(p.id)}">✕</button></div>`;
   }).join("")||`<p class="muted">${t("noProducts")}</p>`;
 }
 
+// बिना कार्ट खोले सामान जोड़ें (Smooth Add without auto-opening cart)
 document.addEventListener("click",e=>{
   const add=e.target.closest("[data-add]"),w=e.target.closest("[data-wish]");
-  if(add){changeCartQty(add.dataset.add,1);pushNav({view:"cart"});}
-  if(w){const id=w.dataset.wish,i=wishlist.indexOf(id);if(i>-1)wishlist.splice(i,1);else wishlist.push(id);save();renderProducts($("searchInput").value||"");renderWishlist();}
+  if(add){
+    changeCartQty(add.dataset.add,1);
+    // कार्ट विंडो बीच में नहीं खुलेगी, केवल संख्या बढ़ेगी व नीचे पट्टी दिखेगी
+  }
+  if(w){
+    const id=w.dataset.wish,i=wishlist.indexOf(id);
+    if(i>-1)wishlist.splice(i,1);
+    else wishlist.push(id);
+    save();
+    renderProducts($("searchInput").value||"");
+    renderWishlist();
+  }
 });
+
 $("cartBtn").onclick=()=>pushNav({view:"cart"});$("closeCart").onclick=goBackNav;
 $("wishlistBtn").onclick=()=>pushNav({view:"wishlist"});$("closeWishlist").onclick=goBackNav;
 $("closeOrders").onclick=goBackNav;
@@ -2995,7 +3051,7 @@ function showAccountProfile(startScreen="menu",focusField=""){
   pushNav({view:"account",screen:startScreen,focusField});
 }
 window.showAccountProfile=showAccountProfile;
-/* CHECKOUT, INSTANT OPENING, WORKER-SYNCED ORDER, PAYTM & REFUND */
+/* CHECKOUT, AUTO-PIN LOOKUP, WORKER-SYNCED ORDER, PAYTM & REFUND */
 function openCheckoutModal(){
   if(!auth.currentUser){showAuth("login");return;}
   if(!cart.length){alert(t("cartEmpty"));return;}
@@ -3013,6 +3069,7 @@ function prepareCheckoutView(){
   $("checkoutPhone").value=p.phone||"";
   $("checkoutAddress").value=def.address||"";
   if($("checkoutCity"))$("checkoutCity").value=def.city||"";
+  if($("checkoutState"))$("checkoutState").value=def.state||"";
   $("checkoutPin").value=def.pinCode||"";
   checkoutCoords={latitude:def.latitude??null,longitude:def.longitude??null};
   lastGpsAutoAddr="";
@@ -3034,7 +3091,24 @@ function prepareCheckoutView(){
   syncPayOptStyles();
   renderCheckoutSummary();
   $("checkoutModal").classList.add("show");
+
+  // अगर पहले से 6 अंकों का पिन कोड सेव है तो तुरंत ऑटो-चेक करें
+  if(def.pinCode && /^\d{6}$/.test(def.pinCode)){
+    handleAutoPinLookup(def.pinCode);
+  }
 }
+
+// पिन कोड डालते ही ऑटो-ट्रिगर (6 अंक पूरे होते ही शहर, राज्य व डिलीवरी चेक)
+$("checkoutPin").oninput=e=>{
+  const val=e.target.value.replace(/\D/g,"").slice(0,6);
+  e.target.value=val;
+  if(val.length===6){
+    handleAutoPinLookup(val);
+  }else{
+    const box=$("gpsTraceBox");
+    if(box)box.classList.add("hidden");
+  }
+};
 
 function syncPayOptStyles(){
   const val=document.querySelector('input[name="payMethod"]:checked')?.value||"cod";
@@ -3078,27 +3152,20 @@ $("applyCouponBtn").onclick=async()=>{
   }finally{btn.disabled=false;}
 };
 
-// LIVE GPS BUTTON: CLEARS TYPED PIN & ADDRESS AND AUTO-FILLS LIVE GPS
+// लाइव GPS बटन: पुराना पिन/शहर हटाकर लाइव लोकेशन, पता व पिन कोड भरता है
 $("getGpsBtn").onclick=async()=>{
   const btn=$("getGpsBtn");btn.disabled=true;
   try{
     const g=await requestDeviceGps();
     $("gpsStatusText").textContent=L(`✓ लोकेशन मिली: ${g.latitude}, ${g.longitude}`,"✓ Location fetched");
-    // Passing empty PIN so it strictly overwrites with real live GPS detected PIN & address
     await traceGpsAndArea(g.latitude,g.longitude,"",{target:"checkout",fromGps:true});
+    const detectedPin=$("checkoutPin").value.trim();
+    if(detectedPin && /^\d{6}$/.test(detectedPin)){
+      handleAutoPinLookup(detectedPin);
+    }
   }catch(err){
     $("gpsStatusText").textContent="⚠️ "+err.message;
   }finally{btn.disabled=false;}
-};
-
-$("checkAreaBtn").onclick=async()=>{
-  const pin=$("checkoutPin").value.trim().replace(/\D/g,""),btn=$("checkAreaBtn");
-  btn.disabled=true;
-  try{
-    if(!Number.isFinite(checkoutCoords.latitude)&&!/^\d{6}$/.test(pin))throw new Error(L("कृपया 6 अंकों का पिन कोड लिखें या GPS लें।","Enter 6-digit PIN or fetch GPS."));
-    await traceGpsAndArea(checkoutCoords.latitude,checkoutCoords.longitude,pin,{target:"checkout",fromGps:false});
-  }catch(err){showNotice("checkoutNotice",err.message,"error");}
-  finally{btn.disabled=false;}
 };
 
 function friendlyOrderError(rawMsg){
@@ -3135,7 +3202,7 @@ $("checkoutForm").onsubmit=async e=>{
   const b=renderCheckoutSummary();
   if(!b.groups.length||b.invalidItems.length){showNotice("checkoutNotice",L("कृपया कार्ट की जाँच करें, कुछ सामान उपलब्ध नहीं है।","Please check cart, some items are unavailable."),"error");return;}
   const name=$("checkoutName").value.trim(),phone=$("checkoutPhone").value.trim().replace(/\D/g,"");
-  const address=$("checkoutAddress").value.trim(),city=$("checkoutCity")?.value.trim()||"",pinCode=$("checkoutPin").value.trim().replace(/\D/g,"");
+  const address=$("checkoutAddress").value.trim(),city=$("checkoutCity")?.value.trim()||"",state=$("checkoutState")?.value.trim()||"",pinCode=$("checkoutPin").value.trim().replace(/\D/g,"");
   if(name.length<2||!/^\d{10}$/.test(phone)||address.length<8||!/^\d{6}$/.test(pinCode)){
     showNotice("checkoutNotice",L("कृपया सही नाम, 10 अंकों का मोबाइल, पूरा पता व 6 अंकों का पिन कोड भरें।","Please fill valid name, 10-digit mobile, full address & 6-digit PIN."),"error");return;
   }
@@ -3146,15 +3213,17 @@ $("checkoutForm").onsubmit=async e=>{
     if(!currentUserProfile||!currentUserProfile.role)await ensureCustomerProfile(user,{name,phone});
 
     if($("saveDefaultAddress").checked){
-      const defAddr={address,pinCode,city:city||currentUserProfile?.defaultAddress?.city||"",bio:currentUserProfile?.defaultAddress?.bio||"",coverPhotoUrl:currentUserProfile?.defaultAddress?.coverPhotoUrl||"",latitude:checkoutCoords.latitude,longitude:checkoutCoords.longitude};
+      const defAddr={address,pinCode,city:city||currentUserProfile?.defaultAddress?.city||"",state:state||currentUserProfile?.defaultAddress?.state||"",bio:currentUserProfile?.defaultAddress?.bio||"",coverPhotoUrl:currentUserProfile?.defaultAddress?.coverPhotoUrl||"",latitude:checkoutCoords.latitude,longitude:checkoutCoords.longitude};
       apiPost("/api/updateCustomerProfile",{name,phone,defaultAddress:defAddr}).then(({r})=>{
         if(r.ok&&currentUserProfile){currentUserProfile={...currentUserProfile,name,phone,defaultAddress:defAddr};writeStored("sb_prof_"+user.uid,currentUserProfile);}
       }).catch(()=>{});
     }
 
-    const fullAddr=city&&!address.toLowerCase().includes(city.toLowerCase())?`${address}, ${city}`:address;
-    
-    // GROUPS STRICTLY SPLIT PER SHOP — ORDERS ARE ROUTED TO EACH RESPECTIVE SHOP ONLY
+    let fullAddr=address;
+    if(city&&!fullAddr.toLowerCase().includes(city.toLowerCase()))fullAddr+=", "+city;
+    if(state&&!fullAddr.toLowerCase().includes(state.toLowerCase()))fullAddr+=", "+state;
+
+    // दुकान अनुसार सुरक्षित अलग ऑर्डर (Grouped strictly per shop)
     const payload={
       customerName:name,customerPhone:phone,address:fullAddr,pinCode,
       latitude:checkoutCoords.latitude,longitude:checkoutCoords.longitude,
@@ -3555,7 +3624,6 @@ async function completeVerifiedRegistration(otpValue){
     const regD=await regR.json().catch(()=>({}));
     if(!regR.ok||!regD.success)throw new Error(regD.error||L("ग्राहक प्रोफ़ाइल सुरक्षित नहीं हुई।","Could not register customer profile."));
     
-    // In-memory instant update — no laggy second token wait!
     currentUserProfile={
       uid:user.uid,name:pendingOtp.name,email:pendingOtp.email,phone:pendingOtp.phone,
       role:"customer",approved:true,pointsBalance:0
@@ -3709,7 +3777,6 @@ $("authForm").onsubmit=async e=>{
     
     const btn=$("authSubmit");btn.disabled=true;
     try{
-      // Check phone & email uniqueness prior to OTP
       const checkRes = await fetch(WORKER_BASE + "/api/checkRegistrationPhone", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ phone, email })
