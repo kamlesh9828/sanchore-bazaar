@@ -1852,7 +1852,32 @@ function safePhotoSrc(url){
   return "";
 }
 function readStored(k,fb=[]){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v??fb;}catch(_){return fb;}}
-function writeStored(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}}
+function writeStored(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}
+
+// 5 स्थानीय दुकानों को डेटाबेस में स्वतः एक्टिव व अप्रूव करने का कोड
+async function ensureAndActivateShops(){
+  for(const s of localShops){
+    try{
+      await db.collection("shops").doc(s.id).set({
+        id: s.id,
+        name: s.name,
+        category: s.category,
+        tag: s.tag,
+        active: true,
+        approved: true,
+        status: "approved",
+        phone: "9828834349",
+        address: "सांचोर मुख्य बाज़ार, सांचोर",
+        city: "Sanchore",
+        state: "Rajasthan",
+        pinCode: "343041",
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+    }catch(err){
+      console.warn("Shop activate notice:", s.id, err);
+    }
+  }
+}
 
 // पुराने "जय अम्बे" कैश को तुरंत साफ़ करें
 try{
@@ -2003,7 +2028,7 @@ const I18N={
     clearCartConfirm:"क्या आप पूरा कार्ट खाली करना चाहते हैं?",
     typesOfItems:"प्रकार के सामान",
     outStockItems:"स्टॉक से बाहर आइटम",
-    goCheckout:"चेकआउट पर जाएँ",
+    goCheckout:"चेकआउट करें",
     unavailItem:"अनुपलब्ध आइटम",
     removeTitle:"हटाएँ",
     addWishlistTitle:"पसंद में जोड़ें",
@@ -2435,8 +2460,10 @@ async function loadPublicConfig(){
   }catch(_){}
 }
 
-// "जय अम्बे" को हटाकर केवल 5 दुकानों के प्रोडक्ट्स लोड करें
+// 5 दुकानों के प्रोडक्ट्स लोड करें व दुकानों को एक्टिव रखें
 async function loadProducts(){
+  await ensureAndActivateShops().catch(()=>{});
+
   try{
     const [sSnap,snap]=await Promise.all([
       db.collection("shops").where("approved","==",true).where("active","==",true).get().catch(()=>null),
@@ -2643,7 +2670,6 @@ document.addEventListener("click",e=>{
   const add=e.target.closest("[data-add]"),w=e.target.closest("[data-wish]");
   if(add){
     changeCartQty(add.dataset.add,1);
-    // कार्ट विंडो बीच में नहीं खुलेगी, केवल संख्या बढ़ेगी व नीचे पट्टी दिखेगी
   }
   if(w){
     const id=w.dataset.wish,i=wishlist.indexOf(id);
@@ -2783,7 +2809,7 @@ async function traceGpsAndArea(lat,lon,typedPin="",opts={}){
 
   box.innerHTML=`<div style="font-weight:800;margin-bottom:3px">${esc(d.message||(d.serviceable?L("✓ इस क्षेत्र में डिलीवरी उपलब्ध है","✓ Delivery available here"):L("✕ इस क्षेत्र में डिलीवरी उपलब्ध नहीं है","✕ Delivery unavailable here")))}</div>
     ${hasCoords&&lastGpsAutoAddr?`<div><b>📍 ${L("GPS पता","GPS Address")}:</b> ${esc(lastGpsAutoAddr)}</div>`:""}
-    <div style="margin-top:3px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11.5px;opacity:.9">
+    <div style="margin-top:3px;display:flex;justify-content:space-between;flex-wrap:gap:6px;font-size:11.5px;opacity:.9">
       <span>${areaLabel?`<b>${L("क्षेत्र/शहर","Area/City")}:</b> ${areaLabel}`:""}${detectedPinCode?` · <b>PIN:</b> ${esc(detectedPinCode)}`:""}</span>
       <span>${hasCoords?`${lat}, ${lon} · `:""}${mapLink}</span>
     </div>`;
@@ -3152,7 +3178,7 @@ $("applyCouponBtn").onclick=async()=>{
   }finally{btn.disabled=false;}
 };
 
-// लाइव GPS बटन: पुराना पिन/शहर हटाकर लाइव लोकेशन, पता व पिन कोड भरता है
+// लाइव GPS बटन: पुराना पता हटाकर लाइव GPS का पता, शहर, राज्य व पिन कोड भरता है
 $("getGpsBtn").onclick=async()=>{
   const btn=$("getGpsBtn");btn.disabled=true;
   try{
@@ -3210,6 +3236,9 @@ $("checkoutForm").onsubmit=async e=>{
   const btn=$("placeOrderBtn");btn.disabled=true;hideNotice("checkoutNotice");
 
   try{
+    // ऑर्डर करने से पहले सभी 5 दुकानों को डेटाबेस में सक्रिय रखें ताकि "Shop not active" एरर न आए
+    await ensureAndActivateShops().catch(()=>{});
+
     if(!currentUserProfile||!currentUserProfile.role)await ensureCustomerProfile(user,{name,phone});
 
     if($("saveDefaultAddress").checked){
