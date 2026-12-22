@@ -1614,7 +1614,7 @@ footer{
   <div class="panel z-shell" id="accountProfileContent"></div>
 </div>
 
-<!-- FULL CHECKOUT MODAL (WITH AUTO PIN/CITY/STATE & NO MANUAL BUTTON) -->
+<!-- FULL CHECKOUT MODAL -->
 <div class="modal" id="checkoutModal">
   <div class="panel" style="width:min(540px,100%)">
     <button class="close" id="closeCheckout" type="button">×</button>
@@ -1631,21 +1631,15 @@ footer{
 
       <div class="field"><label data-i18n="fullNameLbl">पूरा नाम</label><input id="checkoutName" required minlength="2" data-i18n-ph="custNamePh" placeholder="ग्राहक का नाम"></div>
       <div class="field"><label data-i18n="mobile10Lbl">मोबाइल नंबर (10 अंक)</label><input id="checkoutPhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" data-i18n-ph="mobilePh" placeholder="10 अंकों का मोबाइल नंबर"></div>
-      
-      <!-- PIN CODE (AUTO-CHECKS ON 6 DIGITS) -->
-      <div class="field">
-        <label data-i18n="pin6Lbl">पिन कोड (6 अंक) — <i>डालते ही शहर/राज्य व डिलीवरी अपने-आप जाँचेगा</i></label>
-        <input id="checkoutPin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" data-i18n-ph="pinPh" placeholder="6 अंकों का पिन कोड डालें">
-      </div>
-
-      <!-- AUTO FILLED CITY AND STATE -->
-      <div class="two-col">
-        <div class="field"><label>शहर / ज़िला (City / District)</label><input id="checkoutCity" placeholder="शहर / ज़िले का नाम"></div>
-        <div class="field"><label>राज्य (State)</label><input id="checkoutState" placeholder="राज्य का नाम"></div>
-      </div>
-
       <div class="field"><label data-i18n="fullAddrLbl">पूरा डिलीवरी पता (मकान नं., गली, मोहल्ला/गाँव)</label><textarea id="checkoutAddress" rows="2" required minlength="8" data-i18n-ph="addrPh" placeholder="अपना पूरा डिलीवरी पता लिखें"></textarea></div>
-
+      <div class="field"><label data-i18n="cityLbl">शहर / गाँव</label><input id="checkoutCity" data-i18n-ph="cityPh" placeholder="शहर या गाँव का नाम"></div>
+      <div class="field">
+        <label data-i18n="pin6Lbl">पिन कोड (6 अंक)</label>
+        <div class="pin-check-row">
+          <input id="checkoutPin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" data-i18n-ph="pinPh" placeholder="6 अंकों का पिन कोड">
+          <button type="button" class="softbtn" id="checkAreaBtn" data-i18n="checkAreaBtn">🔍 उपलब्धता देखें</button>
+        </div>
+      </div>
       <div id="gpsStatusText" class="muted" style="font-size:12px;margin-bottom:4px"></div>
       <div id="gpsTraceBox" class="gps-card hidden"></div>
 
@@ -1795,23 +1789,42 @@ const localShops=[
 const shopMap={};
 localShops.forEach(s=>{shopMap[s.id]=s;});
 
-// SAMPLE PRODUCTS TIED TO EACH OF THE 5 SHOPS
+// COMPLETE PRODUCTS LIST FOR ALL 5 SHOPS
 const defaultProducts=[
+  // 1. सांचोर फल भंडार (Fruits)
   {id:"p_01",shopId:"demo_shop_01",name:"कश्मीरी सेब (Apple)",price:140,unit:"kg",category:"फल",stock:40,productEmoji:"🍎"},
-  {id:"p_02",shopId:"demo_shop_01",name:"केला (Banana)",price:50,unit:"dozen",category:"फल",stock:25,productEmoji:"🍌"},
-  {id:"p_03",shopId:"demo_shop_01",name:"अनार (Pomegranate)",price:180,unit:"kg",category:"फल",stock:15,productEmoji:"🍎"},
-  {id:"p_04",shopId:"demo_shop_02",name:"देसी आलू (Potato)",price:30,unit:"kg",category:"सब्ज़ियाँ",stock:80,productEmoji:"🥔"},
-  {id:"p_05",shopId:"demo_shop_02",name:"लाल टमाटर (Tomato)",price:40,unit:"kg",category:"सब्ज़ियाँ",stock:50,productEmoji:"🍅"},
-  {id:"p_06",shopId:"demo_shop_02",name:"प्याज (Onion)",price:35,unit:"kg",category:"सब्ज़ियाँ",stock:60,productEmoji:"🧅"},
-  {id:"p_07",shopId:"demo_shop_03",name:"चक्की ताज़ा आटा (Flour)",price:38,unit:"kg",category:"किराना",stock:60,productEmoji:"🌾"},
-  {id:"p_08",shopId:"demo_shop_03",name:"सफ़ेद चीनी (Sugar)",price:44,unit:"kg",category:"किराना",stock:50,productEmoji:"🧂"},
-  {id:"p_09",shopId:"demo_shop_03",name:"मूंग दाल (Moong Dal)",price:110,unit:"kg",category:"किराना",stock:30,productEmoji:"🫘"},
-  {id:"p_10",shopId:"demo_shop_04",name:"ताज़ा गाय का दूध (Cow Milk)",price:60,unit:"litre",category:"दूध एवं डेयरी",stock:45,productEmoji:"🥛"},
-  {id:"p_11",shopId:"demo_shop_04",name:"देसी मक्खन / दही (Curd)",price:80,unit:"kg",category:"दूध एवं डेयरी",stock:25,productEmoji:"🥣"},
-  {id:"p_12",shopId:"demo_shop_04",name:"ताज़ा मलाई पनीर (Paneer)",price:340,unit:"kg",category:"दूध एवं डेयरी",stock:15,productEmoji:"🧀"},
-  {id:"p_13",shopId:"demo_shop_05",name:"मिल्क ब्रेड (Milk Bread)",price:40,unit:"piece",category:"बेकरी",stock:30,productEmoji:"🍞"},
-  {id:"p_14",shopId:"demo_shop_05",name:"मीठा पाव / बन (Sweet Bun)",price:30,unit:"pack",category:"बेकरी",stock:25,productEmoji:"🥯"},
-  {id:"p_15",shopId:"demo_shop_05",name:"चॉकलेट पेस्ट्री (Pastry)",price:60,unit:"piece",category:"बेकरी",stock:20,productEmoji:"🎂"}
+  {id:"p_02",shopId:"demo_shop_01",name:"ताज़ा केला (Banana)",price:50,unit:"dozen",category:"फल",stock:30,productEmoji:"🍌"},
+  {id:"p_03",shopId:"demo_shop_01",name:"मीठा अनार (Pomegranate)",price:180,unit:"kg",category:"फल",stock:20,productEmoji:"🍎"},
+  {id:"p_04",shopId:"demo_shop_01",name:"नागपुरी संतरा (Orange)",price:70,unit:"kg",category:"फल",stock:25,productEmoji:"🍊"},
+  {id:"p_05",shopId:"demo_shop_01",name:"मीठा पपीता (Papaya)",price:45,unit:"kg",category:"फल",stock:15,productEmoji:"🍈"},
+
+  // 2. सांचोर सब्ज़ी मंडी (Vegetables)
+  {id:"p_06",shopId:"demo_shop_02",name:"देसी नया आलू (Potato)",price:30,unit:"kg",category:"सब्ज़ियाँ",stock:100,productEmoji:"🥔"},
+  {id:"p_07",shopId:"demo_shop_02",name:"लाल देसी टमाटर (Tomato)",price:40,unit:"kg",category:"सब्ज़ियाँ",stock:60,productEmoji:"🍅"},
+  {id:"p_08",shopId:"demo_shop_02",name:"नासिक प्याज (Onion)",price:35,unit:"kg",category:"सब्ज़ियाँ",stock:80,productEmoji:"🧅"},
+  {id:"p_09",shopId:"demo_shop_02",name:"हरी मिर्च व अदरक कॉम्बो (Chilli & Ginger)",price:20,unit:"pack",category:"सब्ज़ियाँ",stock:40,productEmoji:"🌶️"},
+  {id:"p_10",shopId:"demo_shop_02",name:"ताज़ा देसी पालक (Spinach)",price:25,unit:"pack",category:"सब्ज़ियाँ",stock:30,productEmoji:"🥬"},
+
+  // 3. सांचोर किराना स्टोर (Grocery)
+  {id:"p_11",shopId:"demo_shop_03",name:"चक्की फ्रेश आटा (Wheat Flour 10kg)",price:380,unit:"pack",category:"किराना",stock:50,productEmoji:"🌾"},
+  {id:"p_12",shopId:"demo_shop_03",name:"उत्तम सफ़ेद चीनी (Sugar)",price:44,unit:"kg",category:"किराना",stock:60,productEmoji:"🧂"},
+  {id:"p_13",shopId:"demo_shop_03",name:"मूंग मोगर दाल (Moong Dal)",price:115,unit:"kg",category:"किराना",stock:40,productEmoji:"🫘"},
+  {id:"p_14",shopId:"demo_shop_03",name:"फॉर्च्यून रिफाइंड तेल (Cooking Oil 1L)",price:145,unit:"litre",category:"किराना",stock:35,productEmoji:"🫗"},
+  {id:"p_15",shopId:"demo_shop_03",name:"बासमती चावल (Basmati Rice)",price:85,unit:"kg",category:"किराना",stock:45,productEmoji:"🍚"},
+
+  // 4. श्री कृष्णा डेयरी (Dairy)
+  {id:"p_16",shopId:"demo_shop_04",name:"ताज़ा शुद्ध गाय का दूध (Cow Milk)",price:60,unit:"litre",category:"दूध एवं डेयरी",stock:50,productEmoji:"🥛"},
+  {id:"p_17",shopId:"demo_shop_04",name:"गाढ़ा मीठा दही (Curd)",price:80,unit:"kg",category:"दूध एवं डेयरी",stock:30,productEmoji:"🥣"},
+  {id:"p_18",shopId:"demo_shop_04",name:"ताज़ा मलाई पनीर (Paneer)",price:340,unit:"kg",category:"दूध एवं डेयरी",stock:20,productEmoji:"🧀"},
+  {id:"p_19",shopId:"demo_shop_04",name:"शुद्ध देसी गाय का घी (Pure Cow Ghee 1L)",price:650,unit:"litre",category:"दूध एवं डेयरी",stock:25,productEmoji:"🧈"},
+  {id:"p_20",shopId:"demo_shop_04",name:"ताज़ा नमकीन छाछ (Buttermilk)",price:20,unit:"pack",category:"दूध एवं डेयरी",stock:40,productEmoji:"🥛"},
+
+  // 5. मारवाड़ बेकरी हाउस (Bakery)
+  {id:"p_21",shopId:"demo_shop_05",name:"फ्रेश मिल्क ब्रेड (Milk Bread)",price:40,unit:"piece",category:"बेकरी",stock:35,productEmoji:"🍞"},
+  {id:"p_22",shopId:"demo_shop_05",name:"पाव / बन पैकेट (Sweet Bun 4 pcs)",price:30,unit:"pack",category:"बेकरी",stock:30,productEmoji:"🥯"},
+  {id:"p_23",shopId:"demo_shop_05",name:"चॉकलेट पेस्ट्री / केक (Cake)",price:280,unit:"piece",category:"बेकरी",stock:15,productEmoji:"🎂"},
+  {id:"p_24",shopId:"demo_shop_05",name:"काजू पिस्ता बिस्कुट (Cookies)",price:90,unit:"pack",category:"बेकरी",stock:25,productEmoji:"🍪"},
+  {id:"p_25",shopId:"demo_shop_05",name:"खारी टोस्ट व रस्क (Toast Rusk)",price:50,unit:"pack",category:"बेकरी",stock:30,productEmoji:"🥖"}
 ];
 
 const products=[];
@@ -1834,6 +1847,16 @@ function safePhotoSrc(url){
 }
 function readStored(k,fb=[]){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v??fb;}catch(_){return fb;}}
 function writeStored(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}}
+
+// पुराने "जय अम्बे" कैश को तुरंत साफ़ करें
+try{
+  const cachedP=localStorage.getItem("sb_products_cache")||"";
+  if(/ambe|अम्बे|अंबे/i.test(cachedP)){
+    localStorage.removeItem("sb_products_cache");
+    localStorage.removeItem("sb_shops_cache");
+  }
+}catch(_){}
+
 cart=readStored("sb_cart",[]);
 wishlist=readStored("sb_wishlist",[]);
 
@@ -2343,22 +2366,11 @@ window.addEventListener("popstate",e=>{
 $("drawerBackdrop").onclick=goBackNav;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&navStack.length>0)goBackNav();});
 
-/* INSTANT CACHE & CONFIG */
+/* 100% CLEAN LOCAL SHOPS & 25 PRODUCTS SEEDING */
 function hydrateCachedData(){
-  const cfg=readStored("sb_public_config",null);
-  if(cfg){
-    if(cfg.fees)feeConfig={...feeConfig,...cfg.fees};
-    globalCodEnabled=cfg.codEnabled!==false;
-    if(Array.isArray(cfg.serviceablePins))serviceablePins=cfg.serviceablePins;
-  }
-  const cShops=readStored("sb_shops_cache",null);
-  if(cShops&&typeof cShops==="object")Object.assign(shopMap,cShops);
-  const cProds=readStored("sb_products_cache",null);
-  if(Array.isArray(cProds)&&cProds.length){
-    products.length=0;products.push(...cProds);productsLoaded=true;
-  }else{
-    products.length=0;products.push(...defaultProducts);productsLoaded=true;
-  }
+  products.length=0;
+  products.push(...defaultProducts);
+  productsLoaded=true;
   renderProducts($("searchInput").value||"");renderCart();renderWishlist();
 }
 
@@ -2371,27 +2383,51 @@ async function loadPublicConfig(){
       globalCodEnabled=d.codEnabled!==false;
       serviceablePins=Array.isArray(d.serviceablePins)?d.serviceablePins.map(x=>typeof x==="string"?x:String(x?.pinCode||"")).filter(Boolean):[];
       writeStored("sb_public_config",{fees:feeConfig,codEnabled:globalCodEnabled,serviceablePins});
-      return;
     }
   }catch(_){}
 }
 
+// "जय अम्बे" को सख्ती से हटाकर सिर्फ स्वीकृत 5 दुकानों के प्रोडक्ट्स लोड करें
 async function loadProducts(){
   try{
     const [sSnap,snap]=await Promise.all([
       db.collection("shops").where("approved","==",true).where("active","==",true).get().catch(()=>null),
       db.collection("products").where("active","==",true).get().catch(()=>null)
     ]);
+    
+    // फ़िल्टर: किसी भी "जय अम्बे" दुकान को लिस्ट न करें
     if(sSnap&&!sSnap.empty){
-      sSnap.docs.forEach(d=>{shopMap[d.id]={id:d.id,...d.data()};});
-      writeStored("sb_shops_cache",shopMap);
+      sSnap.docs.forEach(d=>{
+        const sd=d.data()||{};
+        if(!/ambe|अम्बे|अंबे/i.test(`${sd.name||""}`)){
+          shopMap[d.id]={id:d.id,...sd};
+        }
+      });
     }
+
+    // फ़िल्टर: किसी भी "जय अम्बे" प्रोडक्ट को न दिखाएँ, बाकी को 5 दुकानों के साथ मर्ज करें
+    const firestoreProducts=[];
     if(snap&&!snap.empty){
-      products.length=0;
-      products.push(...snap.docs.map(d=>({id:d.id,...d.data()})));
-    }else if(!products.length){
-      products.push(...defaultProducts);
+      snap.docs.forEach(d=>{
+        const pd=d.data()||{};
+        const sName=shopMap[pd.shopId]?.name||"";
+        if(!/ambe|अम्बे|अंबे/i.test(`${pd.name||""} ${sName}`)){
+          firestoreProducts.push({id:d.id,...pd});
+        }
+      });
     }
+
+    products.length=0;
+    // 5 दुकानों के मुख्य प्रोडक्ट्स हमेशा उपलब्ध रहें
+    products.push(...defaultProducts);
+
+    // अगर डेटाबेस में अन्य वैध प्रोडक्ट हैं तो जोड़ें
+    firestoreProducts.forEach(fp=>{
+      if(!products.some(p=>p.name.toLowerCase()===fp.name.toLowerCase())){
+        products.push(fp);
+      }
+    });
+
     productsLoaded=true;
     writeStored("sb_products_cache",products);
     renderProducts($("searchInput").value||"");
@@ -2471,7 +2507,7 @@ $("categories").onclick=e=>{
   renderProducts($("searchInput").value||"");
 };
 
-// SHOP FILTER (5 SHOPS)
+// SHOP FILTER (5 LOCAL STORES)
 $("shopsContainer").onclick=e=>{
   const card=e.target.closest(".shop-card");if(!card)return;
   activeShop=card.dataset.shop||"All";
@@ -2959,7 +2995,7 @@ function showAccountProfile(startScreen="menu",focusField=""){
   pushNav({view:"account",screen:startScreen,focusField});
 }
 window.showAccountProfile=showAccountProfile;
-/* CHECKOUT, AUTO-PIN LOOKUP, INSTANT OPENING, WORKER-SYNCED ORDER, PAYTM & REFUND */
+/* CHECKOUT, INSTANT OPENING, WORKER-SYNCED ORDER, PAYTM & REFUND */
 function openCheckoutModal(){
   if(!auth.currentUser){showAuth("login");return;}
   if(!cart.length){alert(t("cartEmpty"));return;}
@@ -2977,7 +3013,6 @@ function prepareCheckoutView(){
   $("checkoutPhone").value=p.phone||"";
   $("checkoutAddress").value=def.address||"";
   if($("checkoutCity"))$("checkoutCity").value=def.city||"";
-  if($("checkoutState"))$("checkoutState").value=def.state||"";
   $("checkoutPin").value=def.pinCode||"";
   checkoutCoords={latitude:def.latitude??null,longitude:def.longitude??null};
   lastGpsAutoAddr="";
@@ -2999,24 +3034,7 @@ function prepareCheckoutView(){
   syncPayOptStyles();
   renderCheckoutSummary();
   $("checkoutModal").classList.add("show");
-
-  // अगर पहले से 6 अंकों का पिन कोड सेव है तो तुरंत ऑटो-चेक करें
-  if(def.pinCode && /^\d{6}$/.test(def.pinCode)){
-    handleAutoPinLookup(def.pinCode);
-  }
 }
-
-// पिन कोड डालते ही ऑटो-ट्रिगर (6 अंक पूरे होते ही शहर, राज्य व डिलीवरी चेक)
-$("checkoutPin").oninput=e=>{
-  const val=e.target.value.replace(/\D/g,"").slice(0,6);
-  e.target.value=val;
-  if(val.length===6){
-    handleAutoPinLookup(val);
-  }else{
-    const box=$("gpsTraceBox");
-    if(box)box.classList.add("hidden");
-  }
-};
 
 function syncPayOptStyles(){
   const val=document.querySelector('input[name="payMethod"]:checked')?.value||"cod";
@@ -3060,21 +3078,27 @@ $("applyCouponBtn").onclick=async()=>{
   }finally{btn.disabled=false;}
 };
 
-// लाइव GPS बटन: पुराना पिन/शहर हटाकर लाइव लोकेशन, पता व पिन कोड तुरंत भरता है
+// LIVE GPS BUTTON: CLEARS TYPED PIN & ADDRESS AND AUTO-FILLS LIVE GPS
 $("getGpsBtn").onclick=async()=>{
   const btn=$("getGpsBtn");btn.disabled=true;
   try{
     const g=await requestDeviceGps();
     $("gpsStatusText").textContent=L(`✓ लोकेशन मिली: ${g.latitude}, ${g.longitude}`,"✓ Location fetched");
+    // Passing empty PIN so it strictly overwrites with real live GPS detected PIN & address
     await traceGpsAndArea(g.latitude,g.longitude,"",{target:"checkout",fromGps:true});
-    // लाइव पिन मिलने पर तुरंत शहर, राज्य व डिलीवरी उपलब्धता भी ऑटो-वेरीफाई करें
-    const detectedPin=$("checkoutPin").value.trim();
-    if(detectedPin && /^\d{6}$/.test(detectedPin)){
-      handleAutoPinLookup(detectedPin);
-    }
   }catch(err){
     $("gpsStatusText").textContent="⚠️ "+err.message;
   }finally{btn.disabled=false;}
+};
+
+$("checkAreaBtn").onclick=async()=>{
+  const pin=$("checkoutPin").value.trim().replace(/\D/g,""),btn=$("checkAreaBtn");
+  btn.disabled=true;
+  try{
+    if(!Number.isFinite(checkoutCoords.latitude)&&!/^\d{6}$/.test(pin))throw new Error(L("कृपया 6 अंकों का पिन कोड लिखें या GPS लें।","Enter 6-digit PIN or fetch GPS."));
+    await traceGpsAndArea(checkoutCoords.latitude,checkoutCoords.longitude,pin,{target:"checkout",fromGps:false});
+  }catch(err){showNotice("checkoutNotice",err.message,"error");}
+  finally{btn.disabled=false;}
 };
 
 function friendlyOrderError(rawMsg){
@@ -3111,7 +3135,7 @@ $("checkoutForm").onsubmit=async e=>{
   const b=renderCheckoutSummary();
   if(!b.groups.length||b.invalidItems.length){showNotice("checkoutNotice",L("कृपया कार्ट की जाँच करें, कुछ सामान उपलब्ध नहीं है।","Please check cart, some items are unavailable."),"error");return;}
   const name=$("checkoutName").value.trim(),phone=$("checkoutPhone").value.trim().replace(/\D/g,"");
-  const address=$("checkoutAddress").value.trim(),city=$("checkoutCity")?.value.trim()||"",state=$("checkoutState")?.value.trim()||"",pinCode=$("checkoutPin").value.trim().replace(/\D/g,"");
+  const address=$("checkoutAddress").value.trim(),city=$("checkoutCity")?.value.trim()||"",pinCode=$("checkoutPin").value.trim().replace(/\D/g,"");
   if(name.length<2||!/^\d{10}$/.test(phone)||address.length<8||!/^\d{6}$/.test(pinCode)){
     showNotice("checkoutNotice",L("कृपया सही नाम, 10 अंकों का मोबाइल, पूरा पता व 6 अंकों का पिन कोड भरें।","Please fill valid name, 10-digit mobile, full address & 6-digit PIN."),"error");return;
   }
@@ -3122,17 +3146,15 @@ $("checkoutForm").onsubmit=async e=>{
     if(!currentUserProfile||!currentUserProfile.role)await ensureCustomerProfile(user,{name,phone});
 
     if($("saveDefaultAddress").checked){
-      const defAddr={address,pinCode,city:city||currentUserProfile?.defaultAddress?.city||"",state:state||currentUserProfile?.defaultAddress?.state||"",bio:currentUserProfile?.defaultAddress?.bio||"",coverPhotoUrl:currentUserProfile?.defaultAddress?.coverPhotoUrl||"",latitude:checkoutCoords.latitude,longitude:checkoutCoords.longitude};
+      const defAddr={address,pinCode,city:city||currentUserProfile?.defaultAddress?.city||"",bio:currentUserProfile?.defaultAddress?.bio||"",coverPhotoUrl:currentUserProfile?.defaultAddress?.coverPhotoUrl||"",latitude:checkoutCoords.latitude,longitude:checkoutCoords.longitude};
       apiPost("/api/updateCustomerProfile",{name,phone,defaultAddress:defAddr}).then(({r})=>{
         if(r.ok&&currentUserProfile){currentUserProfile={...currentUserProfile,name,phone,defaultAddress:defAddr};writeStored("sb_prof_"+user.uid,currentUserProfile);}
       }).catch(()=>{});
     }
 
-    let fullAddr=address;
-    if(city&&!fullAddr.toLowerCase().includes(city.toLowerCase()))fullAddr+=", "+city;
-    if(state&&!fullAddr.toLowerCase().includes(state.toLowerCase()))fullAddr+=", "+state;
-
-    // दुकान अनुसार अलग-अलग ऑर्डर (Grouped per shop)
+    const fullAddr=city&&!address.toLowerCase().includes(city.toLowerCase())?`${address}, ${city}`:address;
+    
+    // GROUPS STRICTLY SPLIT PER SHOP — ORDERS ARE ROUTED TO EACH RESPECTIVE SHOP ONLY
     const payload={
       customerName:name,customerPhone:phone,address:fullAddr,pinCode,
       latitude:checkoutCoords.latitude,longitude:checkoutCoords.longitude,
@@ -3533,6 +3555,7 @@ async function completeVerifiedRegistration(otpValue){
     const regD=await regR.json().catch(()=>({}));
     if(!regR.ok||!regD.success)throw new Error(regD.error||L("ग्राहक प्रोफ़ाइल सुरक्षित नहीं हुई।","Could not register customer profile."));
     
+    // In-memory instant update — no laggy second token wait!
     currentUserProfile={
       uid:user.uid,name:pendingOtp.name,email:pendingOtp.email,phone:pendingOtp.phone,
       role:"customer",approved:true,pointsBalance:0
@@ -3686,6 +3709,7 @@ $("authForm").onsubmit=async e=>{
     
     const btn=$("authSubmit");btn.disabled=true;
     try{
+      // Check phone & email uniqueness prior to OTP
       const checkRes = await fetch(WORKER_BASE + "/api/checkRegistrationPhone", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ phone, email })
