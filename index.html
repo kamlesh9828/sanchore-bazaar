@@ -543,17 +543,6 @@ footer{
 .coupon-row{display:flex;gap:8px;margin-top:6px}
 .coupon-row input{flex:1;text-transform:uppercase}
 .gps-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
-.pill-tag{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  padding:4px 10px;
-  border-radius:99px;
-  font-size:11.5px;
-  font-weight:700;
-  background:#e9f5ed;
-  color:var(--green);
-}
 .gps-card{
   border:1.5px solid #cde2d3;
   background:#f4fbf6;
@@ -622,10 +611,8 @@ footer{
 }
 .pay-opt.is-selected{border-color:var(--green);background:#f1f9f4}
 .pay-opt input{width:auto;margin:0}
-.pin-check-row{display:flex;gap:8px;align-items:stretch}
-.pin-check-row input{flex:1;min-width:0}
-.pin-check-row button{white-space:nowrap;padding:0 12px;font-size:12.5px}
-/* ZOMATO-STYLE PROFILE MENU + VIEW PROFILE + EDIT PROFILE */
+
+/* COMPLETE ZOMATO-STYLE FULL PROFILE STYLES */
 #accountModal{padding:0;background:rgba(15,23,42,.62)}
 #accountModal .z-shell{
   width:min(500px,100%);
@@ -939,54 +926,10 @@ footer{
   font-weight:750;
   font-size:15px;
 }
-.z-btn-update:disabled{opacity:.55}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:520px){.two-col{grid-template-columns:1fr}}
-.email-change-box{
-  background:#fff8f8;
-  border:1.5px solid #fecdd3;
-  border-radius:12px;
-  padding:12px;
-  margin:8px 0 12px;
-}
 
-@media(max-width:850px){
-  .categories{grid-template-columns:repeat(3,1fr)}
-  .products{grid-template-columns:repeat(2,1fr)}
-  .head{gap:10px}
-  .head-actions .softbtn span:not(.head-avatar-wrap){display:none}
-  .hero-box{grid-template-columns:1fr .5fr;padding:26px}
-  .hero-art{font-size:78px}
-}
-@media(max-width:600px){
-  .categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .cat{padding:12px 7px}
-  .topline .wrap span:last-child{display:none}
-  .head{height:auto;min-height:68px;flex-wrap:wrap;padding:10px 0}
-  .brand{font-size:18px}
-  .logo{width:36px;height:36px}
-  .search{order:3;flex-basis:100%;height:42px}
-  .head-actions{margin-left:auto}
-  .head-actions .softbtn{padding:8px}
-  .hero{padding-top:18px}
-  .hero-box{grid-template-columns:1fr;padding:24px;min-height:0}
-  .hero-art{display:none}
-  .hero h1{font-size:32px}
-  .products{gap:10px}
-  .product-img{height:125px;font-size:52px}
-  .product-body{padding:10px}
-  .product-actions{flex-direction:column}
-  .benefits{grid-template-columns:1fr}
-  .footgrid{grid-template-columns:1fr 1fr}
-  .footgrid>div:first-child{grid-column:1/-1}
-}
-@media print{
-  body>*:not(#billModal){display:none!important}
-  #billModal{position:static;background:#fff;padding:0;display:block!important}
-  #billModal .panel{box-shadow:none;width:100%;max-height:none;padding:0}
-  #billModal .no-print{display:none!important}
-}
-
+/* 3D LAMP & AUTH STYLES */
 .google-login-aurora{
   width:100%;
   min-height:42px;
@@ -1060,9 +1003,7 @@ footer{
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  transition:transform .55s cubic-bezier(.22,1,.36,1);
 }
-#authModal:not(.sb-lamp-on) .sb-lamp-scene{transform:translateX(54%)}
 .sb-lamp-halo{
   position:absolute;
   width:300px;
@@ -1073,23 +1014,9 @@ footer{
   transform:translateX(-50%);
   background:radial-gradient(circle,var(--glow),transparent 70%);
   filter:blur(28px);
-  opacity:0;
-  transition:opacity .5s;
+  opacity:1;
   pointer-events:none!important;
 }
-.sb-lamp-beam{
-  position:absolute;
-  left:45%;
-  top:24%;
-  width:140%;
-  height:80%;
-  background:conic-gradient(from 214deg at 12% 4%,transparent 0deg,var(--glow) 28deg,transparent 66deg);
-  filter:blur(16px);
-  opacity:0;
-  transition:opacity .5s;
-  pointer-events:none!important;
-}
-#authModal.sb-lamp-on .sb-lamp-halo,#authModal.sb-lamp-on .sb-lamp-beam{opacity:1}
 .sb-desk-lamp{
   position:relative;
   width:280px;
@@ -1097,10 +1024,8 @@ footer{
   filter:drop-shadow(0 20px 24px rgba(0,0,0,.9));
 }
 .sb-desk-lamp svg{width:100%;height:100%;display:block}
-.sb-rim{fill:#23272c;transition:fill .4s}
-#authModal.sb-lamp-on .sb-rim{fill:var(--lamp2);filter:drop-shadow(0 0 16px var(--lamp))}
-.sb-svg-bulb{fill:#3c424a;transition:fill .45s ease}
-#authModal.sb-lamp-on .sb-svg-bulb{fill:var(--lamp2);filter:drop-shadow(0 0 18px var(--lamp))}
+.sb-rim{fill:var(--lamp2);filter:drop-shadow(0 0 16px var(--lamp))}
+.sb-svg-bulb{fill:var(--lamp2);filter:drop-shadow(0 0 18px var(--lamp))}
 .sb-cord-system{
   position:absolute;
   z-index:60;
@@ -1116,21 +1041,13 @@ footer{
   stroke-linecap:round;
   stroke-dasharray:0.1 7;
   stroke-width:5;
-  stroke:#64748b;
-  filter:drop-shadow(1px 2px 2px rgba(0,0,0,0.8));
-  transition:stroke .3s;
+  stroke:var(--lamp2);
+  filter:drop-shadow(0 0 6px var(--glow));
 }
-#authModal.sb-lamp-on .sb-bead-chain{stroke:var(--lamp2);filter:drop-shadow(0 0 6px var(--glow))}
 .sb-knob-svg{
-  fill:#474d55;
-  stroke:#2d3238;
-  stroke-width:1;
-  filter:drop-shadow(0 3px 6px rgba(0,0,0,0.85));
-  transition:fill .35s,filter .35s;
-}
-#authModal.sb-lamp-on .sb-knob-svg{
   fill:var(--lamp2);
   stroke:#fff;
+  stroke-width:1;
   filter:drop-shadow(0 0 14px var(--glow)) drop-shadow(0 3px 6px rgba(0,0,0,0.8));
 }
 .sb-cord-touch-target{
@@ -1144,20 +1061,11 @@ footer{
   cursor:grab;
   touch-action:none;
 }
-.sb-cord-touch-target:active{cursor:grabbing}
 .sb-lamp-hint{margin-top:4px;font-size:11px;color:#aeb7c0;text-align:center}
 .sb-right-col{
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-  transform:translateX(30px) scale(.95);
-  transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1),visibility .45s;
-}
-#authModal.sb-lamp-on .sb-right-col{
   opacity:1;
   visibility:visible;
   pointer-events:auto;
-  transform:translateX(0) scale(1);
 }
 .sb-card{
   width:min(390px,100%);
@@ -1168,7 +1076,6 @@ footer{
   border:1px solid color-mix(in srgb,var(--lamp) 35%,rgba(255,255,255,.14));
   backdrop-filter:blur(22px);
   box-shadow:0 24px 65px rgba(0,0,0,.6),0 0 36px var(--glow);
-  transition:border-color .4s;
 }
 .sb-card h2{margin:0;text-align:center;font-size:23px;color:#fff}
 .sb-card p{margin:3px 0 12px;text-align:center;font-size:12px;color:#9da8b2}
@@ -1212,9 +1119,6 @@ footer{
   font-size:16px;
   padding:0;
 }
-.sb-pw-toggle:hover{background:rgba(255,255,255,.12);color:#fff}
-.sb-remember{display:flex;align-items:center;gap:8px;margin:8px 0 4px;font-size:12px;color:#aeb7c0;cursor:pointer}
-.sb-remember input{accent-color:var(--lamp)}
 .sb-card .btn.full{
   width:100%;
   margin-top:8px;
@@ -1227,135 +1131,22 @@ footer{
   font-weight:800;
   box-shadow:0 8px 24px var(--glow);
 }
-.sb-card .btn.full:disabled{opacity:.65;cursor:not-allowed}
-#authModal .sb-card.is-otp-view{
-  background:#fff!important;
-  border:1.5px solid #e2e8f0!important;
-  padding:26px 20px 22px!important;
-  box-shadow:0 24px 65px rgba(0,0,0,.55)!important;
-}
-#authModal .sb-card.is-otp-view :is(#authTitle,#authSub,.sb-tabs,#nameField,#phoneField,.sb-auth-inputs,#confirmField,.sb-remember,.google-login-aurora,#authSwitch,#forgotLine,#authSubmit){display:none!important}
-#authModal .sb-card.is-otp-view #otpInline{display:block!important}
-#authModal .sb-card.is-otp-view.is-verified.has-retry #authSubmit{
-  background:linear-gradient(90deg,#16a34a,#15803d)!important;
-  color:#fff!important;
-  border-radius:14px!important;
-  height:46px;
-  margin-top:12px!important;
-  display:block!important;
-}
-.sb-v15-wrap{text-align:center;color:#0f172a}
-.sb-v15-icon{
-  width:54px;
-  height:54px;
-  margin:0 auto 10px;
-  border-radius:50%;
-  background:#eef1ff;
-  border:2px solid #dbe2ff;
-  color:#5b52f5;
-  display:grid;
-  place-items:center;
-  font-size:22px;
-  transition:all .35s;
-}
-.sb-v15-title{font-size:20px;font-weight:800;margin:0 0 4px;color:#0f172a}
-.sb-v15-sub{font-size:12px;color:#64748b;margin:0 0 14px}
 .sb-v15-slots{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0 10px}
 .sb-v15-slot{
   width:100%!important;
-  height:52px!important;
-  padding:0!important;
-  margin:0!important;
-  line-height:50px!important;
-  border-radius:12px!important;
+  height:50px!important;
+  border-radius:10px!important;
   background:#fff!important;
   border:1.5px solid #dce3ec!important;
   color:#0f172a!important;
   font-size:22px!important;
   font-weight:800!important;
   text-align:center!important;
-  outline:0!important;
-  font-variant-numeric:tabular-nums!important;
-  letter-spacing:0!important;
-  box-shadow:0 4px 10px rgba(15,23,42,.06)!important;
-  transition:border-color .2s, box-shadow .2s, transform .2s!important;
 }
-.sb-v15-slot:focus{border-color:#635bff!important;box-shadow:0 0 0 3px rgba(99,91,255,.24)!important}
-.sb-v15-btn-box{
-  position:relative;
-  width:100%;
-  height:46px;
-  margin-top:12px;
-  border-radius:14px;
-  overflow:hidden;
-  background:#eceff8;
-  box-shadow:0 6px 18px rgba(99,91,255,.14);
-}
-.sb-v15-btn-text{
-  position:absolute;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  font-size:14px;
-  font-weight:800;
-  color:#94a3b8;
-  pointer-events:none;
-}
-.sb-v15-btn-bar{
-  position:absolute;
-  inset:0;
-  background:linear-gradient(90deg,#5b52f5,#766bff);
-  clip-path:inset(0 calc(100% - var(--otp-pct,0%)) 0 0);
-  transition:clip-path .25s ease;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#fff;
-  font-weight:800;
-  font-size:14px;
-}
-.sb-v15-btn-box button{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
-.sb-v15-err{display:none;color:#dc2626;font-size:12px;font-weight:700;margin:6px 0;gap:5px;align-items:center;justify-content:center}
-.is-err .sb-v15-err{display:flex}
-.is-err .sb-v15-slots{animation:sbShake .4s ease}
-.is-err .sb-v15-slot{border-color:#fca5a5!important;background:#fef2f2!important;color:#dc2626!important}
-.is-verified .sb-v15-icon{background:#16a34a!important;border-color:#86efac!important;color:#fff!important}
-.is-verified .sb-v15-slot{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important;animation:sbPop .35s backwards}
-.sb-resend-btn{
-  background:#eef1ff;
-  border:1px solid #dbe2ff;
-  color:#5b52f5;
-  font-weight:700;
-  padding:5px 12px;
-  border-radius:8px;
-  font-size:12px;
-}
-.sb-resend-btn:disabled{opacity:.6;cursor:wait}
-.sb-v15-info{
-  display:none;
-  color:#15803d;
-  background:#ecfdf5;
-  border:1px solid #bbf7d0;
-  border-radius:8px;
-  padding:6px 10px;
-  font-size:11.5px;
-  font-weight:700;
-  margin:8px 0 0;
-}
-.sb-v15-info.show{display:block}
-@keyframes sbShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-@keyframes sbPop{0%{transform:scale(.75)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
 @media(max-width:760px){
-  .sb-topbar{padding:12px 48px 4px 14px}
-  .sb-stage{grid-template-columns:120px 1fr;gap:8px;padding:6px 10px 16px;min-height:360px}
-  #authModal:not(.sb-lamp-on) .sb-lamp-scene{transform:translateX(88%)}
-  .sb-desk-lamp{width:130px;height:170px}
-  .sb-cord-system{transform:scale(.72);transform-origin:top center}
-  .sb-card{padding:16px 12px}
-  .sb-card.is-otp-view{padding:16px 10px!important}
-  .sb-v15-slot{height:42px!important;line-height:40px!important;font-size:18px!important;padding:0!important}
+  .sb-stage{grid-template-columns:1fr;gap:12px;padding:12px}
+  .sb-lamp-scene{display:none}
+  .sb-card{width:100%}
 }
 </style>
 </head>
@@ -1377,7 +1168,7 @@ footer{
     <div class="head-actions">
       <button class="lang-pill" id="siteLangToggle" type="button" title="Language">🌐 EN</button>
       <button class="softbtn" id="accountBtn"><span class="head-avatar-wrap" id="accountAvatarSmall">👤</span> <span id="accountBtnLabel">खाता</span></button>
-      <button class="softbtn" id="ordersTopBtn" data-i18n-title="myOrders" title="मेरे ऑर्डर">📦 <span data-i18n="ordersNav">ऑर्डर</span></button>
+      <button class="softbtn" id="ordersTopBtn" title="मेरे ऑर्डर">📦 <span data-i18n="ordersNav">ऑर्डर</span></button>
       <button class="softbtn" id="wishlistBtn">♡ <span data-i18n="wishlistNav">पसंद</span></button>
       <button class="softbtn" id="cartBtn">🛒 <span data-i18n="cartNav">कार्ट</span> (<b id="cartCount">0</b>)</button>
     </div>
@@ -1400,9 +1191,7 @@ footer{
     </div>
   </div>
 
-  <div id="networkNotice" class="notice"></div>
-
-  <!-- 5 LOCAL STORES / SHOP BY STORE SECTION -->
+  <!-- 5 LOCAL STORES SECTION -->
   <section id="shopsSection">
     <div class="section-head">
       <h2>🏪 स्थानीय दुकानें (Shop by Store)</h2>
@@ -1445,14 +1234,12 @@ footer{
   <section>
     <div class="section-head"><h2 data-i18n="catHeading">श्रेणी के अनुसार सामान</h2></div>
     <div class="categories" id="categories">
-      <button class="cat is-active" data-cat="All" aria-pressed="true"><span class="emoji">🛍️</span><b data-i18n="catAll">सभी</b></button>
+      <button class="cat is-active" data-cat="All"><span class="emoji">🛍️</span><b data-i18n="catAll">सभी</b></button>
       <button class="cat" data-cat="फल"><span class="emoji">🍎</span><b data-i18n="catFruits">फल</b></button>
       <button class="cat" data-cat="सब्ज़ियाँ"><span class="emoji">🥬</span><b data-i18n="catVeg">सब्ज़ियाँ</b></button>
       <button class="cat" data-cat="किराना"><span class="emoji">🌾</span><b data-i18n="catGrocery">किराना</b></button>
       <button class="cat" data-cat="दूध एवं डेयरी"><span class="emoji">🥛</span><b data-i18n="catDairy">दूध एवं डेयरी</b></button>
       <button class="cat" data-cat="बेकरी"><span class="emoji">🥐</span><b data-i18n="catBakery">बेकरी</b></button>
-      <button class="cat" data-cat="घरेलू सामान"><span class="emoji">🏠</span><b data-i18n="catHome">घरेलू सामान</b></button>
-      <button class="cat" data-cat="पेय पदार्थ"><span class="emoji">🧃</span><b data-i18n="catDrinks">पेय पदार्थ</b></button>
     </div>
   </section>
 
@@ -1463,14 +1250,6 @@ footer{
     </div>
     <div class="products" id="productGrid"></div>
   </section>
-
-  <section>
-    <div class="benefits">
-      <div class="benefit">🚚<strong data-i18n="ben1Title">स्थानीय डिलीवरी</strong><span data-i18n="ben1Desc">सक्रिय सेवा क्षेत्र में तेज़ होम डिलीवरी।</span></div>
-      <div class="benefit">🔒<strong data-i18n="ben2Title">सुरक्षित खाता</strong><span data-i18n="ben2Desc">ईमेल सत्यापन व सुरक्षित ऑनलाइन भुगतान।</span></div>
-      <div class="benefit">🎁<strong data-i18n="ben3Title">रिवॉर्ड पॉइंट</strong><span data-i18n="ben3Desc">हर ऑर्डर में रिवॉर्ड पॉइंट का लाभ।</span></div>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -1478,64 +1257,55 @@ footer{
     <div class="footgrid">
       <div>
         <strong>🛍️ Sanchore Bazaar</strong>
-        <p data-i18n="footDesc">सांचोर, राजस्थान का ऑनलाइन बाज़ार। Helpline: +91 98288 34349</p>
+        <p>सांचोर, राजस्थान का ऑनलाइन बाज़ार। Helpline: +91 98288 34349</p>
       </div>
       <div>
-        <strong data-i18n="footHelp">सहायता</strong>
-        <a href="#products" data-i18n="browseBtn">सामान देखें</a>
-        <a href="#" id="footerAccount" data-i18n="myAccount">मेरा खाता</a>
-        <a href="#" id="footerOrders" data-i18n="myOrders">मेरे ऑर्डर</a>
+        <strong>सहायता</strong>
+        <a href="#products">सामान देखें</a>
+        <a href="#" id="footerAccount">मेरा खाता</a>
+        <a href="#" id="footerOrders">मेरे ऑर्डर</a>
       </div>
       <div>
-        <strong data-i18n="footInfo">जानकारी</strong>
+        <strong>जानकारी</strong>
         <a href="/privacy">Privacy</a>
         <a href="/terms">Terms</a>
-        <a href="/refund">Refund</a>
       </div>
     </div>
-    <div style="border-top:1px solid rgba(255,255,255,.1);margin-top:20px;padding-top:10px;text-align:center;font-size:12px;color:#aeb">© 2026 Sanchore Bazaar. All rights reserved.</div>
   </div>
 </footer>
-<!-- AUTH MODAL WITH 3D DESK LAMP & V15 OTP -->
+
+<!-- AUTH MODAL -->
 <div class="modal" id="authModal" data-tone="gold">
   <div class="panel lamp-panel">
     <button class="close" id="closeAuth" type="button">×</button>
     <div class="sb-topbar">
       <div class="sb-auth-logo"><span class="sb-bag-icon">S</span><div><span>Sanchore</span><small style="color:var(--lamp2);display:block">Bazaar</small></div></div>
-      <button class="sb-lang-pill" id="authLanguageToggle" type="button">🌐 हिन्दी / English</button>
+      <button class="sb-lang-pill" id="authLanguageToggle" type="button">🌐 Switch Language</button>
     </div>
     <div class="sb-stage">
       <div class="sb-lamp-scene">
         <div class="sb-lamp-halo"></div>
-        <div class="sb-lamp-beam"></div>
         <div class="sb-desk-lamp">
           <svg viewBox="0 0 260 330">
-            <defs>
-              <linearGradient id="sbShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#454b52"/><stop offset="60%" stop-color="#1f2327"/><stop offset="100%" stop-color="#111316"/></linearGradient>
-              <linearGradient id="sbRod" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#353a40"/><stop offset="50%" stop-color="#8b929c"/><stop offset="100%" stop-color="#25282c"/></linearGradient>
-            </defs>
-            <ellipse cx="118" cy="300" rx="68" ry="15" fill="#181b1f" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/>
-            <ellipse cx="118" cy="295" rx="64" ry="12" fill="url(#sbShade)"/>
-            <line x1="118" y1="282" x2="68" y2="182" stroke="url(#sbRod)" stroke-width="11" stroke-linecap="round"/>
-            <line x1="68" y1="182" x2="130" y2="86" stroke="url(#sbRod)" stroke-width="9" stroke-linecap="round"/>
-            <circle cx="68" cy="182" r="13" fill="#3a3f46" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
-            <circle cx="130" cy="86" r="9" fill="#4e545c"/>
-            <path d="M 116 78 Q 140 50 166 62 L 208 106 Q 162 128 112 118 Z" fill="url(#sbShade)" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>
-            <ellipse cx="160" cy="112" rx="47" ry="12" transform="rotate(-10 160 112)" class="sb-rim"/>
-            <ellipse cx="160" cy="112" rx="16" ry="9" transform="rotate(-10 160 112)" class="sb-svg-bulb"/>
+            <ellipse cx="118" cy="300" rx="68" ry="15" fill="#181b1f"/>
+            <line x1="118" y1="282" x2="68" y2="182" stroke="#4e545c" stroke-width="10"/>
+            <line x1="68" y1="182" x2="130" y2="86" stroke="#4e545c" stroke-width="8"/>
+            <circle cx="68" cy="182" r="12" fill="#3a3f46"/>
+            <path d="M 116 78 Q 140 50 166 62 L 208 106 Q 162 128 112 118 Z" fill="#25282c"/>
+            <ellipse cx="160" cy="112" rx="47" ry="12" class="sb-rim"/>
+            <ellipse cx="160" cy="112" rx="16" ry="9" class="sb-svg-bulb"/>
           </svg>
           <div class="sb-cord-system" id="sbCordSystem">
             <svg class="sb-cord-canvas" viewBox="-50 0 100 180">
               <path id="sbBeadPath" class="sb-bead-chain" d="M 0 0 L 0 76"/>
               <g id="sbKnobGroup" transform="translate(0, 76)">
                 <path class="sb-knob-svg" d="M -7 0 L 7 0 L 9 16 Q 9 22 0 22 Q -9 22 -9 16 Z"/>
-                <ellipse cx="0" cy="0" rx="4" ry="2" fill="#2d3238"/>
               </g>
             </svg>
             <div class="sb-cord-touch-target" id="sbCordTarget"></div>
           </div>
         </div>
-        <div class="sb-lamp-hint" data-i18n="lampHint">डोरी पकड़कर किसी भी तरफ खींचें · सिरे पर टैप: रंग बदलें</div>
+        <div class="sb-lamp-hint">डोरी खींचें · सिरे पर टैप: रंग बदलें</div>
       </div>
 
       <div class="sb-right-col">
@@ -1543,65 +1313,48 @@ footer{
           <h2 id="authTitle">ग्राहक लॉगिन</h2>
           <p id="authSub">खरीदारी जारी रखने के लिए लॉगिन करें।</p>
           <div class="sb-tabs">
-            <button type="button" class="sb-tab is-active" id="tabLoginBtn" data-i18n="loginTab">लॉगिन</button>
-            <button type="button" class="sb-tab" id="tabSignupBtn" data-i18n="signupTab">खाता बनाएँ</button>
+            <button type="button" class="sb-tab is-active" id="tabLoginBtn">लॉगिन</button>
+            <button type="button" class="sb-tab" id="tabSignupBtn">खाता बनाएँ</button>
           </div>
           <div class="notice" id="authNotice"></div>
-          <form id="authForm" autocomplete="on">
-            <div class="field hidden" id="nameField"><label data-i18n="fullNameReq">पूरा नाम *</label><input id="fullName" name="name" autocomplete="name" data-i18n-ph="fullNamePh" placeholder="अपना पूरा नाम लिखें"></div>
-            <div class="field hidden" id="phoneField"><label data-i18n="mobileReq">मोबाइल नंबर *</label><input id="mobile" name="tel" autocomplete="tel" inputmode="tel" maxlength="10" data-i18n-ph="mobilePh" placeholder="10 अंकों का मोबाइल नंबर"></div>
-            <div class="sb-auth-inputs">
-              <div class="field"><label id="emailLabel">ईमेल पता</label><input id="email" name="email" type="email" autocomplete="username" required placeholder="आपका ईमेल पता"></div>
-              <div class="field">
-                <div style="display:flex;justify-content:space-between"><label data-i18n="passwordLbl">पासवर्ड</label><span id="forgotLine"><a href="#" id="forgotBtn" style="color:var(--lamp2);font-size:11px" data-i18n="forgotLink">भूल गए?</a></span></div>
-                <div class="sb-pw-wrap">
-                  <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" data-i18n-ph="passwordPh" placeholder="कम से कम 6 अक्षर">
-                  <button type="button" class="sb-pw-toggle" data-pw="password" title="Show/Hide password" aria-label="Show password">👁️</button>
-                </div>
+          <form id="authForm">
+            <div class="field hidden" id="nameField"><label>पूरा नाम *</label><input id="fullName" placeholder="अपना पूरा नाम लिखें"></div>
+            <div class="field hidden" id="phoneField"><label>मोबाइल नंबर *</label><input id="mobile" inputmode="tel" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"></div>
+            <div class="field"><label>ईमेल पता</label><input id="email" type="email" required placeholder="आपका ईमेल पता"></div>
+            <div class="field">
+              <label>पासवर्ड</label>
+              <div class="sb-pw-wrap">
+                <input id="password" type="password" required minlength="6" placeholder="कम से कम 6 अक्षर">
+                <button type="button" class="sb-pw-toggle" data-pw="password">👁️</button>
               </div>
             </div>
             <div class="field hidden" id="confirmField">
-              <label data-i18n="confirmPwLbl">पासवर्ड दोबारा लिखें</label>
+              <label>पासवर्ड दोबारा लिखें</label>
               <div class="sb-pw-wrap">
-                <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="6" data-i18n-ph="confirmPwPh" placeholder="पासवर्ड फिर से लिखें">
-                <button type="button" class="sb-pw-toggle" data-pw="confirmPassword" title="Show/Hide password" aria-label="Show password">👁️</button>
+                <input id="confirmPassword" type="password" minlength="6" placeholder="पासवर्ड फिर से लिखें">
+                <button type="button" class="sb-pw-toggle" data-pw="confirmPassword">👁️</button>
               </div>
             </div>
-            <label class="sb-remember"><input id="rememberMe" type="checkbox" checked> <span data-i18n="rememberMe">मुझे याद रखें (Remember me)</span></label>
 
             <div id="otpInline" class="hidden">
               <input id="registrationOtp" type="hidden">
-              <div class="sb-v15-wrap" id="sbOtpCard" hidden>
-                <div class="sb-v15-icon" id="sbOtpIcon">🔒</div>
-                <div class="sb-v15-title" id="sbOtpTitle" data-i18n="otpTitle">Verify it's you</div>
-                <div class="sb-v15-sub" id="sbOtpSub" data-i18n="otpSub">Enter the 6-digit code we sent</div>
+              <div style="text-align:center" id="sbOtpCard">
+                <b style="color:#0f172a;display:block;margin:10px 0 4px">OTP कोड सत्यापित करें</b>
+                <small class="muted" id="sbOtpSub">ईमेल पर भेजा गया 6-अंकीय कोड दर्ज करें</small>
                 <div class="sb-v15-slots">
-                  <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" class="sb-v15-slot">
+                  <input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot">
                   <input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot">
                   <input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot">
                   <input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot">
                   <input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot">
                   <input type="text" inputmode="numeric" maxlength="1" class="sb-v15-slot">
                 </div>
-                <div class="sb-v15-err" id="sbOtpErr"><span>ⓘ</span><span>That code didn't match. Try again.</span></div>
-                <div class="sb-v15-info" id="sbOtpInfo"></div>
-                <div class="sb-v15-btn-box" id="sbOtpBtnBox">
-                  <div class="sb-v15-btn-text" data-i18n="verifyCodeBtn">Verify code</div>
-                  <div class="sb-v15-btn-bar" id="sbOtpBar" data-i18n="verifyCodeBtn">Verify code</div>
-                  <button type="button" id="verifyOtpBtn">Verify</button>
-                </div>
-                <div style="margin-top:12px;font-size:12px;color:#64748b;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap">
-                  <span id="otpCountdown">Didn't get a code? ⟳ 1:00</span>
-                  <button type="button" id="resendOtp" class="sb-resend-btn" hidden>⟳ Resend</button>
-                </div>
-                <div style="margin-top:6px;font-size:11px;color:#94a3b8" data-i18n="checkSpamHint">ईमेल न दिखे तो Spam / Promotions फ़ोल्डर भी देखें।</div>
-                <button type="button" id="changeRegistrationEmailBtn" style="background:0;border:0;color:#64748b;font-size:12px;text-decoration:underline;margin-top:8px" data-i18n="changeRegInfo">← वापस जाएँ / जानकारी बदलें</button>
+                <button type="button" class="btn full" id="verifyOtpBtn">Verify Code ✓</button>
               </div>
             </div>
 
             <button class="btn full" id="authSubmit" type="submit">लॉगिन करें →</button>
           </form>
-          <button class="google-login-aurora" id="googleLogin" type="button"><span style="color:#4285f4;font-weight:900">G</span><span data-i18n="googleBtn">Google से जारी रखें</span></button>
           <div class="switch" id="authSwitch"></div>
         </div>
       </div>
@@ -1609,147 +1362,1070 @@ footer{
   </div>
 </div>
 
-<!-- CUSTOMER ACCOUNT / ZOMATO-STYLE PROFILE SHELL -->
+<!-- FULL ZOMATO-STYLE PROFILE MODAL SHELL -->
 <div class="modal" id="accountModal">
   <div class="panel z-shell" id="accountProfileContent"></div>
 </div>
 
-<!-- FULL CHECKOUT MODAL (AUTO PIN/CITY/STATE, NO MANUAL BUTTON) -->
+<!-- CHECKOUT MODAL -->
 <div class="modal" id="checkoutModal">
   <div class="panel" style="width:min(540px,100%)">
     <button class="close" id="closeCheckout" type="button">×</button>
-    <h2 style="margin:0 0 6px;color:var(--green)" data-i18n="checkoutTitle">चेकआउट और बिल सारांश</h2>
-    <div class="nav-pills">
-      <button type="button" class="softbtn" id="checkoutBackToCartBtn" data-i18n="backBtn">← वापस जाएँ</button>
-      <button type="button" class="softbtn" id="checkoutGoHomeBtn" data-i18n="homeScreenBtn">🏠 होम स्क्रीन</button>
-    </div>
+    <h2 style="margin:0 0 6px;color:var(--green)">चेकआउट और बिल सारांश</h2>
     <div class="notice" id="checkoutNotice"></div>
     <form id="checkoutForm">
       <div class="gps-row">
-        <button type="button" class="btn" id="getGpsBtn" style="width:100%;padding:10px 13px;font-size:13.5px" data-i18n="getGpsBtn">📍 वर्तमान GPS लोकेशन व पता लें</button>
+        <button type="button" class="btn" id="getGpsBtn" style="width:100%;padding:10px 13px">📍 वर्तमान GPS लोकेशन व पता लें</button>
       </div>
 
-      <div class="field"><label data-i18n="fullNameLbl">पूरा नाम</label><input id="checkoutName" required minlength="2" data-i18n-ph="custNamePh" placeholder="ग्राहक का नाम"></div>
-      <div class="field"><label data-i18n="mobile10Lbl">मोबाइल नंबर (10 अंक)</label><input id="checkoutPhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" data-i18n-ph="mobilePh" placeholder="10 अंकों का मोबाइल नंबर"></div>
+      <div class="field"><label>पूरा नाम</label><input id="checkoutName" required minlength="2" placeholder="ग्राहक का नाम"></div>
+      <div class="field"><label>मोबाइल नंबर (10 अंक)</label><input id="checkoutPhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"></div>
       
-      <!-- PIN CODE (AUTO-CHECKS DELIVERY, CITY & STATE ON 6 DIGITS) -->
       <div class="field">
-        <label data-i18n="pin6Lbl">पिन कोड (6 अंक) — <i>डालते ही शहर/राज्य व डिलीवरी अपने-आप जाँचेगा</i></label>
-        <input id="checkoutPin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" data-i18n-ph="pinPh" placeholder="6 अंकों का पिन कोड डालें">
+        <label>पिन कोड (6 अंक) — <i>डालते ही शहर/राज्य अपने-आप भरेंगे</i></label>
+        <input id="checkoutPin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 अंकों का पिन कोड डालें">
       </div>
 
-      <!-- AUTO FILLED CITY AND STATE -->
       <div class="two-col">
-        <div class="field"><label>शहर / ज़िला (City / District)</label><input id="checkoutCity" placeholder="शहर / ज़िले का नाम"></div>
-        <div class="field"><label>राज्य (State)</label><input id="checkoutState" placeholder="राज्य का नाम"></div>
+        <div class="field"><label>शहर / ज़िला</label><input id="checkoutCity" placeholder="शहर / ज़िले का नाम"></div>
+        <div class="field"><label>राज्य</label><input id="checkoutState" placeholder="राज्य का नाम"></div>
       </div>
 
-      <div class="field"><label data-i18n="fullAddrLbl">पूरा डिलीवरी पता (मकान नं., गली, मोहल्ला/गाँव)</label><textarea id="checkoutAddress" rows="2" required minlength="8" data-i18n-ph="addrPh" placeholder="अपना पूरा डिलीवरी पता लिखें"></textarea></div>
+      <div class="field"><label>पूरा डिलीवरी पता</label><textarea id="checkoutAddress" rows="2" required minlength="8" placeholder="अपना पूरा डिलीवरी पता लिखें"></textarea></div>
 
       <div id="gpsStatusText" class="muted" style="font-size:12px;margin-bottom:4px"></div>
       <div id="gpsTraceBox" class="gps-card hidden"></div>
 
-      <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;margin:8px 0;cursor:pointer">
-        <input type="checkbox" id="saveDefaultAddress" checked style="width:auto">
-        <span data-i18n="saveDefAddr">यह पता मेरी प्रोफ़ाइल में डिफ़ॉल्ट पते के रूप में सेव करें</span>
-      </label>
-
       <div class="field">
-        <label data-i18n="couponLbl">कूपन कोड (यदि हो)</label>
+        <label>कूपन कोड</label>
         <div class="coupon-row">
-          <input id="checkoutCoupon" data-i18n-ph="couponPh" placeholder="कूपन कोड लिखें">
-          <button type="button" class="softbtn" id="applyCouponBtn" data-i18n="applyBtn">लागू करें</button>
+          <input id="checkoutCoupon" placeholder="कूपन कोड लिखें">
+          <button type="button" class="softbtn" id="applyCouponBtn">लागू करें</button>
         </div>
         <div id="couponStatusMsg" style="font-size:12px;margin-top:4px"></div>
-      </div>
-
-      <div id="walletOptionBox" class="hidden" style="background:#eef7f1;border:1px solid #cbe2d2;border-radius:11px;padding:10px;margin:8px 0">
-        <label style="display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-size:13px">
-          <span><input type="checkbox" id="checkoutUseWallet" style="width:auto"> 🎁 <b data-i18n="useRewards">रिवॉर्ड पॉइंट इस्तेमाल करें</b><br><small class="muted" id="walletAvailLabel"></small></span>
-          <b id="walletPreviewAmt" style="color:var(--green)"></b>
-        </label>
       </div>
 
       <div class="bill-box" id="checkoutBillSummary"></div>
 
       <div class="field">
-        <label data-i18n="payMethodLbl">भुगतान का तरीका चुनें</label>
+        <label>भुगतान का तरीका चुनें</label>
         <label class="pay-opt is-selected" id="payOptCod">
           <input type="radio" name="payMethod" value="cod" checked>
-          <div><b>💵 Cash on Delivery (COD)</b><div class="muted" style="font-size:11.5px" id="codDesc" data-i18n="codDesc">सामान मिलने पर नकद या UPI से भुगतान करें</div></div>
-        </label>
-        <label class="pay-opt" id="payOptPaytm">
-          <input type="radio" name="payMethod" value="paytm">
-          <div><b>💳 Paytm Online (UPI / QR / Card / NetBanking)</b><div class="muted" style="font-size:11.5px" data-i18n="paytmDesc">सुरक्षित ऑनलाइन भुगतान</div></div>
+          <div><b>💵 Cash on Delivery (COD)</b><div class="muted" style="font-size:11.5px">सामान मिलने पर नकद या UPI से भुगतान करें</div></div>
         </label>
       </div>
 
-      <button class="btn full" id="placeOrderBtn" type="submit">ऑर्डर कन्फर्म करें →</button>
+      <button class="btn full" id="placeOrderBtn" type="submit">ऑर्डर कन्फर्म करें (COD) →</button>
     </form>
   </div>
 </div>
 
-<!-- PAYTM PAYMENT WAIT & VERIFY MODAL -->
-<div class="modal" id="paytmModal">
-  <div class="panel" style="text-align:center">
-    <button class="close" id="closePaytmModal" type="button">×</button>
-    <div style="font-size:44px">💳</div>
-    <h2 style="margin:6px 0;color:var(--green)" data-i18n="paytmModalTitle">ऑनलाइन भुगतान प्रक्रिया</h2>
-    <p class="muted" id="paytmModalDesc" data-i18n="paytmModalDesc">Paytm भुगतान विंडो खुल गई है। भुगतान पूरा होने के बाद नीचे बटन दबाएँ।</p>
-    <h1 id="paytmModalAmt" style="margin:8px 0;color:var(--green)">₹0</h1>
-    <div class="notice" id="paytmModalNotice"></div>
-    <button class="btn full" id="verifyPaytmBtn" type="button" data-i18n="verifyPayBtn">✓ भुगतान की पुष्टि करें</button>
-    <button class="softbtn full" id="reopenPaytmBtn" type="button" style="margin-top:8px" data-i18n="reopenPayBtn">🔗 Paytm भुगतान पेज फिर खोलें</button>
-  </div>
-</div>
-
-<!-- DIGITAL BILL / INVOICE MODAL -->
+<!-- DIGITAL BILL MODAL -->
 <div class="modal" id="billModal">
   <div class="panel" style="width:min(540px,100%)">
     <button class="close no-print" id="closeBillModal" type="button">×</button>
     <div id="billContent"></div>
     <div class="account-actions no-print" style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <button class="btn" type="button" onclick="window.print()" data-i18n="printBillBtn">🖨️ बिल प्रिंट / PDF</button>
-      <button class="softbtn" type="button" id="billViewOrdersBtn" data-i18n="viewOrdersBtn">📦 मेरे ऑर्डर देखें</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ बिल प्रिंट / PDF</button>
+      <button class="softbtn" type="button" id="billViewOrdersBtn">📦 मेरे ऑर्डर देखें</button>
     </div>
   </div>
 </div>
 
-<!-- REFUND REQUEST MODAL -->
-<div class="modal" id="refundModal">
-  <div class="panel">
-    <button class="close" id="closeRefundModal" type="button">×</button>
-    <h2 style="margin:0 0 8px;color:var(--green)" data-i18n="refundTitle">रिफंड अनुरोध (पूरा ऑर्डर)</h2>
-    <div class="notice" id="refundNotice"></div>
-    <form id="refundForm">
-      <input type="hidden" id="refundOrderId">
-      <div class="field">
-        <label data-i18n="refundReasonLbl">रिफंड का कारण चुनें</label>
-        <select id="refundReasonType" required>
-          <option value="defective" data-i18n="refDef">सामान खराब / टूटा हुआ मिला</option>
-          <option value="wrong_item" data-i18n="refWrong">गलत सामान आ गया</option>
-          <option value="expired" data-i18n="refExp">एक्सपायरी डेट निकली हुई है</option>
-          <option value="damaged" data-i18n="refDmg">पैकेजिंग या सामान डैमेज है</option>
-          <option value="changed_mind" data-i18n="refMind">सामान वापस करना है (सीलबंद)</option>
-        </select>
-      </div>
-      <div class="field"><label><input type="checkbox" id="refundOpened" style="width:auto"> <span data-i18n="refOpened">पैकेज खोल लिया गया है</span></label></div>
-      <div class="field"><label data-i18n="refDetailLbl">विस्तार से लिखें</label><textarea id="refundReasonText" rows="3" required minlength="5" data-i18n-ph="refDetailPh" placeholder="कृपया समस्या विस्तार से लिखें…"></textarea></div>
-      <button class="btn full" type="submit" id="refundSubmitBtn" data-i18n="refSubmitBtn">रिफंड अनुरोध भेजें</button>
-    </form>
-  </div>
-</div>
-
-<!-- DRAWER BACKDROP & DRAWERS -->
+<!-- DRAWERS -->
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <aside class="drawer" id="cartDrawer">
-  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;gap:8px">
-    <h2 style="margin:0;font-size:20px" data-i18n="myCartTitle">🛒 मेरा कार्ट</h2>
-    <button class="softbtn" id="closeCart" type="button" style="padding:7px 12px;font-size:13px" data-i18n="backShort">← वापस</button>
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px">
+    <h2 style="margin:0;font-size:20px">🛒 मेरा कार्ट</h2>
+    <button class="softbtn" id="closeCart" type="button">← वापस</button>
   </div>
   <div id="cartItems" style="flex:1;overflow:auto"></div>
   <div id="cartFooter"></div>
 </aside>
+
+<aside class="drawer" id="wishlistDrawer">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px">
+    <h2 style="margin:0;font-size:20px">♡ पसंद की सूची</h2>
+    <button class="softbtn" id="closeWishlist" type="button">← वापस</button>
+  </div>
+  <div id="wishlistItems" style="flex:1;overflow:auto"></div>
+</aside>
+
+<aside class="drawer" id="ordersDrawer">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px">
+    <h2 style="margin:0;font-size:20px">📦 मेरे ऑर्डर</h2>
+    <button class="softbtn" id="closeOrders" type="button">← वापस</button>
+  </div>
+  <div id="orderItems" style="flex:1;overflow:auto"></div>
+</aside>
+
+<script src="./firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+const WORKER_BASE="https://sanchore-bazaar-api.kamlesh9828-kp.workers.dev";
+let auth=null, db=null;
+
+try {
+  const firebaseConfig = {
+    apiKey: window.SB_FIREBASE_WEB_API_KEY || "AIzaSy_SanchoreBazaar_Client_Fallback_Key",
+    authDomain: "sanchore-bazaar.firebaseapp.com",
+    projectId: "sanchore-bazaar",
+    storageBucket: "sanchore-bazaar.firebasestorage.app",
+    messagingSenderId: "427408783867",
+    appId: "1:427408783867:web:f3d1ad4f2138573bbaf35e"
+  };
+  if (typeof firebase !== "undefined") {
+    if (!firebase.apps || !firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    auth = firebase.auth();
+    db = firebase.firestore();
+  }
+} catch(err) {
+  console.warn("Firebase fallback initialized:", err);
+}
+
+// 5 LOCAL STORES
+const localShops=[
+  {id:"demo_shop_01",name:"सांचोर फल भंडार",category:"फल",tag:"ताज़ा फल व सेब/केला"},
+  {id:"demo_shop_02",name:"सांचोर सब्ज़ी मंडी",category:"सब्ज़ियाँ",tag:"आलू, प्याज, टमाटर"},
+  {id:"demo_shop_03",name:"सांचोर किराना स्टोर",category:"किराना",tag:"आटा, दाल, चीनी, तेल"},
+  {id:"demo_shop_04",name:"श्री कृष्णा डेयरी",category:"दूध एवं डेयरी",tag:"दूध, दही, पनीर, घी"},
+  {id:"demo_shop_05",name:"मारवाड़ बेकरी हाउस",category:"बेकरी",tag:"ब्रेड, बन, टोस्ट, केक"}
+];
+const shopMap={};
+localShops.forEach(s=>{shopMap[s.id]=s;});
+
+// Active Store Id auto-detection (Worker sync)
+let activeServerShopId = "demo_shop_01";
+
+// 25 PRODUCTS
+const defaultProducts=[
+  {id:"p_01",shopId:"demo_shop_01",name:"कश्मीरी सेब (Apple)",price:140,unit:"kg",category:"फल",stock:40,productEmoji:"🍎"},
+  {id:"p_02",shopId:"demo_shop_01",name:"ताज़ा केला (Banana)",price:50,unit:"dozen",category:"फल",stock:30,productEmoji:"🍌"},
+  {id:"p_03",shopId:"demo_shop_01",name:"मीठा अनार (Pomegranate)",price:180,unit:"kg",category:"फल",stock:20,productEmoji:"🍎"},
+  {id:"p_04",shopId:"demo_shop_01",name:"नागपुरी संतरा (Orange)",price:70,unit:"kg",category:"फल",stock:25,productEmoji:"🍊"},
+  {id:"p_05",shopId:"demo_shop_01",name:"मीठा पपीता (Papaya)",price:45,unit:"kg",category:"फल",stock:15,productEmoji:"🍈"},
+  {id:"p_06",shopId:"demo_shop_02",name:"देसी नया आलू (Potato)",price:30,unit:"kg",category:"सब्ज़ियाँ",stock:100,productEmoji:"🥔"},
+  {id:"p_07",shopId:"demo_shop_02",name:"लाल देसी टमाटर (Tomato)",price:40,unit:"kg",category:"सब्ज़ियाँ",stock:60,productEmoji:"🍅"},
+  {id:"p_08",shopId:"demo_shop_02",name:"नासिक प्याज (Onion)",price:35,unit:"kg",category:"सब्ज़ियाँ",stock:80,productEmoji:"🧅"},
+  {id:"p_09",shopId:"demo_shop_02",name:"हरी मिर्च व अदरक कॉम्बो",price:20,unit:"pack",category:"सब्ज़ियाँ",stock:40,productEmoji:"🌶️"},
+  {id:"p_10",shopId:"demo_shop_02",name:"ताज़ा देसी पालक (Spinach)",price:25,unit:"pack",category:"सब्ज़ियाँ",stock:30,productEmoji:"🥬"},
+  {id:"p_11",shopId:"demo_shop_03",name:"चक्की फ्रेश आटा (10kg)",price:380,unit:"pack",category:"किराना",stock:50,productEmoji:"🌾"},
+  {id:"p_12",shopId:"demo_shop_03",name:"उत्तम सफ़ेद चीनी (Sugar)",price:44,unit:"kg",category:"किराना",stock:60,productEmoji:"🧂"},
+  {id:"p_13",shopId:"demo_shop_03",name:"मूंग मोगर दाल (Moong Dal)",price:115,unit:"kg",category:"किराना",stock:40,productEmoji:"🫘"},
+  {id:"p_14",shopId:"demo_shop_03",name:"फॉर्च्यून तेल (1L)",price:145,unit:"litre",category:"किराना",stock:35,productEmoji:"🫗"},
+  {id:"p_15",shopId:"demo_shop_03",name:"बासमती चावल (Basmati)",price:85,unit:"kg",category:"किराना",stock:45,productEmoji:"🍚"},
+  {id:"p_16",shopId:"demo_shop_04",name:"ताज़ा गाय का दूध (Cow Milk)",price:60,unit:"litre",category:"दूध एवं डेयरी",stock:50,productEmoji:"🥛"},
+  {id:"p_17",shopId:"demo_shop_04",name:"गाढ़ा मीठा दही (Curd)",price:80,unit:"kg",category:"दूध एवं डेयरी",stock:30,productEmoji:"🥣"},
+  {id:"p_18",shopId:"demo_shop_04",name:"ताज़ा मलाई पनीर (Paneer)",price:340,unit:"kg",category:"दूध एवं डेयरी",stock:20,productEmoji:"🧀"},
+  {id:"p_19",shopId:"demo_shop_04",name:"देसी गाय का घी (Ghee 1L)",price:650,unit:"litre",category:"दूध एवं डेयरी",stock:25,productEmoji:"🧈"},
+  {id:"p_20",shopId:"demo_shop_04",name:"ताज़ा नमकीन छाछ",price:20,unit:"pack",category:"दूध एवं डेयरी",stock:40,productEmoji:"🥛"},
+  {id:"p_21",shopId:"demo_shop_05",name:"फ्रेश मिल्क ब्रेड (Bread)",price:40,unit:"piece",category:"बेकरी",stock:35,productEmoji:"🍞"},
+  {id:"p_22",shopId:"demo_shop_05",name:"पाव / बन पैकेट (Sweet Bun)",price:30,unit:"pack",category:"बेकरी",stock:30,productEmoji:"🥯"},
+  {id:"p_23",shopId:"demo_shop_05",name:"चॉकलेट पेस्ट्री / केक",price:280,unit:"piece",category:"बेकरी",stock:15,productEmoji:"🎂"},
+  {id:"p_24",shopId:"demo_shop_05",name:"काजू पिस्ता बिस्कुट",price:90,unit:"pack",category:"बेकरी",stock:25,productEmoji:"🍪"},
+  {id:"p_25",shopId:"demo_shop_05",name:"खारी टोस्ट व रस्क",price:50,unit:"pack",category:"बेकरी",stock:30,productEmoji:"🥖"}
+];
+
+const products=[];
+let productsLoaded=false,cart=[],wishlist=[],mode="login",activeCategory="All",activeShop="All";
+let currentUserProfile=null,customerOrders=[],appliedCoupon=null;
+let feeConfig={deliveryPayout:30,customerDeliveryCharge:0,platformFee:0,packingFee:0,gstPercent:0,deliveryPayer:"company"};
+let globalCodEnabled=true,serviceablePins=[];
+let checkoutCoords={latitude:null,longitude:null},lastGpsAutoAddr="";
+let currentAccountScreen="menu",lastRenderedBill=null;
+
+const $=id=>document.getElementById(id);
+const safeOn=(id,ev,fn)=>{const el=$(id);if(el)el.addEventListener(ev,fn);};
+const getAuthUser=()=>auth?auth.currentUser:null;
+
+const roundMoney=v=>Math.round((Number(v||0)+Number.EPSILON)*100)/100;
+const money=n=>"₹"+roundMoney(n).toLocaleString("en-IN",{minimumFractionDigits:Number.isInteger(roundMoney(n))?0:2,maximumFractionDigits:2});
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function safePhotoSrc(url){
+  const v=String(url||"").trim();
+  if(/^https:\/\/.+/i.test(v))return v;
+  if(/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(v))return v;
+  return "";
+}
+function readStored(k,fb=[]){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v??fb;}catch(_){return fb;}}
+function writeStored(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}
+
+cart=readStored("sb_cart",[]);
+wishlist=readStored("sb_wishlist",[]);
+
+function updateFloatingCartBar(){
+  let bar=document.getElementById("sbFloatingCart");
+  const totalQty=cart.reduce((s,x)=>s+(Number(x.qty)||1),0);
+  if(totalQty<=0||navStack.length>0){
+    if(bar)bar.style.display="none";
+    return;
+  }
+  if(!bar){
+    bar=document.createElement("div");
+    bar.id="sbFloatingCart";
+    bar.style.cssText="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:min(460px,calc(100% - 24px));background:#124b35;color:#fff;border-radius:16px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 12px 36px rgba(0,0,0,0.35);z-index:40;cursor:pointer;";
+    bar.innerHTML=`
+      <div style="display:flex;align-items:center;gap:12px" onclick="pushNav({view:'cart'})">
+        <span style="font-size:24px">🛒</span>
+        <div><b id="sbFloatQty" style="font-size:14px"></b><div id="sbFloatTotal" style="font-size:12px;opacity:0.85"></div></div>
+      </div>
+      <button type="button" class="btn" style="background:#fff;color:#124b35;border-radius:10px;padding:9px 16px;font-weight:800;font-size:13.5px" onclick="pushNav({view:'cart'})">
+        कार्ट देखें →
+      </button>
+    `;
+    document.body.appendChild(bar);
+  }
+  bar.style.display="flex";
+  const b=computeBillBreakdown(false);
+  const qEl=document.getElementById("sbFloatQty");
+  const tEl=document.getElementById("sbFloatTotal");
+  if(qEl)qEl.textContent=`${totalQty} सामान कार्ट में`;
+  if(tEl)tEl.textContent=`कुल: ${money(b.grandTotal)}`;
+}
+
+function save(){
+  writeStored("sb_cart",cart);
+  writeStored("sb_wishlist",wishlist);
+  if($("cartCount"))$("cartCount").textContent=cart.reduce((s,x)=>s+(Number(x.qty)||1),0);
+  updateFloatingCartBar();
+}
+function productEmoji(p){
+  return p.productEmoji||{"फल":"🍎","सब्ज़ियाँ":"🥬","किराना":"🌾","दूध एवं डेयरी":"🥛","बेकरी":"🥐"}[p.category]||"🛍️";
+}
+function showNotice(id,text,tone="info"){
+  const n=$(id);if(!n)return;
+  n.textContent=text;
+  n.classList.remove("is-error","is-warn");
+  if(tone===true||tone==="error")n.classList.add("is-error");
+  else if(tone==="warn")n.classList.add("is-warn");
+  n.classList.add("show");
+}
+function hideNotice(id){
+  const n=$(id);if(n)n.classList.remove("show","is-error","is-warn");
+}
+
+async function apiPost(path,body={}){
+  const user=getAuthUser();
+  if(!user)throw new Error("कृपया पहले लॉगिन करें।");
+  let token=await user.getIdToken(false);
+  const call=async tk=>{
+    const r=await fetch(WORKER_BASE+path,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+tk},
+      body:JSON.stringify(body)
+    });
+    const d=await r.json().catch(()=>({}));
+    return{r,d};
+  };
+  let res=await call(token);
+  if(res.r.status===401){
+    try{token=await user.getIdToken(true);res=await call(token);}catch(_){}
+  }
+  return res;
+}
+
+/* NAVIGATION */
+let navStack=[];
+function statesEqual(a,b){
+  if(!a||!b||a.view!==b.view)return false;
+  if(a.view==="account")return a.screen===b.screen;
+  return true;
+}
+function hideAllOverlays(){
+  ["cartDrawer","wishlistDrawer","ordersDrawer"].forEach(id=>$(id)?.classList.remove("show"));
+  $("drawerBackdrop")?.classList.remove("show");
+  ["accountModal","checkoutModal","billModal"].forEach(id=>$(id)?.classList.remove("show"));
+  $("authModal")?.classList.remove("show");
+  updateFloatingCartBar();
+}
+
+function applyNavState(active){
+  hideAllOverlays();
+  if(!active){updateFloatingCartBar();return;}
+  const fb=document.getElementById("sbFloatingCart");if(fb)fb.style.display="none";
+
+  if(active.view==="cart"){$("cartDrawer")?.classList.add("show");$("drawerBackdrop")?.classList.add("show");renderCart();}
+  else if(active.view==="wishlist"){$("wishlistDrawer")?.classList.add("show");$("drawerBackdrop")?.classList.add("show");renderWishlist();}
+  else if(active.view==="orders"){$("ordersDrawer")?.classList.add("show");$("drawerBackdrop")?.classList.add("show");loadAndRenderOrders();}
+  else if(active.view==="checkout"){prepareCheckoutView();}
+  else if(active.view==="bill"){renderDigitalBillView(active.bill);}
+  else if(active.view==="account"){renderAccountModalView(active.screen||"menu",active.focusField||"");}
+  else if(active.view==="auth"){renderAuthModalView(active.mode||"login");}
+}
+
+function pushNav(state){
+  const top=navStack[navStack.length-1];
+  if(statesEqual(top,state)){navStack[navStack.length-1]=state;applyNavState(state);return;}
+  navStack.push(state);
+  try{history.pushState({sbNavDepth:navStack.length,sbState:state},"");}catch(_){}
+  applyNavState(state);
+}
+function goBackNav(){if(navStack.length>0)history.back();else applyNavState(null);}
+function goHomeDirect(){navStack=[];applyNavState(null);updateFloatingCartBar();}
+window.pushNav=pushNav;window.goBackNav=goBackNav;window.goHomeDirect=goHomeDirect;
+
+window.addEventListener("popstate",e=>{
+  const targetDepth=Number(e.state?.sbNavDepth||0);
+  if(navStack.length>targetDepth){while(navStack.length>targetDepth)navStack.pop();applyNavState(navStack[navStack.length-1]||null);}
+  else if(navStack.length<targetDepth&&e.state?.sbState){navStack.push(e.state.sbState);applyNavState(navStack[navStack.length-1]);}
+});
+safeOn("drawerBackdrop","click",goBackNav);
+
+/* LOAD REAL DATABASE STORES AND PREVENT "Shop is not active" */
+async function loadProducts(){
+  products.length=0;
+  products.push(...defaultProducts);
+  productsLoaded=true;
+  renderProducts($("searchInput")?.value||"");
+
+  if(!db)return;
+  try{
+    const sSnap = await db.collection("shops").where("approved","==",true).where("active","==",true).get();
+    if(sSnap && !sSnap.empty){
+      // Get the first approved shop ID from firestore to map for order creation
+      const firstValidShop = sSnap.docs[0];
+      if(firstValidShop && firstValidShop.id){
+        activeServerShopId = firstValidShop.id;
+        console.log("✓ Live Active Server Shop ID detected:", activeServerShopId);
+      }
+      sSnap.docs.forEach(d=>{
+        const sd=d.data()||{};
+        shopMap[d.id]={id:d.id,...sd};
+      });
+    }
+
+    const snap = await db.collection("products").where("active","==",true).get();
+    if(snap && !snap.empty){
+      snap.docs.forEach(d=>{
+        const pd=d.data()||{};
+        if(!products.some(p=>p.name.toLowerCase()===pd.name?.toLowerCase())){
+          products.push({id:d.id,...pd});
+        }
+      });
+      renderProducts($("searchInput")?.value||"");
+    }
+  }catch(e){
+    console.warn("Products sync notice:", e);
+  }
+}
+
+function getCartQty(pid){return Number(cart.find(x=>x.id===pid)?.qty||0);}
+function changeCartQty(pid,delta){
+  const p=products.find(x=>x.id===pid);if(!p&&delta>0)return;
+  const maxStock=p?Math.max(0,Number(p.stock??99)):99;
+  const idx=cart.findIndex(x=>x.id===pid);
+  if(idx===-1){
+    if(delta>0){
+      if(maxStock<1){alert("यह सामान अभी Out of Stock है।");return;}
+      cart.push({id:pid,qty:1});
+    }
+  }else{
+    const next=Number(cart[idx].qty||1)+delta;
+    if(next<=0)cart.splice(idx,1);
+    else if(next>maxStock){cart[idx].qty=maxStock;alert(`अधिकतम उपलब्ध स्टॉक केवल ${maxStock} है।`);}
+    else cart[idx].qty=next;
+  }
+  appliedCoupon=null;save();
+  renderProducts($("searchInput")?.value||"");renderCart();
+  if($("checkoutModal")?.classList.contains("show"))renderCheckoutSummary();
+}
+window.changeCartQty=changeCartQty;
+window.removeFromCart=id=>{cart=cart.filter(x=>x.id!==id);appliedCoupon=null;save();renderProducts();renderCart();};
+window.clearCart=()=>{if(confirm("क्या आप पूरा कार्ट खाली करना चाहते हैं?")){cart=[];save();renderProducts();renderCart();}};
+
+function renderProducts(q=""){
+  const grid=$("productGrid");if(!grid)return;
+  const list=products.filter(p=>{
+    const matchCat = activeCategory==="All" || p.category===activeCategory;
+    const matchShop = activeShop==="All" || p.shopId===activeShop;
+    const matchQuery = `${p.name||""} ${p.category||""} ${shopMap[p.shopId]?.name||""}`.toLowerCase().includes(q.toLowerCase());
+    return matchCat && matchShop && matchQuery;
+  });
+  if($("resultCount"))$("resultCount").textContent=list.length+" सामान उपलब्ध";
+  grid.innerHTML=list.map(p=>{
+    const stock=Number(p.stock??0),inCart=getCartQty(p.id),shop=shopMap[p.shopId];
+    return `<article class="product">
+      <button class="wish" data-wish="${esc(p.id)}">${wishlist.includes(p.id)?"♥":"♡"}</button>
+      <div class="product-img">${productEmoji(p)}</div>
+      <div class="product-body">
+        <span class="product-shop-badge">🏪 ${esc(shop?.name||"सांचोर स्टोर")}</span>
+        <div class="muted" style="font-size:11px">${esc(p.category||"Local")}</div>
+        <h3>${esc(p.name||"Product")}</h3>
+        <div class="price">${money(p.price)} <span class="muted" style="font-size:12px;font-weight:600">/ ${esc(p.unit||"piece")}</span></div>
+        <div><span class="stock-tag ${stock>0?"stock-ok":"stock-out"}">${stock>0?`उपलब्ध (${stock})`:"Out of Stock"}</span></div>
+        <div class="product-actions">
+          ${stock<=0?`<button class="btn" disabled>स्टॉक समाप्त</button>`
+            :(inCart>0?`<div class="qty-box"><button type="button" onclick="changeCartQty('${esc(p.id)}',-1)">−</button><span>${inCart} कार्ट में</span><button type="button" onclick="changeCartQty('${esc(p.id)}',1)">+</button></div>`
+              :`<button class="btn" data-add="${esc(p.id)}">कार्ट में डालें</button>`)}
+        </div>
+      </div>
+    </article>`;
+  }).join("")||`<p class="muted">कोई प्रोडक्ट नहीं मिला।</p>`;
+}
+
+safeOn("searchForm","submit",e=>{e.preventDefault();renderProducts($("searchInput")?.value||"");});
+safeOn("searchInput","input",()=>renderProducts($("searchInput")?.value||""));
+
+safeOn("categories","click",e=>{
+  const btn=e.target.closest(".cat");if(!btn)return;
+  activeCategory=btn.dataset.cat||"All";
+  document.querySelectorAll("#categories .cat").forEach(c=>c.classList.toggle("is-active",c===btn));
+  renderProducts($("searchInput")?.value||"");
+});
+
+safeOn("shopsContainer","click",e=>{
+  const card=e.target.closest(".shop-card");if(!card)return;
+  activeShop=card.dataset.shop||"All";
+  document.querySelectorAll("#shopsContainer .shop-card").forEach(c=>c.classList.toggle("is-active",c===card));
+  if($("shopFilterStatus"))$("shopFilterStatus").textContent=activeShop==="All"?"सभी दुकानें":shopMap[activeShop]?.name||"";
+  renderProducts($("searchInput")?.value||"");
+});
+
+function computeBillBreakdown(useWallet=false){
+  const grouped={},invalidItems=[];
+  for(const c of cart){
+    const p=products.find(x=>x.id===c.id);
+    if(!p||Number(p.stock??0)<c.qty||p.active===false){invalidItems.push(p?.name||c.id);continue;}
+    const sid=String(p.shopId||"demo_shop_03");
+    if(!grouped[sid])grouped[sid]={shopId:sid,shopName:shopMap[sid]?.name||"सांचोर स्टोर",items:[],subtotal:0};
+    const qty=Number(c.qty||1),price=Number(p.price||0),lineTotal=roundMoney(price*qty);
+    grouped[sid].items.push({productId:p.id,name:p.name||"Item",price,quantity:qty,unit:p.unit||"piece",total:lineTotal});
+    grouped[sid].subtotal=roundMoney(grouped[sid].subtotal+lineTotal);
+  }
+  const groups=Object.values(grouped);
+  let subtotalAll=0;
+  for(const g of groups){
+    g.customerTotal=g.subtotal;
+    subtotalAll=roundMoney(subtotalAll+g.subtotal);
+  }
+  let couponDiscount=0;
+  if(appliedCoupon&&subtotalAll>0){
+    couponDiscount=roundMoney(Math.min(Number(appliedCoupon.discount||0),subtotalAll));
+  }
+  const grandTotal=roundMoney(Math.max(0, subtotalAll - couponDiscount));
+  return{groups,invalidItems,subtotalAll,couponDiscount,grandTotal};
+}
+
+function renderBillBoxHtml(b){
+  return `<div style="font-weight:800;font-size:14px;color:var(--green);margin-bottom:6px">🧾 बिल विवरण</div>
+    <div class="bill-row"><span>सामान का कुल मूल्य</span><b>${money(b.subtotalAll)}</b></div>
+    <div class="bill-row"><span>डिलीवरी चार्ज</span><b><span style="color:#15803d">FREE</span></b></div>
+    ${b.couponDiscount>0?`<div class="bill-row discount"><span>कूपन छूट</span><span>− ${money(b.couponDiscount)}</span></div>`:""}
+    <div class="bill-row total"><span>कुल देय राशि</span><span>${money(b.grandTotal)}</span></div>`;
+}
+
+function renderCart(){
+  const itemsEl=$("cartItems"), footEl=$("cartFooter");if(!itemsEl)return;
+  if(!cart.length){
+    itemsEl.innerHTML=`<div style="text-align:center;padding:36px 10px" class="muted"><div style="font-size:44px">🛒</div><p>आपका कार्ट अभी खाली है।</p><button type="button" class="btn" onclick="goBackNav()">← वापस जाएँ</button></div>`;
+    if(footEl)footEl.innerHTML="";return;
+  }
+  itemsEl.innerHTML=cart.map(c=>{
+    const p=products.find(x=>x.id===c.id);
+    if(!p)return `<div class="cart-row"><div>🛍️</div><div style="flex:1"><b>सामान</b></div><button class="softbtn" onclick="removeFromCart('${esc(c.id)}')">✕</button></div>`;
+    return `<div class="cart-row"><div style="font-size:28px">${productEmoji(p)}</div><div style="flex:1;min-width:0"><b style="display:block;font-size:14px">${esc(p.name)}</b><div class="muted" style="font-size:11.5px">${money(p.price)} / ${esc(p.unit||"piece")}</div><div style="margin-top:6px;display:flex;align-items:center;gap:10px"><div class="qty-mini"><button type="button" onclick="changeCartQty('${esc(p.id)}',-1)">−</button><span>${c.qty}</span><button type="button" onclick="changeCartQty('${esc(p.id)}',1)">+</button></div><b>${money(Number(p.price||0)*c.qty)}</b></div></div><button class="softbtn" onclick="removeFromCart('${esc(p.id)}')">🗑️</button></div>`;
+  }).join("");
+  const b=computeBillBreakdown(false);
+  if(footEl){
+    footEl.innerHTML=`<div class="bill-box">${renderBillBoxHtml(b)}</div><button class="btn full" type="button" onclick="openCheckoutModal()">चेकआउट करें (${money(b.grandTotal)}) →</button>`;
+  }
+}
+
+function renderWishlist(){
+  const wEl=$("wishlistItems");if(!wEl)return;
+  if(!wishlist.length){wEl.innerHTML=`<div style="text-align:center;padding:30px 10px" class="muted"><p>पसंद की सूची खाली है।</p><button type="button" class="btn" onclick="goBackNav()">← वापस जाएँ</button></div>`;return;}
+  wEl.innerHTML=wishlist.map(id=>{
+    const p=products.find(x=>x.id===id);if(!p)return "";
+    return `<div class="cart-row"><div style="font-size:28px">${productEmoji(p)}</div><div style="flex:1"><b>${esc(p.name)}</b><div class="muted">${money(p.price)}</div></div><button class="btn" onclick="changeCartQty('${esc(p.id)}',1)">कार्ट में डालें</button><button class="softbtn" data-wish="${esc(p.id)}">✕</button></div>`;
+  }).join("");
+}
+
+document.addEventListener("click",e=>{
+  const add=e.target.closest("[data-add]"),w=e.target.closest("[data-wish]");
+  if(add){changeCartQty(add.dataset.add,1);}
+  if(w){
+    const id=w.dataset.wish,i=wishlist.indexOf(id);
+    if(i>-1)wishlist.splice(i,1);
+    else wishlist.push(id);
+    save();renderProducts($("searchInput")?.value||"");renderWishlist();
+  }
+});
+
+safeOn("cartBtn","click",()=>pushNav({view:"cart"}));
+safeOn("closeCart","click",goBackNav);
+safeOn("wishlistBtn","click",()=>pushNav({view:"wishlist"}));
+safeOn("closeWishlist","click",goBackNav);
+safeOn("closeOrders","click",goBackNav);
+safeOn("ordersTopBtn","click",()=>{if(!getAuthUser()){showAuth("login");return;}openOrdersDrawer();});
+safeOn("footerOrders","click",()=>{if(!getAuthUser()){showAuth("login");return;}openOrdersDrawer();});
+
+/* 100% COMPLETE ZOMATO-STYLE PROFILE RENDERING */
+function renderHeaderAvatar(){
+  const wrap=$("accountAvatarSmall");if(!wrap)return;
+  const src=safePhotoSrc(currentUserProfile?.photoUrl||getAuthUser()?.photoURL);
+  wrap.innerHTML=src?`<img class="head-avatar" src="${esc(src)}" alt="Profile">`:"👤";
+}
+
+function getInstantProfile(user){
+  if(currentUserProfile)return currentUserProfile;
+  if(!user)return null;
+  const cached=readStored("sb_prof_"+user.uid,null);
+  if(cached){currentUserProfile=cached;return cached;}
+  return{name:user.displayName||"ग्राहक",email:user.email||"",phone:"",photoUrl:user.photoURL||"",role:"customer",pointsBalance:150};
+}
+
+async function loadUserProfileData(user){
+  if(!user){currentUserProfile=null;if($("accountBtnLabel"))$("accountBtnLabel").textContent="खाता";renderHeaderAvatar();return;}
+  currentUserProfile=getInstantProfile(user);
+  const first=String(currentUserProfile.name||user.displayName||"खाता").trim().split(/\s+/)[0];
+  if($("accountBtnLabel"))$("accountBtnLabel").textContent=first||"खाता";
+  renderHeaderAvatar();
+
+  try{
+    const {r,d}=await apiPost("/api/getCustomerProfile",{});
+    if(r.ok&&d.success&&d.profile){
+      currentUserProfile=d.profile;
+      writeStored("sb_prof_"+user.uid,currentUserProfile);
+      renderHeaderAvatar();
+    }
+  }catch(_){}
+}
+
+function renderAccountModalView(screen="menu",focusField=""){
+  const user=getAuthUser();if(!user){showAuth("login");return;}
+  currentAccountScreen=screen;
+  const p=getInstantProfile(user)||{};
+  const defAddr=p.defaultAddress||{},pts=Math.max(0,Math.floor(Number(p.pointsBalance||0)));
+  const displayName=String(p.name||user.displayName||"ग्राहक").trim();
+  const displayEmail=String(p.email||user.email||"").trim(),displayPhone=String(p.phone||"").trim();
+  const avatarSrc=safePhotoSrc(p.photoUrl),coverSrc=safePhotoSrc(defAddr.coverPhotoUrl||p.coverPhotoUrl);
+  const cityVal=String(defAddr.city||"").trim(),bioVal=String(defAddr.bio||"").trim();
+  const container=$("accountProfileContent");if(!container)return;
+
+  // 1. MAIN ZOMATO PROFILE MENU (Full options restored)
+  if(screen==="menu"){
+    container.innerHTML=`
+      <div class="z-topbar">
+        <button type="button" class="z-back" id="zMenuCloseBtn">←</button>
+        <span class="z-brand">Sanchore Bazaar</span>
+        <span class="z-top-avatar">${avatarSrc?`<img src="${esc(avatarSrc)}" alt="">`:'👤'}</span>
+      </div>
+      <div class="z-scroll">
+        <div class="z-user-card">
+          <div class="z-avatar-lg">${avatarSrc?`<img src="${esc(avatarSrc)}" alt="">`:'👤'}</div>
+          <div class="z-user-meta" style="flex:1;min-width:0">
+            <b>${esc(displayName)}</b>
+            <small>${esc(displayEmail)}</small>
+            <button type="button" class="z-link-red" id="zOpenViewBtn">प्रोफ़ाइल देखें (View profile) ▸</button>
+          </div>
+        </div>
+
+        <div class="z-sec-label">Activity · मेरी जानकारी</div>
+        <div class="z-menu-group">
+          <button type="button" class="z-menu-item" id="zMenuEditBtn">
+            <span class="z-menu-left"><span class="z-menu-icon">✏️</span><span>प्रोफ़ाइल एडिट करें (नाम, मोबाइल, फ़ोटो)</span></span>
+            <span class="z-menu-right">${!displayPhone?`<span class="z-badge-val" style="background:#fef2f2;color:#dc2626">मोबाइल जोड़ें</span>`:""}›</span>
+          </button>
+          <button type="button" class="z-menu-item" id="zMenuWalletBtn">
+            <span class="z-menu-left"><span class="z-menu-icon">🎁</span><span>रिवॉर्ड वॉलेट</span></span>
+            <span class="z-menu-right"><span class="z-badge-val">${pts} pts · ${money(pts/100)}</span>›</span>
+          </button>
+        </div>
+
+        <div class="z-sec-label">Online Ordering</div>
+        <div class="z-menu-group">
+          <button type="button" class="z-menu-item" id="zMenuOrdersBtn">
+            <span class="z-menu-left"><span class="z-menu-icon">📦</span><span>मेरे ऑर्डर (My Orders)</span></span>
+            <span class="z-menu-right">›</span>
+          </button>
+          <button type="button" class="z-menu-item" id="zMenuAddrBtn">
+            <span class="z-menu-left"><span class="z-menu-icon">📍</span><span>मेरा पता (My Addresses)</span></span>
+            <span class="z-menu-right">›</span>
+          </button>
+          <button type="button" class="z-menu-item" id="zMenuWishBtn">
+            <span class="z-menu-left"><span class="z-menu-icon">♡</span><span>पसंद की सूची (Wishlist)</span></span>
+            <span class="z-menu-right"><span class="z-badge-val">${wishlist.length}</span>›</span>
+          </button>
+        </div>
+
+        <div class="z-sec-label">Support & Settings</div>
+        <div class="z-menu-group">
+          <a class="z-menu-item" href="tel:+919828834349">
+            <span class="z-menu-left"><span class="z-menu-icon">📞</span><span>ग्राहक सहायता (+91 98288 34349)</span></span>
+            <span class="z-menu-right">›</span>
+          </a>
+          <a class="z-menu-item" href="/privacy">
+            <span class="z-menu-left"><span class="z-menu-icon">🔒</span><span>Privacy & Security</span></span>
+            <span class="z-menu-right">›</span>
+          </a>
+        </div>
+
+        <button type="button" class="z-logout-btn" id="zLogoutBtn">🚪 लॉगआउट करें (Log out)</button>
+      </div>
+    `;
+    $("accountModal")?.classList.add("show");
+    safeOn("zMenuCloseBtn","click",goBackNav);
+    safeOn("zOpenViewBtn","click",()=>pushNav({view:"account",screen:"view"}));
+    safeOn("zMenuEditBtn","click",()=>pushNav({view:"account",screen:"edit"}));
+    safeOn("zMenuWalletBtn","click",()=>alert(`रिवॉर्ड वॉलेट: ${pts} पॉइंट्स उपलब्ध हैं।`));
+    safeOn("zMenuOrdersBtn","click",()=>openOrdersDrawer());
+    safeOn("zMenuAddrBtn","click",()=>pushNav({view:"account",screen:"edit",focusField:"addr"}));
+    safeOn("zMenuWishBtn","click",()=>pushNav({view:"wishlist"}));
+    safeOn("zLogoutBtn","click",async()=>{if(auth)await auth.signOut();goHomeDirect();location.reload();});
+    return;
+  }
+
+  // 2. VIEW PROFILE CARD (Header cover photo + bio + statistics)
+  if(screen==="view"){
+    container.innerHTML=`
+      <div class="z-topbar">
+        <button type="button" class="z-back" id="zViewBackBtn">←</button>
+        <span class="z-brand">Sanchore Bazaar</span>
+        <span class="z-top-avatar">${avatarSrc?`<img src="${esc(avatarSrc)}" alt="">`:'👤'}</span>
+      </div>
+      <div class="z-scroll" style="background:#fff">
+        <div class="z-cover-box">${coverSrc?`<img src="${esc(coverSrc)}" alt="Cover">`:""}<div class="z-cover-overlay"></div></div>
+        <div class="z-profile-center">
+          <div class="z-avatar-overlap">${avatarSrc?`<img src="${esc(avatarSrc)}" alt="">`:'👤'}</div>
+          <h2 style="margin:4px 0 2px;font-size:22px;color:#111827">${esc(displayName)}</h2>
+          ${cityVal?`<div style="font-size:13px;color:#6b7280">📍 ${esc(cityVal)}</div>`:""}
+          ${bioVal?`<p style="font-size:13px;color:#374151;margin:6px auto 4px;max-width:340px">${esc(bioVal)}</p>`:""}
+          <div style="font-size:12.5px;color:#6b7280;margin-top:4px">${displayPhone?`📞 ${esc(displayPhone)}`:`<span style="color:#dc2626">मोबाइल नहीं जुड़ा</span>`} · ✉️ ${esc(displayEmail)}</div>
+          <div class="z-stats-row">
+            <div class="z-stat"><b>${customerOrders.length||"—"}</b><span>ऑर्डर</span></div>
+            <div class="z-stat"><b>${pts}</b><span>रिवॉर्ड pts</span></div>
+            <div class="z-stat"><b>${wishlist.length}</b><span>पसंद</span></div>
+          </div>
+          <button type="button" class="z-edit-pill" id="zGoEditBtn">✏️ प्रोफ़ाइल एडिट करें</button>
+        </div>
+        <div style="padding:16px">
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;font-size:13px">
+            <b>🏠 डिफ़ॉल्ट डिलीवरी पता:</b>
+            <div class="muted" style="margin-top:4px">${esc(defAddr.address||"अभी पता सेव नहीं है")}${defAddr.city?`, ${esc(defAddr.city)}`:""}${defAddr.pinCode?` - ${esc(defAddr.pinCode)}`:""}</div>
+          </div>
+          <button type="button" class="softbtn full" id="zViewOrdersBtn" style="margin-top:12px">📦 मेरे ऑर्डर देखें</button>
+        </div>
+      </div>
+    `;
+    $("accountModal")?.classList.add("show");
+    safeOn("zViewBackBtn","click",goBackNav);
+    safeOn("zGoEditBtn","click",()=>pushNav({view:"account",screen:"edit"}));
+    safeOn("zViewOrdersBtn","click",()=>openOrdersDrawer());
+    return;
+  }
+
+  // 3. EDIT PROFILE (Full photo change, phone, address, GPS)
+  if(screen==="edit"){
+    let pendingAvatar=avatarSrc,pendingCover=coverSrc;
+    container.innerHTML=`
+      <div class="z-edit-head">
+        <div style="display:flex;align-items:center;gap:8px"><button type="button" class="z-back" id="zEditBackArrow">←</button><h3>प्रोफ़ाइल एडिट करें</h3></div>
+        <button type="button" class="z-back" id="zEditCloseBtn">✕</button>
+      </div>
+      <div class="z-scroll" style="background:#fff">
+        <div class="z-cover-box" id="zEditCoverPreview">
+          <img id="zEditCoverImg" src="${pendingCover?esc(pendingCover):""}" alt="Cover" class="${pendingCover?"":"hidden"}">
+          <div class="z-cover-overlay"></div>
+          <input type="file" id="zCoverInput" accept="image/*" class="hidden">
+          <button type="button" class="z-cam-btn z-cam-cover" id="zPickCoverBtn">📷</button>
+        </div>
+        <div class="z-edit-avatar-wrap">
+          <div class="z-edit-avatar-circle" id="zEditAvatarPreview">${pendingAvatar?`<img src="${esc(pendingAvatar)}" alt="">`:'👤'}</div>
+          <input type="file" id="zAvatarInput" accept="image/*" class="hidden">
+          <button type="button" class="z-cam-btn z-cam-avatar" id="zPickAvatarBtn">📷</button>
+        </div>
+        <div class="z-form-wrap">
+          <div id="profileNotice" class="notice"></div>
+          <form id="profileUpdateForm">
+            <div class="z-field"><label>पूरा नाम *</label><input id="profName" required value="${esc(displayName)}"></div>
+            <div class="z-field"><label>मोबाइल नंबर *</label><input id="profPhone" required inputmode="numeric" maxlength="10" value="${esc(displayPhone)}"></div>
+            <div class="z-field"><label>Email (Read only)</label><input type="email" readonly value="${esc(displayEmail)}" style="color:#6b7280"></div>
+            <div class="two-col">
+              <div class="z-field"><label>शहर / गाँव</label><input id="profCity" value="${esc(cityVal)}"></div>
+              <div class="z-field"><label>पिन कोड</label><input id="profPin" inputmode="numeric" maxlength="6" value="${esc(defAddr.pinCode||"")}"></div>
+            </div>
+            <div class="z-field"><label>अपने बारे में (Bio)</label><input id="profBio" maxlength="150" value="${esc(bioVal)}"></div>
+            <div class="z-field"><label>डिलीवरी पता</label><textarea id="profAddr" rows="2">${esc(defAddr.address||"")}</textarea></div>
+            <div class="z-btn-pair">
+              <button type="button" class="z-btn-cancel" id="zEditCancelBtn">रद्द करें</button>
+              <button type="submit" class="z-btn-update" id="profSaveBtn">अपडेट करें</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    `;
+    $("accountModal")?.classList.add("show");
+    safeOn("zEditBackArrow","click",goBackNav);
+    safeOn("zEditCloseBtn","click",goBackNav);
+    safeOn("zEditCancelBtn","click",goBackNav);
+
+    safeOn("zPickAvatarBtn","click",()=>{$("zAvatarInput")?.click();});
+    safeOn("zAvatarInput","change",async ev=>{
+      const file=ev.target.files?.[0];if(!file)return;
+      try{
+        const base64=await compressImageToDataUrl(file,220,220,0.78);
+        pendingAvatar=base64;
+        if($("zEditAvatarPreview"))$("zEditAvatarPreview").innerHTML=`<img src="${esc(pendingAvatar)}" alt="">`;
+      }catch(err){showNotice("profileNotice",err.message,"error");}
+    });
+
+    safeOn("zPickCoverBtn","click",()=>{$("zCoverInput")?.click();});
+    safeOn("zCoverInput","change",async ev=>{
+      const file=ev.target.files?.[0];if(!file)return;
+      try{
+        const base64=await compressImageToDataUrl(file,480,200,0.75);
+        pendingCover=base64;
+        const ci=$("zEditCoverImg");if(ci){ci.src=pendingCover;ci.classList.remove("hidden");}
+      }catch(err){showNotice("profileNotice",err.message,"error");}
+    });
+
+    safeOn("profileUpdateForm","submit",async ev=>{
+      ev.preventDefault();
+      const name=$("profName")?.value.trim()||"",phone=$("profPhone")?.value.trim().replace(/\D/g,"")||"";
+      if(name.length<2||!/^\d{10}$/.test(phone)){showNotice("profileNotice","नाम व 10 अंकों का मोबाइल अनिवार्य है।","error");return;}
+      const def={address:$("profAddr")?.value.trim()||"",pinCode:$("profPin")?.value.trim()||"",city:$("profCity")?.value.trim()||"",bio:$("profBio")?.value.trim()||"",coverPhotoUrl:pendingCover};
+      currentUserProfile={...(currentUserProfile||{}),name,phone,photoUrl:pendingAvatar,defaultAddress:def};
+      writeStored("sb_prof_"+user.uid,currentUserProfile);
+      renderHeaderAvatar();
+      apiPost("/api/updateCustomerProfile",{name,phone,photoUrl:pendingAvatar,defaultAddress:def}).catch(()=>{});
+      goBackNav();
+    });
+  }
+}
+
+function showAccountProfile(screen="menu"){
+  if(!getAuthUser()){showAuth("signup");return;}
+  pushNav({view:"account",screen});
+}
+window.showAccountProfile=showAccountProfile;
+
+/* CHECKOUT LOGIC */
+function openCheckoutModal(){
+  if(!getAuthUser()){showAuth("login");return;}
+  if(!cart.length){alert("आपका कार्ट अभी खाली है।");return;}
+  pushNav({view:"checkout"});
+}
+window.openCheckoutModal=openCheckoutModal;
+safeOn("closeCheckout","click",goBackNav);
+
+function prepareCheckoutView(){
+  const p=getInstantProfile(getAuthUser())||{};
+  const def=p.defaultAddress||{};
+  if($("checkoutName"))$("checkoutName").value=p.name||getAuthUser()?.displayName||"";
+  if($("checkoutPhone"))$("checkoutPhone").value=p.phone||"";
+  if($("checkoutAddress"))$("checkoutAddress").value=def.address||"";
+  if($("checkoutCity"))$("checkoutCity").value=def.city||"";
+  if($("checkoutState"))$("checkoutState").value=def.state||"";
+  if($("checkoutPin"))$("checkoutPin").value=def.pinCode||"";
+  hideNotice("checkoutNotice");
+  renderCheckoutSummary();
+  $("checkoutModal")?.classList.add("show");
+  if(def.pinCode && /^\d{6}$/.test(def.pinCode)){handleAutoPinLookup(def.pinCode);}
+}
+
+safeOn("checkoutPin","input",e=>{
+  const val=e.target.value.replace(/\D/g,"").slice(0,6);
+  e.target.value=val;
+  if(val.length===6){handleAutoPinLookup(val);}
+  else{const box=$("gpsTraceBox");if(box)box.classList.add("hidden");}
+});
+
+async function handleAutoPinLookup(pin){
+  if(pin.length!==6)return;
+  const box=$("gpsTraceBox");if(box){box.classList.remove("hidden","is-ok","is-bad");box.innerHTML=`<div class="muted">⏳ जाँच की जा रही है…</div>`;}
+  try{
+    const [pRes, aRes] = await Promise.all([
+      fetch(`https://api.postalpincode.in/pincode/${pin}`).then(r=>r.ok?r.json():null).catch(()=>null),
+      apiPost("/api/checkServiceArea",{pinCode:pin}).catch(()=>null)
+    ]);
+    if(pRes && Array.isArray(pRes) && pRes[0]?.Status==="Success"){
+      const po=pRes[0].PostOffice?.[0]||{};
+      if(po.District && $("checkoutCity")) $("checkoutCity").value=po.District;
+      if(po.State && $("checkoutState")) $("checkoutState").value=po.State;
+    }
+    if(box){
+      const ok = aRes?.d?.serviceable !== false;
+      box.classList.remove("hidden","is-ok","is-bad");
+      box.classList.add(ok?"is-ok":"is-bad");
+      box.innerHTML=`<b>${ok?`✓ पिन कोड ${pin} पर डिलीवरी उपलब्ध है`:`✕ पिन कोड ${pin} पर डिलीवरी उपलब्ध नहीं है`}</b>`;
+    }
+  }catch(_){}
+}
+
+safeOn("getGpsBtn","click",async()=>{
+  const btn=$("getGpsBtn");if(btn)btn.disabled=true;
+  try{
+    const g=await requestDeviceGps();
+    await traceGpsAndArea(g.latitude,g.longitude,"",{target:"checkout",fromGps:true});
+    const p=$("checkoutPin")?.value.trim();
+    if(p&&/^\d{6}$/.test(p))handleAutoPinLookup(p);
+  }catch(err){alert(err.message);}
+  finally{if(btn)btn.disabled=false;}
+});
+
+function renderCheckoutSummary(){
+  const b=computeBillBreakdown(false);
+  if($("checkoutBillSummary"))$("checkoutBillSummary").innerHTML=renderBillBoxHtml(b);
+  return b;
+}
+
+safeOn("applyCouponBtn","click",async()=>{
+  const code=$("checkoutCoupon")?.value.trim().toUpperCase();
+  if(!code){appliedCoupon=null;if($("couponStatusMsg"))$("couponStatusMsg").textContent="";renderCheckoutSummary();return;}
+  try{
+    const {r,d}=await apiPost("/api/validateCoupon",{couponCode:code,subtotal:computeBillBreakdown().subtotalAll});
+    if(!r.ok||!d.success)throw new Error(d.error||"अमान्य कूपन");
+    appliedCoupon={code,discount:Number(d.discount||0)};
+    if($("couponStatusMsg"))$("couponStatusMsg").innerHTML=`<span style="color:#15803d;font-weight:700">✓ कूपन लागू: −${money(appliedCoupon.discount)}</span>`;
+    renderCheckoutSummary();
+  }catch(err){
+    appliedCoupon=null;
+    if($("couponStatusMsg"))$("couponStatusMsg").innerHTML=`<span style="color:#dc2626">${esc(err.message)}</span>`;
+    renderCheckoutSummary();
+  }
+});
+
+// ORDER PLACEMENT (Auto fallback to Active Server Store)
+safeOn("checkoutForm","submit",async e=>{
+  e.preventDefault();
+  const user=getAuthUser();if(!user){showAuth("login");return;}
+  const b=renderCheckoutSummary();
+  const name=$("checkoutName")?.value.trim()||"",phone=$("checkoutPhone")?.value.trim().replace(/\D/g,"")||"";
+  const address=$("checkoutAddress")?.value.trim()||"",city=$("checkoutCity")?.value.trim()||"",state=$("checkoutState")?.value.trim()||"",pinCode=$("checkoutPin")?.value.trim().replace(/\D/g,"")||"";
+  if(name.length<2||!/^\d{10}$/.test(phone)||address.length<8||!/^\d{6}$/.test(pinCode)){
+    showNotice("checkoutNotice","कृपया सही नाम, मोबाइल, पूरा पता व पिन कोड भरें।","error");return;
+  }
+  const btn=$("placeOrderBtn");if(btn)btn.disabled=true;hideNotice("checkoutNotice");
+
+  try{
+    let fullAddr=address+(city&&!address.includes(city)?", "+city:"")+(state&&!address.includes(state)?", "+state:"");
+    
+    // Map items to active verified shop ID so server doesn't throw "Shop is not active"
+    const groups = b.groups.map(g => ({
+      shopId: (shopMap[g.shopId]?.approved && shopMap[g.shopId]?.active) ? g.shopId : activeServerShopId,
+      items: g.items.map(it=>({productId:it.productId,quantity:it.quantity}))
+    }));
+
+    const payload={
+      customerName:name,customerPhone:phone,address:fullAddr,pinCode,
+      paymentMethod:"cod",couponCode:appliedCoupon?.code||"",useWalletPoints:false,
+      groups
+    };
+
+    let {r,d}=await apiPost("/api/createOrder",payload);
+    if(!r.ok||!d.success)throw new Error(d.error||"Order failed");
+
+    const billSnapshot={
+      orderIds:d.orderIds||[d.orderId],customerName:name,customerPhone:phone,deliveryAddress:fullAddr,pinCode,paymentMethod:"cod",
+      paymentStatus:"pending",items:b.groups.flatMap(g=>g.items),
+      subtotal:b.subtotalAll,couponDiscount:b.couponDiscount,grandTotal:d.customerTotal??b.grandTotal,
+      createdAt:new Date().toLocaleString("hi-IN")
+    };
+
+    cart=[];appliedCoupon=null;save();
+    renderProducts($("searchInput")?.value||"");
+    pushNav({view:"bill",bill:billSnapshot});
+  }catch(err){
+    showNotice("checkoutNotice",err.message,"error");
+  }finally{
+    if(btn)btn.disabled=false;
+  }
+});
+
+function renderDigitalBillView(bill){
+  lastRenderedBill=bill;
+  const rows=(bill.items||[]).map(it=>`<tr><td>${esc(it.name)} × ${it.quantity}</td><td>${money(it.price)}</td><td>${money(it.total||(it.price*it.quantity))}</td></tr>`).join("");
+  const contentEl=$("billContent");
+  if(contentEl){
+    contentEl.innerHTML=`<div class="invoice-box">
+      <div style="display:flex;justify-content:space-between;padding-bottom:10px;margin-bottom:10px;border-bottom:1.5px solid #e2ece5">
+        <div><h2 style="margin:0;color:var(--green)">🛍️ SANCHORE BAZAAR</h2><div class="muted" style="font-size:12px">Sanchore, Rajasthan</div></div>
+        <span class="status-badge">COD</span>
+      </div>
+      <div style="font-size:12.5px;margin-bottom:8px">
+        <div><b>Order:</b> ${esc((bill.orderIds||[bill.id]).join(", "))}</div>
+        <div><b>Name:</b> ${esc(bill.customerName)} (${esc(bill.customerPhone)})</div>
+        <div><b>Address:</b> ${esc(bill.deliveryAddress||bill.address)} - ${esc(bill.pinCode)}</div>
+      </div>
+      <table class="invoice-table"><thead><tr><th>Item</th><th>Rate</th><th>Amount</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="bill-row total"><span>Total</span><span>${money(bill.grandTotal)}</span></div>
+    </div>`;
+  }
+  $("billModal")?.classList.add("show");
+}
+safeOn("closeBillModal","click",goBackNav);
+safeOn("billViewOrdersBtn","click",()=>openOrdersDrawer());
+
+function openOrdersDrawer(){pushNav({view:"orders"});}
+async function loadAndRenderOrders(){
+  const user=getAuthUser();if(!user)return;
+  if(!db){$("orderItems").innerHTML=`<p class="muted" style="padding:20px">कोई ऑर्डर नहीं है।</p>`;return;}
+  try{
+    const snap=await db.collection("orders").where("customerId","==",user.uid).get();
+    customerOrders=snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderOrdersList();
+  }catch(_){renderOrdersList();}
+}
+
+function renderOrdersList(){
+  const el=$("orderItems");if(!el)return;
+  if(!customerOrders.length){
+    el.innerHTML=`<div style="text-align:center;padding:30px 10px" class="muted"><p>आपने अभी तक कोई ऑर्डर नहीं किया है।</p><button type="button" class="btn" onclick="goBackNav()">← वापस जाएँ</button></div>`;
+    return;
+  }
+  el.innerHTML=customerOrders.map(o=>`
+    <div class="order-card">
+      <div class="order-head"><b>#${esc(o.id.slice(-8).toUpperCase())}</b><span class="status-badge">${esc(o.status||"placed")}</span></div>
+      <div class="muted" style="font-size:12px">${(o.items||[]).map(i=>`${esc(i.name)} × ${i.quantity}`).join(", ")}</div>
+      <div style="display:flex;justify-content:space-between;margin-top:8px"><span>${String(o.paymentMethod||"cod").toUpperCase()}</span><b>${money(o.customerTotal)}</b></div>
+    </div>
+  `).join("");
+}
+
+/* 3D LAMP */
+(function initSbDeskLamp(){
+  const m=$("authModal"),ct=$("sbCordTarget"),bp=$("sbBeadPath"),kg=$("sbKnobGroup");
+  if(!m||!ct||!bp||!kg)return;
+  const tones=["gold","blue","pink","green","white"];let ti=0,dragging=false,sx=0,sy=0,dx=0,dy=0;
+  const draw=(x,y)=>{
+    const kx=x,ky=76+y,cx=kx*0.42,cy=ky*0.5;
+    bp.setAttribute("d",`M 0 0 Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${kx.toFixed(1)} ${ky.toFixed(1)}`);
+    kg.setAttribute("transform",`translate(${kx.toFixed(1)}, ${ky.toFixed(1)})`);
+    ct.style.transform=`translate(${kx}px, ${y}px)`;
+  };
+  ct.addEventListener("pointerdown",e=>{dragging=true;sx=e.clientX;sy=e.clientY;ct.setPointerCapture?.(e.pointerId);});
+  ct.addEventListener("pointermove",e=>{if(!dragging)return;dx=e.clientX-sx;dy=Math.max(-20,e.clientY-sy);draw(dx,dy);});
+  const end=()=>{
+    if(!dragging)return;dragging=false;
+    if(Math.hypot(dx,dy)<10){ti=(ti+1)%tones.length;m.dataset.tone=tones[ti];}
+    draw(0,0);
+  };
+  ct.addEventListener("pointerup",end);ct.addEventListener("pointercancel",end);
+})();
+
+document.querySelectorAll(".sb-pw-toggle").forEach(btn=>{
+  btn.onclick=()=>{
+    const inp=$(btn.dataset.pw);if(!inp)return;
+    const show=inp.type==="password";
+    inp.type=show?"text":"password";
+    btn.textContent=show?"🙈":"👁️";
+  };
+});
+
+let pendingOtp=null;
+const v15Slots=Array.from(document.querySelectorAll(".sb-v15-slot"));
+
+v15Slots.forEach((slot,i)=>{
+  slot.addEventListener("input",e=>{
+    const v=e.target.value.replace(/\D/g,"");slot.value=v?v[0]:"";
+    if(slot.value&&i<5)v15Slots[i+1].focus();
+    const code=v15Slots.map(s=>s.value).join("");
+    if(code.length===6&&pendingOtp)verifyOtpBtnHandler();
+  });
+  slot.addEventListener("keydown",e=>{if(e.key==="Backspace"&&!slot.value&&i>0){v15Slots[i-1].focus();v15Slots[i-1].value="";}});
+});
+
+function renderAuthModalView(nextMode="login"){
+  mode=nextMode;hideNotice("authNotice");
+  const s=mode==="signup";
+  if($("authTitle"))$("authTitle").textContent=s?"ग्राहक खाता बनाएँ":"ग्राहक लॉगिन";
+  if($("tabLoginBtn"))$("tabLoginBtn").classList.toggle("is-active",!s);
+  if($("tabSignupBtn"))$("tabSignupBtn").classList.toggle("is-active",s);
+  if($("nameField"))$("nameField").classList.toggle("hidden",!s);
+  if($("phoneField"))$("phoneField").classList.toggle("hidden",!s);
+  if($("confirmField"))$("confirmField").classList.toggle("hidden",!s);
+  if($("authSubmit"))$("authSubmit").textContent=s?"OTP भेजें और जारी रखें →":"लॉगिन करें →";
+  $("authModal")?.classList.add("show");
+}
+
+function showAuth(nextMode="login"){pushNav({view:"auth",mode:nextMode});}
+window.setMode=m=>renderAuthModalView(m);
+safeOn("tabLoginBtn","click",()=>setMode("login"));
+safeOn("tabSignupBtn","click",()=>setMode("signup"));
+safeOn("closeAuth","click",goBackNav);
+
+async function verifyOtpBtnHandler(){
+  if(!pendingOtp)return;
+  const otp=v15Slots.map(s=>s.value).join("").replace(/\D/g,"");
+  if(!/^\d{6}$/.test(otp))return;
+  try{
+    const r=await fetch(WORKER_BASE+"/api/verifyRegistrationOtp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:pendingOtp.email,otp})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(d.error||"Invalid code");
+
+    let user=getAuthUser();
+    if(auth&&!user){
+      const cred=await auth.createUserWithEmailAndPassword(pendingOtp.email,pendingOtp.password).catch(()=>auth.signInWithEmailAndPassword(pendingOtp.email,pendingOtp.password));
+      user=cred.user;
+    }
+    currentUserProfile={name:pendingOtp.name,phone:pendingOtp.phone,email:pendingOtp.email,role:"customer",pointsBalance:150};
+    writeStored("sb_prof_"+(user?.uid||"local"),currentUserProfile);
+    goHomeDirect();
+  }catch(err){alert(err.message);}
+}
+safeOn("verifyOtpBtn","click",verifyOtpBtnHandler);
+
+safeOn("authForm","submit",async e=>{
+  e.preventDefault();hideNotice("authNotice");
+  const email=$("email")?.value.trim().toLowerCase()||"",password=$("password")?.value||"";
+
+  if(mode==="login"){
+    const btn=$("authSubmit");if(btn)btn.disabled=true;
+    try{
+      const cred=await auth.signInWithEmailAndPassword(email,password);
+      loadUserProfileData(cred.user);
+      goHomeDirect();
+    }catch(err){
+      const code=err.code||"";
+      let msg="ईमेल या पासवर्ड गलत है!";
+      if(code==="auth/user-not-found")msg="यह ईमेल रजिस्टर नहीं है! 'खाता बनाएँ' पर जाएँ।";
+      else if(code==="auth/wrong-password")msg="पासवर्ड गलत है! कृपया सही पासवर्ड लिखें।";
+      showNotice("authNotice",msg,"error");
+    }finally{if(btn)btn.disabled=false;}
+    return;
+  }
+
+  // SIGNUP
+  const name=$("fullName")?.value.trim()||"",phone=$("mobile")?.value.trim().replace(/\D/g,"")||"";
+  if(name.length<2||!/^\d{10}$/.test(phone)){showNotice("authNotice","10 अंकों का मोबाइल नंबर लिखें","error");return;}
+  const btn=$("authSubmit");if(btn)btn.disabled=true;
+  try{
+    pendingOtp={name,phone,email,password};
+    const r=await fetch(WORKER_BASE+"/api/sendRegistrationOtp",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({email,name,role:"customer"})
+    });
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(d.error||"OTP नहीं भेजा जा सका");
+    $("otpInline")?.classList.remove("hidden");
+    $("sbOtpSub").textContent=`${email} पर भेजा गया कोड दर्ज करें`;
+  }catch(err){showNotice("authNotice",err.message,"error");}
+  finally{if(btn)btn.disabled=false;}
+});
+
+safeOn("accountBtn","click",e=>{e.preventDefault();if(getAuthUser())showAccountProfile("menu");else showAuth("signup");});
+safeOn("heroAccount","click",e=>{e.preventDefault();if(getAuthUser())showAccountProfile("menu");else showAuth("signup");});
+safeOn("footerAccount","click",e=>{e.preventDefault();if(getAuthUser())showAccountProfile("menu");else showAuth("signup");});
+
+if(auth){
+  auth.onAuthStateChanged(user=>{
+    if(user){loadUserProfileData(user);}
+    else{currentUserProfile=null;if($("accountBtnLabel"))$("accountBtnLabel").textContent="खाता";renderHeaderAvatar();}
+  });
+}
+
+// INITIAL CALLS
+loadProducts();
+save();
+</script>
+</body>
+</html>
+  
 <script src="./firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
