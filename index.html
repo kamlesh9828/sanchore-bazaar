@@ -589,7 +589,7 @@ footer{
 .pin-check-row{display:flex;gap:8px;align-items:stretch}
 .pin-check-row input{flex:1;min-width:0}
 .pin-check-row button{white-space:nowrap;padding:0 12px;font-size:12.5px}
-/* ZOMATO-STYLE PROFILE MENU + VIEW PROFILE + EDIT PROFILE */
+  /* ZOMATO-STYLE PROFILE MENU + VIEW PROFILE + EDIT PROFILE */
 #accountModal{padding:0;background:rgba(15,23,42,.62)}
 #accountModal .z-shell{
   width:min(500px,100%);
@@ -2784,7 +2784,7 @@ function showAccountProfile(startScreen="menu",focusField=""){
   pushNav({view:"account",screen:startScreen,focusField});
 }
 window.showAccountProfile=showAccountProfile;
-/* CHECKOUT, INSTANT OPENING, WORKER-SYNCED ORDER, PAYTM & REFUND (ZERO LAG) */
+/* CHECKOUT, INSTANT OPENING, WORKER-SYNCED ORDER, PAYTM & REFUND (ZERO LAG + ACCURATE LOGIN ERRORS) */
 function openCheckoutModal(){
   if(!auth.currentUser){showAuth("login");return;}
   if(!cart.length){alert(t("cartEmpty"));return;}
@@ -3384,23 +3384,88 @@ $("changeRegistrationEmailBtn").onclick=()=>{
 $("authForm").onsubmit=async e=>{
   e.preventDefault();hideNotice("authNotice");
   const email=$("email").value.trim().toLowerCase(),password=$("password").value,rem=$("rememberMe").checked;
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const passValid = password.length >= 6;
+
   try{
     localStorage.setItem("sb_remember_me",rem?"1":"0");
     if(rem)localStorage.setItem("sb_remember_email",email);
     else localStorage.removeItem("sb_remember_email");
     await auth.setPersistence(rem?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);
-    if(mode==="forgot"){await auth.sendPasswordResetEmail(email);showNotice("authNotice",L("रीसेट लिंक आपके ईमेल पर भेज दिया गया है।","Reset link sent to your email."));return;}
+
+    if(mode==="forgot"){
+      if(!emailValid){showNotice("authNotice","ईमेल पता गलत है! कृपया सही ईमेल लिखें।","error");return;}
+      await auth.sendPasswordResetEmail(email);
+      showNotice("authNotice",L("रीसेट लिंक आपके ईमेल पर भेज दिया गया है।","Reset link sent to your email."));
+      return;
+    }
+
     if(mode==="login"){
+      if(!emailValid && !passValid){
+        showNotice("authNotice","ईमेल और पासवर्ड दोनों गलत हैं!","error");
+        return;
+      }
+      if(!emailValid){
+        showNotice("authNotice","ईमेल पता गलत है! कृपया सही ईमेल लिखें।","error");
+        return;
+      }
+      if(!passValid){
+        showNotice("authNotice","पासवर्ड गलत है! कम से कम 6 अक्षर होने चाहिए।","error");
+        return;
+      }
+
       const btn=$("authSubmit");btn.disabled=true;
       try{
         const cred=await auth.signInWithEmailAndPassword(email,password);
         loadUserProfileData(cred.user);
         goHomeDirect();
-      }finally{btn.disabled=false;}
-      return;
+        return;
+      }catch(err){
+        let msg = "";
+        const code = err.code || "";
+        const raw = String(err.message || "");
+
+        if(code === "auth/invalid-email" || /invalid-email/i.test(raw)){
+          msg = "ईमेल पता गलत है! कृपया सही ईमेल लिखें।";
+        } else if(code === "auth/user-not-found" || /user-not-found/i.test(raw)){
+          msg = "यह ईमेल रजिस्टर नहीं है! कृपया सही ईमेल लिखें या 'खाता बनाएँ' पर जाएँ।";
+        } else if(code === "auth/wrong-password" || /wrong-password/i.test(raw)){
+          msg = "पासवर्ड गलत है! कृपया सही पासवर्ड लिखें।";
+        } else if(code === "auth/too-many-requests" || /too-many-requests/i.test(raw)){
+          msg = "बहुत बार गलत पासवर्ड डाला गया है। कृपया कुछ देर बाद कोशिश करें या 'भूल गए?' से पासवर्ड बदलें।";
+        } else if(code === "auth/invalid-credential" || /invalid-credential/i.test(raw)){
+          // Check if email actually exists in system via our worker
+          try {
+            const checkRes = await fetch(WORKER_BASE + "/api/checkRegistrationPhone", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email })
+            });
+            const checkData = await checkRes.json().catch(()=>({}));
+            if(checkData.emailTaken === true){
+              msg = "पासवर्ड गलत है! कृपया सही पासवर्ड लिखें।";
+            } else if(checkData.available === true){
+              msg = "यह ईमेल रजिस्टर नहीं है! कृपया सही ईमेल लिखें या 'खाता बनाएँ' पर जाएँ।";
+            } else {
+              msg = "ईमेल या पासवर्ड गलत है!";
+            }
+          } catch(_) {
+            msg = "पासवर्ड गलत है! कृपया सही पासवर्ड लिखें।";
+          }
+        } else {
+          msg = "ईमेल या पासवर्ड गलत है!";
+        }
+        showNotice("authNotice", msg, "error");
+        return;
+      }finally{
+        btn.disabled=false;
+      }
     }
+
+    // SIGNUP MODE
     const name=$("fullName").value.trim(),phone=$("mobile").value.trim().replace(/\D/g,"");
     if(name.length<2||!/^\d{10}$/.test(phone)){showNotice("authNotice",L("नाम व 10 अंकों का मोबाइल नंबर लिखें।","Enter valid name & 10-digit mobile."),"error");return;}
+    if(!emailValid){showNotice("authNotice","ईमेल पता गलत है! कृपया सही ईमेल लिखें।","error");return;}
     if(password.length<6||password!==$("confirmPassword").value){showNotice("authNotice",L("दोनों पासवर्ड समान होने चाहिए (कम से कम 6 अक्षर)।","Both passwords must match (min 6 chars)."),"error");return;}
     const btn=$("authSubmit");btn.disabled=true;
     try{
