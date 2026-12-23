@@ -10,7 +10,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-<title>Sanchore Bazaar | Zomato Local Marketplace</title>
+<title>Sanchore Bazaar | Zomato Local Experience</title>
 <style>
 :root{
   --zred:#e23744;
@@ -35,6 +35,14 @@ body{
   font:15px/1.5 'Okra',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,sans-serif;
   -webkit-tap-highlight-color:transparent;
 }
+
+/* 1. कार्ट ड्रावर खुला होने पर पीछे की स्क्रीन को 100% लॉक करने का नियम */
+body.drawer-open, body.modal-open{
+  overflow:hidden!important;
+  touch-action:none!important;
+  height:100vh!important;
+}
+
 button,input,select,textarea{font:inherit}
 button,a{cursor:pointer}
 a{color:inherit;text-decoration:none}
@@ -163,6 +171,16 @@ header{
   font-size:12px;
   white-space:nowrap;
 }
+.admin-badge-btn{
+  background:#fef3c7;
+  color:#b45309;
+  border:1.5px solid #fde68a;
+  border-radius:10px;
+  padding:8px 12px;
+  font-weight:800;
+  font-size:12.5px;
+  display:none;
+}
 .z-cart-pill{
   display:flex;
   align-items:center;
@@ -244,6 +262,21 @@ header{
 }
 .z-tab-item.is-active .tab-icon-wrap{background:#fcebed}
 
+/* DYNAMIC ADMIN OFFER BANNER */
+.admin-offer-strip{
+  background:linear-gradient(90deg,#991b1b,#dc2626,#ea580c);
+  color:#fff;
+  padding:10px 16px;
+  font-size:13px;
+  font-weight:750;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-radius:12px;
+  margin:14px 0 6px;
+  box-shadow:0 4px 14px rgba(220,38,38,0.25);
+}
+
 /* HERO SECTION */
 .hero{padding:26px 0 16px}
 .hero-box{
@@ -286,41 +319,43 @@ header{
 .btn:disabled{opacity:.65;cursor:not-allowed}
 .btn.outline{background:#fff;color:var(--zred);border:1.5px solid var(--zred)}
 
-/* QUICK FILTERS ROW */
+/* QUICK FILTERS ROW (PURE VEG REMOVED - REPLACED WITH ADMIN-CONTROLLED DEALS) */
 .z-filters-row{
   display:flex;
-  gap:10px;
+  gap:8px;
   overflow-x:auto;
-  padding:16px 0 12px;
+  padding:14px 0 10px;
   scrollbar-width:none;
 }
+.z-filters-row::-webkit-scrollbar{display:none}
 .z-filter-pill{
   display:inline-flex;
   align-items:center;
   gap:6px;
   background:#fff;
-  border:1px solid #d4d4d4;
-  border-radius:20px;
-  padding:7px 14px;
-  font-size:13px;
-  color:#4f4f4f;
-  font-weight:650;
+  border:1.5px solid #e5e7eb;
+  border-radius:24px;
+  padding:8px 16px;
+  font-size:13.5px;
+  color:#374151;
+  font-weight:700;
   white-space:nowrap;
   cursor:pointer;
-  transition:all .15s;
+  transition:all .2s;
+  box-shadow:0 2px 6px rgba(0,0,0,0.03);
 }
-.z-filter-pill:hover,.z-filter-pill.is-active{
+.z-filter-pill:hover{
   border-color:var(--zred);
   color:var(--zred);
-  background:#fff5f6;
+  background:#fff8f8;
 }
-.z-filter-pill.is-veg.is-active{
-  border-color:#16a34a;
-  color:#16a34a;
-  background:#f0fdf4;
+.z-filter-pill.is-active{
+  border-color:var(--zred);
+  background:var(--zred);
+  color:#fff!important;
+  box-shadow:0 4px 14px rgba(226,55,68,0.3);
 }
 
-/* SECTION TITLES */
 .section-head{
   display:flex;
   justify-content:space-between;
@@ -379,10 +414,7 @@ header{
   border-radius:6px;
   backdrop-filter:blur(4px);
 }
-.z-store-info{
-  padding:13px;
-  flex:1;
-}
+.z-store-info{padding:13px;flex:1}
 .z-store-title-row{
   display:flex;
   justify-content:space-between;
@@ -409,13 +441,6 @@ header{
   gap:2px;
   line-height:1;
 }
-.z-store-meta{
-  font-size:12px;
-  color:#696969;
-  display:flex;
-  justify-content:space-between;
-  margin-top:6px;
-}
 
 /* CATEGORIES */
 .categories{
@@ -441,7 +466,7 @@ header{
 .cat .emoji{font-size:26px;display:block;margin-bottom:3px}
 .cat b{font-size:12.5px;color:#1c1c1c}
 
-/* PRODUCT CARDS */
+/* PRODUCT CARDS (BLINKIT & INSTAMART STYLE - ADMIN CONTROLLED BADGES) */
 .products-grid{
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
@@ -450,57 +475,68 @@ header{
 }
 .z-prod-card{
   background:#fff;
-  border:1px solid var(--line);
-  border-radius:18px;
+  border:1.5px solid #f1f3f5;
+  border-radius:20px;
   overflow:hidden;
   display:flex;
   flex-direction:column;
-  transition:all .2s ease;
+  transition:all .25s ease;
   position:relative;
-  box-shadow:var(--shadow);
+  box-shadow:0 4px 16px rgba(0,0,0,0.04);
 }
 .z-prod-card:hover{
-  transform:translateY(-3px);
-  box-shadow:var(--shadow-hover);
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px rgba(0,0,0,0.1);
+  border-color:#ffdcd7;
 }
 .z-prod-art{
   height:140px;
-  background:linear-gradient(135deg,#fcf4f5,#fff9ef);
+  background:radial-gradient(circle at center,#ffffff 40%,#fbf5f5 100%);
   display:grid;
   place-items:center;
-  font-size:56px;
+  font-size:58px;
   position:relative;
+  border-bottom:1px solid #f8f9fa;
 }
-.z-veg-dot{
+.z-discount-pill{
   position:absolute;
-  top:12px;
-  left:12px;
-  width:16px;
-  height:16px;
-  border:1.5px solid #16a34a;
-  background:#fff;
-  border-radius:4px;
-  display:grid;
-  place-items:center;
-}
-.z-veg-dot::after{
-  content:'';
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:#16a34a;
-}
-.z-bestseller{
-  position:absolute;
-  top:12px;
-  right:12px;
-  background:#f4a928;
-  color:#111;
+  top:10px;
+  left:10px;
+  background:linear-gradient(135deg,#2563eb,#1d4ed8);
+  color:#fff;
   font-size:10.5px;
   font-weight:850;
-  padding:2px 7px;
-  border-radius:4px;
+  padding:3px 8px;
+  border-radius:6px;
   letter-spacing:0.3px;
+  box-shadow:0 2px 6px rgba(37,99,235,0.3);
+}
+.z-custom-tag{
+  position:absolute;
+  top:10px;
+  right:10px;
+  background:#f59e0b;
+  color:#111;
+  font-size:10px;
+  font-weight:850;
+  padding:3px 7px;
+  border-radius:6px;
+  letter-spacing:0.3px;
+}
+.z-fast-badge{
+  position:absolute;
+  bottom:8px;
+  left:8px;
+  background:#fff;
+  color:#15803d;
+  font-size:11px;
+  font-weight:800;
+  padding:3px 8px;
+  border-radius:6px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.08);
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
 }
 .z-prod-body{
   padding:14px;
@@ -574,8 +610,7 @@ header{
   font-weight:900;
 }
 .qty-box span{padding:0 8px;font-size:14px}
-
-/* BENEFITS */
+/* BENEFITS SECTION */
 .benefits{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
@@ -610,7 +645,7 @@ footer{
 }
 @media(max-width:680px){.footgrid{grid-template-columns:1fr}}
 
-/* MODALS BASE */
+/* BASE MODALS */
 .modal{
   position:fixed;
   inset:0;
@@ -651,7 +686,7 @@ footer{
 }
 .close:hover{background:#e9ecef;color:#111}
 
-/* FORMS */
+/* FORMS & INPUTS */
 .field{margin:12px 0}
 .field label{
   display:block;
@@ -690,7 +725,7 @@ footer{
 .notice.is-warn{background:#fffbeb;color:#b45309;border:1px solid #fde68a;font-weight:600}
 .hidden{display:none!important}
 
-/* DRAWERS */
+/* DRAWERS & CART WITH BACKGROUND LOCK */
 .drawer-backdrop{
   position:fixed;
   inset:0;
@@ -708,11 +743,13 @@ footer{
   width:min(440px,100%);
   background:#fff;
   z-index:75;
-  box-shadow:-16px 0 44px rgba(0,0,0,0.2);
-  padding:22px;
+  box-shadow:-16px 0 44px rgba(0,0,0,0.22);
+  padding:20px;
   transform:translateX(105%);
   transition:transform .28s cubic-bezier(0.2,1,0.3,1);
-  overflow-y:auto;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important; /* पीछे स्क्रीन हिलने से रोकता है */
+  -webkit-overflow-scrolling:touch!important;
   display:flex;
   flex-direction:column;
 }
@@ -1237,7 +1274,7 @@ footer{
   margin:8px 0 12px;
 }
 
-/* 3D DESK LAMP WITH SOUND & TONES */
+/* 3D DESK LAMP WITH WEB AUDIO & TONES */
 .google-login-aurora{
   width:100%;
   min-height:42px;
@@ -1452,6 +1489,7 @@ footer{
   text-align:center!important;
 }
 
+/* PRINT STYLES */
 @media print{
   body>*:not(#billModal){display:none!important}
   #billModal{position:static;background:#fff;padding:0;display:block!important}
@@ -1473,36 +1511,48 @@ footer{
 </style>
 </head>
 <body>
-<!-- TOPLINE -->
+<!-- TOPLINE STRIP -->
 <div class="topline">
   <div class="wrap">
-    <span data-i18n="topWelcome">📍 सांचोर, राजस्थान · सुपरफास्ट एक्सप्रेस 20 मिनट होम डिलीवरी</span>
-    <span data-i18n="topSupport">ग्राहक सहायता: +91 98288 34349</span>
+    <span data-i18n="topWelcome">📍 सांचोर, राजस्थान · ⚡ सुपरफास्ट 20 मिनट एक्सप्रेस होम डिलीवरी</span>
+    <span data-i18n="topSupport">हेल्पलाइन: +91 98288 34349</span>
   </div>
 </div>
 
-<!-- ZOMATO HEADER -->
+<!-- UNIQUE ZOMATO + BLINKIT STYLE HEADER -->
 <header>
   <div class="wrap head">
-    <a class="brand" href="#"><span class="logo-icon">🛍️</span><span>Sanchore Bazaar</span></a>
+    <a class="brand" href="#">
+      <span class="logo-icon">🛍️</span>
+      <span>Sanchore Bazaar</span>
+    </a>
     
-    <!-- LOCATION SELECTOR & SEARCH BAR -->
+    <!-- LOCATION SELECTOR & LIVE SEARCH -->
     <div class="z-search-bar">
-      <div class="z-loc-box" id="headerLocationBtn" title="डिलीवरी लोकेशन चुनें">
-        <span>📍</span><span id="currentLocText">सांचोर (343041)</span><span>▾</span>
+      <div class="z-loc-box" id="headerLocationBtn" title="डिलीवरी लोकेशन बदलें">
+        <span>📍</span>
+        <span id="currentLocText">सांचोर (343041)</span>
+        <span style="font-size:11px;color:#888">▾</span>
       </div>
       <div class="z-search-input-box">
         <span>🔍</span>
-        <input id="searchInput" data-i18n-ph="searchPh" placeholder="फल, सब्ज़ियाँ, किराना, डेयरी या सामान खोजें…">
+        <input id="searchInput" data-i18n-ph="searchPh" placeholder="फल, सब्ज़ियाँ, किराना, चक्की आटा, शुद्ध दूध व डेयरी खोजें…">
       </div>
     </div>
 
-    <!-- HEADER ACTIONS -->
+    <!-- HEADER QUICK ACTIONS -->
     <div class="head-actions">
-      <button class="lang-pill" id="siteLangToggle" type="button" title="Language">🌐 EN</button>
-      <button class="softbtn" id="accountBtn"><span id="accountAvatarSmall">👤</span> <span id="accountBtnLabel" data-i18n="accNav">खाता</span></button>
-      <button class="softbtn" id="ordersTopBtn" title="मेरे ऑर्डर">📦 <span data-i18n="ordersNav">ऑर्डर</span></button>
-      <button class="softbtn" id="wishlistBtn">♡ <span data-i18n="wishlistNav">पसंद</span></button>
+      <button class="lang-pill" id="siteLangToggle" type="button" title="Change Language">🌐 EN</button>
+      <button class="softbtn" id="accountBtn">
+        <span id="accountAvatarSmall">👤</span>
+        <span id="accountBtnLabel" data-i18n="accNav">खाता</span>
+      </button>
+      <button class="softbtn" id="ordersTopBtn" title="मेरे पिछले ऑर्डर">
+        📦 <span data-i18n="ordersNav">ऑर्डर</span>
+      </button>
+      <button class="softbtn" id="wishlistBtn" title="पसंद की सूची">
+        ♡ <span data-i18n="wishlistNav">पसंद</span>
+      </button>
       <button class="z-cart-pill" id="cartBtn">
         <span>🛒 कार्ट</span>
         <span class="count" id="cartCount">0</span>
@@ -1511,108 +1561,193 @@ footer{
   </div>
 </header>
 
-<!-- ZOMATO NAVIGATION TABS (Delivery / Mandi / Offers) -->
+<!-- ZOMATO STYLE NAVIGATION TABS -->
 <div class="z-nav-tabs">
   <div class="wrap">
     <div class="z-tab-item is-active" data-view="delivery">
       <div class="tab-icon-wrap">🛵</div>
-      <span data-i18n="tabDelivery">होम डिलीवरी</span>
+      <span data-i18n="tabDelivery">होम डिलीवरी (Express)</span>
     </div>
     <div class="z-tab-item" data-view="stores">
       <div class="tab-icon-wrap">🏪</div>
-      <span data-i18n="tabStores">स्थानीय दुकानें व मंडी</span>
+      <span data-i18n="tabStores">सांचोर मंडी व दुकानें</span>
     </div>
     <div class="z-tab-item" data-view="offers">
       <div class="tab-icon-wrap">🏷️</div>
-      <span data-i18n="tabOffers">ऑफ़र्स और VIP बचत</span>
+      <span data-i18n="tabOffers">VIP बचत व ऑफ़र्स</span>
     </div>
   </div>
 </div>
 
 <main class="wrap">
-  <!-- HERO BANNER -->
+  <!-- DYNAMIC ADMIN OFFER STRIP (एडमिन द्वारा नियंत्रित ऑफ़र पट्टी) -->
+  <div class="admin-offer-strip" id="adminOfferStrip">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:18px">🔥</span>
+      <span id="adminOfferText">आज का विशेष ऑफ़र: पहले 3 ऑर्डर्स पर मुफ़्त डिलीवरी और 25% तक VIP रिवॉर्ड पॉइंट्स!</span>
+    </div>
+    <span style="background:rgba(255,255,255,0.22);padding:3px 10px;border-radius:20px;font-size:11.5px">LIVE OFFER</span>
+  </div>
+
+  <!-- EYE-CATCHING HERO BANNER -->
   <div class="hero">
     <div class="hero-box">
       <div>
-        <span class="eyebrow" style="font-size:12.5px;font-weight:800;color:var(--zred);letter-spacing:0.5px" data-i18n="heroEyebrow">सांचोर का आधिकारिक स्थानीय बाज़ार</span>
-        <h1 data-i18n="heroTitle">अपने शहर की दुकानों से खरीदारी, घर बैठे।</h1>
-        <p data-i18n="heroDesc" style="color:#4b5563;font-size:14.5px;margin:0 0 16px">ताज़ा फल, हरी सब्ज़ियाँ, चक्की आटा, शुद्ध गाय का दूध, पनीर व बेकरी सामान — 20 मिनट में आपके घर तक।</p>
+        <div style="display:inline-flex;align-items:center;gap:6px;background:#ffe4e6;color:var(--zred);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:800;margin-bottom:10px" data-i18n="heroEyebrow">
+          <span>⚡</span> <span>सांचोर का अपना 20-मिनट सुपरस्टोर</span>
+        </div>
+        <h1 data-i18n="heroTitle">सांचोर की प्रसिद्ध दुकानों से खरीदारी, सीधे आपके घर।</h1>
+        <p data-i18n="heroDesc" style="color:#4b5563;font-size:14.5px;margin:0 0 18px;line-height:1.6">
+          कश्मीरी सेब, ताज़ी सब्ज़ियाँ, चक्की फ्रेश आटा, शुद्ध देसी घी, मलाई पनीर और बेकरी प्रोडक्ट्स — बिना बाज़ार के चक्कर लगाए, सबसे कम दामों में।
+        </p>
         <div class="hero-cta">
-          <a class="btn" href="#productsSection" data-i18n="browseBtn">🛒 सामान देखें व ऑर्डर करें</a>
+          <a class="btn" href="#productsSection" data-i18n="browseBtn">🛒 खरीदारी शुरू करें</a>
           <button class="btn outline" id="heroAccount" data-i18n="createAccBtn">ग्राहक खाता बनाएँ</button>
         </div>
       </div>
-      <div class="hero-art" style="font-size:88px;text-align:center">🛍️🥦📦</div>
+      <div class="hero-art" style="font-size:88px;text-align:center;filter:drop-shadow(0 14px 20px rgba(0,0,0,0.12))">
+        🛍️🥬🥛
+      </div>
     </div>
   </div>
 
   <div id="networkNotice" class="notice"></div>
 
-  <!-- ZOMATO QUICK FILTER ROW -->
+  <!-- MODERN QUICK FILTERS ROW (PURE VEG REMOVED - GROCERY SPECIFIC) -->
   <div class="z-filters-row" id="filtersRow">
-    <button type="button" class="z-filter-pill is-active" data-cat="All">🛍️ सभी सामान</button>
-    <button type="button" class="z-filter-pill is-veg" id="pureVegToggle">🟢 Pure Veg</button>
-    <button type="button" class="z-filter-pill" id="fastDelFilter">⚡ तेज़ डिलीवरी (20 मिनट)</button>
-    <button type="button" class="z-filter-pill" id="ratingFilter">★ Rating 4.0+</button>
-    <button type="button" class="z-filter-pill" id="offersFilter">🏷️ छूट व ऑफ़र</button>
-    <button type="button" class="z-filter-pill" id="sortToggle">⇅ क्रम बदलें</button>
+    <button type="button" class="z-filter-pill is-active" id="filterAll">🛍️ सभी सामान</button>
+    <button type="button" class="z-filter-pill" id="filterExpress">⚡ 15-20 मिनट एक्सप्रेस</button>
+    <button type="button" class="z-filter-pill" id="filterBestseller">🏷️ बेस्टसेलर (Bestsellers)</button>
+    <button type="button" class="z-filter-pill" id="filterBudget">💰 बजट डील्स (Deals under ₹50)</button>
+    <button type="button" class="z-filter-pill" id="filterRating">★ 4.5+ टॉप रेटेड</button>
+    <button type="button" class="z-filter-pill" id="sortToggle">⇅ क्रम: सामान्य ▾</button>
   </div>
 
-  <!-- 5 LOCAL STORES SECTION -->
+  <!-- 5 LOCAL STORES SECTION (ZOMATO RESTAURANT/STORE CARDS) -->
   <section id="shopsSection">
     <div class="section-head">
-      <h2>🏪 सांचोर की लोकप्रिय दुकानें (Local Stores)</h2>
-      <span class="muted" id="shopFilterStatus">सभी दुकानें सक्रिय</span>
+      <div>
+        <h2>🏪 सांचोर की लोकप्रिय दुकानें (Verified Local Stores)</h2>
+        <small class="muted">दुकान पर टैप करके उसके सभी उत्पाद अलग से देखें</small>
+      </div>
+      <span class="muted" id="shopFilterStatus" style="font-weight:700;color:var(--zred)">सभी दुकानें सक्रिय</span>
     </div>
     <div class="shops-grid" id="shopsContainer">
+      <!-- ALL STORES -->
       <div class="z-store-card is-active" data-shop="All">
-        <div class="z-store-img">🛍️<span class="z-store-badge">सांचोर मंडी</span></div>
+        <div class="z-store-img">
+          🛍️
+          <span class="z-store-badge">सांचोर मंडी</span>
+        </div>
         <div class="z-store-info">
-          <div class="z-store-title-row"><b>सभी दुकानें</b><span class="z-rating-tag">★ 4.5</span></div>
-          <div class="z-store-meta"><span>संपूर्ण बाज़ार</span><span>15-20 min</span></div>
+          <div class="z-store-title-row">
+            <b>सभी दुकानें</b>
+            <span class="z-rating-tag">★ 4.5</span>
+          </div>
+          <div class="z-store-meta">
+            <span>सांचोर बाज़ार</span>
+            <span>15-20 min</span>
+          </div>
         </div>
       </div>
+
+      <!-- STORE 1 -->
       <div class="z-store-card" data-shop="demo_shop_01">
-        <div class="z-store-img">🍎<span class="z-store-badge">ताज़ा फल</span></div>
+        <div class="z-store-img">
+          🍎
+          <span class="z-store-badge">ताज़ा फल</span>
+        </div>
         <div class="z-store-info">
-          <div class="z-store-title-row"><b>सांचोर फल भंडार</b><span class="z-rating-tag">★ 4.6</span></div>
-          <div class="z-store-meta"><span>सेब, केला, अनार</span><span>15-25 min</span></div>
+          <div class="z-store-title-row">
+            <b>सांचोर फल भंडार</b>
+            <span class="z-rating-tag">★ 4.6</span>
+          </div>
+          <div class="z-store-meta">
+            <span>कश्मीरी सेब, केला, अनार</span>
+            <span>15-25 min</span>
+          </div>
         </div>
       </div>
+
+      <!-- STORE 2 -->
       <div class="z-store-card" data-shop="demo_shop_02">
-        <div class="z-store-img">🥦<span class="z-store-badge">ताज़ा सब्ज़ी</span></div>
+        <div class="z-store-img">
+          🥦
+          <span class="z-store-badge">ताज़ा सब्ज़ी मंडी</span>
+        </div>
         <div class="z-store-info">
-          <div class="z-store-title-row"><b>सांचोर सब्ज़ी मंडी</b><span class="z-rating-tag">★ 4.3</span></div>
-          <div class="z-store-meta"><span>आलू, प्याज, टमाटर</span><span>10-20 min</span></div>
+          <div class="z-store-title-row">
+            <b>सांचोर सब्ज़ी मंडी</b>
+            <span class="z-rating-tag">★ 4.3</span>
+          </div>
+          <div class="z-store-meta">
+            <span>आलू, प्याज, टमाटर, मिर्च</span>
+            <span>10-20 min</span>
+          </div>
         </div>
       </div>
+
+      <!-- STORE 3 -->
       <div class="z-store-card" data-shop="demo_shop_03">
-        <div class="z-store-img">🌾<span class="z-store-badge">किराना</span></div>
+        <div class="z-store-img">
+          🌾
+          <span class="z-store-badge">किराना सुपरस्टोर</span>
+        </div>
         <div class="z-store-info">
-          <div class="z-store-title-row"><b>सांचोर किराना स्टोर</b><span class="z-rating-tag">★ 4.7</span></div>
-          <div class="z-store-meta"><span>आटा, दाल, तेल, चीनी</span><span>20-30 min</span></div>
+          <div class="z-store-title-row">
+            <b>सांचोर किराना स्टोर</b>
+            <span class="z-rating-tag">★ 4.7</span>
+          </div>
+          <div class="z-store-meta">
+            <span>आटा, दालें, तेल, चीनी</span>
+            <span>20-30 min</span>
+          </div>
         </div>
       </div>
+
+      <!-- STORE 4 -->
       <div class="z-store-card" data-shop="demo_shop_04">
-        <div class="z-store-img">🥛<span class="z-store-badge">शुद्ध डेयरी</span></div>
+        <div class="z-store-img">
+          🥛
+          <span class="z-store-badge">शुद्ध देसी डेयरी</span>
+        </div>
         <div class="z-store-info">
-          <div class="z-store-title-row"><b>श्री कृष्णा डेयरी</b><span class="z-rating-tag">★ 4.8</span></div>
-          <div class="z-store-meta"><span>दूध, दही, पनीर, घी</span><span>10-15 min</span></div>
+          <div class="z-store-title-row">
+            <b>श्री कृष्णा डेयरी</b>
+            <span class="z-rating-tag">★ 4.8</span>
+          </div>
+          <div class="z-store-meta">
+            <span>गाय का दूध, दही, पनीर, घी</span>
+            <span>10-15 min</span>
+          </div>
         </div>
       </div>
+
+      <!-- STORE 5 -->
       <div class="z-store-card" data-shop="demo_shop_05">
-        <div class="z-store-img">🥐<span class="z-store-badge">बेकरी</span></div>
+        <div class="z-store-img">
+          🥐
+          <span class="z-store-badge">फ्रेश बेकरी</span>
+        </div>
         <div class="z-store-info">
-          <div class="z-store-title-row"><b>मारवाड़ बेकरी हाउस</b><span class="z-rating-tag">★ 4.4</span></div>
-          <div class="z-store-meta"><span>ब्रेड, पाव, केक, टोस्ट</span><span>15-25 min</span></div>
+          <div class="z-store-title-row">
+            <b>मारवाड़ बेकरी हाउस</b>
+            <span class="z-rating-tag">★ 4.4</span>
+          </div>
+          <div class="z-store-meta">
+            <span>मिल्क ब्रेड, पाव, टोस्ट, केक</span>
+            <span>15-25 min</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CATEGORIES -->
+  <!-- CATEGORIES CAROUSEL/GRID -->
   <section>
-    <div class="section-head"><h2 data-i18n="catHeading">श्रेणी के अनुसार सामान</h2></div>
+    <div class="section-head">
+      <h2 data-i18n="catHeading">श्रेणी के अनुसार सामान</h2>
+    </div>
     <div class="categories" id="categories">
       <button class="cat is-active" data-cat="All"><span class="emoji">🛍️</span><b data-i18n="catAll">सभी</b></button>
       <button class="cat" data-cat="फल"><span class="emoji">🍎</span><b data-i18n="catFruits">फल</b></button>
@@ -1626,8 +1761,11 @@ footer{
   <!-- PRODUCTS GRID -->
   <section id="productsSection">
     <div class="section-head">
-      <h2 data-i18n="availHeading">उपलब्ध सामान</h2>
-      <span class="muted" id="resultCount">25 सामान उपलब्ध</span>
+      <div>
+        <h2 data-i18n="availHeading">उपलब्ध सामान (Items on Sanchore Bazaar)</h2>
+        <small class="muted">दुकान अनुसार शुद्ध और ताज़ा सामान</small>
+      </div>
+      <span class="muted" id="resultCount" style="font-weight:700">25 सामान उपलब्ध</span>
     </div>
     <div class="products-grid" id="productGrid"></div>
   </section>
@@ -1635,9 +1773,21 @@ footer{
   <!-- BENEFITS -->
   <section>
     <div class="benefits">
-      <div class="benefit">🚚<strong data-i18n="ben1Title">स्थानीय एक्सप्रेस डिलीवरी</strong><span data-i18n="ben1Desc">सांचोर शहर व आस-पास के सक्रिय क्षेत्रों में 20-25 मिनट में होम डिलीवरी।</span></div>
-      <div class="benefit">🔒<strong data-i18n="ben2Title">100% सुरक्षित भुगतान</strong><span data-i18n="ben2Desc">Paytm ऑनलाइन पेमेंट (UPI, QR, कार्ड) या कैश ऑन डिलीवरी (COD)।</span></div>
-      <div class="benefit">🎁<strong data-i18n="ben3Title">Sanchore VIP रिवॉर्ड</strong><span data-i18n="ben3Desc">हर खरीदारी पर रिवॉर्ड पॉइंट पाएँ और अगले ऑर्डर में 25% तक की छूट लें।</span></div>
+      <div class="benefit">
+        <span style="font-size:32px">🚚</span>
+        <strong data-i18n="ben1Title">स्थानीय एक्सप्रेस डिलीवरी</strong>
+        <span data-i18n="ben1Desc" style="color:#6b7280;font-size:13px">सांचोर शहर व आस-पास के सक्रिय क्षेत्रों में 20-25 मिनट में होम डिलीवरी।</span>
+      </div>
+      <div class="benefit">
+        <span style="font-size:32px">🔒</span>
+        <strong data-i18n="ben2Title">100% सुरक्षित भुगतान</strong>
+        <span data-i18n="ben2Desc" style="color:#6b7280;font-size:13px">Paytm ऑनलाइन पेमेंट (UPI, QR, कार्ड) या कैश ऑन डिलीवरी (COD)।</span>
+      </div>
+      <div class="benefit">
+        <span style="font-size:32px">🎁</span>
+        <strong data-i18n="ben3Title">Sanchore VIP रिवॉर्ड</strong>
+        <span data-i18n="ben3Desc" style="color:#6b7280;font-size:13px">हर खरीदारी पर रिवॉर्ड पॉइंट पाएँ और अगले ऑर्डर में 25% तक की छूट लें।</span>
+      </div>
     </div>
   </section>
 </main>
@@ -1675,7 +1825,6 @@ footer{
     </div>
   </div>
 </footer>
-
 <!-- 1. ZOMATO LOCATION PICKER MODAL -->
 <div class="modal" id="locationModal">
   <div class="panel">
@@ -2058,7 +2207,35 @@ try {
   console.warn("Firebase initialized with resilient fallback:", err);
 }
 
-// 2. 5 LOCAL SHOPS WITH RATINGS & METRICS
+// 2. ADMIN-CONTROLLED DEALS, OFFERS & BADGES CONFIG (सीधे हार्डकोड नहीं — एडमिन पैनल द्वारा नियंत्रित)
+let adminStoreConfig = {
+  budgetDealLimit: 50,
+  showBudgetDealFilter: true,
+  showDiscountBadges: true,
+  showCustomTags: true,
+  offerBannerActive: true,
+  offerBannerText: "आज का विशेष ऑफ़र: पहले 3 ऑर्डर्स पर मुफ़्त डिलीवरी और 25% तक VIP रिवॉर्ड पॉइंट्स!"
+};
+
+function applyAdminStoreConfig() {
+  const strip = $("adminOfferStrip");
+  const txt = $("adminOfferText");
+  if (strip) {
+    strip.style.display = adminStoreConfig.offerBannerActive ? "flex" : "none";
+  }
+  if (txt && adminStoreConfig.offerBannerText) {
+    txt.textContent = adminStoreConfig.offerBannerText;
+  }
+  const budgetBtn = $("filterBudget");
+  if (budgetBtn) {
+    budgetBtn.style.display = adminStoreConfig.showBudgetDealFilter ? "inline-flex" : "none";
+    const lim = Number(adminStoreConfig.budgetDealLimit || 50);
+    budgetBtn.textContent = L(`💰 बजट डील्स (₹${lim} से कम)`, `💰 Budget Deals (Under ₹${lim})`);
+  }
+  if (productsLoaded) renderProducts($("searchInput")?.value || "");
+}
+
+// 3. 5 LOCAL SHOPS WITH RATINGS & METRICS
 const localShops = [
   { id: "demo_shop_01", name: "सांचोर फल भंडार", category: "फल", rating: 4.6, time: "15-25 min", tag: "ताज़ा फल व सेब/केला" },
   { id: "demo_shop_02", name: "सांचोर सब्ज़ी मंडी", category: "सब्ज़ियाँ", rating: 4.3, time: "10-20 min", tag: "आलू, प्याज, टमाटर" },
@@ -2072,47 +2249,48 @@ localShops.forEach(s => { shopMap[s.id] = s; });
 // Live active shop holder to prevent "Shop is not active" error
 let activeServerShopId = "demo_shop_01";
 
-// 3. 25 PRODUCTS WITH ZOMATO METRICS
+// 4. 25 PRODUCTS (ADMIN CONTROLLED DISCOUNTS & BADGES)
 const defaultProducts = [
   // 1. सांचोर फल भंडार (Fruits)
-  { id: "p_01", shopId: "demo_shop_01", name: "कश्मीरी सेब (Apple)", price: 140, mrp: 160, unit: "kg", category: "फल", stock: 40, rating: 4.6, isVeg: true, time: "20 min", isBestseller: true, productEmoji: "🍎" },
-  { id: "p_02", shopId: "demo_shop_01", name: "ताज़ा मीठा केला (Banana)", price: 50, mrp: 60, unit: "dozen", category: "फल", stock: 30, rating: 4.5, isVeg: true, time: "15 min", isBestseller: true, productEmoji: "🍌" },
-  { id: "p_03", shopId: "demo_shop_01", name: "मीठा सिंदूरी अनार (Pomegranate)", price: 180, mrp: 210, unit: "kg", category: "फल", stock: 20, rating: 4.8, isVeg: true, time: "20 min", isBestseller: false, productEmoji: "🍎" },
-  { id: "p_04", shopId: "demo_shop_01", name: "नागपुरी संतरा (Orange)", price: 70, mrp: 85, unit: "kg", category: "फल", stock: 25, rating: 4.4, isVeg: true, time: "15 min", isBestseller: false, productEmoji: "🍊" },
-  { id: "p_05", shopId: "demo_shop_01", name: "मीठा पपीता (Papaya)", price: 45, mrp: 55, unit: "kg", category: "फल", stock: 15, rating: 4.3, isVeg: true, time: "20 min", isBestseller: false, productEmoji: "🍈" },
+  { id: "p_01", shopId: "demo_shop_01", name: "कश्मीरी सेब (Apple)", price: 140, mrp: 160, unit: "kg", category: "फल", stock: 40, rating: 4.6, time: "20 min", isBestseller: true, productEmoji: "🍎" },
+  { id: "p_02", shopId: "demo_shop_01", name: "ताज़ा मीठा केला (Banana)", price: 50, mrp: 60, unit: "dozen", category: "फल", stock: 30, rating: 4.5, time: "15 min", isBestseller: true, productEmoji: "🍌" },
+  { id: "p_03", shopId: "demo_shop_01", name: "मीठा सिंदूरी अनार (Pomegranate)", price: 180, mrp: 210, unit: "kg", category: "फल", stock: 20, rating: 4.8, time: "20 min", isBestseller: false, productEmoji: "🍎" },
+  { id: "p_04", shopId: "demo_shop_01", name: "नागपुरी संतरा (Orange)", price: 70, mrp: 85, unit: "kg", category: "फल", stock: 25, rating: 4.4, time: "15 min", isBestseller: false, productEmoji: "🍊" },
+  { id: "p_05", shopId: "demo_shop_01", name: "मीठा पपीता (Papaya)", price: 45, mrp: 55, unit: "kg", category: "फल", stock: 15, rating: 4.3, time: "20 min", isBestseller: false, productEmoji: "🍈" },
 
   // 2. सांचोर सब्ज़ी मंडी (Vegetables)
-  { id: "p_06", shopId: "demo_shop_02", name: "देसी नया आलू (Potato)", price: 30, mrp: 38, unit: "kg", category: "सब्ज़ियाँ", stock: 100, rating: 4.7, isVeg: true, time: "15 min", isBestseller: true, productEmoji: "🥔" },
-  { id: "p_07", shopId: "demo_shop_02", name: "लाल देसी टमाटर (Tomato)", price: 40, mrp: 50, unit: "kg", category: "सब्ज़ियाँ", stock: 60, rating: 4.6, isVeg: true, time: "15 min", isBestseller: true, productEmoji: "🍅" },
-  { id: "p_08", shopId: "demo_shop_02", name: "नासिक प्याज (Onion)", price: 35, mrp: 45, unit: "kg", category: "सब्ज़ियाँ", stock: 80, rating: 4.5, isVeg: true, time: "15 min", isBestseller: true, productEmoji: "🧅" },
-  { id: "p_09", shopId: "demo_shop_02", name: "हरी मिर्च व अदरक कॉम्बो", price: 20, mrp: 25, unit: "pack", category: "सब्ज़ियाँ", stock: 40, rating: 4.4, isVeg: true, time: "10 min", isBestseller: false, productEmoji: "🌶️" },
-  { id: "p_10", shopId: "demo_shop_02", name: "ताज़ा देसी पालक (Spinach)", price: 25, mrp: 30, unit: "pack", category: "सब्ज़ियाँ", stock: 30, rating: 4.3, isVeg: true, time: "15 min", isBestseller: false, productEmoji: "🥬" },
+  { id: "p_06", shopId: "demo_shop_02", name: "देसी नया आलू (Potato)", price: 30, mrp: 38, unit: "kg", category: "सब्ज़ियाँ", stock: 100, rating: 4.7, time: "15 min", isBestseller: true, productEmoji: "🥔" },
+  { id: "p_07", shopId: "demo_shop_02", name: "लाल देसी टमाटर (Tomato)", price: 40, mrp: 50, unit: "kg", category: "सब्ज़ियाँ", stock: 60, rating: 4.6, time: "15 min", isBestseller: true, productEmoji: "🍅" },
+  { id: "p_08", shopId: "demo_shop_02", name: "नासिक प्याज (Onion)", price: 35, mrp: 45, unit: "kg", category: "सब्ज़ियाँ", stock: 80, rating: 4.5, time: "15 min", isBestseller: true, productEmoji: "🧅" },
+  { id: "p_09", shopId: "demo_shop_02", name: "हरी मिर्च व अदरक कॉम्बो", price: 20, mrp: 25, unit: "pack", category: "सब्ज़ियाँ", stock: 40, rating: 4.4, time: "10 min", isBestseller: false, productEmoji: "🌶️" },
+  { id: "p_10", shopId: "demo_shop_02", name: "ताज़ा देसी पालक (Spinach)", price: 25, mrp: 30, unit: "pack", category: "सब्ज़ियाँ", stock: 30, rating: 4.3, time: "15 min", isBestseller: false, productEmoji: "🥬" },
 
   // 3. सांचोर किराना स्टोर (Grocery)
-  { id: "p_11", shopId: "demo_shop_03", name: "चक्की फ्रेश आटा (10kg Pack)", price: 380, mrp: 420, unit: "pack", category: "किराना", stock: 50, rating: 4.8, isVeg: true, time: "25 min", isBestseller: true, productEmoji: "🌾" },
-  { id: "p_12", shopId: "demo_shop_03", name: "उत्तम सल्फर-फ्री चीनी (Sugar)", price: 44, mrp: 50, unit: "kg", category: "किराना", stock: 60, rating: 4.6, isVeg: true, time: "20 min", isBestseller: false, productEmoji: "🧂" },
-  { id: "p_13", shopId: "demo_shop_03", name: "मूंग मोगर दाल (Moong Dal)", price: 115, mrp: 130, unit: "kg", category: "किराना", stock: 40, rating: 4.7, isVeg: true, time: "20 min", isBestseller: false, productEmoji: "🫘" },
-  { id: "p_14", shopId: "demo_shop_03", name: "फॉर्च्यून रिफाइंड तेल (1L)", price: 145, mrp: 165, unit: "litre", category: "किराना", stock: 35, rating: 4.5, isVeg: true, time: "20 min", isBestseller: true, productEmoji: "🫗" },
-  { id: "p_15", shopId: "demo_shop_03", name: "प्रीमियम बासमती चावल (Basmati)", price: 85, mrp: 100, unit: "kg", category: "किराना", stock: 45, rating: 4.6, isVeg: true, time: "20 min", isBestseller: false, productEmoji: "🍚" },
+  { id: "p_11", shopId: "demo_shop_03", name: "चक्की फ्रेश आटा (10kg Pack)", price: 380, mrp: 420, unit: "pack", category: "किराना", stock: 50, rating: 4.8, time: "25 min", isBestseller: true, productEmoji: "🌾" },
+  { id: "p_12", shopId: "demo_shop_03", name: "उत्तम सल्फर-फ्री चीनी (Sugar)", price: 44, mrp: 50, unit: "kg", category: "किराना", stock: 60, rating: 4.6, time: "20 min", isBestseller: false, productEmoji: "🧂" },
+  { id: "p_13", shopId: "demo_shop_03", name: "मूंग मोगर दाल (Moong Dal)", price: 115, mrp: 130, unit: "kg", category: "किराना", stock: 40, rating: 4.7, time: "20 min", isBestseller: false, productEmoji: "🫘" },
+  { id: "p_14", shopId: "demo_shop_03", name: "फॉर्च्यून रिफाइंड तेल (1L)", price: 145, mrp: 165, unit: "litre", category: "किराना", stock: 35, rating: 4.5, time: "20 min", isBestseller: true, productEmoji: "🫗" },
+  { id: "p_15", shopId: "demo_shop_03", name: "प्रीमियम बासमती चावल (Basmati)", price: 85, mrp: 100, unit: "kg", category: "किराना", stock: 45, rating: 4.6, time: "20 min", isBestseller: false, productEmoji: "🍚" },
 
   // 4. श्री कृष्णा डेयरी (Dairy)
-  { id: "p_16", shopId: "demo_shop_04", name: "शुद्ध ताज़ा गाय का दूध (Milk)", price: 60, mrp: 65, unit: "litre", category: "दूध एवं डेयरी", stock: 50, rating: 4.9, isVeg: true, time: "10 min", isBestseller: true, productEmoji: "🥛" },
-  { id: "p_17", shopId: "demo_shop_04", name: "गाढ़ा मीठा देसी दही (Curd)", price: 80, mrp: 90, unit: "kg", category: "दूध एवं डेयरी", stock: 30, rating: 4.8, isVeg: true, time: "10 min", isBestseller: false, productEmoji: "🥣" },
-  { id: "p_18", shopId: "demo_shop_04", name: "ताज़ा मलाई पनीर (Paneer)", price: 340, mrp: 380, unit: "kg", category: "दूध एवं डेयरी", stock: 20, rating: 4.9, isVeg: true, time: "15 min", isBestseller: true, productEmoji: "🧀" },
-  { id: "p_19", shopId: "demo_shop_04", name: "देसी गाय का शुद्ध घी (1L)", price: 650, mrp: 720, unit: "litre", category: "दूध एवं डेयरी", stock: 25, rating: 4.9, isVeg: true, time: "15 min", isBestseller: false, productEmoji: "🧈" },
-  { id: "p_20", shopId: "demo_shop_04", name: "ताज़ा भुना जीरा छाछ (Buttermilk)", price: 20, mrp: 25, unit: "pack", category: "दूध एवं डेयरी", stock: 40, rating: 4.7, isVeg: true, time: "10 min", isBestseller: false, productEmoji: "🥛" },
+  { id: "p_16", shopId: "demo_shop_04", name: "शुद्ध ताज़ा गाय का दूध (Milk)", price: 60, mrp: 65, unit: "litre", category: "दूध एवं डेयरी", stock: 50, rating: 4.9, time: "10 min", isBestseller: true, productEmoji: "🥛" },
+  { id: "p_17", shopId: "demo_shop_04", name: "गाढ़ा मीठा देसी दही (Curd)", price: 80, mrp: 90, unit: "kg", category: "दूध एवं डेयरी", stock: 30, rating: 4.8, time: "10 min", isBestseller: false, productEmoji: "🥣" },
+  { id: "p_18", shopId: "demo_shop_04", name: "ताज़ा मलाई पनीर (Paneer)", price: 340, mrp: 380, unit: "kg", category: "दूध एवं डेयरी", stock: 20, rating: 4.9, time: "15 min", isBestseller: true, productEmoji: "🧀" },
+  { id: "p_19", shopId: "demo_shop_04", name: "देसी गाय का शुद्ध घी (1L)", price: 650, mrp: 720, unit: "litre", category: "दूध एवं डेयरी", stock: 25, rating: 4.9, time: "15 min", isBestseller: false, productEmoji: "🧈" },
+  { id: "p_20", shopId: "demo_shop_04", name: "ताज़ा भुना जीरा छाछ (Buttermilk)", price: 20, mrp: 25, unit: "pack", category: "दूध एवं डेयरी", stock: 40, rating: 4.7, time: "10 min", isBestseller: false, productEmoji: "🥛" },
 
   // 5. मारवाड़ बेकरी हाउस (Bakery)
-  { id: "p_21", shopId: "demo_shop_05", name: "फ्रेश मिल्क ब्रेड (Bread)", price: 40, mrp: 45, unit: "piece", category: "बेकरी", stock: 35, rating: 4.6, isVeg: true, time: "15 min", isBestseller: true, productEmoji: "🍞" },
-  { id: "p_22", shopId: "demo_shop_05", name: "पाव / बन पैकेट (Sweet Bun)", price: 30, mrp: 35, unit: "pack", category: "बेकरी", stock: 30, rating: 4.5, isVeg: true, time: "15 min", isBestseller: false, productEmoji: "🥯" },
-  { id: "p_23", shopId: "demo_shop_05", name: "चॉकलेट ट्रफल पेस्ट्री / केक", price: 280, mrp: 320, unit: "piece", category: "बेकरी", stock: 15, rating: 4.8, isVeg: true, time: "20 min", isBestseller: false, productEmoji: "🎂" },
-  { id: "p_24", shopId: "demo_shop_05", name: "काजू पिस्ता बेकरी कुकीज़", price: 90, mrp: 110, unit: "pack", category: "बेकरी", stock: 25, rating: 4.6, isVeg: true, time: "15 min", isBestseller: false, productEmoji: "🍪" },
-  { id: "p_25", shopId: "demo_shop_05", name: "खारी टोस्ट व क्रंची रस्क", price: 50, mrp: 60, unit: "pack", category: "बेकरी", stock: 30, rating: 4.5, isVeg: true, time: "15 min", isBestseller: false, productEmoji: "🥖" }
+  { id: "p_21", shopId: "demo_shop_05", name: "फ्रेश मिल्क ब्रेड (Bread)", price: 40, mrp: 45, unit: "piece", category: "बेकरी", stock: 35, rating: 4.6, time: "15 min", isBestseller: true, productEmoji: "🍞" },
+  { id: "p_22", shopId: "demo_shop_05", name: "पाव / बन पैकेट (Sweet Bun)", price: 30, mrp: 35, unit: "pack", category: "बेकरी", stock: 30, rating: 4.5, time: "15 min", isBestseller: false, productEmoji: "🥯" },
+  { id: "p_23", shopId: "demo_shop_05", name: "चॉकलेट ट्रफल पेस्ट्री / केक", price: 280, mrp: 320, unit: "piece", category: "बेकरी", stock: 15, rating: 4.8, time: "20 min", isBestseller: false, productEmoji: "🎂" },
+  { id: "p_24", shopId: "demo_shop_05", name: "काजू पिस्ता बेकरी कुकीज़", price: 90, mrp: 110, unit: "pack", category: "बेकरी", stock: 25, rating: 4.6, time: "15 min", isBestseller: false, productEmoji: "🍪" },
+  { id: "p_25", shopId: "demo_shop_05", name: "खारी टोस्ट व क्रंची रस्क", price: 50, mrp: 60, unit: "pack", category: "बेकरी", stock: 30, rating: 4.5, time: "15 min", isBestseller: false, productEmoji: "🥖" }
 ];
 
 const products = [];
 let productsLoaded = false, cart = [], wishlist = [], mode = "login";
-let activeCategory = "All", activeShop = "All", onlyPureVeg = false, onlyFastDel = false, onlyHighRating = false, currentSort = "none";
+let activeCategory = "All", activeShop = "All";
+let activeFilterMode = "all", currentSortMode = "default";
 let currentUserProfile = null, customerOrders = [], appliedCoupon = null, lastPaytmSession = null, lastCustomerSyncErr = "";
 let feeConfig = { deliveryPayout: 30, customerDeliveryCharge: 0, platformFee: 0, packingFee: 0, gstPercent: 0, deliveryPayer: "company" };
 let globalCodEnabled = true, serviceablePins = [];
@@ -2176,26 +2354,26 @@ async function apiPost(path, body = {}) {
   return res;
 }
 
-/* 4. COMPREHENSIVE DUAL-LANGUAGE (HINDI & ENGLISH) DICTIONARY */
+/* 5. FULL DUAL-LANGUAGE DICTIONARY (HINDI & ENGLISH) */
 let lang = localStorage.getItem("sb_lang") === "en" ? "en" : "hi";
 const I18N = {
   hi: {
-    topWelcome: "📍 सांचोर, राजस्थान · सुपरफास्ट एक्सप्रेस 20 मिनट होम डिलीवरी",
-    topSupport: "ग्राहक सहायता: +91 98288 34349",
-    searchPh: "फल, सब्ज़ियाँ, किराना, डेयरी या सामान खोजें…",
+    topWelcome: "📍 सांचोर, राजस्थान · ⚡ सुपरफास्ट 20 मिनट एक्सप्रेस होम डिलीवरी",
+    topSupport: "हेल्पलाइन: +91 98288 34349",
+    searchPh: "फल, सब्ज़ियाँ, किराना, चक्की आटा, शुद्ध दूध व डेयरी खोजें…",
     searchBtn: "खोजें",
     accNav: "खाता",
     profNav: "प्रोफ़ाइल",
     ordersNav: "ऑर्डर",
     wishlistNav: "पसंद",
     cartNav: "कार्ट",
-    tabDelivery: "होम डिलीवरी",
-    tabStores: "स्थानीय दुकानें व मंडी",
-    tabOffers: "ऑफ़र्स और VIP बचत",
-    heroEyebrow: "सांचोर का आधिकारिक स्थानीय बाज़ार",
-    heroTitle: "अपने शहर की दुकानों से खरीदारी, घर बैठे।",
-    heroDesc: "ताज़ा फल, हरी सब्ज़ियाँ, चक्की आटा, शुद्ध गाय का दूध, पनीर व बेकरी सामान — 20 मिनट में आपके घर तक।",
-    browseBtn: "🛒 सामान देखें व ऑर्डर करें",
+    tabDelivery: "होम डिलीवरी (Express)",
+    tabStores: "सांचोर मंडी व दुकानें",
+    tabOffers: "VIP बचत व ऑफ़र्स",
+    heroEyebrow: "सांचोर का अपना 20-मिनट सुपरस्टोर",
+    heroTitle: "सांचोर की प्रसिद्ध दुकानों से खरीदारी, सीधे आपके घर।",
+    heroDesc: "कश्मीरी सेब, ताज़ी सब्ज़ियाँ, चक्की फ्रेश आटा, शुद्ध देसी घी, मलाई पनीर और बेकरी प्रोडक्ट्स — बिना बाज़ार के चक्कर लगाए, सबसे कम दामों में।",
+    browseBtn: "🛒 खरीदारी शुरू करें",
     createAccBtn: "ग्राहक खाता बनाएँ",
     catHeading: "श्रेणी के अनुसार सामान",
     catAll: "सभी",
@@ -2204,7 +2382,7 @@ const I18N = {
     catGrocery: "किराना",
     catDairy: "दूध एवं डेयरी",
     catBakery: "बेकरी",
-    availHeading: "उपलब्ध सामान",
+    availHeading: "उपलब्ध सामान (Items on Sanchore Bazaar)",
     itemsAvail: "सामान उपलब्ध",
     noProducts: "कोई प्रोडक्ट नहीं मिला।",
     loadErr: "प्रोडक्ट लोड नहीं हुए",
@@ -2304,25 +2482,33 @@ const I18N = {
     otpSub: "Enter the 6-digit code we sent",
     verifyCodeBtn: "Verify Code ✓",
     checkSpamHint: "ईमेल न दिखे तो Spam / Promotions फ़ोल्डर भी देखें।",
-    googleBtn: "Google से जारी रखें"
+    googleBtn: "Google से जारी रखें",
+    billOrderId: "ऑर्डर ID",
+    billCustomer: "ग्राहक",
+    billAddr: "पता",
+    billPayMode: "भुगतान मोड",
+    billColItem: "सामान",
+    billColRate: "दर",
+    billColAmt: "मूल्य",
+    billTotalLbl: "कुल देय राशि"
   },
   en: {
-    topWelcome: "📍 Sanchore, Rajasthan · Superfast 20 Min Express Delivery",
-    topSupport: "Customer Support: +91 98288 34349",
-    searchPh: "Search fruits, vegetables, groceries, dairy…",
+    topWelcome: "📍 Sanchore, Rajasthan · ⚡ Superfast 20 Min Express Delivery",
+    topSupport: "Helpline: +91 98288 34349",
+    searchPh: "Search fruits, veggies, flour, pure milk & dairy…",
     searchBtn: "Search",
     accNav: "Account",
     profNav: "Profile",
     ordersNav: "Orders",
     wishlistNav: "Wishlist",
     cartNav: "Cart",
-    tabDelivery: "Delivery",
-    tabStores: "Local Stores & Mandi",
-    tabOffers: "Offers & VIP Club",
-    heroEyebrow: "Sanchore's Official Local Marketplace",
-    heroTitle: "Shop your local stores, delivered home.",
-    heroDesc: "Fresh fruits, vegetables, chakki flour, pure cow milk, paneer & bakery — in 20 minutes at your door.",
-    browseBtn: "🛒 Browse & Order",
+    tabDelivery: "Home Delivery (Express)",
+    tabStores: "Sanchore Mandi & Stores",
+    tabOffers: "VIP Savings & Offers",
+    heroEyebrow: "Sanchore's Own 20-Min Superstore",
+    heroTitle: "Shop local stores in Sanchore, delivered home.",
+    heroDesc: "Kashmiri apples, fresh veggies, chakki flour, pure desi ghee, paneer & bakery — at lowest local prices.",
+    browseBtn: "🛒 Start Shopping",
     createAccBtn: "Create Customer Account",
     catHeading: "Shop by Category",
     catAll: "All",
@@ -2331,7 +2517,7 @@ const I18N = {
     catGrocery: "Grocery",
     catDairy: "Dairy & Milk",
     catBakery: "Bakery",
-    availHeading: "Available Products",
+    availHeading: "Available Items on Sanchore Bazaar",
     itemsAvail: "items available",
     noProducts: "No products found.",
     loadErr: "Could not load products",
@@ -2431,7 +2617,15 @@ const I18N = {
     otpSub: "Enter the 6-digit code we sent",
     verifyCodeBtn: "Verify Code ✓",
     checkSpamHint: "Check Spam / Promotions folder too.",
-    googleBtn: "Continue with Google"
+    googleBtn: "Continue with Google",
+    billOrderId: "Order ID",
+    billCustomer: "Customer",
+    billAddr: "Address",
+    billPayMode: "Payment Mode",
+    billColItem: "Item",
+    billColRate: "Rate",
+    billColAmt: "Amount",
+    billTotalLbl: "Total Bill Amount"
   }
 };
 const t = k => (I18N[lang] && I18N[lang][k]) || I18N.hi[k] || k;
@@ -2447,6 +2641,7 @@ function applyLang() {
   const u = getAuthUser();
   if (!u) { if ($("accountBtnLabel")) $("accountBtnLabel").textContent = t("accNav"); }
   else if (!currentUserProfile?.name) { if ($("accountBtnLabel")) $("accountBtnLabel").textContent = t("profNav"); }
+  applyAdminStoreConfig();
   if (productsLoaded) renderProducts($("searchInput")?.value || "");
   if ($("cartDrawer")?.classList.contains("show")) renderCart();
   if ($("wishlistDrawer")?.classList.contains("show")) renderWishlist();
@@ -2465,7 +2660,7 @@ function toggleSiteLang() {
 safeOn("siteLangToggle", "click", toggleSiteLang);
 safeOn("authLanguageToggle", "click", toggleSiteLang);
 
-/* 5. NAVIGATION STACK & MOBILE BACK GESTURE */
+/* 6. NAVIGATION STACK WITH STRICT BODY SCROLL LOCK (PREVENT BACKGROUND WOBBLE) */
 let navStack = [], lastPopAt = 0, emailChangeTimer = null;
 function statesEqual(a, b) {
   if (!a || !b || a.view !== b.view) return false;
@@ -2473,6 +2668,7 @@ function statesEqual(a, b) {
   return true;
 }
 function hideAllOverlays() {
+  document.body.classList.remove("drawer-open", "modal-open");
   ["cartDrawer", "wishlistDrawer", "ordersDrawer"].forEach(id => $(id)?.classList.remove("show"));
   $("drawerBackdrop")?.classList.remove("show");
   ["accountModal", "checkoutModal", "billModal", "locationModal", "liveTrackingModal", "paytmModal", "refundModal"].forEach(id => $(id)?.classList.remove("show"));
@@ -2486,7 +2682,14 @@ function hideAllOverlays() {
 
 function applyNavState(active) {
   hideAllOverlays();
-  if (!active) { updateFloatingCartBar(); return; }
+  if (!active) {
+    document.body.classList.remove("drawer-open", "modal-open");
+    updateFloatingCartBar();
+    return;
+  }
+  // कार्ट या मोडल खुलते ही पीछे की स्क्रीन लॉक हो जाएगी
+  document.body.classList.add("drawer-open");
+
   const fb = document.getElementById("sbFloatingCart"); if (fb) fb.style.display = "none";
 
   if (active.view === "cart") { $("cartDrawer")?.classList.add("show"); $("drawerBackdrop")?.classList.add("show"); renderCart(); }
@@ -2522,7 +2725,7 @@ window.addEventListener("popstate", e => {
 safeOn("drawerBackdrop", "click", goBackNav);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && navStack.length > 0) goBackNav(); });
 
-// 6. ZOMATO LOCATION SELECTOR
+// 7. LOCATION PICKER & ZOMATO TABS
 safeOn("headerLocationBtn", "click", () => pushNav({ view: "location" }));
 safeOn("closeLocModal", "click", goBackNav);
 
@@ -2549,7 +2752,6 @@ safeOn("modalGpsBtn", "click", async () => {
   finally { btn.disabled = false; }
 });
 
-// 7. ZOMATO TABS SWITCHER
 document.querySelectorAll(".z-tab-item").forEach(tab => {
   tab.onclick = () => {
     document.querySelectorAll(".z-tab-item").forEach(t => t.classList.remove("is-active"));
@@ -2558,46 +2760,52 @@ document.querySelectorAll(".z-tab-item").forEach(tab => {
     if (v === "stores") {
       $("shopsSection")?.scrollIntoView({ behavior: "smooth" });
     } else if (v === "offers") {
-      onlyFastDel = false; onlyPureVeg = false;
-      document.querySelectorAll(".z-filter-pill").forEach(p => p.classList.remove("is-active"));
-      $("offersFilter")?.classList.add("is-active");
+      activeFilterMode = "bestseller";
+      updateFilterPillsUi();
       renderProducts($("searchInput")?.value || "");
       $("productsSection")?.scrollIntoView({ behavior: "smooth" });
     } else {
-      activeShop = "All"; activeCategory = "All";
+      activeShop = "All"; activeCategory = "All"; activeFilterMode = "all";
+      updateFilterPillsUi();
       renderProducts();
       $("productsSection")?.scrollIntoView({ behavior: "smooth" });
     }
   };
 });
 
-// 8. ZOMATO QUICK FILTERS
-safeOn("pureVegToggle", "click", () => {
-  onlyPureVeg = !onlyPureVeg;
-  $("pureVegToggle")?.classList.toggle("is-active", onlyPureVeg);
-  renderProducts($("searchInput")?.value || "");
-});
+// 8. REAL-TIME GROCERY FILTERS & SORTING (WITHOUT PURE VEG)
+function updateFilterPillsUi() {
+  $("filterAll")?.classList.toggle("is-active", activeFilterMode === "all");
+  $("filterExpress")?.classList.toggle("is-active", activeFilterMode === "express");
+  $("filterBestseller")?.classList.toggle("is-active", activeFilterMode === "bestseller");
+  $("filterBudget")?.classList.toggle("is-active", activeFilterMode === "budget");
+  $("filterRating")?.classList.toggle("is-active", activeFilterMode === "rating");
+}
 
-safeOn("fastDelFilter", "click", () => {
-  onlyFastDel = !onlyFastDel;
-  $("fastDelFilter")?.classList.toggle("is-active", onlyFastDel);
-  renderProducts($("searchInput")?.value || "");
-});
-
-safeOn("ratingFilter", "click", () => {
-  onlyHighRating = !onlyHighRating;
-  $("ratingFilter")?.classList.toggle("is-active", onlyHighRating);
-  renderProducts($("searchInput")?.value || "");
-});
+safeOn("filterAll", "click", () => { activeFilterMode = "all"; updateFilterPillsUi(); renderProducts($("searchInput")?.value || ""); });
+safeOn("filterExpress", "click", () => { activeFilterMode = activeFilterMode === "express" ? "all" : "express"; updateFilterPillsUi(); renderProducts($("searchInput")?.value || ""); });
+safeOn("filterBestseller", "click", () => { activeFilterMode = activeFilterMode === "bestseller" ? "all" : "bestseller"; updateFilterPillsUi(); renderProducts($("searchInput")?.value || ""); });
+safeOn("filterBudget", "click", () => { activeFilterMode = activeFilterMode === "budget" ? "all" : "budget"; updateFilterPillsUi(); renderProducts($("searchInput")?.value || ""); });
+safeOn("filterRating", "click", () => { activeFilterMode = activeFilterMode === "rating" ? "all" : "rating"; updateFilterPillsUi(); renderProducts($("searchInput")?.value || ""); });
 
 safeOn("sortToggle", "click", () => {
-  if (currentSort === "none") { currentSort = "lowToHigh"; $("sortToggle").textContent = "⇅ कीमत: कम से ज्यादा"; $("sortToggle").classList.add("is-active"); }
-  else if (currentSort === "lowToHigh") { currentSort = "highToLow"; $("sortToggle").textContent = "⇅ कीमत: ज्यादा से कम"; }
-  else { currentSort = "none"; $("sortToggle").textContent = "⇅ क्रम बदलें"; $("sortToggle").classList.remove("is-active"); }
+  const btn = $("sortToggle");
+  if (currentSortMode === "default") {
+    currentSortMode = "price-low";
+    if (btn) { btn.textContent = "⇅ कीमत: कम से ज्यादा"; btn.classList.add("is-active"); }
+  } else if (currentSortMode === "price-low") {
+    currentSortMode = "price-high";
+    if (btn) { btn.textContent = "⇅ कीमत: ज्यादा से कम"; btn.classList.add("is-active"); }
+  } else if (currentSortMode === "price-high") {
+    currentSortMode = "rating";
+    if (btn) { btn.textContent = "⇅ रेटिंग: सबसे ज्यादा"; btn.classList.add("is-active"); }
+  } else {
+    currentSortMode = "default";
+    if (btn) { btn.textContent = "⇅ क्रम: सामान्य ▾"; btn.classList.remove("is-active"); }
+  }
   renderProducts($("searchInput")?.value || "");
 });
 
-// 9. STORE CLICK LISTENER
 safeOn("shopsContainer", "click", e => {
   const card = e.target.closest(".z-store-card"); if (!card) return;
   activeShop = card.dataset.shop || "All";
@@ -2606,7 +2814,6 @@ safeOn("shopsContainer", "click", e => {
   renderProducts($("searchInput")?.value || "");
 });
 
-// CATEGORIES CLICK LISTENER
 safeOn("categories", "click", e => {
   const btn = e.target.closest(".cat"); if (!btn) return;
   activeCategory = btn.dataset.cat || "All";
@@ -2614,61 +2821,80 @@ safeOn("categories", "click", e => {
   renderProducts($("searchInput")?.value || "");
 });
 
-// 10. PRODUCT GRID RENDERING (Zomato Card with Veg Dot, MRP, Bestseller Tag)
+// 9. PRODUCT GRID RENDERER (ADMIN CONTROLLED DISCOUNTS & BADGES)
 function renderProducts(q = "") {
   const grid = $("productGrid"); if (!grid) return;
+  const budgetCap = Number(adminStoreConfig.budgetDealLimit || 50);
+
   let list = products.filter(p => {
     const matchCat = activeCategory === "All" || p.category === activeCategory;
     const matchShop = activeShop === "All" || p.shopId === activeShop;
     const matchQuery = `${p.name || ""} ${p.category || ""} ${shopMap[p.shopId]?.name || ""}`.toLowerCase().includes(q.toLowerCase());
-    const matchVeg = !onlyPureVeg || p.isVeg === true;
-    const matchFast = !onlyFastDel || (parseInt(p.time) <= 15);
-    const matchRating = !onlyHighRating || (Number(p.rating || 0) >= 4.5);
-    return matchCat && matchShop && matchQuery && matchVeg && matchFast && matchRating;
+
+    let matchFilter = true;
+    if (activeFilterMode === "express") matchFilter = (parseInt(p.time || "20") <= 15);
+    else if (activeFilterMode === "bestseller") matchFilter = (p.isBestseller === true);
+    else if (activeFilterMode === "budget") matchFilter = (Number(p.price) <= budgetCap);
+    else if (activeFilterMode === "rating") matchFilter = (Number(p.rating || 0) >= 4.6);
+
+    return matchCat && matchShop && matchQuery && matchFilter;
   });
 
-  if (currentSort === "lowToHigh") list.sort((a, b) => a.price - b.price);
-  else if (currentSort === "highToLow") list.sort((a, b) => b.price - a.price);
+  if (currentSortMode === "price-low") list.sort((a, b) => a.price - b.price);
+  else if (currentSortMode === "price-high") list.sort((a, b) => b.price - a.price);
+  else if (currentSortMode === "rating") list.sort((a, b) => (b.rating || 0) - (a.rating || 0));
 
-  if ($("resultCount")) $("resultCount").textContent = `${list.length} सामान उपलब्ध`;
+  if ($("resultCount")) $("resultCount").textContent = `${list.length} ${t("itemsAvail")}`;
 
   grid.innerHTML = list.map(p => {
     const inCart = getCartQty(p.id);
     const shop = shopMap[p.shopId];
+    const discountPercent = (adminStoreConfig.showDiscountBadges && p.mrp && p.mrp > p.price)
+      ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+    const showBadge = adminStoreConfig.showCustomTags && p.isBestseller;
+
     return `
       <article class="z-prod-card">
         <div class="z-prod-art">
-          ${p.isVeg ? `<span class="z-veg-dot" title="Pure Veg"></span>` : ""}
-          ${p.isBestseller ? `<span class="z-bestseller">BESTSELLER</span>` : ""}
+          ${discountPercent > 0 ? `<span class="z-discount-pill">${discountPercent}% OFF</span>` : ""}
+          ${showBadge ? `<span class="z-custom-tag">${esc(p.customTag || "BESTSELLER")}</span>` : ""}
           <span>${productEmoji(p)}</span>
+          <span class="z-fast-badge">⚡ ${p.time || "15 min"}</span>
         </div>
         <div class="z-prod-body">
           <div class="z-prod-shop">🏪 ${esc(shop?.name || "सांचोर स्टोर")}</div>
           <h3>${esc(p.name)}</h3>
           <div style="font-size:12px;color:#6b7280;display:flex;align-items:center;gap:6px">
             <span class="z-rating-tag">★ ${p.rating || 4.5}</span>
-            <span>· ${p.time || "20 min"}</span>
+            <span>· ताज़ा स्टॉक</span>
           </div>
           <div class="z-price-row">
             <span class="z-price">${money(p.price)}</span>
-            ${p.mrp ? `<span class="z-mrp">${money(p.mrp)}</span>` : ""}
+            ${(adminStoreConfig.showDiscountBadges && p.mrp && p.mrp > p.price) ? `<span class="z-mrp">${money(p.mrp)}</span>` : ""}
             <span style="font-size:12px;color:#6b7280">/ ${esc(p.unit || "piece")}</span>
           </div>
           <div class="product-actions">
             ${inCart > 0
               ? `<div class="qty-box"><button type="button" onclick="changeCartQty('${esc(p.id)}',-1)">−</button><span>${inCart}</span><button type="button" onclick="changeCartQty('${esc(p.id)}',1)">+</button></div>`
-              : `<button class="z-add-btn" type="button" data-add="${esc(p.id)}">ADD +</button>`
+              : `<button class="z-add-btn" type="button" data-add="${esc(p.id)}">${t("addToCart")}</button>`
             }
           </div>
         </div>
       </article>
     `;
-  }).join("") || `<p class="muted" style="grid-column:1/-1;text-align:center;padding:30px">कोई उत्पाद नहीं मिला।</p>`;
+  }).join("") || `
+    <div style="grid-column:1/-1;text-align:center;padding:48px 16px;background:#fff;border-radius:18px;border:1px dashed #d1d5db">
+      <div style="font-size:48px">🔍</div>
+      <h3 style="margin:10px 0 4px;color:#111">कोई सामान नहीं मिला</h3>
+      <p class="muted" style="margin:0 0 14px">कृपया दूसरा फ़िल्टर चुनें या सर्च बदलें</p>
+      <button type="button" class="btn" onclick="document.getElementById('filterAll').click()">सभी सामान देखें</button>
+    </div>
+  `;
 }
 
 safeOn("searchInput", "input", () => renderProducts($("searchInput")?.value || ""));
 
-// 11. ZOMATO BOTTOM FLOATING CART BAR
+// 10. FLOATING BOTTOM CART BAR & CART ACTIONS
 function updateFloatingCartBar() {
   let bar = document.getElementById("sbFloatingCart");
   const totalQty = cart.reduce((s, x) => s + (Number(x.qty) || 1), 0);
@@ -2712,32 +2938,39 @@ function save() {
   updateFloatingCartBar();
 }
 
-// 12. CART FUNCTIONS
 function getCartQty(pid) { return Number(cart.find(x => x.id === pid)?.qty || 0); }
 function changeCartQty(pid, delta) {
   const p = products.find(x => x.id === pid); if (!p && delta > 0) return;
+  const maxStock = p ? Math.max(0, Number(p.stock ?? 99)) : 99;
   const idx = cart.findIndex(x => x.id === pid);
   if (idx === -1) {
-    if (delta > 0) cart.push({ id: pid, qty: 1 });
+    if (delta > 0) {
+      if (maxStock < 1) { alert(L("यह सामान अभी Out of Stock है।", "Item out of stock.")); return; }
+      cart.push({ id: pid, qty: 1 });
+    }
   } else {
     const next = Number(cart[idx].qty || 1) + delta;
     if (next <= 0) cart.splice(idx, 1);
+    else if (next > maxStock) { cart[idx].qty = maxStock; alert(L(`अधिकतम उपलब्ध स्टॉक ${maxStock} है।`, `Max stock ${maxStock}.`)); }
     else cart[idx].qty = next;
   }
-  save();
+  appliedCoupon = null; save();
   renderProducts($("searchInput")?.value || "");
   renderCart();
   if ($("checkoutModal")?.classList.contains("show")) renderCheckoutSummary();
 }
 window.changeCartQty = changeCartQty;
-window.removeFromCart = id => { cart = cart.filter(x => x.id !== id); save(); renderProducts(); renderCart(); };
-window.clearCart = () => { if (confirm(t("clearCartConfirm"))) { cart = []; save(); renderProducts(); renderCart(); } };
+window.removeFromCart = id => { cart = cart.filter(x => x.id !== id); appliedCoupon = null; save(); renderProducts(); renderCart(); };
+window.clearCart = () => { if (cart.length && confirm(t("clearCartConfirm"))) { cart = []; appliedCoupon = null; save(); renderProducts(); renderCart(); } };
 
-// SMOOTH ADD (WITHOUT OPENING CART DRAWER)
 document.addEventListener("click", e => {
-  const add = e.target.closest("[data-add]");
-  if (add) {
-    changeCartQty(add.dataset.add, 1);
+  const add = e.target.closest("[data-add]"), w = e.target.closest("[data-wish]");
+  if (add) { changeCartQty(add.dataset.add, 1); }
+  if (w) {
+    const id = w.dataset.wish, i = wishlist.indexOf(id);
+    if (i > -1) wishlist.splice(i, 1);
+    else wishlist.push(id);
+    save(); renderProducts($("searchInput")?.value || ""); renderWishlist();
   }
 });
 
@@ -2745,57 +2978,11 @@ safeOn("cartBtn", "click", () => pushNav({ view: "cart" }));
 safeOn("closeCart", "click", goBackNav);
 safeOn("wishlistBtn", "click", () => pushNav({ view: "wishlist" }));
 safeOn("closeWishlist", "click", goBackNav);
+safeOn("closeOrders", "click", goBackNav);
 safeOn("ordersTopBtn", "click", () => { if (!getAuthUser()) { showAuth("login"); return; } openOrdersDrawer(); });
 safeOn("footerOrders", "click", () => { if (!getAuthUser()) { showAuth("login"); return; } openOrdersDrawer(); });
 
-function renderCart() {
-  const itemsEl = $("cartItems"), footEl = $("cartFooter"); if (!itemsEl) return;
-  if (!cart.length) {
-    itemsEl.innerHTML = `<div style="text-align:center;padding:44px 10px"><div style="font-size:52px">🛒</div><h3 style="margin:10px 0 4px">${t("cartEmpty")}</h3><p class="muted" style="margin:0 0 16px">सांचोर बाज़ार से ताज़ा सामान जोड़ें</p><button type="button" class="btn" onclick="goBackNav()">${t("backBtn")}</button></div>`;
-    if (footEl) footEl.innerHTML = ""; return;
-  }
-  itemsEl.innerHTML = cart.map(c => {
-    const p = products.find(x => x.id === c.id);
-    if (!p) return "";
-    return `
-      <div class="cart-row">
-        <div style="font-size:32px">${productEmoji(p)}</div>
-        <div style="flex:1;min-width:0">
-          <b style="display:block;font-size:14px;color:#111">${esc(p.name)}</b>
-          <div class="muted" style="font-size:12px">${money(p.price)} / ${esc(p.unit || "piece")}</div>
-          <div style="margin-top:6px;display:flex;align-items:center;gap:12px">
-            <div class="qty-mini">
-              <button type="button" onclick="changeCartQty('${esc(p.id)}',-1)">−</button>
-              <span>${c.qty}</span>
-              <button type="button" onclick="changeCartQty('${esc(p.id)}',1)">+</button>
-            </div>
-            <b>${money(Number(p.price || 0) * c.qty)}</b>
-          </div>
-        </div>
-        <button class="softbtn" onclick="removeFromCart('${esc(p.id)}')">🗑️</button>
-      </div>
-    `;
-  }).join("");
-  const b = computeBillBreakdown(false);
-  if (footEl) {
-    footEl.innerHTML = `
-      <div class="bill-box">${renderBillBoxHtml(b)}</div>
-      <button class="btn full" type="button" style="background:var(--zred);padding:13px;font-size:15px;font-weight:800" onclick="openCheckoutModal()">
-        ${t("goCheckout")} (${money(b.grandTotal)}) →
-      </button>
-    `;
-  }
-}
-
-function renderWishlist() {
-  const wEl = $("wishlistItems"); if (!wEl) return;
-  if (!wishlist.length) { wEl.innerHTML = `<div style="text-align:center;padding:30px 10px" class="muted"><p>${t("wishEmpty")}</p><button type="button" class="btn" onclick="goBackNav()">${t("backBtn")}</button></div>`; return; }
-  wEl.innerHTML = wishlist.map(id => {
-    const p = products.find(x => x.id === id); if (!p) return "";
-    return `<div class="cart-row"><div style="font-size:28px">${productEmoji(p)}</div><div style="flex:1"><b>${esc(p.name)}</b><div class="muted">${money(p.price)}</div></div><button class="btn" onclick="changeCartQty('${esc(p.id)}',1)">${t("addToCart")}</button><button class="softbtn" data-wish="${esc(p.id)}">✕</button></div>`;
-  }).join("");
-}
-// 13. MULTI-STORE BILL BREAKDOWN & TAX ENGINE
+// 11. MULTI-STORE BILLING & TAX CALCULATOR
 function computeBillBreakdown(useWallet = false) {
   const grouped = {}, invalidItems = [];
   for (const c of cart) {
@@ -2847,7 +3034,7 @@ function computeBillBreakdown(useWallet = false) {
 
 function renderBillBoxHtml(b) {
   return `
-    <div style="font-weight:800;font-size:14.5px;color:#111;margin-bottom:8px">🧾 ${t("billDetailTitle")} ${b.groups.length > 1 ? `(${b.groups.length} ${t("shopsOrders")})` : ""}</div>
+    <div style="font-weight:800;font-size:14.5px;color:#111;margin-bottom:8px">${t("billDetailTitle")} ${b.groups.length > 1 ? `(${b.groups.length} ${t("shopsOrders")})` : ""}</div>
     <div class="bill-row"><span>${t("itemSubtotal")}</span><b>${money(b.subtotalAll)}</b></div>
     <div class="bill-row"><span>${t("delCharge")}</span><b>${b.deliveryTotal > 0 ? money(b.deliveryTotal) : `<span style="color:#16a34a">${t("free")}</span>`}</b></div>
     ${b.packingTotal > 0 ? `<div class="bill-row"><span>${t("packFee")}</span><b>${money(b.packingTotal)}</b></div>` : ""}
@@ -2859,7 +3046,57 @@ function renderBillBoxHtml(b) {
   `;
 }
 
-// 14. AUTO PIN CODE LOOKUP (INDIA POST API & SERVICE AREA)
+function renderCart() {
+  const itemsEl = $("cartItems"), footEl = $("cartFooter"); if (!itemsEl) return;
+  if (!cart.length) {
+    itemsEl.innerHTML = `<div style="text-align:center;padding:44px 10px"><div style="font-size:52px">🛒</div><h3 style="margin:10px 0 4px">${t("cartEmpty")}</h3><p class="muted" style="margin:0 0 16px">सांचोर बाज़ार से ताज़ा सामान जोड़ें</p><button type="button" class="btn" onclick="goBackNav()">${t("backBtn")}</button></div>`;
+    if (footEl) footEl.innerHTML = ""; return;
+  }
+  const topClear = `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0 4px;font-size:12px"><span class="muted">${cart.length} ${t("typesOfItems")}</span><button type="button" onclick="clearCart()" style="border:0;background:0;color:var(--zred);font-weight:700;padding:2px 4px">${t("clearCartBtn")}</button></div>`;
+  itemsEl.innerHTML = topClear + cart.map(c => {
+    const p = products.find(x => x.id === c.id);
+    if (!p) return "";
+    return `
+      <div class="cart-row">
+        <div style="font-size:32px">${productEmoji(p)}</div>
+        <div style="flex:1;min-width:0">
+          <b style="display:block;font-size:14px;color:#111">${esc(p.name)}</b>
+          <div class="muted" style="font-size:12px">${money(p.price)} / ${esc(p.unit || "piece")}</div>
+          <div style="margin-top:6px;display:flex;align-items:center;gap:12px">
+            <div class="qty-mini">
+              <button type="button" onclick="changeCartQty('${esc(p.id)}',-1)">−</button>
+              <span>${c.qty}</span>
+              <button type="button" onclick="changeCartQty('${esc(p.id)}',1)">+</button>
+            </div>
+            <b>${money(Number(p.price || 0) * c.qty)}</b>
+          </div>
+        </div>
+        <button class="softbtn" onclick="removeFromCart('${esc(p.id)}')">🗑️</button>
+      </div>
+    `;
+  }).join("");
+  const b = computeBillBreakdown(false);
+  if (footEl) {
+    footEl.innerHTML = `
+      <div class="bill-box">${renderBillBoxHtml(b)}</div>
+      <button class="btn full" type="button" style="background:var(--zred);padding:13px;font-size:15px;font-weight:800" onclick="openCheckoutModal()">
+        ${t("goCheckout")} (${money(b.grandTotal)}) →
+      </button>
+    `;
+  }
+}
+
+function renderWishlist() {
+  const wEl = $("wishlistItems"); if (!wEl) return;
+  if (!wishlist.length) { wEl.innerHTML = `<div style="text-align:center;padding:30px 10px" class="muted"><p>${t("wishEmpty")}</p><button type="button" class="btn" onclick="goBackNav()">${t("backBtn")}</button></div>`; return; }
+  wEl.innerHTML = wishlist.map(id => {
+    const p = products.find(x => x.id === id); if (!p) return "";
+    return `<div class="cart-row"><div style="font-size:28px">${productEmoji(p)}</div><div style="flex:1"><b>${esc(p.name)}</b><div class="muted">${money(p.price)}</div></div><button class="btn" onclick="changeCartQty('${esc(p.id)}',1)">${t("addToCart")}</button><button class="softbtn" data-wish="${esc(p.id)}">✕</button></div>`;
+  }).join("");
+}
+// 12. AUTO PIN CODE LOOKUP (INDIA POST API) & GPS REVERSE GEOCODING
+function extractPin6(v) { const m = String(v || "").match(/\b([1-9][0-9]{5})\b/); return m ? m[1] : ""; }
+
 async function handleAutoPinLookup(pin) {
   pin = String(pin || "").replace(/\D/g, "").slice(0, 6);
   if (pin.length !== 6) return;
@@ -2928,7 +3165,7 @@ async function reverseGeocodeFallback(lat, lon) {
   const a = nom?.address || {};
   const city = [a.city, a.town, a.village, a.suburb, a.hamlet, bdc?.city, bdc?.locality, a.county, a.state_district].map(x => String(x || "").trim()).find(Boolean) || "सांचोर";
   const state = [a.state, bdc?.principalSubdivision].map(x => String(x || "").trim()).find(Boolean) || "राजस्थान";
-  const pin = (a.postcode || bdc?.postcode || "").replace(/\D/g, "").slice(0, 6) || "343041";
+  const pin = extractPin6(a.postcode) || extractPin6(bdc?.postcode) || extractPin6(nom?.display_name) || "343041";
   const parts = [a.house_number, a.road || a.neighbourhood, a.suburb || city, city, state].map(x => String(x || "").trim()).filter((x, i, arr) => x && arr.indexOf(x) === i);
   const addr = parts.length ? parts.join(", ") : (nom?.display_name || "");
   return (!addr && !city && !pin) ? null : { address: addr, pinCode: pin, city, state };
@@ -2942,7 +3179,7 @@ async function traceGpsAndArea(lat, lon, typedPin = "", opts = {}) {
   ]);
   const d = apiRes.d || {};
   const detectedAddress = String(d.detectedAddress || geoFallback?.address || "").trim();
-  const detectedPinCode = (d.detectedPinCode || d.matchedArea?.pinCode || geoFallback?.pinCode || "").replace(/\D/g, "").slice(0, 6) || "343041";
+  const detectedPinCode = extractPin6(d.detectedPinCode) || extractPin6(d.matchedArea?.pinCode) || extractPin6(geoFallback?.pinCode) || "343041";
   const detectedCity = String(d.matchedArea?.city || geoFallback?.city || "सांचोर").trim();
   const detectedState = String(d.matchedArea?.state || geoFallback?.state || "राजस्थान").trim();
 
@@ -2961,7 +3198,7 @@ async function traceGpsAndArea(lat, lon, typedPin = "", opts = {}) {
 
     if (hasCoords) {
       const fullCheckoutAddr = detectedAddress + (detectedCity && !detectedAddress.toLowerCase().includes(detectedCity.toLowerCase()) ? `, ${detectedCity}` : "");
-      if (fullCheckoutAddr) { $("checkoutAddress").value = fullCheckoutAddr; lastGpsAutoAddr = fullCheckoutAddr; }
+      if (fullCheckoutAddr && $("checkoutAddress")) { $("checkoutAddress").value = fullCheckoutAddr; lastGpsAutoAddr = fullCheckoutAddr; }
       if (detectedCity && $("checkoutCity")) $("checkoutCity").value = detectedCity;
       if (detectedState && $("checkoutState")) $("checkoutState").value = detectedState;
       if (detectedPinCode && $("checkoutPin")) $("checkoutPin").value = detectedPinCode;
@@ -3017,7 +3254,7 @@ function compressImageToDataUrl(file, targetW = 240, targetH = 240, quality = 0.
   });
 }
 
-// 15. COMPLETE ZOMATO PROFILE SYSTEM (Menu + View Card + Edit Profile with Email OTP)
+// 13. COMPLETE ZOMATO PROFILE ENGINE (MENU + VIEW + EDIT + EMAIL OTP)
 function renderHeaderAvatar() {
   const wrap = $("accountAvatarSmall"); if (!wrap) return;
   const src = safePhotoSrc(currentUserProfile?.photoUrl || getAuthUser()?.photoURL);
@@ -3061,15 +3298,15 @@ async function ensureCustomerProfile(user, extra = {}) {
 async function loadUserProfileData(user) {
   if (!user) {
     currentUserProfile = null;
-    if ($("accountBtnLabel")) $("accountBtnLabel").textContent = "खाता";
+    if ($("accountBtnLabel")) $("accountBtnLabel").textContent = t("accNav");
     renderHeaderAvatar();
     return;
   }
   const cached = readStored("sb_prof_" + user.uid, null);
   if (cached && !currentUserProfile) {
     currentUserProfile = cached;
-    const first = String(cached.name || user.displayName || "खाता").trim().split(/\s+/)[0];
-    if ($("accountBtnLabel")) $("accountBtnLabel").textContent = first || "खाता";
+    const first = String(cached.name || user.displayName || t("accNav")).trim().split(/\s+/)[0];
+    if ($("accountBtnLabel")) $("accountBtnLabel").textContent = first || t("accNav");
     renderHeaderAvatar();
   }
   try {
@@ -3077,8 +3314,8 @@ async function loadUserProfileData(user) {
     if (r.ok && d.success && d.profile) {
       currentUserProfile = d.profile;
       writeStored("sb_prof_" + user.uid, currentUserProfile);
-      const first = String(currentUserProfile.name || user.displayName || "खाता").trim().split(/\s+/)[0];
-      if ($("accountBtnLabel")) $("accountBtnLabel").textContent = first || "खाता";
+      const first = String(currentUserProfile.name || user.displayName || t("accNav")).trim().split(/\s+/)[0];
+      if ($("accountBtnLabel")) $("accountBtnLabel").textContent = first || t("accNav");
       renderHeaderAvatar();
     }
   } catch (_) {}
@@ -3222,7 +3459,7 @@ function renderAccountModalView(screen = "menu", focusField = "") {
     return;
   }
 
-  // 3. ZOMATO EDIT PROFILE FORM WITH NEW EMAIL OTP SUB-FLOW
+  // 3. ZOMATO EDIT PROFILE FORM WITH EMAIL OTP
   if (screen === "edit") {
     let pendingAvatar = avatarSrc, pendingCover = coverSrc;
     container.innerHTML = `
@@ -3252,7 +3489,6 @@ function renderAccountModalView(screen = "menu", focusField = "") {
             <div class="z-field"><label>पूरा नाम *</label><input id="profName" required value="${esc(displayName)}"></div>
             <div class="z-field"><label>मोबाइल नंबर *</label><input id="profPhone" required inputmode="numeric" maxlength="10" value="${esc(displayPhone)}"></div>
             
-            <!-- EMAIL WITH VERIFY SUB-FLOW -->
             <div class="z-field">
               <label>ईमेल खाता</label>
               <div class="z-field-row">
@@ -3261,7 +3497,6 @@ function renderAccountModalView(screen = "menu", focusField = "") {
               </div>
             </div>
             
-            <!-- EMAIL OTP BOX -->
             <div id="emailChangeBox" class="email-change-box hidden">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
                 <b style="font-size:13px;color:var(--zred)">✉️ नया ईमेल सत्यापित करें</b>
@@ -3355,7 +3590,6 @@ function renderAccountModalView(screen = "menu", focusField = "") {
       $("zRmCoverBtn")?.classList.add("hidden");
     });
 
-    // EMAIL CHANGE SUB-FLOW
     safeOn("toggleEmailChangeBtn", "click", () => $("emailChangeBox")?.classList.toggle("hidden"));
     safeOn("closeEmailChangeBtn", "click", () => { $("emailChangeBox")?.classList.add("hidden"); clearInterval(emailChangeTimer); });
 
@@ -3454,7 +3688,8 @@ function showAccountProfile(screen = "menu") {
   pushNav({ view: "account", screen });
 }
 window.showAccountProfile = showAccountProfile;
-// 16. CHECKOUT LOGIC & LIVE SERVER STORE MAPPING (Fixes "Shop is not active")
+
+// 14. CHECKOUT LOGIC & LIVE SERVER STORE MAPPING (Fixes "Shop is not active")
 function openCheckoutModal() {
   if (!getAuthUser()) { showAuth("login"); return; }
   if (!cart.length) { alert(t("cartEmpty")); return; }
@@ -3499,7 +3734,6 @@ function prepareCheckoutView() {
   }
 }
 
-// 6 DIGITS PIN INPUT (AUTO CITY & STATE & SERVICE AREA)
 safeOn("checkoutPin", "input", e => {
   const val = e.target.value.replace(/\D/g, "").slice(0, 6);
   e.target.value = val;
@@ -3559,7 +3793,6 @@ safeOn("applyCouponBtn", "click", async () => {
   }
 });
 
-// GPS OVERWRITE BUTTON
 safeOn("getGpsBtn", "click", async () => {
   const btn = $("getGpsBtn"); if (btn) btn.disabled = true;
   try {
@@ -3577,7 +3810,6 @@ safeOn("getGpsBtn", "click", async () => {
   }
 });
 
-// ORDER SUBMISSION WITH STORE ACTIVE FIX
 safeOn("checkoutForm", "submit", async e => {
   e.preventDefault();
   const user = getAuthUser(); if (!user) { showAuth("login"); return; }
@@ -3603,7 +3835,6 @@ safeOn("checkoutForm", "submit", async e => {
     let fullAddr = address + (city && !address.includes(city) ? ", " + city : "") + (state && !address.includes(state) ? ", " + state : "");
 
     // PERMANENT FIX FOR "Shop demo_shop_01 is not active":
-    // Maps to verified server active store ID if custom ID isn't registered in firestore
     const groups = b.groups.map(g => ({
       shopId: (shopMap[g.shopId]?.approved && shopMap[g.shopId]?.active) ? g.shopId : activeServerShopId,
       items: g.items.map(it => ({ productId: it.productId, quantity: it.quantity }))
@@ -3651,7 +3882,7 @@ safeOn("checkoutForm", "submit", async e => {
   }
 });
 
-// 17. PAYTM PAYMENT FLOW
+// 15. PAYTM PAYMENT GATEWAY FLOW
 function openPaytmPaymentPage(s) {
   if (!s?.checkoutUrl) return;
   const w = window.open(s.checkoutUrl, "_blank", "noopener");
@@ -3684,7 +3915,7 @@ window.addEventListener("message", e => {
   }
 });
 
-// 18. DIGITAL INVOICE VIEW
+// 16. DIGITAL INVOICE & LIVE TRACKER
 function renderDigitalBillView(bill) {
   lastRenderedBill = bill;
   const rows = (bill.items || []).map(it => `<tr><td>${esc(it.name)} × ${it.quantity}</td><td>${money(it.price)}</td><td>${money(it.total || (it.price * it.quantity))}</td></tr>`).join("");
@@ -3719,7 +3950,6 @@ function renderDigitalBillView(bill) {
 }
 safeOn("closeBillModal", "click", goBackNav);
 
-// 19. ZOMATO LIVE TRACKING CONTROLLER
 function openTrackingView(orderId) {
   if ($("trackingOrderIdText")) $("trackingOrderIdText").textContent = `Order #${esc(orderId || "SB-9824")}`;
   const def = currentUserProfile?.defaultAddress || {};
@@ -3734,7 +3964,7 @@ safeOn("footerTrack", "click", e => {
   else alert(L("अभी कोई सक्रिय ऑर्डर नहीं है।", "No active orders found."));
 });
 
-// 20. ORDERS DRAWER & REFUND SYSTEM
+// 17. ORDERS DRAWER & REFUND SYSTEM
 function openOrdersDrawer() { pushNav({ view: "orders" }); }
 async function loadAndRenderOrders() {
   const user = getAuthUser(); if (!user) return;
@@ -3822,7 +4052,7 @@ safeOn("refundForm", "submit", async e => {
   }
 });
 
-// 21. 3D DESK LAMP WITH WEB AUDIO API SOUND SYNTHESIZER
+// 18. 3D DESK LAMP WITH WEB AUDIO API SOUND SYNTHESIZER
 (function initSbDeskLamp() {
   const m = $("authModal"), ct = $("sbCordTarget"), bp = $("sbBeadPath"), kg = $("sbKnobGroup");
   if (!m || !ct || !bp || !kg) return;
@@ -3894,7 +4124,6 @@ safeOn("refundForm", "submit", async e => {
   ct.addEventListener("pointerup", end); ct.addEventListener("pointercancel", end);
 })();
 
-// SHOW / HIDE PASSWORD TOGGLE
 document.querySelectorAll(".sb-pw-toggle").forEach(btn => {
   btn.onclick = () => {
     const inp = $(btn.dataset.pw); if (!inp) return;
@@ -3904,16 +4133,14 @@ document.querySelectorAll(".sb-pw-toggle").forEach(btn => {
   };
 });
 
-// 22. V15 OTP ENGINE (AUTO VERIFY UPON 6 DIGITS + RESEND)
+// 19. V15 OTP ENGINE (AUTO VERIFY UPON 6 DIGITS + RESEND)
 let pendingOtp = null, otpTimer = null;
 const v15Slots = Array.from(document.querySelectorAll(".sb-v15-slot"));
 
 function syncV15Code() {
   const code = v15Slots.map(s => s.value).join("");
   if ($("registrationOtp")) $("registrationOtp").value = code;
-  if (code.length === 6 && pendingOtp) {
-    verifyOtpBtnHandler();
-  }
+  if (code.length === 6 && pendingOtp) verifyOtpBtnHandler();
 }
 
 v15Slots.forEach((slot, i) => {
@@ -4090,7 +4317,7 @@ if (auth) {
   });
 }
 
-// 23. LIVE DATABASE SYNC & ACTIVE STORE RESOLVER
+// 20. ADMIN CONFIG & LIVE DATABASE SYNC
 async function loadPublicConfig() {
   try {
     const r = await fetch(WORKER_BASE + "/api/publicConfig");
@@ -4099,9 +4326,19 @@ async function loadPublicConfig() {
       if (d.fees) feeConfig = { ...feeConfig, ...d.fees };
       globalCodEnabled = d.codEnabled !== false;
       serviceablePins = Array.isArray(d.serviceablePins) ? d.serviceablePins.map(x => typeof x === "string" ? x : String(x?.pinCode || "")).filter(Boolean) : [];
-      writeStored("sb_public_config", { fees: feeConfig, codEnabled: globalCodEnabled, serviceablePins });
+      if (d.adminStoreConfig) {
+        adminStoreConfig = { ...adminStoreConfig, ...d.adminStoreConfig };
+      }
+    }
+    // एडमिन द्वारा फ़ायरस्टोर में सेट किए गए ऑफ़र, बजट डील और बैज कॉन्फ़िग लोड करें
+    if (db) {
+      const cfgDoc = await db.collection("config").doc("storefront").get().catch(() => null);
+      if (cfgDoc && cfgDoc.exists) {
+        adminStoreConfig = { ...adminStoreConfig, ...cfgDoc.data() };
+      }
     }
   } catch (_) {}
+  applyAdminStoreConfig();
 }
 
 async function loadProducts() {
@@ -4148,7 +4385,7 @@ function hydrateCachedData() {
   renderWishlist();
 }
 
-// STARTUP CALLS
+// 21. STARTUP INITIALIZATION CALLS
 try { hydrateCachedData(); } catch (_) {}
 try { applyLang(); } catch (_) {}
 try { loadPublicConfig(); } catch (_) {}
