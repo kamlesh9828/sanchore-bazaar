@@ -1883,6 +1883,7 @@ function renderProducts(q = "") {
 }
 
 safeOn("searchInput", "input", () => renderProducts($("searchInput")?.value || ""));
+  
 // 10. FLOATING CART BAR & 1-STORE CART LOCK (एक ऑर्डर में केवल 1 दुकान का सामान)
 function updateFloatingCartBar() {
   let bar = document.getElementById("sbFloatingCart");
@@ -2007,12 +2008,40 @@ function changeCartQty(pid, delta) {
   appliedCoupon = null;
   save();
   renderProducts($("searchInput")?.value || "");
+  if (cart.length === 0 && ($("cartDrawer")?.classList.contains("show") || $("checkoutModal")?.classList.contains("show"))) {
+    goHomeDirect();
+    return;
+  }
   renderCart();
   if ($("checkoutModal")?.classList.contains("show")) renderCheckoutSummary();
 }
 window.changeCartQty = changeCartQty;
-window.removeFromCart = id => { cart = cart.filter(x => x.id !== id); appliedCoupon = null; save(); renderProducts(); renderCart(); };
-window.clearCart = () => { if (cart.length && confirm(t("clearCartConfirm"))) { cart = []; appliedCoupon = null; save(); renderProducts(); renderCart(); } };
+
+window.removeFromCart = id => {
+  cart = cart.filter(x => x.id !== id);
+  appliedCoupon = null;
+  save();
+  renderProducts($("searchInput")?.value || "");
+  if (cart.length === 0 && ($("cartDrawer")?.classList.contains("show") || $("checkoutModal")?.classList.contains("show"))) {
+    goHomeDirect();
+  } else {
+    renderCart();
+  }
+};
+
+window.clearCart = () => {
+  if (cart.length && confirm(t("clearCartConfirm"))) {
+    cart = [];
+    appliedCoupon = null;
+    save();
+    renderProducts($("searchInput")?.value || "");
+    if ($("cartDrawer")?.classList.contains("show") || $("checkoutModal")?.classList.contains("show")) {
+      goHomeDirect();
+    } else {
+      renderCart();
+    }
+  }
+};
 
 document.addEventListener("click", e => {
   const add = e.target.closest("[data-add]"), w = e.target.closest("[data-wish]");
