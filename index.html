@@ -2188,80 +2188,146 @@ function renderWishlist() {
   }).join("");
 }
 
-// 12. EXACT TOWN/KASBA AUTO PIN CODE LOOKUP (343041 -> Sanchore, NOT Jalore) & GPS
+// 12. EXACT TOWN/KASBA AUTO PIN CODE LOOKUP & HIGH-ACCURACY GPS
 function extractPin6(v) { const m = String(v || "").match(/\b([1-9][0-9]{5})\b/); return m ? m[1] : ""; }
 
-async function handleAutoPinLookup(pin) {
-  pin = String(pin || "").replace(/\D/g, "").slice(0, 6);
-  if (pin.length !== 6) return;
+async function reverseGeocodeFallback(lat, lon) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+  const lc = lang === "en" ? "en" : "hi";
+  try {
+    const [nom, bdc] = await Promise.all([
+      fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&zoom=18&addressdetails=1&accept-language=${lc},en`)
+        .then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&localityLanguage=${lc}`)
+        .then(r => r.ok ? r.json() : null).catch(() => null)
+    ]);
+
+    const a = nom?.address || {};
+
+    // 1. मकान / दुकान / बिल्डिंग / ढाणी / लैंडमार्क
+    const houseOrPlace = String(
+      nom?.name || 
+      a.house_name || 
+      a.house_number || 
+      a.building || 
+      a.shop || 
+      a.amenity || 
+      a.office || 
+      a.commercial || 
+      ""
+    ).trim();
+
+    // 2. रास्ता / गली / मोहल्ला / कॉलोनी
+    const streetOrColony = String(
+      a.road || 
+      a.residential || 
+      a.neighbourhood || 
+      a.suburb || 
+      a.quarter || 
+      a.street || 
+      ""
+    ).trim();
+
+    // 3. गांव / कस्बा / ढाणी
+    const villageOrKasba = [
+      a.hamlet, 
+      a.village, 
+      a.isolated_dwelling, 
+      a.town, 
+      bdc?.locality, 
+      a.city, 
+      bdc?.city, 
+      a.county
+    ].map(x => String(x || "").trim()).find(Boolean) || "सांचोर";
+
+    const state = String(a.state || bdc?.principalSubdivision || "राजस्थान").trim();
+    const pin = extractPin6(a.postcode) || extractPin6(bdc?.postcode) || extractPin6(nom?.display_name) || "343041";
+
+    const addressComponents = [
+      houseOrPlace,
+      streetOrColony,
+      villageOrKasba,
+      state
+    ].filter((val, idx, arr) => val && arr.indexOf(val) === idx);
+
+    let finalAddr = addressComponents.join(", ");
+    if (!finalAddr && nom?.display_name) {
+      finalAddr = String(nom.display_name).replace(/,\s*(India|भारत)\s*$/i, "").trim();
+    }
+
+    return {
+      address: finalAddr || villageOrKasba,
+      houseOrPlace,
+      streetOrColony,
+      villageOrKasba,
+      city: villageOrKasba,
+      state,
+      pinCode: pin
+    };
+  } catch (err) {
+    return null;
+  }
+}
+
+async function traceGpsAndArea(lat, lon, typedPin = "", opts = {}) {
+  const hasCoords = Number.isFinite(lat) && Number.isFinite(lon);
+  const [apiRes, geoFallback] = await Promise.all([
+    apiPost("/api/checkServiceArea", { latitude: hasCoords ? lat : null, longitude: hasCoords ? lon : null, pinCode: typedPin }).catch(() => null),
+    hasCoords ? reverseGeocodeFallback(lat, lon) : Promise.resolve(null)
+  ]);
+  const d = apiRes?.d || {};
+
+  const detectedAddress = String(geoFallback?.address || d.detectedAddress || "").trim();
+  const detectedPinCode = extractPin6(geoFallback?.pinCode) || extractPin6(d.detectedPinCode) || extractPin6(d.matchedArea?.pinCode) || "343041";
+  const detectedCity = String(geoFallback?.city || d.matchedArea?.city || "सांचोर").trim();
+  const detectedState = String(geoFallback?.state || d.matchedArea?.state || "राजस्थान").trim();
 
   const box = $("gpsTraceBox");
   if (box) {
     box.classList.remove("hidden", "is-ok", "is-bad");
-    box.innerHTML = `<div class="muted">⏳ डाक विभाग से कस्बे व शहर की जाँच की जा रही है…</div>`;
+    const isServiceable = d.serviceable !== false;
+    box.classList.add(isServiceable ? "is-ok" : "is-bad");
+
+    if (hasCoords) {
+      checkoutCoords = { latitude: lat, longitude: lon };
+
+      const existingAddrInput = $("checkoutAddress");
+      if (existingAddrInput) {
+        let fullAddrString = detectedAddress;
+        if (!geoFallback?.houseOrPlace) {
+          fullAddrString = `[मकान नं. / दुकान का नाम यहाँ लिखें], ` + detectedAddress;
+        }
+        existingAddrInput.value = fullAddrString;
+        lastGpsAutoAddr = fullAddrString;
+        existingAddrInput.focus();
+        existingAddrInput.setSelectionRange(0, 35);
+      }
+
+      if (detectedCity && $("checkoutCity")) $("checkoutCity").value = detectedCity;
+      if (detectedState && $("checkoutState")) $("checkoutState").value = detectedState;
+      if (detectedPinCode && $("checkoutPin")) $("checkoutPin").value = detectedPinCode;
+    }
+
+    const navLink = hasCoords 
+      ? `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`
+      : `https://www.google.com/maps?q=${lat},${lon}`;
+
+    box.innerHTML = `
+      <div style="font-weight:800;font-size:13px;color:#166534">✓ GPS लोकेशन पिन सुरक्षित कर ली गई है!</div>
+      <div style="font-size:12px;margin:4px 0;color:#1f2937">
+        <b>पहचाना गया क्षेत्र:</b> ${esc(detectedAddress)}
+      </div>
+      <div style="font-size:11.5px;color:#4b5563;margin-bottom:6px">
+        💡 <i>डिलीवरी बॉय सीधे इसी GPS लोकेशन पर पहुँचेगा। कृपया ऊपर अपना मकान नं./गली या दुकान का नाम भी लिख दें।</i>
+      </div>
+      <a href="${navLink}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--zred);text-decoration:underline">
+        🗺️ डिलीवरी राइडर का मैप रूट देखें →
+      </a>
+    `;
   }
-
-  try {
-    const [postalRes, areaRes] = await Promise.all([
-      fetch(`https://api.postalpincode.in/pincode/${pin}`).then(r => r.ok ? r.json() : null).catch(() => null),
-      apiPost("/api/checkServiceArea", {
-        pinCode: pin,
-        latitude: checkoutCoords.latitude,
-        longitude: checkoutCoords.longitude
-      }).catch(() => null)
-    ]);
-
-    let detectedCity = "", detectedState = "";
-    if (postalRes && Array.isArray(postalRes) && postalRes[0]?.Status === "Success") {
-      const offices = postalRes[0].PostOffice || [];
-      const cleanStr = s => String(s || "").replace(/\s+(S\.O|B\.O|H\.O|G\.P\.O)$/i, "").trim();
-      const isBadVal = v => !v || /^(na|n\/a|-|null|undefined)$/i.test(String(v).trim());
-
-      // प्राथमिकता: Block/Taluk (जैसे Sanchore) -> Sub Post Office -> District
-      const subOffice = offices.find(o => /Sub Post Office/i.test(o.BranchType || "")) || offices[0] || {};
-      const blockObj = offices.find(o => !isBadVal(o.Block));
-      const talukObj = offices.find(o => !isBadVal(o.Taluk));
-
-      const townFromBlock = blockObj ? String(blockObj.Block).trim() : "";
-      const townFromTaluk = talukObj ? String(talukObj.Taluk).trim() : "";
-      const townFromSub = !isBadVal(subOffice.Name) ? cleanStr(subOffice.Name) : "";
-      const districtName = String(subOffice.District || offices[0]?.District || "").trim();
-
-      detectedCity = townFromBlock || townFromTaluk || townFromSub || districtName;
-      detectedState = String(subOffice.State || offices[0]?.State || "").trim();
-    }
-
-    if (detectedCity && $("checkoutCity")) $("checkoutCity").value = detectedCity;
-    if (detectedState && $("checkoutState")) $("checkoutState").value = detectedState;
-
-    const d = areaRes?.d || {};
-    if (box) {
-      box.classList.remove("hidden", "is-ok", "is-bad");
-      const isServiceable = d.serviceable !== false;
-      box.classList.add(isServiceable ? "is-ok" : "is-bad");
-
-      let statusMsg = isServiceable
-        ? `✓ पिन कोड ${pin} (${detectedCity ? detectedCity + ", " : ""}${detectedState}) पर डिलीवरी उपलब्ध है!`
-        : `✕ पिन कोड ${pin} (${detectedCity ? detectedCity + ", " : ""}${detectedState}) पर अभी डिलीवरी उपलब्ध नहीं है।`;
-
-      box.innerHTML = `
-        <div style="font-weight:800;font-size:13px">${statusMsg}</div>
-        <div style="font-size:11.5px;margin-top:3px;opacity:0.9">
-          <b>शहर / कस्बा:</b> ${detectedCity || d.matchedArea?.city || "सांचोर"} · 
-          <b>राज्य:</b> ${detectedState || d.matchedArea?.state || "राजस्थान"} · 
-          <b>PIN:</b> ${pin}
-        </div>
-      `;
-    }
-    if (d.serviceable) hideNotice("checkoutNotice");
-  } catch (err) {
-    if (box) {
-      box.classList.remove("hidden");
-      box.innerHTML = `<div style="color:var(--zred)">पिन कोड जाँच में त्रुटि। कृपया इंटरनेट जाँचें।</div>`;
-    }
-  }
+  if (d.serviceable !== false) hideNotice("checkoutNotice");
+  return d;
 }
-
 async function reverseGeocodeFallback(lat, lon) {
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
   const lc = lang === "en" ? "en" : "hi";
