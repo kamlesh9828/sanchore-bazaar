@@ -36,7 +36,6 @@ body{
   -webkit-tap-highlight-color:transparent;
 }
 
-/* कार्ट व मोडल खुलने पर पीछे की स्क्रीन को लॉक करने का नियम */
 body.drawer-open, body.modal-open{
   overflow:hidden!important;
   touch-action:none!important;
@@ -435,6 +434,26 @@ footer{background:#111827;color:#fff;padding:44px 0 24px;margin-top:40px}
 .footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
 @media(max-width:680px){.footgrid{grid-template-columns:1fr}}
 
+/* FLOATING 24x7 WHATSAPP BUTTON */
+.floating-whatsapp{
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  background:#25D366;
+  color:#fff;
+  border-radius:30px;
+  padding:11px 18px;
+  font-weight:800;
+  font-size:13.5px;
+  box-shadow:0 8px 24px rgba(37,211,102,0.45);
+  z-index:55;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  transition:transform .2s;
+}
+.floating-whatsapp:hover{transform:scale(1.05);color:#fff}
+
 /* MODALS & DRAWERS */
 .modal{position:fixed;inset:0;background:rgba(15,23,42,0.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:60;backdrop-filter:blur(6px)}
 .modal.show{display:flex}
@@ -488,13 +507,16 @@ footer{background:#111827;color:#fff;padding:44px 0 24px;margin-top:40px}
 .coupon-row{display:flex;gap:8px;margin-top:6px}
 .coupon-row input{flex:1;text-transform:uppercase}
 
+/* RIDER TIP SELECTOR */
+.tip-row{display:flex;gap:8px;margin-top:6px}
+.tip-pill{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:6px 14px;font-weight:750;font-size:12.5px;cursor:pointer;transition:all .15s}
+.tip-pill:hover{border-color:var(--zred);color:var(--zred)}
+.tip-pill.is-active{background:var(--zred);color:#fff;border-color:var(--zred)}
+
 .gps-card{border:1.5px solid #bbf7d0;background:#f0fdf4;color:#166534;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:13px}
 .gps-card.is-bad{border-color:#fecaca;background:#fef2f2;color:#991b1b}
 .order-card{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,0.03)}
 .order-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
-.status-badge{padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800;background:#e9f5ed;color:var(--green)}
-.status-badge.warn{background:#fffbeb;color:#b45309}
-.status-badge.err{background:#fef2f2;color:#dc2626}
 
 .invoice-box{border:1.5px solid #d5e2d8;border-radius:14px;padding:18px;background:#fff}
 .invoice-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
@@ -647,6 +669,12 @@ footer{background:#111827;color:#fff;padding:44px 0 24px;margin-top:40px}
 </style>
 </head>
 <body>
+
+<!-- FLOATING 24x7 WHATSAPP BUTTON -->
+<a href="https://wa.me/919828834349?text=नमस्ते,%20मुझे%20सांचोर%20बाज़ार%20से%20सहायता%20चाहिए।" target="_blank" rel="noopener" class="floating-whatsapp" title="WhatsApp पर लाइव सहायता">
+  <span style="font-size:18px">💬</span> <span>WhatsApp सहायता</span>
+</a>
+
 <!-- TOPLINE STRIP -->
 <div class="topline">
   <div class="wrap">
@@ -655,7 +683,7 @@ footer{background:#111827;color:#fff;padding:44px 0 24px;margin-top:40px}
   </div>
 </div>
 
-<!-- ZOMATO + BLINKIT STYLE HEADER -->
+<!-- HEADER -->
 <header>
   <div class="wrap head">
     <a class="brand" href="#">
@@ -716,7 +744,7 @@ footer{background:#111827;color:#fff;padding:44px 0 24px;margin-top:40px}
 </div>
 
 <main class="wrap">
-  <!-- DYNAMIC ADMIN OFFER STRIP (एडमिन पैनल द्वारा नियंत्रित — कोई हार्डकोडिंग नहीं) -->
+  <!-- DYNAMIC ADMIN OFFER STRIP -->
   <div class="admin-offer-strip" id="adminOfferStrip" style="display:none">
     <div style="display:flex;align-items:center;gap:8px">
       <span style="font-size:18px">🔥</span>
@@ -741,7 +769,7 @@ footer{background:#111827;color:#fff;padding:44px 0 24px;margin-top:40px}
           <button class="btn outline" id="heroAccount" data-i18n="createAccBtn">ग्राहक खाता बनाएँ</button>
         </div>
       </div>
-      <div class="hero-art" style="font-size:88px;text-align:center;filter:drop-shadow(0 14px 20px rgba(0,0,0,0.12))">
+      <div class="hero-art" style="font-size:88px;text-align:center">
         🛍️🥬🥛
       </div>
     </div>
@@ -749,7 +777,7 @@ footer{background:#111827;color:#fff;padding:44px 0 24px;margin-top:40px}
 
   <div id="networkNotice" class="notice"></div>
 
-  <!-- MODERN QUICK FILTERS ROW (PURE VEG REMOVED - BUDGET DEALS CONTROLLED BY ADMIN) -->
+  <!-- MODERN QUICK FILTERS ROW -->
   <div class="z-filters-row" id="filtersRow">
     <button type="button" class="z-filter-pill is-active" id="filterAll">🛍️ सभी सामान</button>
     <button type="button" class="z-filter-pill" id="filterExpress">⚡ 15-20 मिनट एक्सप्रेस</button>
@@ -887,6 +915,9 @@ footer{background:#111827;color:#fff;padding:44px 0 24px;margin-top:40px}
     </div>
   </div>
 </footer>
+<!-- ========================================================================= -->
+<!-- भाग 2 (PART 2 OF 4) - इसे भाग 1 के ठीक नीचे जोड़ें -->
+<!-- ========================================================================= -->
 
 <!-- 1. ZOMATO LOCATION PICKER MODAL -->
 <div class="modal" id="locationModal">
@@ -940,7 +971,7 @@ footer{background:#111827;color:#fff;padding:44px 0 24px;margin-top:40px}
             <div class="sb-cord-touch-target" id="sbCordTarget"></div>
           </div>
         </div>
-        <div class="sb-lamp-hint" data-i18n="lampHint">डोरी खींचें · सिरे पर टैप: रंग बदलें</div>
+        <div class="sb-lamp-hint" data-i18n="lampHint">डोरी पकड़कर खींचें · सिरे पर टैप: रंग बदलें</div>
       </div>
 
       <div class="sb-right-col">
@@ -1034,7 +1065,7 @@ footer{background:#111827;color:#fff;padding:44px 0 24px;margin-top:40px}
   </div>
 </div>
 
-<!-- 5. CHECKOUT MODAL (AUTO PIN/CITY/STATE) -->
+<!-- 5. CHECKOUT MODAL (AUTO PIN/CITY/STATE + RIDER TIP) -->
 <div class="modal" id="checkoutModal">
   <div class="panel" style="width:min(540px,100%)">
     <button class="close" id="closeCheckout" type="button">×</button>
@@ -1042,7 +1073,7 @@ footer{background:#111827;color:#fff;padding:44px 0 24px;margin-top:40px}
     <div class="notice" id="checkoutNotice"></div>
     <form id="checkoutForm">
       <div class="gps-row">
-        <button type="button" class="btn" id="getGpsBtn" style="width:100%;padding:11px 13px;background:linear-gradient(100deg,var(--zred),#ff5252)" data-i18n="getGpsBtn">📍 वर्तमान GPS लोकेशन व पता लें</button>
+        <button type="button" class="btn" id="getGpsBtn" style="width:100%;padding:11px 13px;background:linear-gradient(100deg,var(--zred),#ff5252)" data-i18n="getGpsBtn">📍 वर्तमान GPS से मकान, दुकान व लैंडमार्क लें</button>
       </div>
       <div class="field"><label data-i18n="fullNameLbl">पूरा नाम *</label><input id="checkoutName" required minlength="2" placeholder="ग्राहक का नाम"></div>
       <div class="field"><label data-i18n="mobile10Lbl">मोबाइल नंबर (10 अंक) *</label><input id="checkoutPhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"></div>
@@ -1054,7 +1085,7 @@ footer{background:#111827;color:#fff;padding:44px 0 24px;margin-top:40px}
         <div class="field"><label>शहर / कस्बा (City / Town)</label><input id="checkoutCity" placeholder="शहर / कस्बे का नाम"></div>
         <div class="field"><label>राज्य (State)</label><input id="checkoutState" placeholder="राज्य का नाम"></div>
       </div>
-      <div class="field"><label data-i18n="fullAddrLbl">पूरा डिलीवरी पता *</label><textarea id="checkoutAddress" rows="2" required minlength="8" placeholder="मकान नं., गली, मोहल्ला / क्षेत्र लिखें"></textarea></div>
+      <div class="field"><label data-i18n="fullAddrLbl">पूरा डिलीवरी पता *</label><textarea id="checkoutAddress" rows="2" required minlength="8" placeholder="मकान नं., दुकान, गली, मोहल्ला या लैंडमार्क लिखें"></textarea></div>
       <div id="gpsStatusText" class="muted" style="font-size:12px;margin-bottom:4px"></div>
       <div id="gpsTraceBox" class="gps-card hidden"></div>
       <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;margin:8px 0;cursor:pointer">
@@ -1069,6 +1100,18 @@ footer{background:#111827;color:#fff;padding:44px 0 24px;margin-top:40px}
         </div>
         <div id="couponStatusMsg" style="font-size:12px;margin-top:4px"></div>
       </div>
+
+      <!-- RIDER TIP SELECTOR -->
+      <div class="field">
+        <label>🛵 डिलीवरी पार्टनर को टिप दें (वैकल्पिक)</label>
+        <div class="tip-row" id="checkoutTipRow">
+          <button type="button" class="tip-pill is-active" data-tip="0">कोई नहीं</button>
+          <button type="button" class="tip-pill" data-tip="10">₹10</button>
+          <button type="button" class="tip-pill" data-tip="20">₹20</button>
+          <button type="button" class="tip-pill" data-tip="30">₹30</button>
+        </div>
+      </div>
+
       <div id="walletOptionBox" class="hidden" style="background:#eef7f1;border:1px solid #cbe2d2;border-radius:11px;padding:10px;margin:8px 0">
         <label style="display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-size:13px">
           <span><input type="checkbox" id="checkoutUseWallet" style="width:auto"> 🎁 <b data-i18n="useRewards">रिवॉर्ड पॉइंट इस्तेमाल करें</b><br><small class="muted" id="walletAvailLabel"></small></span>
@@ -1163,6 +1206,7 @@ footer{background:#111827;color:#fff;padding:44px 0 24px;margin-top:40px}
   </div>
   <div id="orderItems" style="flex:1;overflow-y:auto"></div>
 </aside>
+
 <script src="./firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -1193,7 +1237,7 @@ try {
   console.warn("Firebase initialized with resilient fallback:", err);
 }
 
-// 2. ADMIN-CONTROLLED DEALS, BADGES & OFFERS (एडमिन पैनल द्वारा नियंत्रित — कोई हार्डकोडिंग नहीं)
+// 2. ADMIN-CONTROLLED DEALS, BADGES & OFFERS
 let adminStoreConfig = {
   budgetDealLimit: 50,
   showBudgetDealFilter: false,
@@ -1276,6 +1320,7 @@ let feeConfig = { deliveryPayout: 30, customerDeliveryCharge: 0, platformFee: 0,
 let globalCodEnabled = true, serviceablePins = [];
 let checkoutCoords = { latitude: null, longitude: null }, lastGpsAutoAddr = "";
 let currentAccountScreen = "menu", lastRenderedBill = null;
+let selectedTip = 0; // Rider Tip (0, 10, 20, 30)
 
 // SAFE DOM HELPERS
 const $ = id => document.getElementById(id);
@@ -1299,7 +1344,6 @@ function writeStored(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); }
 cart = readStored("sb_cart", []);
 wishlist = readStored("sb_wishlist", []);
 
-// 1-Shop Cart Safety: पुराने कैश से मिक्स दुकान के सामान को साफ़ करें
 if (Array.isArray(cart) && cart.length > 1) {
   const firstP = defaultProducts.find(x => x.id === cart[0].id);
   if (firstP) {
@@ -1324,7 +1368,6 @@ function showNotice(id, text, tone = "info") {
 }
 function hideNotice(id) { const n = $(id); if (n) n.classList.remove("show", "is-error", "is-warn"); }
 
-/* WORKER API WRAPPER */
 async function apiPost(path, body = {}) {
   const user = getAuthUser();
   if (!user) throw new Error(L("कृपया पहले लॉगिन करें।", "Please log in first."));
@@ -1345,7 +1388,7 @@ async function apiPost(path, body = {}) {
   return res;
 }
 
-/* 5. FULL DUAL-LANGUAGE DICTIONARY */
+// 5. FULL DUAL-LANGUAGE DICTIONARY
 let lang = localStorage.getItem("sb_lang") === "en" ? "en" : "hi";
 const I18N = {
   hi: {
@@ -1651,7 +1694,7 @@ function toggleSiteLang() {
 safeOn("siteLangToggle", "click", toggleSiteLang);
 safeOn("authLanguageToggle", "click", toggleSiteLang);
 
-/* 6. NAVIGATION STACK WITH STRICT BODY SCROLL LOCK */
+// 6. NAVIGATION STACK WITH STRICT BODY SCROLL LOCK
 let navStack = [], lastPopAt = 0, emailChangeTimer = null;
 function statesEqual(a, b) {
   if (!a || !b || a.view !== b.view) return false;
@@ -1734,7 +1777,7 @@ safeOn("modalGpsBtn", "click", async () => {
   try {
     const g = await requestDeviceGps();
     const rev = await reverseGeocodeFallback(g.latitude, g.longitude);
-    const locName = rev?.city || rev?.address || "लाइव GPS लोकेशन";
+    const locName = rev?.address || rev?.city || "लाइव GPS लोकेशन";
     if ($("currentLocText")) $("currentLocText").textContent = locName.slice(0, 24);
     if (rev?.pinCode && $("checkoutPin")) $("checkoutPin").value = rev.pinCode;
     goBackNav();
@@ -1763,7 +1806,7 @@ document.querySelectorAll(".z-tab-item").forEach(tab => {
   };
 });
 
-// 8. REAL-TIME GROCERY FILTERS & SORTING (PURE VEG REMOVED)
+// 8. REAL-TIME GROCERY FILTERS & SORTING
 function updateFilterPillsUi() {
   $("filterAll")?.classList.toggle("is-active", activeFilterMode === "all");
   $("filterExpress")?.classList.toggle("is-active", activeFilterMode === "express");
@@ -1811,7 +1854,7 @@ safeOn("categories", "click", e => {
   renderProducts($("searchInput")?.value || "");
 });
 
-// 9. PRODUCT GRID RENDERER (ADMIN CONTROLLED BADGES & DISCOUNTS)
+// 9. PRODUCT GRID RENDERER
 function renderProducts(q = "") {
   const grid = $("productGrid"); if (!grid) return;
   const budgetCap = Number(adminStoreConfig.budgetDealLimit || 50);
@@ -1883,8 +1926,8 @@ function renderProducts(q = "") {
 }
 
 safeOn("searchInput", "input", () => renderProducts($("searchInput")?.value || ""));
-  
-// 10. FLOATING CART BAR & 1-STORE CART LOCK (एक ऑर्डर में केवल 1 दुकान का सामान)
+
+// 10. FLOATING CART BAR & 1-STORE CART LOCK (1 दुकान का सामान + कार्ट खाली पर ऑटो-होम)
 function updateFloatingCartBar() {
   let bar = document.getElementById("sbFloatingCart");
   const totalQty = cart.reduce((s, x) => s + (Number(x.qty) || 1), 0);
@@ -1928,7 +1971,7 @@ function save() {
   updateFloatingCartBar();
 }
 
-// ज़ोमैटो जैसा "कार्ट बदलें" (Replace Cart) पॉपअप
+// ZOMATO REPLACE CART MODAL (कार्ट बदलें पॉपअप)
 function showReplaceCartModal(oldShopName, newShopName, onConfirm) {
   let m = document.getElementById("sbReplaceCartModal");
   if (!m) {
@@ -1950,7 +1993,7 @@ function showReplaceCartModal(oldShopName, newShopName, onConfirm) {
     document.body.appendChild(m);
   }
   document.getElementById("sbReplaceMsg").innerHTML =
-    `आपके कार्ट में पहले से <b>"${esc(oldShopName)}"</b> का सामान है। एक ऑर्डर में केवल एक ही दुकान का सामान जोड़ सकते हैं।<br><br>क्या आप पुराना कार्ट हटाकर <b>"${esc(newShopName)}"</b> से यह सामान जोड़ना चाहते हैं?`;
+    `आपके कार्ट में पहले से <b>"${esc(oldShopName)}"</b> का सामान है। एक समय में केवल एक ही दुकान से ऑर्डर कर सकते हैं।<br><br>क्या आप पुराना कार्ट हटाकर <b>"${esc(newShopName)}"</b> से यह सामान जोड़ना चाहते हैं?`;
   m.classList.add("show");
   document.body.classList.add("drawer-open");
 
@@ -1967,6 +2010,7 @@ function showReplaceCartModal(oldShopName, newShopName, onConfirm) {
 
 function getCartQty(pid) { return Number(cart.find(x => x.id === pid)?.qty || 0); }
 
+// कार्ट मात्रा बदलने पर खाली होने पर सीधे होम स्क्रीन पर जाना
 function changeCartQty(pid, delta) {
   const p = products.find(x => x.id === pid);
   if (!p && delta > 0) return;
@@ -1974,7 +2018,6 @@ function changeCartQty(pid, delta) {
   const maxStock = p ? Math.max(0, Number(p.stock ?? 99)) : 99;
   const idx = cart.findIndex(x => x.id === pid);
 
-  // एक समय में केवल 1 दुकान का सामान जोड़ने की पाबंदी
   if (idx === -1 && delta > 0 && cart.length > 0) {
     const existingProd = products.find(x => x.id === cart[0].id);
     if (existingProd && String(existingProd.shopId) !== String(p.shopId)) {
@@ -2008,10 +2051,13 @@ function changeCartQty(pid, delta) {
   appliedCoupon = null;
   save();
   renderProducts($("searchInput")?.value || "");
+
+  // नियम: कार्ट 0 होते ही अपने-आप होम स्क्रीन पर पहुँचना
   if (cart.length === 0 && ($("cartDrawer")?.classList.contains("show") || $("checkoutModal")?.classList.contains("show"))) {
     goHomeDirect();
     return;
   }
+
   renderCart();
   if ($("checkoutModal")?.classList.contains("show")) renderCheckoutSummary();
 }
@@ -2062,7 +2108,7 @@ safeOn("closeOrders", "click", goBackNav);
 safeOn("ordersTopBtn", "click", () => { if (!getAuthUser()) { showAuth("login"); return; } openOrdersDrawer(); });
 safeOn("footerOrders", "click", () => { if (!getAuthUser()) { showAuth("login"); return; } openOrdersDrawer(); });
 
-// 11. MULTI-STORE BILLING & TAX CALCULATOR
+// 11. MULTI-STORE BILLING & TAX CALCULATOR (न्यूनतम ₹99 नियम + राइडर टिप)
 function computeBillBreakdown(useWallet = false) {
   const grouped = {}, invalidItems = [];
   for (const c of cart) {
@@ -2108,7 +2154,10 @@ function computeBillBreakdown(useWallet = false) {
     const app = roundMoney(Math.min(g.customerTotal, share, remW));
     g.walletDiscount = app; g.customerTotal = roundMoney(Math.max(0, g.customerTotal - app)); remW = roundMoney(remW - app);
   });
-  const grandTotal = roundMoney(groups.reduce((s, g) => s + g.customerTotal, 0));
+  
+  // राइडर टिप जोड़ना
+  const baseTotal = roundMoney(groups.reduce((s, g) => s + g.customerTotal, 0));
+  const grandTotal = roundMoney(baseTotal + selectedTip);
   return { groups, invalidItems, subtotalAll, deliveryTotal, platformTotal, packingTotal, gstPct, gstTotal, couponDiscount, walletPointsRedeemed, walletDiscount, grandTotal };
 }
 
@@ -2122,6 +2171,7 @@ function renderBillBoxHtml(b) {
     ${b.gstTotal > 0 ? `<div class="bill-row"><span>GST (${b.gstPct}%)</span><b>${money(b.gstTotal)}</b></div>` : ""}
     ${b.couponDiscount > 0 ? `<div class="bill-row discount"><span>${t("couponDisc")} (${esc(appliedCoupon?.code || "")})</span><span>− ${money(b.couponDiscount)}</span></div>` : ""}
     ${b.walletDiscount > 0 ? `<div class="bill-row discount"><span>${t("walletDisc")} (${b.walletPointsRedeemed} pts)</span><span>− ${money(b.walletDiscount)}</span></div>` : ""}
+    ${selectedTip > 0 ? `<div class="bill-row"><span>🛵 राइडर टिप</span><b style="color:var(--zred)">+ ${money(selectedTip)}</b></div>` : ""}
     <div class="bill-row total"><span>${t("grandTotal")}</span><span>${money(b.grandTotal)}</span></div>
   `;
 }
@@ -2169,10 +2219,13 @@ function renderCart() {
   }).join("");
 
   const b = computeBillBreakdown(false);
+  const minMet = b.subtotalAll >= 99;
+
   if (footEl) {
     footEl.innerHTML = `
+      ${!minMet ? `<div style="background:#fffbeb;border:1px solid #fde68a;color:#b45309;padding:8px 12px;border-radius:10px;font-size:12.5px;font-weight:700;margin-bottom:8px">⚡ न्यूनतम ऑर्डर ₹99 होना चाहिए (अभी ₹${(99 - b.subtotalAll).toFixed(0)} का सामान और जोड़ें)</div>` : ''}
       <div class="bill-box">${renderBillBoxHtml(b)}</div>
-      <button class="btn full" type="button" style="background:var(--zred);padding:13px;font-size:15px;font-weight:800" onclick="openCheckoutModal()">
+      <button class="btn full" type="button" ${!minMet ? 'disabled' : ''} style="background:var(--zred);padding:13px;font-size:15px;font-weight:800" onclick="openCheckoutModal()">
         ${t("goCheckout")} (${money(b.grandTotal)}) →
       </button>
     `;
@@ -2187,9 +2240,78 @@ function renderWishlist() {
     return `<div class="cart-row"><div style="font-size:28px">${productEmoji(p)}</div><div style="flex:1"><b>${esc(p.name)}</b><div class="muted">${money(p.price)}</div></div><button class="btn" onclick="changeCartQty('${esc(p.id)}',1)">${t("addToCart")}</button><button class="softbtn" data-wish="${esc(p.id)}">✕</button></div>`;
   }).join("");
 }
-
-// 12. EXACT TOWN/KASBA AUTO PIN CODE LOOKUP & HIGH-ACCURACY GPS
+// 12. EXACT TOWN/KASBA AUTO PIN CODE LOOKUP & HIGH-ACCURACY GPS REVERSE GEOCODING
 function extractPin6(v) { const m = String(v || "").match(/\b([1-9][0-9]{5})\b/); return m ? m[1] : ""; }
+
+async function handleAutoPinLookup(pin) {
+  pin = String(pin || "").replace(/\D/g, "").slice(0, 6);
+  if (pin.length !== 6) return;
+
+  const box = $("gpsTraceBox");
+  if (box) {
+    box.classList.remove("hidden", "is-ok", "is-bad");
+    box.innerHTML = `<div class="muted">⏳ डाक विभाग से कस्बे व शहर की जाँच की जा रही है…</div>`;
+  }
+
+  try {
+    const [postalRes, areaRes] = await Promise.all([
+      fetch(`https://api.postalpincode.in/pincode/${pin}`).then(r => r.ok ? r.json() : null).catch(() => null),
+      apiPost("/api/checkServiceArea", {
+        pinCode: pin,
+        latitude: checkoutCoords.latitude,
+        longitude: checkoutCoords.longitude
+      }).catch(() => null)
+    ]);
+
+    let detectedCity = "", detectedState = "";
+    if (postalRes && Array.isArray(postalRes) && postalRes[0]?.Status === "Success") {
+      const offices = postalRes[0].PostOffice || [];
+      const cleanStr = s => String(s || "").replace(/\s+(S\.O|B\.O|H\.O|G\.P\.O)$/i, "").trim();
+      const isBadVal = v => !v || /^(na|n\/a|-|null|undefined)$/i.test(String(v).trim());
+
+      const subOffice = offices.find(o => /Sub Post Office/i.test(o.BranchType || "")) || offices[0] || {};
+      const blockObj = offices.find(o => !isBadVal(o.Block));
+      const talukObj = offices.find(o => !isBadVal(o.Taluk));
+
+      const townFromBlock = blockObj ? String(blockObj.Block).trim() : "";
+      const townFromTaluk = talukObj ? String(talukObj.Taluk).trim() : "";
+      const townFromSub = !isBadVal(subOffice.Name) ? cleanStr(subOffice.Name) : "";
+      const districtName = String(subOffice.District || offices[0]?.District || "").trim();
+
+      detectedCity = townFromBlock || townFromTaluk || townFromSub || districtName;
+      detectedState = String(subOffice.State || offices[0]?.State || "").trim();
+    }
+
+    if (detectedCity && $("checkoutCity")) $("checkoutCity").value = detectedCity;
+    if (detectedState && $("checkoutState")) $("checkoutState").value = detectedState;
+
+    const d = areaRes?.d || {};
+    if (box) {
+      box.classList.remove("hidden", "is-ok", "is-bad");
+      const isServiceable = d.serviceable !== false;
+      box.classList.add(isServiceable ? "is-ok" : "is-bad");
+
+      let statusMsg = isServiceable
+        ? `✓ पिन कोड ${pin} (${detectedCity ? detectedCity + ", " : ""}${detectedState}) पर डिलीवरी उपलब्ध है!`
+        : `✕ पिन कोड ${pin} (${detectedCity ? detectedCity + ", " : ""}${detectedState}) पर अभी डिलीवरी उपलब्ध नहीं है।`;
+
+      box.innerHTML = `
+        <div style="font-weight:800;font-size:13px">${statusMsg}</div>
+        <div style="font-size:11.5px;margin-top:3px;opacity:0.9">
+          <b>शहर / कस्बा:</b> ${detectedCity || d.matchedArea?.city || "सांचोर"} · 
+          <b>राज्य:</b> ${detectedState || d.matchedArea?.state || "राजस्थान"} · 
+          <b>PIN:</b> ${pin}
+        </div>
+      `;
+    }
+    if (d.serviceable) hideNotice("checkoutNotice");
+  } catch (err) {
+    if (box) {
+      box.classList.remove("hidden");
+      box.innerHTML = `<div style="color:var(--zred)">पिन कोड जाँच में त्रुटि। कृपया इंटरनेट जाँचें।</div>`;
+    }
+  }
+}
 
 async function reverseGeocodeFallback(lat, lon) {
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
@@ -2204,7 +2326,7 @@ async function reverseGeocodeFallback(lat, lon) {
 
     const a = nom?.address || {};
 
-    // 1. मकान / दुकान / बिल्डिंग / ढाणी / लैंडमार्क
+    // 1. मकान / दुकान / बिल्डिंग / ढाणी / लैंडमार्क की पहचान
     const houseOrPlace = String(
       nom?.name || 
       a.house_name || 
@@ -2214,6 +2336,7 @@ async function reverseGeocodeFallback(lat, lon) {
       a.amenity || 
       a.office || 
       a.commercial || 
+      a.industrial || 
       ""
     ).trim();
 
@@ -2282,6 +2405,14 @@ async function traceGpsAndArea(lat, lon, typedPin = "", opts = {}) {
   const detectedCity = String(geoFallback?.city || d.matchedArea?.city || "सांचोर").trim();
   const detectedState = String(geoFallback?.state || d.matchedArea?.state || "राजस्थान").trim();
 
+  if (opts.target === "profile") {
+    if (detectedAddress && $("profAddr")) $("profAddr").value = detectedAddress;
+    if (detectedPinCode && $("profPin")) $("profPin").value = detectedPinCode;
+    if (detectedCity && $("profCity")) $("profCity").value = detectedCity;
+    showNotice("profileNotice", "✓ " + (d.message || "सटीक GPS पता प्रोफ़ाइल में भरा गया"), d.serviceable !== false ? "info" : "warn");
+    return d;
+  }
+
   const box = $("gpsTraceBox");
   if (box) {
     box.classList.remove("hidden", "is-ok", "is-bad");
@@ -2300,7 +2431,7 @@ async function traceGpsAndArea(lat, lon, typedPin = "", opts = {}) {
         existingAddrInput.value = fullAddrString;
         lastGpsAutoAddr = fullAddrString;
         existingAddrInput.focus();
-        existingAddrInput.setSelectionRange(0, 35);
+        if (!geoFallback?.houseOrPlace) existingAddrInput.setSelectionRange(0, 35);
       }
 
       if (detectedCity && $("checkoutCity")) $("checkoutCity").value = detectedCity;
@@ -2328,77 +2459,18 @@ async function traceGpsAndArea(lat, lon, typedPin = "", opts = {}) {
   if (d.serviceable !== false) hideNotice("checkoutNotice");
   return d;
 }
-async function reverseGeocodeFallback(lat, lon) {
-  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
-  const lc = lang === "en" ? "en" : "hi";
-  const [nom, bdc] = await Promise.all([
-    fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&zoom=18&addressdetails=1&accept-language=${lc},en`).then(r => r.ok ? r.json() : null).catch(() => null),
-    fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&localityLanguage=${lc}`).then(r => r.ok ? r.json() : null).catch(() => null)
-  ]);
-  const a = nom?.address || {};
-  const city = [a.city, a.town, a.village, a.suburb, a.hamlet, bdc?.city, bdc?.locality, a.county, a.state_district].map(x => String(x || "").trim()).find(Boolean) || "सांचोर";
-  const state = [a.state, bdc?.principalSubdivision].map(x => String(x || "").trim()).find(Boolean) || "राजस्थान";
-  const pin = extractPin6(a.postcode) || extractPin6(bdc?.postcode) || extractPin6(nom?.display_name) || "343041";
-  const parts = [a.house_number, a.road || a.neighbourhood, a.suburb || city, city, state].map(x => String(x || "").trim()).filter((x, i, arr) => x && arr.indexOf(x) === i);
-  const addr = parts.length ? parts.join(", ") : (nom?.display_name || "");
-  return (!addr && !city && !pin) ? null : { address: addr, pinCode: pin, city, state };
-}
-
-async function traceGpsAndArea(lat, lon, typedPin = "", opts = {}) {
-  const hasCoords = Number.isFinite(lat) && Number.isFinite(lon);
-  const [apiRes, geoFallback] = await Promise.all([
-    apiPost("/api/checkServiceArea", { latitude: hasCoords ? lat : null, longitude: hasCoords ? lon : null, pinCode: typedPin }),
-    hasCoords ? reverseGeocodeFallback(lat, lon) : Promise.resolve(null)
-  ]);
-  const d = apiRes.d || {};
-  const detectedAddress = String(d.detectedAddress || geoFallback?.address || "").trim();
-  const detectedPinCode = extractPin6(d.detectedPinCode) || extractPin6(d.matchedArea?.pinCode) || extractPin6(geoFallback?.pinCode) || "343041";
-  const detectedCity = String(geoFallback?.city || d.matchedArea?.city || "सांचोर").trim();
-  const detectedState = String(geoFallback?.state || d.matchedArea?.state || "राजस्थान").trim();
-
-  if (opts.target === "profile") {
-    if (detectedAddress && $("profAddr")) $("profAddr").value = detectedAddress;
-    if (detectedPinCode && $("profPin")) $("profPin").value = detectedPinCode;
-    if (detectedCity && $("profCity")) $("profCity").value = detectedCity;
-    showNotice("profileNotice", "✓ " + (d.message || "GPS पता प्रोफ़ाइल में भरा गया"), d.serviceable ? "info" : "warn");
-    return d;
-  }
-
-  const box = $("gpsTraceBox");
-  if (box) {
-    box.classList.remove("hidden", "is-ok", "is-bad");
-    box.classList.add(d.serviceable ? "is-ok" : "is-bad");
-
-    if (hasCoords) {
-      const fullCheckoutAddr = detectedAddress + (detectedCity && !detectedAddress.toLowerCase().includes(detectedCity.toLowerCase()) ? `, ${detectedCity}` : "");
-      if (fullCheckoutAddr && $("checkoutAddress")) { $("checkoutAddress").value = fullCheckoutAddr; lastGpsAutoAddr = fullCheckoutAddr; }
-      if (detectedCity && $("checkoutCity")) $("checkoutCity").value = detectedCity;
-      if (detectedState && $("checkoutState")) $("checkoutState").value = detectedState;
-      if (detectedPinCode && $("checkoutPin")) $("checkoutPin").value = detectedPinCode;
-      checkoutCoords = { latitude: lat, longitude: lon };
-    }
-
-    const mapLink = hasCoords ? `<a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">🗺️ मैप पर देखें</a>` : "";
-    box.innerHTML = `
-      <div style="font-weight:800;margin-bottom:3px">${esc(d.message || (d.serviceable ? "✓ इस क्षेत्र में डिलीवरी उपलब्ध है" : "✕ इस क्षेत्र में डिलीवरी उपलब्ध नहीं है"))}</div>
-      ${hasCoords && lastGpsAutoAddr ? `<div><b>📍 GPS पता:</b> ${esc(lastGpsAutoAddr)}</div>` : ""}
-      <div style="margin-top:3px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11.5px;opacity:.9">
-        <span><b>शहर/PIN:</b> ${detectedCity} (${detectedPinCode})</span>
-        <span>${hasCoords ? `${lat}, ${lon} · ` : ""}${mapLink}</span>
-      </div>
-    `;
-  }
-  if (d.serviceable) hideNotice("checkoutNotice");
-  return d;
-}
 
 function requestDeviceGps() {
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation) return reject(new Error("ब्राउज़र में GPS उपलब्ध नहीं है।"));
     navigator.geolocation.getCurrentPosition(
-      pos => resolve({ latitude: Number(pos.coords.latitude.toFixed(6)), longitude: Number(pos.coords.longitude.toFixed(6)) }),
-      err => reject(new Error(err.code === 1 ? "कृपया लोकेशन (GPS) अनुमति दें।" : (err.message || "GPS लोकेशन नहीं मिल सकी।"))),
-      { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+      pos => resolve({
+        latitude: Number(pos.coords.latitude.toFixed(6)),
+        longitude: Number(pos.coords.longitude.toFixed(6)),
+        accuracy: pos.coords.accuracy
+      }),
+      err => reject(new Error(err.code === 1 ? "कृपया ब्राउज़र में लोकेशन (GPS) अनुमति दें।" : (err.message || "GPS लोकेशन नहीं मिल सकी।"))),
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
     );
   });
 }
@@ -2563,6 +2635,10 @@ function renderAccountModalView(screen = "menu", focusField = "") {
 
         <div class="z-sec-label">Support & Settings</div>
         <div class="z-menu-group">
+          <a class="z-menu-item" href="https://wa.me/919828834349?text=नमस्ते,%20मुझे%20सांचोर%20बाज़ार%20से%20सहायता%20चाहिए।" target="_blank" rel="noopener">
+            <span class="z-menu-left"><span class="z-menu-icon">💬</span><span>WhatsApp पर लाइव सहायता</span></span>
+            <span class="z-menu-right">›</span>
+          </a>
           <a class="z-menu-item" href="tel:+919828834349">
             <span class="z-menu-left"><span class="z-menu-icon">📞</span><span>ग्राहक सहायता (+91 98288 34349)</span></span>
             <span class="z-menu-right">›</span>
@@ -2861,10 +2937,16 @@ function showAccountProfile(screen = "menu") {
   pushNav({ view: "account", screen });
 }
 window.showAccountProfile = showAccountProfile;
-// 14. CHECKOUT LOGIC & LIVE SERVER STORE MAPPING (Fixes "Shop is not active")
+
+// 14. CHECKOUT LOGIC & LIVE SERVER STORE MAPPING (न्यूनतम ₹99 + राइडर टिप)
 function openCheckoutModal() {
   if (!getAuthUser()) { showAuth("login"); return; }
   if (!cart.length) { alert(t("cartEmpty")); return; }
+  const bCheck = computeBillBreakdown(false);
+  if (bCheck.subtotalAll < 99) {
+    alert(L("न्यूनतम ऑर्डर ₹99 होना चाहिए। कृपया थोड़ा और सामान जोड़ें।", "Minimum order value must be ₹99."));
+    return;
+  }
   pushNav({ view: "checkout" });
 }
 window.openCheckoutModal = openCheckoutModal;
@@ -2905,6 +2987,13 @@ function prepareCheckoutView() {
     handleAutoPinLookup(def.pinCode);
   }
 }
+
+safeOn("checkoutTipRow", "click", e => {
+  const pill = e.target.closest(".tip-pill"); if (!pill) return;
+  selectedTip = Number(pill.dataset.tip || 0);
+  document.querySelectorAll("#checkoutTipRow .tip-pill").forEach(p => p.classList.toggle("is-active", p === pill));
+  renderCheckoutSummary();
+});
 
 safeOn("checkoutPin", "input", e => {
   const val = e.target.value.replace(/\D/g, "").slice(0, 6);
@@ -2986,6 +3075,12 @@ safeOn("checkoutForm", "submit", async e => {
   e.preventDefault();
   const user = getAuthUser(); if (!user) { showAuth("login"); return; }
   const b = renderCheckoutSummary();
+
+  if (b.subtotalAll < 99) {
+    showNotice("checkoutNotice", L("न्यूनतम ऑर्डर ₹99 होना चाहिए। कृपया थोड़ा और सामान जोड़ें।", "Minimum order value is ₹99."), "error");
+    return;
+  }
+
   const name = $("checkoutName")?.value.trim() || "", phone = $("checkoutPhone")?.value.trim().replace(/\D/g, "") || "";
   const address = $("checkoutAddress")?.value.trim() || "", city = $("checkoutCity")?.value.trim() || "सांचोर", state = $("checkoutState")?.value.trim() || "राजस्थान", pinCode = $("checkoutPin")?.value.trim().replace(/\D/g, "") || "";
 
@@ -3006,7 +3101,6 @@ safeOn("checkoutForm", "submit", async e => {
 
     let fullAddr = address + (city && !address.includes(city) ? ", " + city : "") + (state && !address.includes(state) ? ", " + state : "");
 
-    // PERMANENT FIX FOR "Shop demo_shop_01 is not active":
     const groups = b.groups.map(g => ({
       shopId: (shopMap[g.shopId]?.approved && shopMap[g.shopId]?.active) ? g.shopId : activeServerShopId,
       items: g.items.map(it => ({ productId: it.productId, quantity: it.quantity }))
@@ -3016,6 +3110,7 @@ safeOn("checkoutForm", "submit", async e => {
       customerName: name, customerPhone: phone, address: fullAddr, pinCode,
       latitude: checkoutCoords.latitude, longitude: checkoutCoords.longitude,
       paymentMethod, couponCode: appliedCoupon?.code || "", useWalletPoints: $("checkoutUseWallet")?.checked || false,
+      riderTip: selectedTip,
       groups
     };
 
@@ -3031,7 +3126,9 @@ safeOn("checkoutForm", "submit", async e => {
       subtotal: d.subtotal ?? b.subtotalAll, deliveryFee: d.deliveryTotal ?? b.deliveryTotal, packingFee: d.packingTotal ?? b.packingTotal,
       platformFee: d.platformTotal ?? b.platformTotal, gstAmount: d.gstTotal ?? b.gstTotal,
       couponDiscount: d.couponDiscount ?? b.couponDiscount, walletDiscount: d.walletDiscount ?? b.walletDiscount,
-      grandTotal: d.customerTotal ?? b.grandTotal, createdAt: new Date().toLocaleString(lang === "en" ? "en-IN" : "hi-IN")
+      riderTip: selectedTip,
+      grandTotal: roundMoney((d.customerTotal ?? (b.grandTotal - selectedTip)) + selectedTip),
+      createdAt: new Date().toLocaleString(lang === "en" ? "en-IN" : "hi-IN")
     };
 
     if (effectiveMethod === "paytm" && d.paymentSessionId) {
@@ -3041,7 +3138,7 @@ safeOn("checkoutForm", "submit", async e => {
       openPaytmPaymentPage(lastPaytmSession);
       pushNav({ view: "paytm", session: lastPaytmSession });
     } else {
-      cart = []; appliedCoupon = null; save();
+      cart = []; appliedCoupon = null; selectedTip = 0; save();
       renderProducts($("searchInput")?.value || "");
       loadUserProfileData(user);
       pushNav({ view: "bill", bill: billSnapshot });
@@ -3069,7 +3166,7 @@ async function verifyPaytmNow() {
   try {
     const { r, d } = await apiPost("/api/paytm/verify", { orderId: lastPaytmSession.sessionId });
     if (!r.ok || !d.success || d.paid !== true) throw new Error(d.error || L(`भुगतान अभी पूरा नहीं हुआ (${d.status || "PENDING"})।`, `Payment pending (${d.status || "PENDING"}).`));
-    cart = []; appliedCoupon = null; save();
+    cart = []; appliedCoupon = null; selectedTip = 0; save();
     renderProducts($("searchInput")?.value || "");
     const paidBill = { ...lastPaytmSession.billSnapshot, paymentStatus: "paid", txnId: d.transactionId || "" };
     pushNav({ view: "bill", bill: paidBill });
@@ -3110,6 +3207,7 @@ function renderDigitalBillView(bill) {
         <div class="bill-row"><span>${t("delCharge")}</span><span>${bill.deliveryFee > 0 ? money(bill.deliveryFee) : t("free")}</span></div>
         ${Number(bill.couponDiscount || 0) > 0 ? `<div class="bill-row discount"><span>${t("couponDisc")}</span><span>− ${money(bill.couponDiscount)}</span></div>` : ""}
         ${Number(bill.walletDiscount || 0) > 0 ? `<div class="bill-row discount"><span>${t("walletDisc")}</span><span>− ${money(bill.walletDiscount)}</span></div>` : ""}
+        ${Number(bill.riderTip || 0) > 0 ? `<div class="bill-row"><span>🛵 राइडर टिप</span><span style="color:var(--zred)">+ ${money(bill.riderTip)}</span></div>` : ""}
         <div class="bill-row total"><span>${t("billTotalLbl")}</span><span>${money(bill.grandTotal)}</span></div>
       </div>
     `;
@@ -3196,7 +3294,7 @@ window.viewOrderBill = oid => {
       paymentMethod: o.paymentMethod, paymentStatus: o.paymentStatus, txnId: o.transactionId || "",
       items: o.items || [], subtotal: o.subtotal, deliveryFee: o.deliveryFee || 0,
       packingFee: o.packingFee || 0, platformFee: o.platformFee || 0, gstAmount: o.gstAmount || 0,
-      couponDiscount: o.couponDiscount || 0, walletDiscount: o.walletDiscount || 0, grandTotal: o.customerTotal
+      couponDiscount: o.couponDiscount || 0, walletDiscount: o.walletDiscount || 0, riderTip: o.riderTip || 0, grandTotal: o.customerTotal
     }
   });
 };
@@ -3394,7 +3492,6 @@ safeOn("tabSignupBtn", "click", () => setMode("signup"));
 safeOn("closeAuth", "click", goBackNav);
 safeOn("forgotBtn", "click", e => { e.preventDefault(); setMode("forgot"); });
 
-// RESEND OTP CLICK HANDLER
 safeOn("resendOtp", "click", async () => {
   if (!pendingOtp) return;
   const btn = $("resendOtp"); if (btn) btn.disabled = true;
@@ -3416,7 +3513,6 @@ safeOn("resendOtp", "click", async () => {
   }
 });
 
-// COMPLETE VERIFIED REGISTRATION ON WORKER & FIREBASE
 async function verifyOtpBtnHandler() {
   if (!pendingOtp || isSubmittingOtp) return;
   const otp = v15Slots.map(s => s.value).join("").replace(/\D/g, "");
@@ -3522,7 +3618,6 @@ safeOn("authForm", "submit", async e => {
     return;
   }
 
-  // SIGNUP MODE WITH STRICT 1 PHONE & 1 EMAIL CHECK
   const name = $("fullName")?.value.trim() || "", phone = $("mobile")?.value.trim().replace(/\D/g, "") || "";
   if (name.length < 2 || !/^\d{10}$/.test(phone)) { showNotice("authNotice", "कृपया पूरा नाम व 10 अंकों का मोबाइल नंबर लिखें", "error"); return; }
   if (!emailValid) { showNotice("authNotice", "ईमेल पता गलत है! कृपया सही ईमेल लिखें।", "error"); return; }
@@ -3585,6 +3680,7 @@ if (auth) {
     else { currentUserProfile = null; if ($("accountBtnLabel")) $("accountBtnLabel").textContent = t("accNav"); renderHeaderAvatar(); }
   });
 }
+
 // 20. ADMIN CONFIG & LIVE DATABASE SYNC
 async function loadPublicConfig() {
   try {
