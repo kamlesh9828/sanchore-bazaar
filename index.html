@@ -136,6 +136,7 @@ header{
   width:100%;
   font-size:14px;
   color:#1c1c1c;
+  background:transparent;
 }
 
 /* HEADER ACTIONS */
@@ -312,6 +313,7 @@ header{
   box-shadow:var(--shadow);
   display:flex;
   flex-direction:column;
+  position:relative;
 }
 .z-store-card:hover,.z-store-card.is-active{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--zred);background:#fffbfb}
 .z-store-img{height:120px;background:linear-gradient(135deg,#fceded,#fef5e7);display:grid;place-items:center;font-size:52px;position:relative}
@@ -332,6 +334,20 @@ header{
 .z-store-title-row b{font-size:15.5px;color:#1c1c1c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .z-rating-tag{background:#24963f;color:#fff;font-size:11.5px;font-weight:800;padding:3px 7px;border-radius:6px;display:inline-flex;align-items:center;gap:2px;line-height:1}
 .z-store-meta{font-size:12px;color:#696969;display:flex;justify-content:space-between;margin-top:6px}
+
+/* FAVORITE HEART BUTTONS (दुकान और सामान के लिए) */
+.wish-btn,.wish-shop-btn{
+  position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;
+  border:1px solid #e5e7eb;background:rgba(255,255,255,0.95);color:#6b7280;
+  display:grid;place-items:center;font-size:17px;z-index:5;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);transition:all .15s;
+}
+.wish-btn:hover,.wish-shop-btn:hover{transform:scale(1.08);border-color:var(--zred);color:var(--zred)}
+.wish-btn.is-fav,.wish-shop-btn.is-fav{color:var(--zred);background:#fff0f1;border-color:#fecdd3}
+
+/* STORE DETAIL MODAL HEADER */
+.store-modal-head{background:linear-gradient(135deg,#fff5f6,#fff);border:1px solid #fecdd3;border-radius:16px;padding:16px;margin-bottom:14px;display:flex;align-items:center;gap:14px}
+.store-modal-icon{width:58px;height:58px;border-radius:14px;background:#ffe4e6;display:grid;place-items:center;font-size:32px;flex-shrink:0}
 
 /* CATEGORIES */
 .categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:24px}
@@ -378,8 +394,8 @@ header{
 }
 .z-custom-tag{
   position:absolute;
-  top:10px;
-  right:10px;
+  bottom:8px;
+  right:8px;
   background:#f59e0b;
   color:#111;
   font-size:10px;
@@ -437,8 +453,8 @@ footer{background:#111827;color:#fff;padding:44px 0 24px;margin-top:40px}
 /* FLOATING 24x7 WHATSAPP BUTTON */
 .floating-whatsapp{
   position:fixed;
-  bottom:24px;
-  right:24px;
+  bottom:22px;
+  right:20px;
   background:#25D366;
   color:#fff;
   border-radius:30px;
@@ -450,7 +466,7 @@ footer{background:#111827;color:#fff;padding:44px 0 24px;margin-top:40px}
   display:flex;
   align-items:center;
   gap:8px;
-  transition:transform .2s;
+  transition:transform .2s, bottom .25s ease;
 }
 .floating-whatsapp:hover{transform:scale(1.05);color:#fff}
 
@@ -787,64 +803,16 @@ footer{background:#111827;color:#fff;padding:44px 0 24px;margin-top:40px}
     <button type="button" class="z-filter-pill" id="sortToggle">⇅ क्रम: सामान्य ▾</button>
   </div>
 
-  <!-- 5 LOCAL STORES SECTION -->
+  <!-- LOCAL STORES SECTION (टैप पर दुकान खुलती है व ❤️ बटन से पसंदीदा होती है) -->
   <section id="shopsSection">
     <div class="section-head">
       <div>
-        <h2>🏪 सांचोर की लोकप्रिय दुकानें (Verified Local Stores)</h2>
+        <h2>🏪 सांचोर की लोकप्रिय दुकानें (खोलने के लिए टैप करें)</h2>
         <small class="muted">एक समय में केवल एक ही दुकान से सामान कार्ट में जोड़ें</small>
       </div>
       <span class="muted" id="shopFilterStatus" style="font-weight:700;color:var(--zred)">सभी दुकानें सक्रिय</span>
     </div>
-    <div class="shops-grid" id="shopsContainer">
-      <div class="z-store-card is-active" data-shop="All">
-        <div class="z-store-img">🛍️<span class="z-store-badge">सांचोर मंडी</span></div>
-        <div class="z-store-info">
-          <div class="z-store-title-row"><b>सभी दुकानें</b><span class="z-rating-tag">★ 4.5</span></div>
-          <div class="z-store-meta"><span>सांचोर बाज़ार</span><span>15-20 min</span></div>
-        </div>
-      </div>
-
-      <div class="z-store-card" data-shop="demo_shop_01">
-        <div class="z-store-img">🍎<span class="z-store-badge">ताज़ा फल</span></div>
-        <div class="z-store-info">
-          <div class="z-store-title-row"><b>सांचोर फल भंडार</b><span class="z-rating-tag">★ 4.6</span></div>
-          <div class="z-store-meta"><span>कश्मीरी सेब, केला, अनार</span><span>15-25 min</span></div>
-        </div>
-      </div>
-
-      <div class="z-store-card" data-shop="demo_shop_02">
-        <div class="z-store-img">🥦<span class="z-store-badge">ताज़ा सब्ज़ी मंडी</span></div>
-        <div class="z-store-info">
-          <div class="z-store-title-row"><b>सांचोर सब्ज़ी मंडी</b><span class="z-rating-tag">★ 4.3</span></div>
-          <div class="z-store-meta"><span>आलू, प्याज, टमाटर, मिर्च</span><span>10-20 min</span></div>
-        </div>
-      </div>
-
-      <div class="z-store-card" data-shop="demo_shop_03">
-        <div class="z-store-img">🌾<span class="z-store-badge">किराना सुपरस्टोर</span></div>
-        <div class="z-store-info">
-          <div class="z-store-title-row"><b>सांचोर किराना स्टोर</b><span class="z-rating-tag">★ 4.7</span></div>
-          <div class="z-store-meta"><span>आटा, दालें, तेल, चीनी</span><span>20-30 min</span></div>
-        </div>
-      </div>
-
-      <div class="z-store-card" data-shop="demo_shop_04">
-        <div class="z-store-img">🥛<span class="z-store-badge">शुद्ध देसी डेयरी</span></div>
-        <div class="z-store-info">
-          <div class="z-store-title-row"><b>श्री कृष्णा डेयरी</b><span class="z-rating-tag">★ 4.8</span></div>
-          <div class="z-store-meta"><span>गाय का दूध, दही, पनीर, घी</span><span>10-15 min</span></div>
-        </div>
-      </div>
-
-      <div class="z-store-card" data-shop="demo_shop_05">
-        <div class="z-store-img">🥐<span class="z-store-badge">फ्रेश बेकरी</span></div>
-        <div class="z-store-info">
-          <div class="z-store-title-row"><b>मारवाड़ बेकरी हाउस</b><span class="z-rating-tag">★ 4.4</span></div>
-          <div class="z-store-meta"><span>मिल्क ब्रेड, पाव, टोस्ट, केक</span><span>15-25 min</span></div>
-        </div>
-      </div>
-    </div>
+    <div class="shops-grid" id="shopsContainer"></div>
   </section>
 
   <!-- CATEGORIES -->
@@ -918,6 +886,19 @@ footer{background:#111827;color:#fff;padding:44px 0 24px;margin-top:40px}
 <!-- ========================================================================= -->
 <!-- भाग 2 (PART 2 OF 4) - इसे भाग 1 के ठीक नीचे जोड़ें -->
 <!-- ========================================================================= -->
+
+<!-- 0. STORE DETAIL MODAL (दुकान पर टैप करते ही खुलने वाला पेज) -->
+<div class="modal" id="storeModal">
+  <div class="panel" style="width:min(780px,100%);max-height:92vh">
+    <button class="close" id="closeStoreModal" type="button">×</button>
+    <div id="storeModalHeader"></div>
+    <div class="z-search-input-box" style="border:1.5px solid #d1d5db;border-radius:12px;height:42px;margin-bottom:14px;background:#f9fafb">
+      <span>🔍</span>
+      <input id="storeSearchInput" placeholder="इस दुकान में सामान खोजें…">
+    </div>
+    <div class="products-grid" id="storeProductGrid" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin-bottom:8px"></div>
+  </div>
+</div>
 
 <!-- 1. ZOMATO LOCATION PICKER MODAL -->
 <div class="modal" id="locationModal">
@@ -1213,6 +1194,10 @@ footer{background:#111827;color:#fff;padding:44px 0 24px;margin-top:40px}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
+// =========================================================================
+// भाग 3 (PART 3 OF 4) - इसे भाग 2 के ठीक नीचे (<script> के अंदर) जोड़ें
+// =========================================================================
+
 // 1. CRASH-PROOF FIREBASE INITIALIZATION
 const WORKER_BASE = "https://sanchore-bazaar-api.kamlesh9828-kp.workers.dev";
 let auth = null, db = null;
@@ -1267,11 +1252,11 @@ function applyAdminStoreConfig() {
 
 // 3. 5 LOCAL SHOPS
 const localShops = [
-  { id: "demo_shop_01", name: "सांचोर फल भंडार", category: "फल", rating: 4.6, time: "15-25 min", tag: "ताज़ा फल व सेब/केला" },
-  { id: "demo_shop_02", name: "सांचोर सब्ज़ी मंडी", category: "सब्ज़ियाँ", rating: 4.3, time: "10-20 min", tag: "आलू, प्याज, टमाटर" },
-  { id: "demo_shop_03", name: "सांचोर किराना स्टोर", category: "किराना", rating: 4.7, time: "20-30 min", tag: "आटा, दाल, चीनी, तेल" },
-  { id: "demo_shop_04", name: "श्री कृष्णा डेयरी", category: "दूध एवं डेयरी", rating: 4.8, time: "10-15 min", tag: "दूध, दही, पनीर, घी" },
-  { id: "demo_shop_05", name: "मारवाड़ बेकरी हाउस", category: "बेकरी", rating: 4.4, time: "15-25 min", tag: "ब्रेड, बन, टोस्ट, केक" }
+  { id: "demo_shop_01", name: "सांचोर फल भंडार", category: "फल", rating: 4.6, time: "15-25 min", tag: "ताज़ा फल व सेब/केला", address: "मुख्य बाज़ार, सांचोर" },
+  { id: "demo_shop_02", name: "सांचोर सब्ज़ी मंडी", category: "सब्ज़ियाँ", rating: 4.3, time: "10-20 min", tag: "आलू, प्याज, टमाटर", address: "सब्ज़ी मंडी, सांचोर" },
+  { id: "demo_shop_03", name: "सांचोर किराना स्टोर", category: "किराना", rating: 4.7, time: "20-30 min", tag: "आटा, दाल, चीनी, तेल", address: "चार रास्ता, सांचोर" },
+  { id: "demo_shop_04", name: "श्री कृष्णा डेयरी", category: "दूध एवं डेयरी", rating: 4.8, time: "10-15 min", tag: "दूध, दही, पनीर, घी", address: "रानीवाड़ा रोड, सांचोर" },
+  { id: "demo_shop_05", name: "मारवाड़ बेकरी हाउस", category: "बेकरी", rating: 4.4, time: "15-25 min", tag: "ब्रेड, बन, टोस्ट, केक", address: "स्टेशन रोड, सांचोर" }
 ];
 const shopMap = {};
 localShops.forEach(s => { shopMap[s.id] = s; });
@@ -1312,15 +1297,15 @@ const defaultProducts = [
 ];
 
 const products = [];
-let productsLoaded = false, cart = [], wishlist = [], mode = "login";
-let activeCategory = "All", activeShop = "All";
+let productsLoaded = false, cart = [], wishlist = [], favShops = [], mode = "login";
+let activeCategory = "All", activeShop = "All", activeModalShopId = null;
 let activeFilterMode = "all", currentSortMode = "default";
 let currentUserProfile = null, customerOrders = [], appliedCoupon = null, lastPaytmSession = null, lastCustomerSyncErr = "";
 let feeConfig = { deliveryPayout: 30, customerDeliveryCharge: 0, platformFee: 0, packingFee: 0, gstPercent: 0, deliveryPayer: "company" };
 let globalCodEnabled = true, serviceablePins = [];
 let checkoutCoords = { latitude: null, longitude: null }, lastGpsAutoAddr = "";
 let currentAccountScreen = "menu", lastRenderedBill = null;
-let selectedTip = 0; // Rider Tip (0, 10, 20, 30)
+let selectedTip = 0;
 
 // SAFE DOM HELPERS
 const $ = id => document.getElementById(id);
@@ -1343,6 +1328,7 @@ function writeStored(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); }
 
 cart = readStored("sb_cart", []);
 wishlist = readStored("sb_wishlist", []);
+favShops = readStored("sb_fav_shops", []);
 
 if (Array.isArray(cart) && cart.length > 1) {
   const firstP = defaultProducts.find(x => x.id === cart[0].id);
@@ -1356,6 +1342,9 @@ if (Array.isArray(cart) && cart.length > 1) {
 
 function productEmoji(p) {
   return p.productEmoji || { "फल": "🍎", "सब्ज़ियाँ": "🥬", "किराना": "🌾", "दूध एवं डेयरी": "🥛", "बेकरी": "🥐" }[p.category] || "🛍️";
+}
+function shopEmoji(s) {
+  return s?.emoji || { "फल": "🍎", "सब्ज़ियाँ": "🥦", "किराना": "🌾", "दूध एवं डेयरी": "🥛", "बेकरी": "🥐" }[s?.category] || "🏪";
 }
 
 function showNotice(id, text, tone = "info") {
@@ -1464,7 +1453,7 @@ const I18N = {
     grandTotal: "कुल देय राशि (Grand Total)",
     free: "मुफ़्त (FREE)",
     checkoutTitle: "चेकआउट और बिल सारांश",
-    getGpsBtn: "📍 वर्तमान GPS लोकेशन व पता लें",
+    getGpsBtn: "📍 वर्तमान GPS से मकान, दुकान व लैंडमार्क लें",
     fullNameLbl: "पूरा नाम *",
     custNamePh: "ग्राहक का नाम",
     mobile10Lbl: "मोबाइल नंबर (10 अंक) *",
@@ -1684,6 +1673,7 @@ function applyLang() {
   if ($("billModal")?.classList.contains("show") && lastRenderedBill && typeof renderDigitalBillView === "function") renderDigitalBillView(lastRenderedBill);
   if ($("accountModal")?.classList.contains("show") && typeof renderAccountModalView === "function") renderAccountModalView(currentAccountScreen);
   if ($("authModal")?.classList.contains("show") && !pendingOtp && typeof renderAuthModalView === "function") renderAuthModalView(mode);
+  save();
 }
 
 function toggleSiteLang() {
@@ -1699,13 +1689,14 @@ let navStack = [], lastPopAt = 0, emailChangeTimer = null;
 function statesEqual(a, b) {
   if (!a || !b || a.view !== b.view) return false;
   if (a.view === "account") return a.screen === b.screen;
+  if (a.view === "store") return a.shopId === b.shopId;
   return true;
 }
 function hideAllOverlays() {
   document.body.classList.remove("drawer-open", "modal-open");
   ["cartDrawer", "wishlistDrawer", "ordersDrawer"].forEach(id => $(id)?.classList.remove("show"));
   $("drawerBackdrop")?.classList.remove("show");
-  ["accountModal", "checkoutModal", "billModal", "locationModal", "liveTrackingModal", "paytmModal", "refundModal"].forEach(id => $(id)?.classList.remove("show"));
+  ["accountModal", "checkoutModal", "billModal", "locationModal", "liveTrackingModal", "paytmModal", "refundModal", "storeModal"].forEach(id => $(id)?.classList.remove("show"));
   if ($("authModal")?.classList.contains("show")) {
     if (typeof resetOtpUi === "function") resetOtpUi();
     $("authModal").classList.remove("show");
@@ -1736,6 +1727,7 @@ function applyNavState(active) {
   else if (active.view === "auth") { renderAuthModalView(active.mode || "login"); }
   else if (active.view === "location") { $("locationModal")?.classList.add("show"); }
   else if (active.view === "tracking") { openTrackingView(active.orderId); }
+  else if (active.view === "store") { openStoreModalView(active.shopId); }
 }
 
 function pushNav(state) {
@@ -1800,13 +1792,14 @@ document.querySelectorAll(".z-tab-item").forEach(tab => {
     } else {
       activeShop = "All"; activeCategory = "All"; activeFilterMode = "all";
       updateFilterPillsUi();
+      renderShops();
       renderProducts();
       $("productsSection")?.scrollIntoView({ behavior: "smooth" });
     }
   };
 });
 
-// 8. REAL-TIME GROCERY FILTERS & SORTING
+// 8. REAL-TIME GROCERY FILTERS, DYNAMIC STORES & STORE MODAL
 function updateFilterPillsUi() {
   $("filterAll")?.classList.toggle("is-active", activeFilterMode === "all");
   $("filterExpress")?.classList.toggle("is-active", activeFilterMode === "express");
@@ -1839,12 +1832,95 @@ safeOn("sortToggle", "click", () => {
   renderProducts($("searchInput")?.value || "");
 });
 
+function renderShops() {
+  const box = $("shopsContainer"); if (!box) return;
+  const allShopsList = Object.values(shopMap);
+  box.innerHTML = `
+    <div class="z-store-card ${activeShop === "All" ? "is-active" : ""}" data-shop="All">
+      <div class="z-store-img">🛍️<span class="z-store-badge">सांचोर मंडी</span></div>
+      <div class="z-store-info">
+        <div class="z-store-title-row"><b>सभी दुकानें</b><span class="z-rating-tag">★ 4.5</span></div>
+        <div class="z-store-meta"><span>सांचोर बाज़ार</span><span>15-20 min</span></div>
+      </div>
+    </div>
+  ` + allShopsList.map(s => {
+    const isFav = favShops.includes(s.id);
+    return `
+      <div class="z-store-card ${activeShop === s.id ? "is-active" : ""}" data-shop="${esc(s.id)}">
+        <div class="z-store-img">
+          <button type="button" class="wish-shop-btn ${isFav ? "is-fav" : ""}" data-wish-shop="${esc(s.id)}" title="पसंदीदा दुकान">${isFav ? "❤️" : "♡"}</button>
+          <span>${shopEmoji(s)}</span>
+          <span class="z-store-badge">${esc(s.category || "स्टोर")}</span>
+        </div>
+        <div class="z-store-info">
+          <div class="z-store-title-row"><b>${esc(s.name)}</b><span class="z-rating-tag">★ ${s.rating || 4.5}</span></div>
+          <div class="z-store-meta"><span>${esc(s.tag || s.address || "सांचोर")}</span><span>${esc(s.time || "15-25 min")}</span></div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function openStoreModalView(shopId) {
+  const shop = shopMap[shopId];
+  if (!shop) return;
+  activeModalShopId = shopId;
+  const isFav = favShops.includes(shopId);
+  if ($("storeSearchInput")) $("storeSearchInput").value = "";
+
+  if ($("storeModalHeader")) {
+    $("storeModalHeader").innerHTML = `
+      <div class="store-modal-head">
+        <div class="store-modal-icon">${shopEmoji(shop)}</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <h2 style="margin:0;font-size:20px;color:#111">${esc(shop.name)}</h2>
+            <span class="z-rating-tag">★ ${shop.rating || 4.5}</span>
+          </div>
+          <div class="muted" style="font-size:13px;margin-top:3px">
+            ${esc(shop.category || "सुपरस्टोर")} · ⚡ ${esc(shop.time || "15-25 min")} · 📍 ${esc(shop.address || "सांचोर बाज़ार")}
+          </div>
+        </div>
+        <button type="button" class="softbtn ${isFav ? "is-fav" : ""}" data-wish-shop="${esc(shopId)}" style="border-radius:20px;padding:7px 12px;${isFav ? "background:#fff0f1;border-color:#fecdd3;color:var(--zred)" : ""}">
+          ${isFav ? "❤️ पसंदीदा" : "♡ पसंद करें"}
+        </button>
+      </div>
+    `;
+  }
+  renderStoreModalProducts();
+  $("storeModal")?.classList.add("show");
+}
+
+function renderStoreModalProducts() {
+  const grid = $("storeProductGrid");
+  if (!grid || !activeModalShopId) return;
+  const q = ($("storeSearchInput")?.value || "").trim().toLowerCase();
+  const list = products.filter(p => String(p.shopId) === String(activeModalShopId) && (`${p.name || ""} ${p.category || ""}`.toLowerCase().includes(q)));
+
+  grid.innerHTML = list.map(p => productCardHtml(p)).join("") || `
+    <div style="grid-column:1/-1;text-align:center;padding:34px 12px;color:#6b7280">
+      <div style="font-size:40px">🛒</div>
+      <p>इस दुकान में अभी कोई सामान नहीं मिला।</p>
+    </div>
+  `;
+}
+
+safeOn("storeSearchInput", "input", renderStoreModalProducts);
+safeOn("closeStoreModal", "click", goBackNav);
+
 safeOn("shopsContainer", "click", e => {
+  if (e.target.closest("[data-wish-shop]")) return;
   const card = e.target.closest(".z-store-card"); if (!card) return;
-  activeShop = card.dataset.shop || "All";
-  document.querySelectorAll("#shopsContainer .z-store-card").forEach(c => c.classList.toggle("is-active", c === card));
-  if ($("shopFilterStatus")) $("shopFilterStatus").textContent = activeShop === "All" ? "सभी दुकानें सक्रिय" : shopMap[activeShop]?.name || "";
-  renderProducts($("searchInput")?.value || "");
+  const sid = card.dataset.shop || "All";
+  if (sid === "All") {
+    activeShop = "All";
+    renderShops();
+    if ($("shopFilterStatus")) $("shopFilterStatus").textContent = "सभी दुकानें सक्रिय";
+    renderProducts($("searchInput")?.value || "");
+    $("productsSection")?.scrollIntoView({ behavior: "smooth" });
+  } else {
+    pushNav({ view: "store", shopId: sid });
+  }
 });
 
 safeOn("categories", "click", e => {
@@ -1852,9 +1928,50 @@ safeOn("categories", "click", e => {
   activeCategory = btn.dataset.cat || "All";
   document.querySelectorAll("#categories .cat").forEach(c => c.classList.toggle("is-active", c === btn));
   renderProducts($("searchInput")?.value || "");
+  $("productsSection")?.scrollIntoView({ behavior: "smooth" });
 });
 
-// 9. PRODUCT GRID RENDERER
+// 9. PRODUCT GRID RENDERER WITH HEART FAVORITES
+function productCardHtml(p) {
+  const inCart = getCartQty(p.id);
+  const isFav = wishlist.includes(p.id);
+  const shop = shopMap[p.shopId];
+  const discountPercent = (adminStoreConfig.showDiscountBadges && p.mrp && p.mrp > p.price)
+    ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+  const showBadge = adminStoreConfig.showCustomTags && p.isBestseller;
+
+  return `
+    <article class="z-prod-card">
+      <div class="z-prod-art">
+        <button type="button" class="wish-btn ${isFav ? "is-fav" : ""}" data-wish="${esc(p.id)}" title="${t("addWishlistTitle")}">${isFav ? "❤️" : "♡"}</button>
+        ${discountPercent > 0 ? `<span class="z-discount-pill">${discountPercent}% OFF</span>` : ""}
+        ${showBadge ? `<span class="z-custom-tag">${esc(p.customTag || "BESTSELLER")}</span>` : ""}
+        <span>${productEmoji(p)}</span>
+        <span class="z-fast-badge">⚡ ${p.time || "15 min"}</span>
+      </div>
+      <div class="z-prod-body">
+        <div class="z-prod-shop">🏪 ${esc(shop?.name || "सांचोर स्टोर")}</div>
+        <h3>${esc(p.name)}</h3>
+        <div style="font-size:12px;color:#6b7280;display:flex;align-items:center;gap:6px">
+          <span class="z-rating-tag">★ ${p.rating || 4.5}</span>
+          <span>· ताज़ा स्टॉक</span>
+        </div>
+        <div class="z-price-row">
+          <span class="z-price">${money(p.price)}</span>
+          ${(adminStoreConfig.showDiscountBadges && p.mrp && p.mrp > p.price) ? `<span class="z-mrp">${money(p.mrp)}</span>` : ""}
+          <span style="font-size:12px;color:#6b7280">/ ${esc(p.unit || "piece")}</span>
+        </div>
+        <div class="product-actions">
+          ${inCart > 0
+            ? `<div class="qty-box"><button type="button" onclick="changeCartQty('${esc(p.id)}',-1)">−</button><span>${inCart}</span><button type="button" onclick="changeCartQty('${esc(p.id)}',1)">+</button></div>`
+            : `<button class="z-add-btn" type="button" data-add="${esc(p.id)}">${t("addToCart")}</button>`
+          }
+        </div>
+      </div>
+    </article>
+  `;
+}
+
 function renderProducts(q = "") {
   const grid = $("productGrid"); if (!grid) return;
   const budgetCap = Number(adminStoreConfig.budgetDealLimit || 50);
@@ -1879,43 +1996,7 @@ function renderProducts(q = "") {
 
   if ($("resultCount")) $("resultCount").textContent = `${list.length} ${t("itemsAvail")}`;
 
-  grid.innerHTML = list.map(p => {
-    const inCart = getCartQty(p.id);
-    const shop = shopMap[p.shopId];
-    const discountPercent = (adminStoreConfig.showDiscountBadges && p.mrp && p.mrp > p.price)
-      ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
-    const showBadge = adminStoreConfig.showCustomTags && p.isBestseller;
-
-    return `
-      <article class="z-prod-card">
-        <div class="z-prod-art">
-          ${discountPercent > 0 ? `<span class="z-discount-pill">${discountPercent}% OFF</span>` : ""}
-          ${showBadge ? `<span class="z-custom-tag">${esc(p.customTag || "BESTSELLER")}</span>` : ""}
-          <span>${productEmoji(p)}</span>
-          <span class="z-fast-badge">⚡ ${p.time || "15 min"}</span>
-        </div>
-        <div class="z-prod-body">
-          <div class="z-prod-shop">🏪 ${esc(shop?.name || "सांचोर स्टोर")}</div>
-          <h3>${esc(p.name)}</h3>
-          <div style="font-size:12px;color:#6b7280;display:flex;align-items:center;gap:6px">
-            <span class="z-rating-tag">★ ${p.rating || 4.5}</span>
-            <span>· ताज़ा स्टॉक</span>
-          </div>
-          <div class="z-price-row">
-            <span class="z-price">${money(p.price)}</span>
-            ${(adminStoreConfig.showDiscountBadges && p.mrp && p.mrp > p.price) ? `<span class="z-mrp">${money(p.mrp)}</span>` : ""}
-            <span style="font-size:12px;color:#6b7280">/ ${esc(p.unit || "piece")}</span>
-          </div>
-          <div class="product-actions">
-            ${inCart > 0
-              ? `<div class="qty-box"><button type="button" onclick="changeCartQty('${esc(p.id)}',-1)">−</button><span>${inCart}</span><button type="button" onclick="changeCartQty('${esc(p.id)}',1)">+</button></div>`
-              : `<button class="z-add-btn" type="button" data-add="${esc(p.id)}">${t("addToCart")}</button>`
-            }
-          </div>
-        </div>
-      </article>
-    `;
-  }).join("") || `
+  grid.innerHTML = list.map(p => productCardHtml(p)).join("") || `
     <div style="grid-column:1/-1;text-align:center;padding:48px 16px;background:#fff;border-radius:18px;border:1px dashed #d1d5db">
       <div style="font-size:48px">🔍</div>
       <h3 style="margin:10px 0 4px;color:#111">कोई सामान नहीं मिला</h3>
@@ -1923,18 +2004,28 @@ function renderProducts(q = "") {
       <button type="button" class="btn" onclick="document.getElementById('filterAll').click()">सभी सामान देखें</button>
     </div>
   `;
+
+  if ($("storeModal")?.classList.contains("show") && activeModalShopId) {
+    renderStoreModalProducts();
+  }
 }
 
 safeOn("searchInput", "input", () => renderProducts($("searchInput")?.value || ""));
 
-// 10. FLOATING CART BAR & 1-STORE CART LOCK (1 दुकान का सामान + कार्ट खाली पर ऑटो-होम)
+// 10. FLOATING CART BAR & 1-STORE CART LOCK (कार्ट खाली पर ऑटो-होम)
 function updateFloatingCartBar() {
   let bar = document.getElementById("sbFloatingCart");
   const totalQty = cart.reduce((s, x) => s + (Number(x.qty) || 1), 0);
+  const waBtn = document.querySelector(".floating-whatsapp");
+
   if (totalQty <= 0 || navStack.length > 0) {
     if (bar) bar.style.display = "none";
+    if (waBtn) waBtn.style.bottom = "22px";
     return;
   }
+
+  if (waBtn) waBtn.style.bottom = "88px";
+
   if (!bar) {
     bar = document.createElement("div");
     bar.id = "sbFloatingCart";
@@ -1964,14 +2055,17 @@ function updateFloatingCartBar() {
 function save() {
   writeStored("sb_cart", cart);
   writeStored("sb_wishlist", wishlist);
+  writeStored("sb_fav_shops", favShops);
   const cnt = cart.reduce((s, x) => s + (Number(x.qty) || 1), 0);
   if ($("cartCount")) $("cartCount").textContent = cnt;
   const pill = $("cartBtn");
   if (pill) pill.classList.toggle("has-items", cnt > 0);
+  const favCnt = wishlist.length + favShops.length;
+  const wb = $("wishlistBtn");
+  if (wb) wb.innerHTML = `♡ <span data-i18n="wishlistNav">${t("wishlistNav")}</span>${favCnt > 0 ? ` <b style="background:var(--zred);color:#fff;border-radius:99px;padding:1px 6px;font-size:11px">${favCnt}</b>` : ""}`;
   updateFloatingCartBar();
 }
 
-// ZOMATO REPLACE CART MODAL (कार्ट बदलें पॉपअप)
 function showReplaceCartModal(oldShopName, newShopName, onConfirm) {
   let m = document.getElementById("sbReplaceCartModal");
   if (!m) {
@@ -2010,7 +2104,6 @@ function showReplaceCartModal(oldShopName, newShopName, onConfirm) {
 
 function getCartQty(pid) { return Number(cart.find(x => x.id === pid)?.qty || 0); }
 
-// कार्ट मात्रा बदलने पर खाली होने पर सीधे होम स्क्रीन पर जाना
 function changeCartQty(pid, delta) {
   const p = products.find(x => x.id === pid);
   if (!p && delta > 0) return;
@@ -2052,7 +2145,6 @@ function changeCartQty(pid, delta) {
   save();
   renderProducts($("searchInput")?.value || "");
 
-  // नियम: कार्ट 0 होते ही अपने-आप होम स्क्रीन पर पहुँचना
   if (cart.length === 0 && ($("cartDrawer")?.classList.contains("show") || $("checkoutModal")?.classList.contains("show"))) {
     goHomeDirect();
     return;
@@ -2090,13 +2182,25 @@ window.clearCart = () => {
 };
 
 document.addEventListener("click", e => {
-  const add = e.target.closest("[data-add]"), w = e.target.closest("[data-wish]");
+  const add = e.target.closest("[data-add]");
+  const w = e.target.closest("[data-wish]");
+  const ws = e.target.closest("[data-wish-shop]");
   if (add) { changeCartQty(add.dataset.add, 1); }
   if (w) {
+    e.stopPropagation();
     const id = w.dataset.wish, i = wishlist.indexOf(id);
     if (i > -1) wishlist.splice(i, 1);
     else wishlist.push(id);
     save(); renderProducts($("searchInput")?.value || ""); renderWishlist();
+  }
+  if (ws) {
+    e.stopPropagation();
+    const sid = ws.dataset.wishShop, i = favShops.indexOf(sid);
+    if (i > -1) favShops.splice(i, 1);
+    else favShops.push(sid);
+    save(); renderShops();
+    if ($("storeModal")?.classList.contains("show") && activeModalShopId === sid) openStoreModalView(sid);
+    renderWishlist();
   }
 });
 
@@ -2108,7 +2212,7 @@ safeOn("closeOrders", "click", goBackNav);
 safeOn("ordersTopBtn", "click", () => { if (!getAuthUser()) { showAuth("login"); return; } openOrdersDrawer(); });
 safeOn("footerOrders", "click", () => { if (!getAuthUser()) { showAuth("login"); return; } openOrdersDrawer(); });
 
-// 11. MULTI-STORE BILLING & TAX CALCULATOR (न्यूनतम ₹99 नियम + राइडर टिप)
+// 11. MULTI-STORE BILLING & TAX CALCULATOR
 function computeBillBreakdown(useWallet = false) {
   const grouped = {}, invalidItems = [];
   for (const c of cart) {
@@ -2155,7 +2259,6 @@ function computeBillBreakdown(useWallet = false) {
     g.walletDiscount = app; g.customerTotal = roundMoney(Math.max(0, g.customerTotal - app)); remW = roundMoney(remW - app);
   });
   
-  // राइडर टिप जोड़ना
   const baseTotal = roundMoney(groups.reduce((s, g) => s + g.customerTotal, 0));
   const grandTotal = roundMoney(baseTotal + selectedTip);
   return { groups, invalidItems, subtotalAll, deliveryTotal, platformTotal, packingTotal, gstPct, gstTotal, couponDiscount, walletPointsRedeemed, walletDiscount, grandTotal };
@@ -2234,11 +2337,37 @@ function renderCart() {
 
 function renderWishlist() {
   const wEl = $("wishlistItems"); if (!wEl) return;
-  if (!wishlist.length) { wEl.innerHTML = `<div style="text-align:center;padding:30px 10px" class="muted"><p>${t("wishEmpty")}</p><button type="button" class="btn" onclick="goBackNav()">${t("backBtn")}</button></div>`; return; }
-  wEl.innerHTML = wishlist.map(id => {
-    const p = products.find(x => x.id === id); if (!p) return "";
-    return `<div class="cart-row"><div style="font-size:28px">${productEmoji(p)}</div><div style="flex:1"><b>${esc(p.name)}</b><div class="muted">${money(p.price)}</div></div><button class="btn" onclick="changeCartQty('${esc(p.id)}',1)">${t("addToCart")}</button><button class="softbtn" data-wish="${esc(p.id)}">✕</button></div>`;
-  }).join("");
+  if (!wishlist.length && !favShops.length) {
+    wEl.innerHTML = `<div style="text-align:center;padding:30px 10px" class="muted"><div style="font-size:42px">♡</div><p>${t("wishEmpty")}</p><button type="button" class="btn" onclick="goBackNav()">${t("backBtn")}</button></div>`;
+    return;
+  }
+
+  let html = "";
+  if (favShops.length) {
+    html += `<div style="font-size:12px;font-weight:800;color:#6b7280;margin:12px 0 6px">🏪 पसंदीदा दुकानें (${favShops.length})</div>`;
+    html += favShops.map(sid => {
+      const s = shopMap[sid]; if (!s) return "";
+      return `<div class="cart-row" style="cursor:pointer" onclick="if(!event.target.closest('button')) pushNav({view:'store',shopId:'${esc(sid)}'})">
+        <div style="font-size:28px">${shopEmoji(s)}</div>
+        <div style="flex:1"><b>${esc(s.name)}</b><div class="muted" style="font-size:12px">${esc(s.category || "स्टोर")} · ${esc(s.time || "15-25 min")}</div></div>
+        <button type="button" class="softbtn" data-wish-shop="${esc(sid)}">✕</button>
+      </div>`;
+    }).join("");
+  }
+
+  if (wishlist.length) {
+    html += `<div style="font-size:12px;font-weight:800;color:#6b7280;margin:16px 0 6px">🛍️ पसंदीदा सामान (${wishlist.length})</div>`;
+    html += wishlist.map(id => {
+      const p = products.find(x => x.id === id); if (!p) return "";
+      return `<div class="cart-row">
+        <div style="font-size:28px">${productEmoji(p)}</div>
+        <div style="flex:1"><b>${esc(p.name)}</b><div class="muted">${money(p.price)}</div></div>
+        <button type="button" class="btn" onclick="changeCartQty('${esc(p.id)}',1)">${t("addToCart")}</button>
+        <button type="button" class="softbtn" data-wish="${esc(p.id)}">✕</button>
+      </div>`;
+    }).join("");
+  }
+  wEl.innerHTML = html;
 }
 // 12. EXACT TOWN/KASBA AUTO PIN CODE LOOKUP & HIGH-ACCURACY GPS REVERSE GEOCODING
 function extractPin6(v) { const m = String(v || "").match(/\b([1-9][0-9]{5})\b/); return m ? m[1] : ""; }
@@ -2326,7 +2455,6 @@ async function reverseGeocodeFallback(lat, lon) {
 
     const a = nom?.address || {};
 
-    // 1. मकान / दुकान / बिल्डिंग / ढाणी / लैंडमार्क की पहचान
     const houseOrPlace = String(
       nom?.name || 
       a.house_name || 
@@ -2340,7 +2468,6 @@ async function reverseGeocodeFallback(lat, lon) {
       ""
     ).trim();
 
-    // 2. रास्ता / गली / मोहल्ला / कॉलोनी
     const streetOrColony = String(
       a.road || 
       a.residential || 
@@ -2351,7 +2478,6 @@ async function reverseGeocodeFallback(lat, lon) {
       ""
     ).trim();
 
-    // 3. गांव / कस्बा / ढाणी
     const villageOrKasba = [
       a.hamlet, 
       a.village, 
@@ -2629,7 +2755,7 @@ function renderAccountModalView(screen = "menu", focusField = "") {
           </button>
           <button type="button" class="z-menu-item" id="zMenuWishBtn">
             <span class="z-menu-left"><span class="z-menu-icon">♡</span><span>पसंद की सूची (Wishlist)</span></span>
-            <span class="z-menu-right"><span class="z-badge-val">${wishlist.length}</span>›</span>
+            <span class="z-menu-right"><span class="z-badge-val">${wishlist.length + favShops.length}</span>›</span>
           </button>
         </div>
 
@@ -2688,7 +2814,7 @@ function renderAccountModalView(screen = "menu", focusField = "") {
           <div class="z-stats-row">
             <div class="z-stat"><b>${customerOrders.length || "0"}</b><span>ऑर्डर</span></div>
             <div class="z-stat"><b>${pts}</b><span>रिवॉर्ड pts</span></div>
-            <div class="z-stat"><b>${wishlist.length}</b><span>पसंद</span></div>
+            <div class="z-stat"><b>${wishlist.length + favShops.length}</b><span>पसंद</span></div>
           </div>
           <button type="button" class="z-edit-pill" id="zGoEditBtn">✏️ प्रोफ़ाइल एडिट करें</button>
         </div>
@@ -2938,7 +3064,7 @@ function showAccountProfile(screen = "menu") {
 }
 window.showAccountProfile = showAccountProfile;
 
-// 14. CHECKOUT LOGIC & LIVE SERVER STORE MAPPING (न्यूनतम ₹99 + राइडर टिप)
+// 14. CHECKOUT LOGIC & LIVE SERVER STORE MAPPING
 function openCheckoutModal() {
   if (!getAuthUser()) { showAuth("login"); return; }
   if (!cart.length) { alert(t("cartEmpty")); return; }
@@ -3708,6 +3834,7 @@ async function loadProducts() {
   products.length = 0;
   products.push(...defaultProducts);
   productsLoaded = true;
+  renderShops();
   renderProducts($("searchInput")?.value || "");
 
   if (!db) return;
@@ -3720,15 +3847,16 @@ async function loadProducts() {
       }
       sSnap.docs.forEach(d => {
         const sd = d.data() || {};
-        shopMap[d.id] = { id: d.id, ...sd };
+        shopMap[d.id] = { id: d.id, ...shopMap[d.id], ...sd };
       });
+      renderShops();
     }
 
     const snap = await db.collection("products").where("active", "==", true).get();
     if (snap && !snap.empty) {
       snap.docs.forEach(d => {
         const pd = d.data() || {};
-        if (!products.some(p => p.name.toLowerCase() === pd.name?.toLowerCase())) {
+        if (!products.some(p => p.id === d.id || p.name.toLowerCase() === pd.name?.toLowerCase())) {
           products.push({ id: d.id, ...pd });
         }
       });
@@ -3743,6 +3871,7 @@ function hydrateCachedData() {
   products.length = 0;
   products.push(...defaultProducts);
   productsLoaded = true;
+  renderShops();
   renderProducts($("searchInput")?.value || "");
   renderCart();
   renderWishlist();
